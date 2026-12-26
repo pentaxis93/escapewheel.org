@@ -326,7 +326,7 @@ fn the_wheel_is_five_domains_drawn_as_one_dial() {
         assert!(home.contains(part), "{part:?} in {home}");
     }
     // The directory sets no pass of the Hub: its page does.
-    for part in ["Pass 8", "The bridge", "class=\"ledger", "track-head"] {
+    for part in ["Pass 8", "The bridge", "class=\"turns"] {
         assert!(!home.contains(part), "{part:?} in {home}");
     }
     let east = fs::read_to_string(out.join("wheel/east/index.html")).unwrap();
@@ -396,12 +396,12 @@ fn a_quarter_with_a_pass_shows_it_as_the_hub_shows_its_own() {
         &[
             (
                 "0-hub",
-                "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"T\"\n[[pass]]\nname = \"The apex\"\napex = true\n[[pass.station]]\nname = \"Banishing\"\ntrack = \"clearing\"\nfaces = [\"salt-and-void\"]\n[[pass.station]]\nname = \"Strength\"\ntrack = \"charging\"\nfaces = [\"panthera\"]\n",
+                "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"T\"\n[[pass]]\nname = \"The apex\"\napex = true\n[[pass.station]]\nname = \"Banishing\"\nfaces = [\"salt-and-void\"]\n[[pass.station]]\nname = \"Strength\"\nfaces = [\"panthera\"]\n",
                 "Told.\n",
             ),
             (
                 "1-east",
-                "label = \"Quarter I\"\nname = \"East\"\nelement = \"Air\"\nhour = \"Dawn\"\ntheme = \"T\"\n[[seed]]\nname = \"Raphael\"\n[[pass]]\nname = \"Pass 1 · Breath\"\n[[pass.station]]\nname = \"Hush\"\ntrack = \"clearing\"\nfaces = [\"meniscus\"]\n[[pass.station]]\nname = \"Draw\"\ntrack = \"charging\"\n",
+                "label = \"Quarter I\"\nname = \"East\"\nelement = \"Air\"\nhour = \"Dawn\"\ntheme = \"T\"\n[[seed]]\nname = \"Raphael\"\n[[pass]]\nname = \"Pass 1 · Breath\"\n[[pass.station]]\nname = \"Hush\"\nfaces = [\"meniscus\"]\n[[pass.station]]\nname = \"Draw\"\n",
                 "",
             ),
         ],
@@ -421,16 +421,16 @@ fn a_quarter_with_a_pass_shows_it_as_the_hub_shows_its_own() {
         // Its seeds stay, and the layers; the pass follows them.
         "<li id=\"raphael\"><span class=\"seed-mark\" aria-hidden=\"true\"></span>",
         "<section class=\"layers-of\">\n<h2 class=\"label\">The layers</h2>\n<ol class=\"layers\">",
-        "<section class=\"pass\" id=\"pass-1-breath\">\n<h2 class=\"group\">Pass 1 · Breath</h2>\n<div class=\"ledger ledger--triad\">\n<h3 class=\"track-head clearing\"><span class=\"track-mark clearing\" aria-hidden=\"true\"></span><a class=\"term\" href=\"/glossary/#clearing\">Clearing</a></h3>",
-        "<li class=\"turn clearing made\" id=\"hush\"><span class=\"track-mark clearing\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 2</span> <span class=\"name\">Hush</span><span class=\"track-of\">Clearing</span></div>",
-        "<li class=\"turn charging\" id=\"draw\"><span class=\"track-mark charging\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 3</span> <span class=\"name\">Draw</span><span class=\"track-of\">Charging</span></div></div></li>",
+        "<section class=\"pass\" id=\"pass-1-breath\">\n<h2 class=\"group\">Pass 1 · Breath</h2>\n<ol class=\"turns\">",
+        "<li class=\"turn made\" id=\"hush\"><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 2</span> <span class=\"name\">Hush</span></div>",
+        "<li class=\"turn\" id=\"draw\"><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 3</span> <span class=\"name\">Draw</span></div></div></li>",
     ] {
         assert!(east.contains(part), "{part:?} in {east}");
     }
     assert!(!east.contains("Still to come."), "{east}");
     let twin = fs::read_to_string(out.join("wheel/east/index.md")).unwrap();
     assert!(
-        twin.contains("\n## The layers\n\n1. **One**: First.\n\n## Pass 1 · Breath\n\n- <a id=\"hush\"></a>№ 2 **Hush** (Clearing): [#3 Meniscus](/entries/meniscus/index.md)\n- <a id=\"draw\"></a>№ 3 **Draw** (Charging)\n"),
+        twin.contains("\n## The layers\n\n1. **One**: First.\n\n## Pass 1 · Breath\n\n- <a id=\"hush\"></a>№ 2 **Hush**: [#3 Meniscus](/entries/meniscus/index.md)\n- <a id=\"draw\"></a>№ 3 **Draw**\n"),
         "{twin}"
     );
     let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
@@ -441,7 +441,7 @@ fn a_quarter_with_a_pass_shows_it_as_the_hub_shows_its_own() {
         home.contains("<p class=\"standing\">Latest working: <a href=\"/entries/meniscus/\">#3 Meniscus</a> at <a href=\"/wheel/east/#hush\">№ 2 Hush</a> · <a href=\"/wheel/east/#pass-1-breath\">Pass 1 · Breath</a></p>"),
         "{home}"
     );
-    for part in ["class=\"ledger", "#draw", "group-name"] {
+    for part in ["class=\"turns", "#draw", "group-name"] {
         assert!(!home.contains(part), "{part:?} in {home}");
     }
     let figure = home
@@ -865,7 +865,7 @@ fn a_face_without_a_kept_code_has_no_page() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Clearing\"\ntrack = \"clearing\"\nfaces = [\"salt-and-void\"]\n[[pass.station]]\nname = \"Melting\"\ntrack = \"charging\"\nfaces = [\"meniscus\"]\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Clearing\"\nfaces = [\"salt-and-void\"]\n[[pass.station]]\nname = \"Melting\"\nfaces = [\"meniscus\"]\n",
             "Told.\n",
         )],
     );
@@ -1117,14 +1117,13 @@ fn the_path_runs_from_the_map_to_the_method() {
     for part in [
         "<h1>The vessel</h1>",
         "The hub's telling.",
-        // The apex is the ledger of two tracks.
-        "<section class=\"pass\" id=\"the-apex\">\n<h2 class=\"group\">The apex</h2>\n<div class=\"ledger ledger--dyad\">",
+        "<section class=\"pass\" id=\"the-apex\">\n<h2 class=\"group\">The apex</h2>\n<ol class=\"turns\">",
         "data-face=\"/faces/salt-and-void/\"",
-        "<li class=\"turn clearing made\" id=\"clearing\"><span class=\"track-mark clearing\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 0</span> <span class=\"name\">Clearing</span><span class=\"track-of\">Clearing</span></div>",
+        "<li class=\"turn made\" id=\"clearing\"><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 0</span> <span class=\"name\">Clearing</span></div>",
         "<a class=\"face-link\" href=\"/entries/salt-and-void/\" tabindex=\"-1\" aria-hidden=\"true\"><div class=\"well\">",
         "<a class=\"face-name\" href=\"/entries/salt-and-void/\"><span class=\"number\">#1</span> Salt &amp; Void</a>",
         "A made-up line.",
-        "<li class=\"turn charging\" id=\"strength\"><span class=\"track-mark charging\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 1</span> <span class=\"name\">Strength</span><span class=\"track-of\">Charging</span></div>",
+        "<li class=\"turn\" id=\"strength\"><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 1</span> <span class=\"name\">Strength</span></div>",
         "<nav class=\"path-nav\" aria-label=\"The path\"><span></span><a rel=\"up\" href=\"/wheel/\">The Wheel</a><a rel=\"next\" href=\"/wheel/far/\">Quarter I <span class=\"dir\">→</span></a></nav>",
     ] {
         assert!(hub.contains(part), "hub: {part:?}");
@@ -1137,13 +1136,9 @@ fn the_path_runs_from_the_map_to_the_method() {
         "{far}"
     );
     assert!(
-        far.contains("<section class=\"pass\" id=\"pass-1\">\n<h2 class=\"group\">Pass 1</h2>\n<div class=\"ledger ledger--triad\">"),
+        far.contains("<section class=\"pass\" id=\"pass-1\">\n<h2 class=\"group\">Pass 1</h2>\n<ol class=\"turns\">"),
         "{far}"
     );
-    // Every track of a pass has its column, whether or not a station stands
-    // in it, and the apex has two.
-    assert_eq!(far.matches("<h3 class=\"track-head ").count(), 3, "{far}");
-    assert_eq!(hub.matches("<h3 class=\"track-head ").count(), 2, "{hub}");
     let hub_twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
     assert!(
         hub_twin.ends_with("\n[The Wheel](/wheel/index.md) · [Quarter I](/wheel/far/index.md) →\n"),
@@ -1189,7 +1184,7 @@ fn the_path_runs_from_the_map_to_the_method() {
 
     let entry = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
     for part in [
-        "<nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#the-apex\">The apex</a> / Clearing</nav>",
+        "<nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#the-apex\">The apex</a></nav>",
         "<div class=\"station-id\"><span class=\"number\">№ 0</span> · <a href=\"/wheel/hub/#clearing\">Clearing</a></div><div class=\"working-id\">#1</div>",
         "<p class=\"standfirst\">A made-up line.</p>",
         "<nav class=\"path-nav\" aria-label=\"The path\"><span></span><a rel=\"up\" href=\"/wheel/hub/#clearing\">The Hub · The apex</a><span></span></nav>",
@@ -1272,7 +1267,7 @@ fn every_page_has_a_markdown_twin_and_llms_txt_lists_them() {
     let twin = fs::read_to_string(out.join("entries/salt-and-void/index.md")).unwrap();
     for part in [
         "# Salt & Void\n",
-        "# Salt & Void\n\nA made-up line.\n\n- Thread: #1\n- Place: [The Hub](/wheel/hub/index.md) / The apex / Clearing: № 0 Clearing\n- Published: 2026-11-26\n- Code: ",
+        "# Salt & Void\n\nA made-up line.\n\n- Thread: #1\n- Place: [The Hub](/wheel/hub/index.md) / The apex: № 0 Clearing\n- Published: 2026-11-26\n- Code: ",
         "## Function and role\n\nFirst.\n",
         "> A statement\n",
     ] {
@@ -1281,7 +1276,7 @@ fn every_page_has_a_markdown_twin_and_llms_txt_lists_them() {
     let hub = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
     assert!(
         hub.contains(
-            "- <a id=\"clearing\"></a>№ 0 **Clearing** (Clearing): [#1 Salt & Void](/entries/salt-and-void/index.md) — A made-up line."
+            "- <a id=\"clearing\"></a>№ 0 **Clearing**: [#1 Salt & Void](/entries/salt-and-void/index.md) — A made-up line."
         ),
         "{hub}"
     );
@@ -1564,7 +1559,7 @@ fn a_term_links_once_on_a_page_and_in_each_definition() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"Made up\"\n\n[[pass]]\nname = \"Pass 1\"\n\n[[pass.station]]\nname = \"Clearing\"\ntrack = \"clearing\"\nline = \"Back to the Hub.\"\nfaces = [\"salt-and-void\"]\n",
+            "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"Made up\"\n\n[[pass]]\nname = \"Pass 1\"\n\n[[pass.station]]\nname = \"Clearing\"\nline = \"Back to the Hub.\"\nfaces = [\"salt-and-void\"]\n",
             "The Hub's telling, of the Hub.\n",
         )],
     );
@@ -1763,7 +1758,7 @@ fn a_transliterated_name_keeps_a_plain_anchor_and_its_place_in_the_alphabet() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Suññatā\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Fanāʼ\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Gaṇeśa\"\ntrack = \"third-force\"\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Suññatā\"\n[[pass.station]]\nname = \"Fanāʼ\"\n[[pass.station]]\nname = \"Gaṇeśa\"\n",
             "Told of the vāyus.\n",
         )],
     );
@@ -1800,7 +1795,7 @@ fn an_entry_whose_code_is_not_kept_shows_no_face_and_is_not_published() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Clearing\"\ntrack = \"clearing\"\nfaces = [\"salt-and-void\"]\n[[pass.station]]\nname = \"Melting\"\ntrack = \"charging\"\nfaces = [\"meniscus\"]\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Clearing\"\nfaces = [\"salt-and-void\"]\n[[pass.station]]\nname = \"Melting\"\nfaces = [\"meniscus\"]\n",
             "Told.\n",
         )],
     );
@@ -1902,14 +1897,14 @@ fn the_philosophy_page_sets_its_three_ideas_and_what_comes_of_them_as_one_figure
         // Chora stands beside the open mark, and Zoe beside the closed one,
         // as a clearing and a charging are marked.
         at(
-            "<div class=\"pole clearing\">\n<span class=\"track-mark clearing\" aria-hidden=\"true\"></span><p><strong><a class=\"term\" href=\"/glossary/#chora\">Chora</a></strong>",
+            "<div class=\"pole clearing\">\n<span class=\"strand-mark clearing\" aria-hidden=\"true\"></span><p><strong><a class=\"term\" href=\"/glossary/#chora\">Chora</a></strong>",
         ),
         at(
-            "<div class=\"pole charging\">\n<span class=\"track-mark charging\" aria-hidden=\"true\"></span><p><strong><a class=\"term\" href=\"/glossary/#zoe\">Zoe</a></strong>",
+            "<div class=\"pole charging\">\n<span class=\"strand-mark charging\" aria-hidden=\"true\"></span><p><strong><a class=\"term\" href=\"/glossary/#zoe\">Zoe</a></strong>",
         ),
         // Beside the Braid the three marks stand.
         at(
-            "<div class=\"alternation\">\n<span class=\"braid\"><span class=\"track-mark clearing\" aria-hidden=\"true\"></span><span class=\"track-mark charging\" aria-hidden=\"true\"></span><span class=\"track-mark third-force\" aria-hidden=\"true\"></span></span>\n<p><strong><a class=\"term\" href=\"/glossary/#the-braid\">The Braid</a></strong>",
+            "<div class=\"alternation\">\n<span class=\"braid\"><span class=\"strand-mark clearing\" aria-hidden=\"true\"></span><span class=\"strand-mark charging\" aria-hidden=\"true\"></span><span class=\"strand-mark third-force\" aria-hidden=\"true\"></span></span>\n<p><strong><a class=\"term\" href=\"/glossary/#the-braid\">The Braid</a></strong>",
         ),
         at("<div class=\"issue\">\n<span class=\"issue-mark\" aria-hidden=\"true\"><svg "),
         at("<p>Out of these three turns the Wheel"),
@@ -2016,20 +2011,17 @@ name = "Pass 1"
 [[pass.station]]
 name = "Banishing"
 slug = "banishing-at-the-hub"
-track = "clearing"
 line = "The shutters stand open."
 caption = "A clear room."
 text = "The window opens."
 
 [[pass.station]]
 name = "Strength"
-track = "charging"
 line = "The body steadies."
 text = "The work can begin."
 
 [[pass.station]]
 name = "Breath"
-track = "third-force"
 "#,
                 "",
             ),
@@ -2043,7 +2035,6 @@ theme = "Made up"
 name = "Pass 1"
 [[pass.station]]
 name = "Banishing"
-track = "clearing"
 line = "The room clears."
 text = "The room is quiet."
 "#,
@@ -2122,7 +2113,7 @@ text = "The room is quiet."
     assert!(ledger_working.contains("rel=\"up\" href=\"/wheel/hub/#breath\""));
     assert!(
         read("entries/marrow/index.md")
-            .contains("[The Hub](/wheel/hub/index.md) / Pass 1 / Third Force: № 2 Breath")
+            .contains("[The Hub](/wheel/hub/index.md) / Pass 1: № 2 Breath")
     );
     let wheel = read("wheel/index.html");
     assert!(
@@ -2445,7 +2436,7 @@ fn home_cards_render_fallbacks_and_metadata_in_both_editions() {
     fs::write(
         &east,
         east_facts.replace("line = \"The first clear look at what is there.\"\n", "")
-            + "\n[[pass]]\nname = \"Pass 1\"\n\n[[pass.station]]\nname = \"A station alone\"\ntrack = \"clearing\"\ncaption = \"Its caption.\"\ntext = \"Its account.\"\n",
+            + "\n[[pass]]\nname = \"Pass 1\"\n\n[[pass.station]]\nname = \"A station alone\"\ncaption = \"Its caption.\"\ntext = \"Its account.\"\n",
     ).unwrap();
     common::keep(root, "calx");
     entry(root, 7, "calx", "Calx");
@@ -2493,10 +2484,10 @@ fn home_cards_render_fallbacks_and_metadata_in_both_editions() {
     assert_in_order(
         mixed,
         &[
-            "Working · #2 · № 0 Banishing · Clearing",
+            "Working · #2 · № 0 Banishing",
             "/entries/salt-and-void/",
             "A quiet moment.",
-            "Station · № 2 · Pass 1 · Clearing",
+            "Station · № 2 · Pass 1",
             "/wheel/stations/calcination/",
             "A caption for this station.",
             "4 faces · Tide Basin, Meniscus, Nadir, Cupel",
@@ -2525,13 +2516,13 @@ fn home_cards_render_fallbacks_and_metadata_in_both_editions() {
     let stations = elements(&before, "<ul class=\"card-row station-cards\">", "ul")[0];
     let stations = elements(stations, "<li class=\"home-card", "li");
     assert!(!stations[0].contains("home-card-footing"));
-    assert!(stations[1].contains("<span class=\"track-mark clearing\" aria-hidden=\"true\"></span> № 7 · Pass 1 · Clearing</p>"));
+    assert!(stations[1].contains("№ 7 · Pass 1</p>"));
     let workings = elements(&before, "<ul class=\"card-row working-cards\">", "ul")[0];
     let workings = elements(workings, "<li class=\"home-card", "li");
     assert!(workings[0].contains("<p class=\"home-card-kicker\">#1</p>"));
     assert!(!workings[0].contains("home-card-footing"));
     assert!(!workings[0].contains("<audio"));
-    assert!(workings[1].contains("</span> #10 · № 7 A station alone · Clearing</p>"));
+    assert!(workings[1].contains(">#10 · № 7 A station alone</p>"));
     for page in [&before, &before_md] {
         assert_eq!(page.matches("Lucidity, craft, and discernment").count(), 1);
         assert!(page.contains("<em>Lucidity, craft, and discernment</em>"));
@@ -2840,8 +2831,11 @@ fn philosophy_and_wheel_destinations_have_their_own_pages() {
                 text.contains("](https://") || text.contains("](/library/"),
                 "{slug}"
             );
-            assert!(html.contains("href=\"/glossary/#"), "{slug}");
-            assert!(twin.contains("](/glossary/index.md#"), "{slug}");
+            // A term the account links is linked in both editions.
+            if text.contains("](/glossary/#") {
+                assert!(html.contains("href=\"/glossary/#"), "{slug}");
+                assert!(twin.contains("](/glossary/index.md#"), "{slug}");
+            }
             assert!(map.contains(&format!("/{path}</loc>")), "{slug}");
             assert!(llms.contains(&format!("/{path}index.md)")), "{slug}");
             assert!(search.contains(&format!("\"/{path}\"")), "{slug}");
@@ -3046,10 +3040,9 @@ fn the_wheel_page_sets_no_pass_but_says_which_holds_the_latest_working() {
         home.contains("<p class=\"standing\">Latest working: <a href=\"/entries/nadir/\">#4 Nadir</a> at <a href=\"/wheel/hub/#release\">№ 3 Release</a> · <a href=\"/wheel/hub/#pass-1-the-body\">Pass 1 · The body</a></p>"),
         "{home}"
     );
-    // It sets no pass, track or face: the Hub's page holds each.
+    // It sets no pass or face: the Hub's page holds each.
     for part in [
-        "class=\"ledger",
-        "track-head",
+        "class=\"turns",
         "group-name",
         "#the-return",
         "class=\"number\"",
@@ -3113,14 +3106,14 @@ fn the_latest_working_is_the_last_cast_wherever_it_stands_in_the_map() {
     }
 }
 
-/// A hub of a pass whose four stations, each with a face, clear and charge by
-/// turns, and a pass of one station with none after it.
+/// A hub of a pass of four stations, each with a face, and a pass of one
+/// station with none after it.
 fn braided(root: &Path) {
     common::parts(
         root,
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1 · The body\"\ntext = \"The pass's line.\"\n[[pass.station]]\nname = \"Burning\"\ntrack = \"clearing\"\nfaces = [\"salt-and-void\"]\n[[pass.station]]\nname = \"Intake\"\ntrack = \"charging\"\nfaces = [\"panthera\"]\n[[pass.station]]\nname = \"Melting\"\ntrack = \"clearing\"\nfaces = [\"meniscus\"]\n[[pass.station]]\nname = \"Release\"\ntrack = \"charging\"\nfaces = [\"nadir\"]\n[[pass]]\nname = \"The return\"\n[[pass.station]]\nname = \"Still\"\ntrack = \"clearing\"\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1 · The body\"\ntext = \"The pass's line.\"\n[[pass.station]]\nname = \"Burning\"\nfaces = [\"salt-and-void\"]\n[[pass.station]]\nname = \"Intake\"\nfaces = [\"panthera\"]\n[[pass.station]]\nname = \"Melting\"\nfaces = [\"meniscus\"]\n[[pass.station]]\nname = \"Release\"\nfaces = [\"nadir\"]\n[[pass]]\nname = \"The return\"\n[[pass.station]]\nname = \"Still\"\n",
             "Told.\n",
         )],
     );
@@ -3131,7 +3124,7 @@ fn braided(root: &Path) {
 }
 
 #[test]
-fn a_pass_is_set_as_a_ledger_on_its_domains_page_in_the_maps_order() {
+fn a_pass_stands_on_its_domains_page_in_the_maps_order() {
     let s = site();
     braided(s.path());
     let out = s.path().join("out");
@@ -3159,26 +3152,12 @@ fn a_pass_is_set_as_a_ledger_on_its_domains_page_in_the_maps_order() {
     );
 
     let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
-    // Every pass is set as a ledger, whatever tracks its stations stand on.
+    // Every pass is one list, its stations in the order of their numbers.
     assert_eq!(hub.matches("<section class=\"pass\" ").count(), 2, "{hub}");
-    assert_eq!(
-        hub.matches("<div class=\"ledger ledger--triad\">").count(),
-        2,
-        "{hub}"
-    );
-    // Each of the three tracks' names is a heading, at the head of its
-    // column, in a pass with no station on it too; the stations stand in one
-    // list, in the order of their numbers.
-    assert_eq!(hub.matches("<h3 class=\"track-head ").count(), 6, "{hub}");
     assert_eq!(hub.matches("<ol class=\"turns\">").count(), 2, "{hub}");
     assert_eq!(
         sequence(&hub, "pass-1-the-body"),
-        sides(&[
-            ("clearing", "burning"),
-            ("charging", "intake"),
-            ("clearing", "melting"),
-            ("charging", "release"),
-        ]),
+        ["burning", "intake", "melting", "release"],
         "{hub}"
     );
     // The braid is shown, not told: the page adds no word to the source's.
@@ -3190,7 +3169,7 @@ fn a_pass_is_set_as_a_ledger_on_its_domains_page_in_the_maps_order() {
     }
     // A face not kept yet leads to its entry too.
     assert!(
-        hub.contains("<li class=\"turn charging made\" id=\"release\"><span class=\"track-mark charging\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 3</span> <span class=\"name\">Release</span><span class=\"track-of\">Charging</span></div>")
+        hub.contains("<li class=\"turn made\" id=\"release\"><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 3</span> <span class=\"name\">Release</span></div>")
             && hub.contains("<a class=\"face-link\" href=\"/entries/nadir/\" tabindex=\"-1\" aria-hidden=\"true\"><div class=\"well\"><div class=\"dial dial-empty\""),
         "{hub}"
     );
@@ -3199,27 +3178,19 @@ fn a_pass_is_set_as_a_ledger_on_its_domains_page_in_the_maps_order() {
     assert!(!hub.contains("class=\"cross"), "{hub}");
     for part in [
         "<nav class=\"passes\" aria-label=\"On this page\"><ol><li><a href=\"#pass-1-the-body\">Pass 1 · The body</a></li><li><a href=\"#the-return\">The return</a></li></ol></nav>",
-        "<section class=\"pass\" id=\"pass-1-the-body\">\n<h2 class=\"group\">Pass 1 · The body</h2>\n<div class=\"pass-theme\"><p>The pass's line.</p>\n</div>\n<div class=\"ledger ledger--triad\">\n<h3 class=\"track-head clearing\"><span class=\"track-mark clearing\" aria-hidden=\"true\"></span><a class=\"term\" href=\"/glossary/#clearing\">Clearing</a></h3>\n<h3 class=\"track-head charging\"><span class=\"track-mark charging\" aria-hidden=\"true\"></span><a class=\"term\" href=\"/glossary/#charging\">Charging</a></h3>\n<h3 class=\"track-head third-force\"><span class=\"track-mark third-force\" aria-hidden=\"true\"></span><a class=\"term\" href=\"/glossary/#third-force\">Third Force</a></h3>\n<ol class=\"turns\">\n<li class=\"turn clearing made\" id=\"burning\"><span class=\"track-mark clearing\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 0</span> <span class=\"name\">Burning</span><span class=\"track-of\">Clearing</span></div>",
-        // Each station names its track to a reader who cannot see its
-        // column, once, with no colon.
-        "<span class=\"name\">Release</span><span class=\"track-of\">Charging</span>",
+        "<section class=\"pass\" id=\"pass-1-the-body\">\n<h2 class=\"group\">Pass 1 · The body</h2>\n<div class=\"pass-theme\"><p>The pass's line.</p>\n</div>\n<ol class=\"turns\">\n<li class=\"turn made\" id=\"burning\"><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 0</span> <span class=\"name\">Burning</span></div>",
     ] {
         assert!(hub.contains(part), "{part:?} in {hub}");
     }
 
-    // The tracks' hidden names are no part of what a reader searches for.
-    let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
-    assert!(!index.contains("Release Charging"), "{index}");
-    assert!(!index.contains("Charging: Release"), "{index}");
-    // The twin lists the pass in the same sequence, the track named on each
-    // line.
+    // The twin lists the pass in the same sequence.
     let twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
     assert!(
-        twin.contains("\n## Pass 1 · The body\n\nThe pass's line.\n\n- <a id=\"burning\"></a>№ 0 **Burning** (Clearing): [#1 Salt & Void](/entries/salt-and-void/index.md)\n- <a id=\"intake\"></a>№ 1 **Intake** (Charging): [#2 Panthera](/entries/panthera/index.md)\n- <a id=\"melting\"></a>№ 2 **Melting** (Clearing): [#3 Meniscus](/entries/meniscus/index.md)\n- <a id=\"release\"></a>№ 3 **Release** (Charging): [#4 Nadir](/entries/nadir/index.md)\n"),
+        twin.contains("\n## Pass 1 · The body\n\nThe pass's line.\n\n- <a id=\"burning\"></a>№ 0 **Burning**: [#1 Salt & Void](/entries/salt-and-void/index.md)\n- <a id=\"intake\"></a>№ 1 **Intake**: [#2 Panthera](/entries/panthera/index.md)\n- <a id=\"melting\"></a>№ 2 **Melting**: [#3 Meniscus](/entries/meniscus/index.md)\n- <a id=\"release\"></a>№ 3 **Release**: [#4 Nadir](/entries/nadir/index.md)\n"),
         "{twin}"
     );
     assert!(
-        twin.contains("\n## The return\n\n- <a id=\"still\"></a>№ 4 **Still** (Clearing)\n"),
+        twin.contains("\n## The return\n\n- <a id=\"still\"></a>№ 4 **Still**\n"),
         "{twin}"
     );
 
@@ -3241,47 +3212,38 @@ fn a_pass_is_set_as_a_ledger_on_its_domains_page_in_the_maps_order() {
 }
 
 #[test]
-fn a_tracks_name_links_its_term_once_on_the_page() {
+fn a_passs_tradition_links_its_term_on_the_page() {
     let s = site();
     common::parts(
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\ntradition = \"The five vayus\"\n[[pass.station]]\nname = \"Burning\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Intake\"\ntrack = \"third-force\"\n[[pass]]\nname = \"Pass 2\"\n[[pass.station]]\nname = \"Still\"\ntrack = \"clearing\"\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\ntradition = \"The five vayus\"\n[[pass.station]]\nname = \"Burning\"\n",
             "Told.\n",
         )],
     );
     common::glossary(
         s.path(),
-        "[[term]]\nname = \"Clearing\"\nforms = [\"Clearing\"]\ndefinition = \"Making space.\"\nown = true\n\n[[term]]\nname = \"Third Force\"\nforms = [\"Third Force\"]\ndefinition = \"Holding.\"\nown = true\n\n[[term]]\nname = \"Vayus\"\nforms = [\"five vayus\"]\ndefinition = \"Winds.\"\nown = true\n",
+        "[[term]]\nname = \"Vayus\"\nforms = [\"five vayus\"]\ndefinition = \"Winds.\"\nown = true\n",
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
     let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
-    for part in [
-        // The tradition stands under the pass's name, and links its term;
-        "<h2 class=\"group\">Pass 1</h2>\n<p class=\"tradition\">The <a class=\"term\" href=\"/glossary/#vayus\">five vayus</a></p>",
-        // so does a track's name,
-        "<h3 class=\"track-head clearing\"><span class=\"track-mark clearing\" aria-hidden=\"true\"></span><a class=\"term\" href=\"/glossary/#clearing\">Clearing</a></h3>",
-        "<h3 class=\"track-head charging\"><span class=\"track-mark charging\" aria-hidden=\"true\"></span>Charging</h3>",
-        "<h3 class=\"track-head third-force\"><span class=\"track-mark third-force\" aria-hidden=\"true\"></span><a class=\"term\" href=\"/glossary/#third-force\">Third Force</a></h3>",
-        // and the next pass's columns repeat it without a link.
-        "<h3 class=\"track-head clearing\"><span class=\"track-mark clearing\" aria-hidden=\"true\"></span>Clearing</h3>",
-    ] {
-        assert!(hub.contains(part), "{part:?} in {hub}");
-    }
+    // The tradition stands under the pass's name, and links its term.
+    let part = "<h2 class=\"group\">Pass 1</h2>\n<p class=\"tradition\">The <a class=\"term\" href=\"/glossary/#vayus\">five vayus</a></p>";
+    assert!(hub.contains(part), "{hub}");
     // The glossary's locators count a heading's terms as the page's.
     let glossary = fs::read_to_string(out.join("glossary/index.html")).unwrap();
     assert!(
-        glossary.contains("<dd><p>Holding.</p>\n<p class=\"locators\"><a href=\"/wheel/hub/\">The Hub</a>, <a href=\"/philosophy/\">Philosophy</a></p></dd>"),
+        glossary.contains(
+            "<dd><p>Winds.</p>\n<p class=\"locators\"><a href=\"/wheel/hub/\">The Hub</a></p></dd>"
+        ),
         "{glossary}"
     );
     // A twin links no term.
     let twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
     assert!(
-        twin.contains(
-            "\n## Pass 1\n\nThe five vayus\n\n- <a id=\"burning\"></a>№ 0 **Burning** (Clearing)\n- <a id=\"intake\"></a>№ 1 **Intake** (Third Force)\n"
-        ),
+        twin.contains("\n## Pass 1\n\nThe five vayus\n\n- <a id=\"burning\"></a>№ 0 **Burning**\n"),
         "{twin}"
     );
 }
@@ -3295,7 +3257,7 @@ fn a_station_stands_under_its_own_slug() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Viriya\"\ntrack = \"clearing\"\n[[pass]]\nname = \"Pass 2\"\n[[pass.station]]\nname = \"Viriya\"\nslug = \"viriya-bala\"\ntrack = \"clearing\"\nfaces = [\"panthera\"]\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Viriya\"\n[[pass]]\nname = \"Pass 2\"\n[[pass.station]]\nname = \"Viriya\"\nslug = \"viriya-bala\"\nfaces = [\"panthera\"]\n",
             "Told.\n",
         )],
     );
@@ -3304,8 +3266,8 @@ fn a_station_stands_under_its_own_slug() {
     rendered(s.path(), &out, false);
     let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
     for part in [
-        "<li class=\"turn clearing\" id=\"viriya\">",
-        "<li class=\"turn clearing made\" id=\"viriya-bala\">",
+        "<li class=\"turn\" id=\"viriya\">",
+        "<li class=\"turn made\" id=\"viriya-bala\">",
     ] {
         assert!(hub.contains(part), "{part:?} in {hub}");
     }
@@ -3316,60 +3278,19 @@ fn a_station_stands_under_its_own_slug() {
     );
 }
 
-/// A pass may leave a track empty: its column stands all the same, under its
-/// name, and nothing joins one pass to the next.
-#[test]
-fn a_pass_with_an_empty_track_keeps_its_three_columns() {
-    let s = site();
-    common::parts(
-        s.path(),
-        &[(
-            "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"One\"\n[[pass.station]]\nname = \"A1\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"B1\"\ntrack = \"charging\"\n[[pass]]\nname = \"Between\"\n[[pass.station]]\nname = \"M\"\ntrack = \"third-force\"\n[[pass]]\nname = \"Bare\"\n",
-            "Told.\n",
-        )],
-    );
-    let out = s.path().join("out");
-    rendered(s.path(), &out, true);
-    let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
-    let ledgers = elements(&hub, "<div class=\"ledger ledger--triad\">", "div");
-    assert_eq!(ledgers.len(), 3, "{hub}");
-    for ledger in ledgers {
-        let heads: Vec<_> = ledger.match_indices("<h3 class=\"track-head ").collect();
-        assert_eq!(heads.len(), 3, "{ledger}");
-    }
-    assert_eq!(
-        sequence(&hub, "between"),
-        sides(&[("third-force", "m")]),
-        "{hub}"
-    );
-    // A pass still without a station has its columns and no list.
-    assert_eq!(hub.matches("<ol class=\"turns\">").count(), 2, "{hub}");
-    let main = &hub[hub.find("<main").unwrap()..hub.find("</main>").unwrap()];
-    assert!(!main.contains("<svg"), "{main}");
-}
-
-/// The stations of the pass at `anchor` on a part's page, in the page's
-/// order: each one's track and its slug.
-fn sequence(page: &str, anchor: &str) -> Vec<(String, String)> {
+/// The slugs of the stations of the pass at `anchor` on a part's page, in
+/// the page's order.
+fn sequence(page: &str, anchor: &str) -> Vec<String> {
     let from = page
         .find(&format!("<section class=\"pass\" id=\"{anchor}\">"))
         .unwrap();
     let pass = &page[from..from + page[from..].find("</section>").unwrap()];
-    pass.split("<li class=\"turn ")
+    pass.split("<li class=\"turn")
         .skip(1)
         .map(|item| {
-            let (classes, rest) = item.split_once("\" id=\"").unwrap();
-            let side = classes.split(' ').next().unwrap();
-            (side.to_owned(), rest[..rest.find('"').unwrap()].to_owned())
+            let (_, rest) = item.split_once("\" id=\"").unwrap();
+            rest[..rest.find('"').unwrap()].to_owned()
         })
-        .collect()
-}
-
-fn sides(order: &[(&str, &str)]) -> Vec<(String, String)> {
-    order
-        .iter()
-        .map(|(side, name)| ((*side).to_owned(), (*name).to_owned()))
         .collect()
 }
 
@@ -3381,7 +3302,7 @@ fn first_pass(root: &Path) {
         root,
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"The apex\"\napex = true\n[[pass.station]]\nname = \"Banishing\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Strength\"\ntrack = \"charging\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Calcination\"\ntrack = \"clearing\"\nline = \"Burning off.\"\n[[pass.station]]\nname = \"Prana\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Dissolution\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Apana\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Separation\"\ntrack = \"clearing\"\nline = \"Signal from noise.\"\n[[pass.station]]\nname = \"Samana\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Udana\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Vyana\"\ntrack = \"charging\"\n[[pass]]\nname = \"Pass 2\"\n[[pass.station]]\nname = \"Sunnata\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Chanda\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Animitta\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Viriya\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Appanihita\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Citta\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Vimamsa\"\ntrack = \"charging\"\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"The apex\"\napex = true\n[[pass.station]]\nname = \"Banishing\"\n[[pass.station]]\nname = \"Strength\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Calcination\"\nline = \"Burning off.\"\n[[pass.station]]\nname = \"Prana\"\n[[pass.station]]\nname = \"Dissolution\"\n[[pass.station]]\nname = \"Apana\"\n[[pass.station]]\nname = \"Separation\"\nline = \"Signal from noise.\"\n[[pass.station]]\nname = \"Samana\"\n[[pass.station]]\nname = \"Udana\"\n[[pass.station]]\nname = \"Vyana\"\n[[pass]]\nname = \"Pass 2\"\n[[pass.station]]\nname = \"Sunnata\"\n[[pass.station]]\nname = \"Chanda\"\n[[pass.station]]\nname = \"Animitta\"\n[[pass.station]]\nname = \"Viriya\"\n[[pass.station]]\nname = \"Appanihita\"\n[[pass.station]]\nname = \"Citta\"\n[[pass.station]]\nname = \"Vimamsa\"\n",
             "Told.\n",
         )],
     );
@@ -3400,159 +3321,60 @@ fn a_pass_stands_in_the_order_its_file_lists() {
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
-    // The first pass stands as its file lists it, № 2 to № 9, whatever
-    // track each station is on.
+    // The first pass stands as its file lists it, № 2 to № 9.
     assert_eq!(
         sequence(&hub, "pass-1"),
-        sides(&[
-            ("clearing", "calcination"),
-            ("charging", "prana"),
-            ("clearing", "dissolution"),
-            ("charging", "apana"),
-            ("clearing", "separation"),
-            ("charging", "samana"),
-            ("charging", "udana"),
-            ("charging", "vyana"),
-        ]),
+        [
+            "calcination",
+            "prana",
+            "dissolution",
+            "apana",
+            "separation",
+            "samana",
+            "udana",
+            "vyana"
+        ],
         "{hub}"
     );
     // So does a pass with nothing made.
     assert_eq!(
         sequence(&hub, "pass-2"),
-        sides(&[
-            ("clearing", "sunnata"),
-            ("charging", "chanda"),
-            ("clearing", "animitta"),
-            ("charging", "viriya"),
-            ("clearing", "appanihita"),
-            ("charging", "citta"),
-            ("charging", "vimamsa"),
-        ]),
+        [
+            "sunnata",
+            "chanda",
+            "animitta",
+            "viriya",
+            "appanihita",
+            "citta",
+            "vimamsa"
+        ],
         "{hub}"
     );
-    // A station shows its number, its name, its track and its line, and with
+    // A station shows its number, its name and its line, and with
     // a face, the face's link and its entry's.
     for part in [
-        "<li class=\"turn clearing made\" id=\"calcination\"><span class=\"track-mark clearing\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 2</span> <span class=\"name\">Calcination</span><span class=\"track-of\">Clearing</span></div><span class=\"line\">Burning off.</span><ul class=\"station-faces\"><li><a class=\"face-link\" href=\"/entries/datum-zero/\" tabindex=\"-1\" aria-hidden=\"true\">",
+        "<li class=\"turn made\" id=\"calcination\"><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 2</span> <span class=\"name\">Calcination</span></div><span class=\"line\">Burning off.</span><ul class=\"station-faces\"><li><a class=\"face-link\" href=\"/entries/datum-zero/\" tabindex=\"-1\" aria-hidden=\"true\">",
         "<a class=\"face-name\" href=\"/entries/datum-zero/\"><span class=\"number\">#3</span> Datum Zero</a></li></ul></div></li>",
-        "<li class=\"turn clearing\" id=\"separation\"><span class=\"track-mark clearing\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 6</span> <span class=\"name\">Separation</span><span class=\"track-of\">Clearing</span></div><span class=\"line\">Signal from noise.</span></div></li>",
+        "<li class=\"turn\" id=\"separation\"><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 6</span> <span class=\"name\">Separation</span></div><span class=\"line\">Signal from noise.</span></div></li>",
         // Every station has the one form, whatever stands before it.
-        "<li class=\"turn charging\" id=\"vyana\"><span class=\"track-mark charging\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 9</span> <span class=\"name\">Vyana</span><span class=\"track-of\">Charging</span></div></div></li>",
+        "<li class=\"turn\" id=\"vyana\"><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 9</span> <span class=\"name\">Vyana</span></div></div></li>",
     ] {
         assert!(hub.contains(part), "{part:?} in {hub}");
     }
-    // A pass with a face and a pass with none are both ledgers, in the one
-    // form.
-    assert!(
-        hub.contains(
-            "<section class=\"pass\" id=\"pass-1\">\n<h2 class=\"group\">Pass 1</h2>\n<div class=\"ledger ledger--triad\">\n<h3 class=\"track-head clearing\">"
-        ),
-        "{hub}"
-    );
-    assert!(
-        hub.contains(
-            "<section class=\"pass\" id=\"pass-2\">\n<h2 class=\"group\">Pass 2</h2>\n<div class=\"ledger ledger--triad\">\n<h3 class=\"track-head clearing\">"
-        ),
-        "{hub}"
-    );
-    // An apex of the pair alone has two tracks, and no third.
-    let apex = &hub[hub.find("id=\"the-apex\"").unwrap()..hub.find("id=\"pass-1\"").unwrap()];
-    assert!(apex.contains("ledger--dyad"), "{apex}");
-    assert!(!apex.contains("third-force"), "{apex}");
+    // A pass with a face and a pass with none are lists in the one form.
+    for pass in ["Pass 1", "Pass 2"] {
+        assert!(
+            hub.contains(&format!(
+                "<h2 class=\"group\">{pass}</h2>\n<ol class=\"turns\">"
+            )),
+            "{hub}"
+        );
+    }
     let twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
     assert!(
-        twin.contains("\n## Pass 1\n\n- <a id=\"calcination\"></a>№ 2 **Calcination** (Clearing): [#3 Datum Zero](/entries/datum-zero/index.md) — Burning off.\n- <a id=\"prana\"></a>№ 3 **Prana** (Charging): [#4 Tide Basin](/entries/tide-basin/index.md)\n- <a id=\"dissolution\"></a>№ 4 **Dissolution** (Clearing): [#5 Meniscus](/entries/meniscus/index.md)\n- <a id=\"apana\"></a>№ 5 **Apana** (Charging): [#6 Nadir](/entries/nadir/index.md)\n- <a id=\"separation\"></a>№ 6 **Separation** (Clearing): Signal from noise.\n- <a id=\"samana\"></a>№ 7 **Samana** (Charging)\n- <a id=\"udana\"></a>№ 8 **Udana** (Charging)\n- <a id=\"vyana\"></a>№ 9 **Vyana** (Charging)\n\n## Pass 2\n\n- <a id=\"sunnata\"></a>№ 10 **Sunnata** (Clearing)\n- <a id=\"chanda\"></a>№ 11 **Chanda** (Charging)\n"),
+        twin.contains("\n## Pass 1\n\n- <a id=\"calcination\"></a>№ 2 **Calcination**: [#3 Datum Zero](/entries/datum-zero/index.md) — Burning off.\n- <a id=\"prana\"></a>№ 3 **Prana**: [#4 Tide Basin](/entries/tide-basin/index.md)\n- <a id=\"dissolution\"></a>№ 4 **Dissolution**: [#5 Meniscus](/entries/meniscus/index.md)\n- <a id=\"apana\"></a>№ 5 **Apana**: [#6 Nadir](/entries/nadir/index.md)\n- <a id=\"separation\"></a>№ 6 **Separation**: Signal from noise.\n- <a id=\"samana\"></a>№ 7 **Samana**\n- <a id=\"udana\"></a>№ 8 **Udana**\n- <a id=\"vyana\"></a>№ 9 **Vyana**\n\n## Pass 2\n\n- <a id=\"sunnata\"></a>№ 10 **Sunnata**\n- <a id=\"chanda\"></a>№ 11 **Chanda**\n"),
         "{twin}"
     );
-}
-
-#[test]
-fn an_apex_with_a_station_of_the_third_force_has_a_column_for_it() {
-    let s = site();
-    first_pass(s.path());
-    let file = s.path().join("site/wheel/0-hub.toml");
-    let strength = "name = \"Strength\"\ntrack = \"charging\"\n";
-    let hub = fs::read_to_string(&file).unwrap();
-    assert!(hub.contains(strength), "{hub}");
-    let third = format!("{strength}[[pass.station]]\nname = \"Third\"\ntrack = \"third-force\"\n");
-    fs::write(&file, hub.replacen(strength, &third, 1)).unwrap();
-    let out = s.path().join("out");
-    rendered(s.path(), &out, true);
-    let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
-    let apex = &hub[hub.find("id=\"the-apex\"").unwrap()..hub.find("id=\"pass-1\"").unwrap()];
-    assert!(apex.contains("ledger--triad"), "{apex}");
-    assert!(apex.contains("track-head third-force"), "{apex}");
-    assert_eq!(
-        sequence(&hub, "the-apex"),
-        sides(&[
-            ("clearing", "banishing"),
-            ("charging", "strength"),
-            ("third-force", "third"),
-        ])
-    );
-    // The stations after it move up one, each at its own address.
-    assert!(
-        hub.contains("id=\"calcination\"")
-            && hub.contains("№ 3</span> <span class=\"name\">Calcination"),
-        "{hub}"
-    );
-}
-
-/// Where the Wheel has not read a station's track, no page says anything of
-/// a track for it: its ledger, its working's page, their twins and its cards.
-#[test]
-fn a_station_with_no_track_says_nothing_of_one() {
-    let s = site();
-    let root = s.path();
-    first_pass(root);
-    let file = root.join("site/wheel/0-hub.toml");
-    let hub = fs::read_to_string(&file).unwrap();
-    let after = "[[pass]]\nname = \"Pass 1\"\n";
-    let third = format!(
-        "[[pass.station]]\nname = \"Third\"\ncaption = \"A caption.\"\ntext = \"An account.\"\n{after}"
-    );
-    assert!(hub.contains(after), "{hub}");
-    fs::write(&file, hub.replacen(after, &third, 1)).unwrap();
-    common::unkept_entry(root, 2, "cupel", "Cupel");
-    common::write(
-        root,
-        "site/copy/door.md",
-        "# Welcome\n\n[The Wheel](/wheel/)\n\n---\n\nMore workings\n\n---\n\n{{cards: mix working:cupel station:third}}\n\n{{cards: working salt-and-void panthera}}\n",
-    );
-    let out = root.join("out");
-    rendered(root, &out, true);
-    let read = |page: &str| fs::read_to_string(out.join(page)).unwrap();
-    let hub = read("wheel/hub/index.html");
-    let apex = &hub[hub.find("id=\"the-apex\"").unwrap()..hub.find("id=\"pass-1\"").unwrap()];
-    assert!(apex.contains("ledger--dyad"), "{apex}");
-    let cell = cell_of(&hub, "third");
-    assert!(
-        cell.starts_with("<li class=\"turn across made\" id=\"third\"><div class=\"what\">"),
-        "{cell}"
-    );
-    let entry = read("entries/cupel/index.html");
-    assert!(
-        entry.contains("<a href=\"/wheel/hub/#the-apex\">The apex</a></nav>"),
-        "{entry}"
-    );
-    let twin = read("wheel/hub/index.md");
-    let line = twin.lines().find(|l| l.contains("Third")).unwrap();
-    assert!(
-        line.contains("№ 2 [Third](/wheel/stations/third/"),
-        "{line}"
-    );
-    let place = read("entries/cupel/index.md");
-    let place = place.lines().find(|l| l.starts_with("- Place:")).unwrap();
-    assert!(place.contains(" / The apex: "), "{place}");
-    let home = read("index.html");
-    let cards = elements(&home, "<ul class=\"card-row mix-cards\">", "ul")[0];
-    assert!(cards.contains("№ 2 Third</p>"), "{cards}");
-    assert!(cards.contains("Station · № 2 · The apex</p>"), "{cards}");
-    for text in [cell, line, place, cards] {
-        for word in ["track", "Clearing", "Charging", "Third Force", "()", " ·<"] {
-            assert!(!text.contains(word), "{word} in {text}");
-        }
-    }
 }
 
 #[test]
@@ -3567,26 +3389,26 @@ fn a_new_entry_leaves_the_braid_in_its_order() {
     let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
     assert_eq!(
         sequence(&hub, "pass-1"),
-        sides(&[
-            ("clearing", "calcination"),
-            ("charging", "prana"),
-            ("clearing", "dissolution"),
-            ("charging", "apana"),
-            ("clearing", "separation"),
-            ("charging", "samana"),
-            ("charging", "udana"),
-            ("charging", "vyana"),
-        ]),
+        [
+            "calcination",
+            "prana",
+            "dissolution",
+            "apana",
+            "separation",
+            "samana",
+            "udana",
+            "vyana"
+        ],
         "{hub}"
     );
     assert!(
-        hub.contains("<li class=\"turn clearing made\" id=\"separation\"><span class=\"track-mark clearing\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 6</span> <span class=\"name\">Separation</span>")
+        hub.contains("<li class=\"turn made\" id=\"separation\"><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 6</span> <span class=\"name\">Separation</span>")
             && hub.contains("<a class=\"face-link\" href=\"/entries/cupel/\""),
         "{hub}"
     );
     let twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
     assert!(
-        twin.contains("\n- <a id=\"separation\"></a>№ 6 **Separation** (Clearing): [#7 Cupel](/entries/cupel/index.md) — Signal from noise.\n- <a id=\"samana\"></a>№ 7 **Samana** (Charging)\n"),
+        twin.contains("\n- <a id=\"separation\"></a>№ 6 **Separation**: [#7 Cupel](/entries/cupel/index.md) — Signal from noise.\n- <a id=\"samana\"></a>№ 7 **Samana**\n"),
         "{twin}"
     );
 }
@@ -3598,7 +3420,7 @@ fn a_domain_twin_names_its_made_stations_number_first_with_their_faces() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Banishing\"\ntrack = \"clearing\"\nline = \"Where it begins.\"\n[[pass.station]]\nname = \"Strength\"\ntrack = \"charging\"\nline = \"Held.\"\n[[pass.station]]\nname = \"Dissolution\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Draw\"\ntrack = \"charging\"\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Banishing\"\nline = \"Where it begins.\"\n[[pass.station]]\nname = \"Strength\"\nline = \"Held.\"\n[[pass.station]]\nname = \"Dissolution\"\n[[pass.station]]\nname = \"Draw\"\n",
             "Told.\n",
         )],
     );
@@ -3611,23 +3433,23 @@ fn a_domain_twin_names_its_made_stations_number_first_with_their_faces() {
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     let twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
-    // The station's number stands with the station; its faces follow the
-    // track, each a link by its own number and name, a chord's joined by a
+    // The station's number stands with the station; its faces follow its
+    // name, each a link by its own number and name, a chord's joined by a
     // comma; the station's line comes after them, set off by a dash.
     assert!(
-        twin.contains("\n- <a id=\"banishing\"></a>№ 0 **Banishing** (Clearing): [#1 Salt & Void](/entries/salt-and-void/index.md), [#2 Panthera](/entries/panthera/index.md) — Where it begins.\n"),
+        twin.contains("\n- <a id=\"banishing\"></a>№ 0 **Banishing**: [#1 Salt & Void](/entries/salt-and-void/index.md), [#2 Panthera](/entries/panthera/index.md) — Where it begins.\n"),
         "{twin}"
     );
     assert!(
         twin.contains(
-            "\n- <a id=\"strength\"></a>№ 1 **Strength** (Charging): [#3 Marrow](/entries/marrow/index.md) — Held.\n"
+            "\n- <a id=\"strength\"></a>№ 1 **Strength**: [#3 Marrow](/entries/marrow/index.md) — Held.\n"
         ),
         "{twin}"
     );
     // A station with a face and no line ends on its face.
     assert!(
         twin.contains(
-            "\n- <a id=\"dissolution\"></a>№ 2 **Dissolution** (Clearing): [#4 Meniscus](/entries/meniscus/index.md)\n"
+            "\n- <a id=\"dissolution\"></a>№ 2 **Dissolution**: [#4 Meniscus](/entries/meniscus/index.md)\n"
         ),
         "{twin}"
     );
@@ -3644,114 +3466,12 @@ fn an_unmade_station_keeps_its_line_in_the_twin() {
     let twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
     // Neither a face nor its dash stands on a station that holds none.
     for line in [
-        "\n- <a id=\"separation\"></a>№ 6 **Separation** (Clearing): Signal from noise.\n",
-        "\n- <a id=\"samana\"></a>№ 7 **Samana** (Charging)\n",
-        "\n- <a id=\"udana\"></a>№ 8 **Udana** (Charging)\n",
+        "\n- <a id=\"separation\"></a>№ 6 **Separation**: Signal from noise.\n",
+        "\n- <a id=\"samana\"></a>№ 7 **Samana**\n",
+        "\n- <a id=\"udana\"></a>№ 8 **Udana**\n",
     ] {
         assert!(twin.contains(line), "{line:?} in {twin}");
     }
-}
-
-#[test]
-fn a_workings_track_is_said_by_its_place_alone() {
-    let s = site();
-    first_pass(s.path());
-    common::fact(s.path(), "nadir", "tags = [\"element:earth\"]");
-    let out = s.path().join("out");
-    rendered(s.path(), &out, true);
-    // Apana stands on the charging track. Its entry's place says so, as the
-    // Hub's ledger does, and no tag says otherwise beside it.
-    let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
-    assert!(
-        hub.contains("<li class=\"turn charging made\" id=\"apana\">")
-            && hub.contains(
-                "<span class=\"name\">Apana</span><span class=\"track-of\">Charging</span>"
-            ),
-        "{hub}"
-    );
-    let page = fs::read_to_string(out.join("entries/nadir/index.html")).unwrap();
-    assert!(
-        page.contains("<nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#pass-1\">Pass 1</a> / Charging</nav>"),
-        "{page}"
-    );
-    let twin = fs::read_to_string(out.join("entries/nadir/index.md")).unwrap();
-    assert!(
-        twin.contains("\n- Place: [The Hub](/wheel/hub/index.md) / Pass 1 / Charging: № 5 Apana\n"),
-        "{twin}"
-    );
-    // The apex's two stations stand on their tracks as well.
-    let zero = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
-    assert!(
-        zero.contains("<nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#the-apex\">The apex</a> / Clearing</nav>"),
-        "{zero}"
-    );
-}
-
-#[test]
-fn a_pass_need_not_alternate() {
-    let s = site();
-    // An order that no rule of alternation gives: three charges together, a
-    // station with no face before one with a face, a pass that opens on a
-    // charge, and one whose three stations all clear.
-    common::parts(
-        s.path(),
-        &[(
-            "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Early\"\ntrack = \"clearing\"\nfaces = [\"salt-and-void\"]\n[[pass.station]]\nname = \"Mid\"\ntrack = \"charging\"\nfaces = [\"panthera\"]\n[[pass.station]]\nname = \"First\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Second\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Late\"\ntrack = \"clearing\"\nfaces = [\"meniscus\"]\n[[pass.station]]\nname = \"Open\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Third\"\ntrack = \"charging\"\n[[pass]]\nname = \"Pass 2\"\n[[pass.station]]\nname = \"Wind\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Made\"\ntrack = \"clearing\"\nfaces = [\"nadir\"]\n[[pass.station]]\nname = \"Still\"\ntrack = \"clearing\"\n[[pass]]\nname = \"Pass 3\"\n[[pass.station]]\nname = \"Uno\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Due\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Tre\"\ntrack = \"clearing\"\n",
-            "Told.\n",
-        )],
-    );
-    entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    entry(s.path(), 1, "panthera", "Panthera");
-    common::unkept_entry(s.path(), 4, "meniscus", "Meniscus");
-    common::unkept_entry(s.path(), 8, "nadir", "Nadir");
-    let out = s.path().join("out");
-    rendered(s.path(), &out, true);
-    let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
-    // The pass stands in its file's order, № 0 to № 6, and by nothing else.
-    assert_eq!(
-        sequence(&hub, "pass-1"),
-        sides(&[
-            ("clearing", "early"),
-            ("charging", "mid"),
-            ("charging", "first"),
-            ("charging", "second"),
-            ("clearing", "late"),
-            ("clearing", "open"),
-            ("charging", "third"),
-        ]),
-        "{hub}"
-    );
-    // So does the next, № 7 to № 9: its charge first, though it has no face
-    // and the clearing after it has.
-    assert_eq!(
-        sequence(&hub, "pass-2"),
-        sides(&[
-            ("charging", "wind"),
-            ("clearing", "made"),
-            ("clearing", "still")
-        ]),
-        "{hub}"
-    );
-    // Every station shows its number, with a face or without.
-    let pass = &hub[hub.find("id=\"pass-1\"").unwrap()..hub.find("id=\"pass-2\"").unwrap()];
-    assert_eq!(pass.matches("class=\"station-num\"").count(), 7, "{pass}");
-    for n in 0..7 {
-        assert!(
-            pass.contains(&format!("<span class=\"station-num\">№ {n}</span>")),
-            "{pass}"
-        );
-    }
-    let twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
-    assert!(
-        twin.contains("\n## Pass 1\n\n- <a id=\"early\"></a>№ 0 **Early** (Clearing): [#1 Salt & Void](/entries/salt-and-void/index.md)\n- <a id=\"mid\"></a>№ 1 **Mid** (Charging): [#2 Panthera](/entries/panthera/index.md)\n- <a id=\"first\"></a>№ 2 **First** (Charging)\n- <a id=\"second\"></a>№ 3 **Second** (Charging)\n- <a id=\"late\"></a>№ 4 **Late** (Clearing): [#3 Meniscus](/entries/meniscus/index.md)\n- <a id=\"open\"></a>№ 5 **Open** (Clearing)\n- <a id=\"third\"></a>№ 6 **Third** (Charging)\n\n## Pass 2\n\n- <a id=\"wind\"></a>№ 7 **Wind** (Charging)\n- <a id=\"made\"></a>№ 8 **Made** (Clearing): [#4 Nadir](/entries/nadir/index.md)\n- <a id=\"still\"></a>№ 9 **Still** (Clearing)\n"),
-        "{twin}"
-    );
-    assert_eq!(hub.matches("<ol class=\"turns\">").count(), 3, "{hub}");
-    assert!(
-        twin.contains("\n## Pass 3\n\n- <a id=\"uno\"></a>№ 10 **Uno** (Clearing)\n- <a id=\"due\"></a>№ 11 **Due** (Clearing)\n- <a id=\"tre\"></a>№ 12 **Tre** (Clearing)\n"),
-        "{twin}"
-    );
 }
 
 #[test]
@@ -4019,7 +3739,7 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
         "{}",
         read("tags/element/index.html")
     );
-    // No facet says which force a working works by: its track does.
+    // No facet says which force a working works by.
     assert!(!out.join("tags/direction").exists());
     // A facet no entry uses has no page.
     assert!(!out.join("tags/lineage").exists());
@@ -4270,7 +3990,7 @@ fn the_site_is_searched_in_the_browser_from_an_index_of_its_own() {
     assert_eq!(records[3]["title"], "The Hub · The vessel");
     assert_eq!(
         records[3]["text"],
-        "Made up The hub's telling. The apex Clearing Charging № 0 Clearing A made-up line. #1 Salt & Void № 1 Strength"
+        "Made up The hub's telling. The apex № 0 Clearing A made-up line. #1 Salt & Void № 1 Strength"
     );
     assert_eq!(records[5]["title"], "The method");
     assert!(
@@ -4446,7 +4166,7 @@ fn with_no_sign_a_cards_sign_takes_its_passs_tradition() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\ntradition = \"Solve\"\n[[pass.station]]\nname = \"Calcination\"\ntrack = \"clearing\"\nfaces = [\"salt-and-void\"]\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\ntradition = \"Solve\"\n[[pass.station]]\nname = \"Calcination\"\nfaces = [\"salt-and-void\"]\n",
             "Told.\n",
         )],
     );
@@ -5596,7 +5316,7 @@ fn the_station_it_was_cast_at_shows_nothing_of_it() {
         assert!(turn.contains(name), "{name} in {turn}");
     }
     assert!(!turn.contains("Athanor"), "{turn}");
-    let ledgers = elements(&hub, "<div class=\"ledger", "div");
+    let ledgers = elements(&hub, "<ol class=\"turns\">", "ol");
     assert!(!ledgers.is_empty(), "{hub}");
     for ledger in ledgers {
         assert!(!ledger.contains("Athanor"), "{ledger}");
@@ -5928,11 +5648,10 @@ fn the_wheel_page_is_the_five_zones_directory_with_no_ledger() {
     rendered(s.path(), &out, true);
     let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
     for map in [
-        "class=\"ledger",
+        "class=\"turns",
         "class=\"turn",
         "map-faces",
         "class=\"domains\"",
-        "class=\"track-head",
     ] {
         assert!(!home.contains(map), "{map:?} in {home}");
     }
@@ -6556,7 +6275,7 @@ fn an_entry_head_names_its_station_by_number_above_the_face() {
     let page = fs::read_to_string(out.join("entries/marrow/index.html")).unwrap();
     assert_eq!(
         entry_head(&page),
-        "<header class=\"entry-head\"><nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#the-apex\">The apex</a> / Charging</nav><div class=\"station-id\"><span class=\"number\">№ 1</span> · <a href=\"/wheel/hub/#strength\">Strength</a></div><div class=\"working-id\">#1</div><h1>Marrow</h1>\n</header>"
+        "<header class=\"entry-head\"><nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#the-apex\">The apex</a></nav><div class=\"station-id\"><span class=\"number\">№ 1</span> · <a href=\"/wheel/hub/#strength\">Strength</a></div><div class=\"working-id\">#1</div><h1>Marrow</h1>\n</header>"
     );
 
     common::two_parts(s.path());
@@ -6565,11 +6284,11 @@ fn an_entry_head_names_its_station_by_number_above_the_face() {
     for (slug, breadcrumb) in [
         (
             "marrow",
-            "<a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#the-apex\">The apex</a> / Charging",
+            "<a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#the-apex\">The apex</a>",
         ),
         (
             "panthera",
-            "<a href=\"/wheel/far/\">Quarter I</a> / <a href=\"/wheel/far/#pass-1\">Pass 1</a> / Clearing",
+            "<a href=\"/wheel/far/\">Quarter I</a> / <a href=\"/wheel/far/#pass-1\">Pass 1</a>",
         ),
     ] {
         let page = fs::read_to_string(out.join(format!("entries/{slug}/index.html"))).unwrap();
@@ -6594,7 +6313,7 @@ fn an_entry_twin_opens_on_the_face_with_its_station_in_the_place_line() {
     assert!(twin.starts_with("# Marrow\n"), "{twin}");
     assert!(
         twin.contains(
-            "\n- Thread: #1\n- Place: [The Hub](/wheel/hub/index.md) / The apex / Charging: № 1 Strength\n"
+            "\n- Thread: #1\n- Place: [The Hub](/wheel/hub/index.md) / The apex: № 1 Strength\n"
         ),
         "{twin}"
     );
@@ -6650,7 +6369,7 @@ fn a_stationed_entrys_head_gives_its_place_and_its_path_follows_the_map() {
     let page = fs::read_to_string(out.join("entries/cupel/index.html")).unwrap();
     assert_eq!(
         entry_head(&page),
-        "<header class=\"entry-head\"><nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#pass-1-the-body\">Pass 1 · The body</a> / Charging</nav><div class=\"station-id\"><span class=\"number\">№ 3</span> · <a href=\"/wheel/hub/#prana\">Prāṇa</a></div><div class=\"working-id\">#4</div><h1>Cupel</h1>\n</header>"
+        "<header class=\"entry-head\"><nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#pass-1-the-body\">Pass 1 · The body</a></nav><div class=\"station-id\"><span class=\"number\">№ 3</span> · <a href=\"/wheel/hub/#prana\">Prāṇa</a></div><div class=\"working-id\">#4</div><h1>Cupel</h1>\n</header>"
     );
     assert!(!page.contains("class=\"apart-note\""), "{page}");
     assert!(
@@ -6870,7 +6589,7 @@ fn a_chord_is_one_cell_on_its_domains_page_and_the_wheels_page_sets_none() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Clearing\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Strength\"\ntrack = \"charging\"\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Clearing\"\n[[pass.station]]\nname = \"Strength\"\n",
             "Told.\n",
         )],
     );
@@ -6880,7 +6599,7 @@ fn a_chord_is_one_cell_on_its_domains_page_and_the_wheels_page_sets_none() {
     rendered(s.path(), &out, true);
     let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
     assert!(
-        hub.contains("<li class=\"turn clearing made chord\" id=\"clearing\"><span class=\"track-mark clearing\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 0</span> <span class=\"name\">Clearing</span><span class=\"track-of\">Clearing</span></div>"),
+        hub.contains("<li class=\"turn made chord\" id=\"clearing\"><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 0</span> <span class=\"name\">Clearing</span></div>"),
         "{hub}"
     );
     for (thread, name) in [(1, "Salt &amp; Void"), (2, "Panthera")] {
@@ -7227,7 +6946,7 @@ fn a_shared_number_stands_with_its_stations_name() {
         twin.contains("### [№ 0 Banishing · #7 Panthera](/entries/panthera/index.md)"),
         "{twin}"
     );
-    let calcination = "**Calcination** (Clearing): [#5 Tide Basin](/entries/tide-basin/index.md), [#6 Meniscus](/entries/meniscus/index.md), [#8 Nadir](/entries/nadir/index.md)";
+    let calcination = "**Calcination**: [#5 Tide Basin](/entries/tide-basin/index.md), [#6 Meniscus](/entries/meniscus/index.md), [#8 Nadir](/entries/nadir/index.md)";
     let hub = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
     assert!(hub.contains(calcination), "{hub}");
     let home = fs::read_to_string(out.join("wheel/index.md")).unwrap();
@@ -8031,7 +7750,7 @@ fn a_face_not_kept_holds_its_song_under_its_empty_well() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Clearing\"\ntrack = \"clearing\"\nfaces = [\"salt-and-void\"]\n[[pass.station]]\nname = \"Melting\"\ntrack = \"charging\"\nfaces = [\"meniscus\"]\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Clearing\"\nfaces = [\"salt-and-void\"]\n[[pass.station]]\nname = \"Melting\"\nfaces = [\"meniscus\"]\n",
             "Told.\n",
         )],
     );
@@ -8089,7 +7808,7 @@ fn a_chord_without_kept_faces_or_tags_has_no_empty_metadata_section() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Clearing\"\ntrack = \"clearing\"\nfaces = [\"meniscus\", \"nadir\"]\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Clearing\"\nfaces = [\"meniscus\", \"nadir\"]\n",
             "Told.\n",
         )],
     );
@@ -8161,7 +7880,7 @@ fn an_entry_without_a_song_keeps_its_content_and_its_twin_unchanged() {
     // place line, the statement where there is one, the sections, and the path.
     assert_eq!(
         twin,
-        "# Salt & Void\n\nA made-up line.\n\n- Thread: #1\n- Place: [The Hub](/wheel/hub/index.md) / The apex / Clearing: № 0 Clearing\n- Published: 2026-11-26\n- Code: [watchface.xml](/faces/salt-and-void/watchface.xml) · [faces/salt-and-void/](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/faces/salt-and-void) in the repository\n- Full screen: [escapewheel.org/faces/salt-and-void/](/faces/salt-and-void/)\n- Prayer: [a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/wheel/a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4.xml) in the Escape Wheel\n- Installation: [What it reads, and how it reaches a watch](/install/index.md)\n\n<a id=\"function\"></a>\n\n## Function and role\n\nWhat it does.\n\n## Formulation\n\nMade up for the tests.\n\n> A statement\n\n[The Hub · The apex](/wheel/hub/index.md)\n"
+        "# Salt & Void\n\nA made-up line.\n\n- Thread: #1\n- Place: [The Hub](/wheel/hub/index.md) / The apex: № 0 Clearing\n- Published: 2026-11-26\n- Code: [watchface.xml](/faces/salt-and-void/watchface.xml) · [faces/salt-and-void/](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/faces/salt-and-void) in the repository\n- Full screen: [escapewheel.org/faces/salt-and-void/](/faces/salt-and-void/)\n- Prayer: [a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/wheel/a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4.xml) in the Escape Wheel\n- Installation: [What it reads, and how it reaches a watch](/install/index.md)\n\n<a id=\"function\"></a>\n\n## Function and role\n\nWhat it does.\n\n## Formulation\n\nMade up for the tests.\n\n> A statement\n\n[The Hub · The apex](/wheel/hub/index.md)\n"
     );
     let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
     for marker in ["enclosure", "audio", "Song"] {
@@ -8876,23 +8595,21 @@ fn a_station_is_one_cell_whether_it_holds_no_face_one_or_a_chord() {
 
     // Each station is a list item under its anchor, and the number stands
     // on the station, once, before its name.
-    /// A station: its anchor, class, number, name, track, and faces by slug,
+    /// A station: its anchor, class, number, name, and faces by slug,
     /// number and name.
     type Expected<'a> = (
         &'a str,
         &'a str,
         u32,
         &'a str,
-        &'a str,
         &'a [(&'a str, u32, &'a str)],
     );
     let cells: [Expected; 5] = [
         (
             "banishing",
-            "turn clearing made chord",
+            "turn made chord",
             0,
             "Banishing",
-            "Clearing",
             &[
                 ("salt-and-void", 2, "Salt &amp; Void"),
                 ("panthera", 7, "Panthera"),
@@ -8900,65 +8617,36 @@ fn a_station_is_one_cell_whether_it_holds_no_face_one_or_a_chord() {
         ),
         (
             "strength",
-            "turn charging made",
+            "turn made",
             1,
             "Strength",
-            "Charging",
             &[("datum-zero", 3, "Datum Zero")],
         ),
         (
             "calcination",
-            "turn clearing made chord",
+            "turn made chord",
             2,
             "Calcination",
-            "Clearing",
             &[
                 ("tide-basin", 5, "Tide Basin"),
                 ("meniscus", 6, "Meniscus"),
                 ("nadir", 8, "Nadir"),
             ],
         ),
-        (
-            "dissolution",
-            "turn clearing",
-            4,
-            "Dissolution",
-            "Clearing",
-            &[],
-        ),
-        (
-            "conjunction",
-            "turn third-force",
-            5,
-            "Conjunction",
-            "Third Force",
-            &[],
-        ),
+        ("dissolution", "turn", 4, "Dissolution", &[]),
+        ("conjunction", "turn", 5, "Conjunction", &[]),
     ];
-    for (id, class, number, name, track, faces) in cells {
+    for (id, class, number, name, faces) in cells {
         let cell = cell_of(&hub, id);
         assert!(
             cell.starts_with(&format!("<li class=\"{class}\" id=\"{id}\">")),
             "{cell}"
-        );
-        let mark = class.split(' ').nth(1).unwrap();
-        assert!(
-            cell.contains(&format!(
-                "<span class=\"track-mark {mark}\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\">"
-            )),
-            "the mark stands in the first column and the head opens the second: {cell}"
         );
         // A station has its number whether it holds a face or none.
         let head = format!(
             "<span class=\"station-num\">№ {number}</span> <span class=\"name\">{name}</span>"
         );
         assert!(cell.contains(&head), "{head} in {cell}");
-        // The track is said once, by `.track-of`, with no colon.
-        assert!(
-            cell.contains(&format!("<span class=\"track-of\">{track}</span>")),
-            "{cell}"
-        );
-        assert_eq!(cell.matches(track).count(), 1, "{cell}");
         // The faces: each its linked dial, then its own number and name.
         assert_eq!(
             cell.matches("<ul class=\"station-faces\">").count(),

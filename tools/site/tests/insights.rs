@@ -22,13 +22,11 @@ apex = true
 
 [[pass.station]]
 name = "Alder"
-track = "clearing"
 line = "A made-up line."
 text = "Made up for the tests."
 
 [[pass.station]]
 name = "Birch"
-track = "charging"
 line = "A made-up line."
 text = "Made up for the tests."
 
@@ -37,7 +35,6 @@ name = "Pass 1 · The body"
 
 [[pass.station]]
 name = "Cedar"
-track = "clearing"
 line = "A made-up line."
 text = "Made up for the tests."
 
@@ -55,13 +52,11 @@ name = "Pass 1 · The shore"
 
 [[pass.station]]
 name = "Elder"
-track = "clearing"
 line = "A made-up line."
 text = "Made up for the tests."
 
 [[pass.station]]
 name = "Fir"
-track = "charging"
 line = "A made-up line."
 text = "Made up for the tests."
 "#;

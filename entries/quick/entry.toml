@@ -3,7 +3,7 @@ name = "Quick"
 line = "Presence in the flesh, with both feet on the ground."
 face = "quick"
 published = 2026-12-19
-corrected = 2026-12-25
+corrected = 2026-12-26
 tags = ["condition:disembodiment", "condition:rumination", "condition:fragmentation", "state:presence", "state:vitality", "state:coherence", "lineage:spare", "lineage:chaos-magic", "element:earth", "element:fire", "body:nervous-system", "body:musculoskeletal", "body:fascia"]
 
 [song]

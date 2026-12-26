@@ -955,7 +955,7 @@ A published entry is corrected by the rule that
   session that wrote it, with the published text beside the new and the
   voice reference at hand.
 - **A place is named, and its number left to the page.** The text names a
-  station, a track, or a pass. The page gives the numbers, which move with
+  station or a pass. The page gives the numbers, which move with
   the Map.
 - **The entry alone is edited.** The change edits `entries/<face>/`,
   and the Wheel's sources where the correction is of a station's faces,

@@ -308,12 +308,12 @@ pub fn two_parts(root: &Path) {
         &[
             (
                 "0-hub",
-                "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"Made up\"\n\n[[pass]]\nname = \"The apex\"\napex = true\n\n[[pass.station]]\nname = \"Clearing\"\ntrack = \"clearing\"\nline = \"A made-up line.\"\n\n[[pass.station]]\nname = \"Strength\"\ntrack = \"charging\"\n",
+                "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"Made up\"\n\n[[pass]]\nname = \"The apex\"\napex = true\n\n[[pass.station]]\nname = \"Clearing\"\nline = \"A made-up line.\"\n\n[[pass.station]]\nname = \"Strength\"\n",
                 "The hub's telling.\n",
             ),
             (
                 "1-far",
-                "label = \"Quarter I\"\nname = \"Far currents\"\ntheme = \"Made up\"\n\n[[pass]]\nname = \"Pass 1\"\n\n[[pass.station]]\nname = \"Water\"\ntrack = \"clearing\"\n",
+                "label = \"Quarter I\"\nname = \"Far currents\"\ntheme = \"Made up\"\n\n[[pass]]\nname = \"Pass 1\"\n\n[[pass.station]]\nname = \"Water\"\n",
                 "The far part's telling.\n",
             ),
         ],

@@ -218,23 +218,21 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 
 1. "Arabic, 'chain': in Sufism, the spiritual genealogy of a lineage, a series of links that connects back to the Prophet and is used to legitimize the authority of Sufi shaykhs.": supported. "Silsila, Arabic for chain, is the word commonly used to describe the spiritual genealogy of Sufi lineages, which in turn are used to legitimize the authority of Sufi shaykhs"; "a series of spiritual links constituting a 'chain' that connects back to the Prophet."
 
-## Taḥliya (51e93cbccd87)
+## Taḥliya (91d27d0e5d9e)
 
-Read on 2026-12-23 by a fresh subagent, Claude Opus 5.6.
+Read on 2026-12-26 by a fresh subagent, Claude Sonnet 5.6.
 
 - St Andrews Encyclopaedia of Theology, "Sufism" (Aiyub Palmer), at 2.5 Virtues: opened at the passage; names the term; of its tradition; rung 2.
 
 1. "Arabic, 'adornment': in Sufi discipline, virtue as an adornment by which God beautifies a person, for which the wayfarer readies himself by takhliya.": supported. "Sufis also talk about virtues as an adornment (taḥliya) by which God beautifies a person. In order for the wayfarer to ready himself for this adornment, he must remove (takhliya) the negative traits of the lower self."
-2. "Here it names the charging track of the Hub's Pass 5, the heart-will.": the site's own, marked so.
 
-## Takhliya (5f5daaeed836)
+## Takhliya (806b7a7bd420)
 
-Read on 2026-12-23 by a fresh subagent, Claude Opus 5.6.
+Read on 2026-12-26 by a fresh subagent, Claude Sonnet 5.6.
 
 - St Andrews Encyclopaedia of Theology, "Sufism" (Aiyub Palmer), at 2.5 Virtues: opened at the passage; names the term; of its tradition; rung 2.
 
-1. "Arabic, 'removal': in Sufi discipline, the removal of the negative traits of the lower self, by which the wayfarer readies himself for taḥliya, the adornment of virtue.": supported. "he must remove (takhliya) the negative traits of the lower self."
-2. "Here it names the clearing track of the Hub's Pass 5, the heart-will.": the site's own, marked so.
+1. "Arabic, 'removal': in Sufi discipline, the removal of the negative traits of the lower self, by which the wayfarer readies himself for taḥliya, the adornment of virtue.": supported. "he must remove (takhliya) the negative traits of the lower self"; "virtues as an adornment (taḥliya)".
 
 ## Chora (62dc711bea42)
 

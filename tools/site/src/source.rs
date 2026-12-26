@@ -1075,48 +1075,14 @@ pub fn apart(root: &Path) -> Result<Option<Apart>, String> {
         .map_err(|e| format!("site/wheel/{APART}: {e}"))
 }
 
-/// The force a station works by: the track of its pass it stands on.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Deserialize)]
-#[serde(rename_all = "kebab-case")]
-pub enum Track {
-    Clearing,
-    Charging,
-    ThirdForce,
-}
-
-impl Track {
-    /// The tracks, in the order a pass sets their columns.
-    pub const ALL: [Self; 3] = [Self::Clearing, Self::Charging, Self::ThirdForce];
-
-    /// The track's name, as a page shows it.
-    #[must_use]
-    pub fn label(self) -> &'static str {
-        match self {
-            Self::Clearing => "Clearing",
-            Self::Charging => "Charging",
-            Self::ThirdForce => "Third Force",
-        }
-    }
-
-    /// The track as its station writes it, and its class in the page.
-    #[must_use]
-    pub fn class(self) -> &'static str {
-        match self {
-            Self::Clearing => "clearing",
-            Self::Charging => "charging",
-            Self::ThirdForce => "third-force",
-        }
-    }
-}
-
 /// One pass of a part: one tradition's stations, in its own sequence.
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Pass {
     /// Its heading, as `Pass 2 · Alchemy`, which gives it its anchor.
     pub name: String,
-    /// Whether it is the Hub's opening group, which begins with one clearing
-    /// station and one charging station.
+    /// Whether it is the Hub's opening group, which stands before every
+    /// tradition.
     #[serde(default)]
     pub apex: bool,
     /// The tradition its stations are of, as a plain line under its name.
@@ -1158,9 +1124,6 @@ pub struct Station {
     /// Its slug, where its name alone would not serve: two stations may
     /// bear one name, and the later takes a slug of its own.
     pub slug: Option<String>,
-    /// The track it stands on, or none, where the Wheel has not read its
-    /// track yet. A page then says nothing of a track for it.
-    pub track: Option<Track>,
     /// What its card names under its name, in place of its pass's sign.
     pub sign: Option<String>,
     /// What it holds, in the ledger and on the pages of its workings.

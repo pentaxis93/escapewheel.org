@@ -1,3 +1,3 @@
 This working is Dissolution, the wet counterpart to Calcination within the alchemical *solve* that Martin Ruland's *Lexicon of Alchemy* (1612, trans. A. E. Waite) defines as the loosening and attenuation of coagulated bonds, figured by the *balneum Mariae*—dissolution in a vessel of warm water. By the working's somatic extension, it names continuity without rigidity in the living body: intact structure, joints, fascia, and soft tissue moving through full range without unnecessary resistance.
 
-In the Wheel it stands in the pass of alchemy as the second harmonic in the chord of Dissolution, beside Meniscus. Dissolution is a work of the *solve*, on the clearing track, between Calcination and Separation.
+In the Wheel it stands in the pass of alchemy as the second harmonic in the chord of Dissolution, beside Meniscus. Dissolution is a work of the *solve*, between Calcination and Separation.

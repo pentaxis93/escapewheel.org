@@ -11,7 +11,7 @@ use crate::check;
 use crate::glossary::{LINEAGES, Lenses};
 use crate::source::{
     self, Claim, ClaimSource, Entry, Face, Part, Pass, Philosophy, Seed, Song, Stance, Station,
-    Term, Track,
+    Term,
 };
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
@@ -159,8 +159,6 @@ pub struct StationFacts {
     /// Its number in the Map.
     pub seq: u32,
     pub pass: PassKey,
-    /// None where the Wheel has not read its track yet.
-    pub track: Option<Track>,
     pub line: Option<String>,
     pub caption: Option<String>,
     /// Working identities in casting order.
@@ -736,7 +734,6 @@ fn project_domain(
                     name: station.name.clone(),
                     seq: seqs.get(&slug).copied().unwrap_or_default(),
                     pass: key.clone(),
-                    track: station.track,
                     line: station.line.clone(),
                     caption: station.caption.clone(),
                     faces,

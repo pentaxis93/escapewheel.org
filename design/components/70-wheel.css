@@ -1,13 +1,13 @@
 /* The Wheel: the Wheel's page's figure and its directory of the five zones,
    a part's page and its workings, and the method. */
 
-/* The marks. A track's mark is the Braid's alone: open for a clearing, as
-   Chora's is in the opening, closed for a charging, as Zoe's, and a ring
+/* The marks. A strand's mark is the Braid's alone: open for the clearing, as
+   Chora's is in the opening, closed for the charging, as Zoe's, and a ring
    about a dot for the third force, which holds the two. An anchor seed's
-   mark is a lozenge, which is no track's. */
-.track-mark { --mark-ink: var(--color-ink-quiet); --mark-ground: var(--color-ground); display: inline-block; flex: none; width: 9px; height: 9px; box-sizing: border-box; border: 2px solid var(--mark-ink); border-radius: 50%; background: var(--mark-ground); }
-.track-mark.charging { background: var(--mark-ink); }
-.track-mark.third-force { border-width: 1px; background: radial-gradient(circle closest-side, var(--mark-ink) 0 1.75px, var(--mark-ground) 2.25px); }
+   mark is a lozenge, which is no strand's. */
+.strand-mark { --mark-ink: var(--color-ink-quiet); --mark-ground: var(--color-ground); display: inline-block; flex: none; width: 9px; height: 9px; box-sizing: border-box; border: 2px solid var(--mark-ink); border-radius: 50%; background: var(--mark-ground); }
+.strand-mark.charging { background: var(--mark-ink); }
+.strand-mark.third-force { border-width: 1px; background: radial-gradient(circle closest-side, var(--mark-ink) 0 1.75px, var(--mark-ground) 2.25px); }
 .seed-mark { display: inline-block; flex: none; width: 8px; height: 8px; box-sizing: border-box; border: 1.5px solid var(--color-ink-quiet); background: var(--color-ground); transform: scaleX(.72) rotate(45deg); }
 
 /* The figure: the Wheel's domains as one dial, drawn by the page as one SVG
@@ -96,44 +96,10 @@
 .stations .well, .turns .well, .apart .well { width: var(--well-size); padding: var(--dial-ring); }
 .stations .ticks, .turns .ticks, .apart .ticks { display: none; }
 
-/* The ledger: a pass, on its part's page. Its tracks' names stand first,
-   each at the head of its column under its mark, and then its stations, one
-   list in the Map's order. The apex has two columns while none of its
-   stations is of the third force. Its pair stands side by side, and each
-   station after them in a row of its own. Every
-   other pass has three, whether or not a station stands in each, and each station takes a row of its own in its track's
-   column, so that read down the page the pass is the tradition's sequence,
-   and the way it takes from column to column is seen. A station with no
-   track takes a row across the columns, its name on a clearing's edge, and
-   hides the rules between them for its row's height. Nothing else is drawn
-   across the columns. A phone reads the list as one column in the same sequence, and each station's track is told at the
-   right of its head (see the cell, below), which leaves the names at the
-   columns' heads nothing to say. */
-.ledger { --tracks: 3; --track-pad: var(--space-3); margin-top: var(--space-2); display: grid; grid-template-columns: repeat(var(--tracks), minmax(0, 1fr)); }
-.ledger--dyad { --tracks: 2; }
-.track-head { display: block; margin: 0; padding: var(--space-2) var(--track-pad); padding-left: calc(var(--track-pad) + 9px + var(--space-2)); font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink-quiet); min-width: 0; overflow-wrap: anywhere; }
-.track-head > .track-mark { margin-left: calc(-9px - var(--space-2)); margin-right: var(--space-2); }
-.track-head.clearing { padding-left: calc(9px + var(--space-2)); }
-.track-head + .track-head { border-left: 1px solid var(--color-hairline); }
-.turns { list-style: none; margin: 0; padding: 0; display: grid; grid-column: 1 / -1; grid-template-columns: repeat(var(--tracks), minmax(0, 1fr)); }
-.turn { display: grid; grid-template-columns: 9px minmax(0, 1fr); column-gap: var(--space-3); row-gap: var(--space-2); align-items: start; align-content: start; padding: var(--space-3) var(--track-pad); border-top: 1px solid var(--color-hairline); scroll-margin-top: var(--space-6); }
-.turn.clearing { grid-column: 1; padding-left: 0; }
-.turn.charging { grid-column: 2; }
-.turn.across { grid-column: 1 / -1; padding-left: 0; background: var(--color-ground); }
-.turn.across > .what { grid-column: 2; }
-.ledger--dyad .turn:nth-child(-n+2) { grid-row: 1; }
-.ledger--dyad .clearing:nth-child(n+3), .ledger--dyad .charging:nth-child(n+3) { grid-column: 1 / -1; box-sizing: border-box; width: 50%; }
-.ledger--dyad .charging:nth-child(n+3) { margin-left: 50%; }
-.ledger--triad .turns { grid-template-columns: minmax(0, 1fr); }
-.ledger--triad .turn { grid-column: 1; box-sizing: border-box; width: calc(100% / 3); }
-.ledger--triad .turn.charging { margin-left: calc(100% / 3); }
-.ledger--triad .turn.third-force { margin-left: calc(200% / 3); }
-.ledger--triad .turn.across { width: auto; }
-/* The rules between the columns run the list's whole height, past the rows
-   in which a column is empty. */
-.ledger .turns { background: linear-gradient(var(--color-hairline), var(--color-hairline)) calc(100% / var(--tracks)) 0 / 1px 100% no-repeat; }
-.ledger--triad .turns { background: linear-gradient(to right, transparent calc(100% / 3), var(--color-hairline) calc(100% / 3) calc(100% / 3 + 1px), transparent calc(100% / 3 + 1px) calc(200% / 3), var(--color-hairline) calc(200% / 3) calc(200% / 3 + 1px), transparent calc(200% / 3 + 1px)); }
-.turn > .track-mark { margin-top: .45em; margin-top: calc((1lh - 9px) / 2); }
+/* The ledger: a pass, on its part's page, its stations in one list in the
+   Map's order, set at the measure. */
+.turns { list-style: none; margin: 0; padding: 0; }
+.turn { padding-block: var(--space-3); border-top: 1px solid var(--color-hairline); scroll-margin-top: var(--space-6); }
 .turn > .what, .station > .what { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; row-gap: 2px; min-width: 0; overflow-wrap: anywhere; }
 .turn .name, .station .name { font-weight: var(--font-weight-bold); }
 .turn .line, .station .line { color: var(--color-ink-quiet); }
@@ -154,33 +120,18 @@
 .face-name { padding-block: var(--space-1); font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
 .face-name:hover { text-decoration: underline; text-underline-offset: 4px; }
 .face-name .number { color: var(--color-ink-quiet); }
-/* A station's track is told to a reader who cannot see its column. */
-.track-of { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
-/* A station one came for is marked by its name and its track's mark. */
+/* A station one came for is marked by its name. */
 .turn:target .name { color: var(--color-accent); }
-.turn:target > .track-mark { --mark-ink: var(--color-accent); }
 @media (min-width: 721px) {
   .quarters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .quarters > .zone:nth-child(odd) { padding-right: var(--space-8); border-right: 1px solid var(--color-hairline); }
   .quarters > .zone:nth-child(even) { padding-left: var(--space-8); }
-  .ledger--dyad { --track-pad: var(--space-6); }
 }
-/* A part's page on a phone: the pass is one column in the Map's sequence,
-   every station on one left edge. The columns' heads give way: each station
-   keeps its track's mark, and the track's name is the tag at the right of its
-   head, in quiet uppercase mono, which wraps under the station's name where
-   the head is too narrow for both. The track is written once, in that tag,
-   which a wide screen keeps for a screen reader alone. */
 @media (max-width: 720px) {
   /* Three faces of a station stand in one row down to 360px: the space
-     between them gives way, and their size does not. 348px is the page's
-     padding, the station's indent, the three wells, and a pixel to spare. */
-  .part-page .station-faces { column-gap: clamp(6px, calc((100vw - 348px) / 2), var(--space-6)); }
-  .ledger, .ledger .turns { grid-template-columns: minmax(0, 1fr); }
-  .ledger .turns { background: none; }
-  .ledger .track-head { display: none; }
-  .ledger .turns > .turn { grid-area: auto / 1; width: auto; margin-left: 0; padding-inline: 0; }
-  .station-head > .track-of { position: static; clip-path: none; width: auto; height: auto; overflow: visible; white-space: normal; overflow-wrap: anywhere; min-width: 0; order: 2; margin-left: auto; padding-left: var(--space-3); text-align: right; font: var(--font-weight-medium) var(--type-label)/1.4 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--color-ink-quiet); }
+     between them gives way, and their size does not. 327px is the page's
+     padding, the three wells, and a pixel to spare. */
+  .part-page .station-faces { column-gap: clamp(6px, calc((100vw - 327px) / 2), var(--space-6)); }
 }
 
 /* A part's page: its head and telling at the text's measure, then its
@@ -217,20 +168,19 @@
 .pass .group { font: var(--font-weight-bold) var(--type-part)/1.2 var(--font-text); margin: 0; }
 .pass > .tradition { margin: var(--space-2) 0 0; font: var(--type-note)/1.5 var(--font-data); letter-spacing: .04em; color: var(--color-ink-quiet); }
 .pass-theme p { color: var(--color-ink-quiet); font-style: italic; margin: var(--space-2) 0 0; }
-.pass > .ledger { margin-top: var(--space-6); }
-/* One list alone is set at the measure, with its faces in the margin beside. */
-.pass > .stations { max-width: calc(var(--measure-text) * 1ch); }
+/* A pass's list is set at the measure. */
+.pass > .turns { margin-top: var(--space-6); max-width: calc(var(--measure-text) * 1ch); }
 .stations { list-style: none; margin: var(--space-3) 0 0; padding: 0; border-top: 1px solid var(--color-hairline); }
 .station { display: grid; grid-template-columns: minmax(0, 1fr); padding-block: var(--space-3); border-bottom: 1px solid var(--color-hairline); scroll-margin-top: var(--space-6); }
 /* A working arrived at from its entry or the map shows which it is. */
 .station:target { background: var(--color-raised); box-shadow: calc(var(--space-3) * -1) 0 0 var(--color-raised), var(--space-3) 0 0 var(--color-raised); }
 /* Where the browser forces its own colors, the figure and the marks take
-   them: a mark's fill is what tells one track from another, and the forced
+   them: a mark's fill is what tells one strand from another, and the forced
    colors would otherwise empty every one. */
 @media (forced-colors: active) {
   .dial-figure, .key-mark { forced-color-adjust: none; --color-ink: CanvasText; --color-ink-quiet: CanvasText; --color-hairline: GrayText; --color-ground: Canvas; --color-accent: Highlight; }
   .dial-figure a .dial-name { fill: LinkText; }
-  .track-mark { forced-color-adjust: none; --mark-ink: CanvasText; --mark-ground: Canvas; }
+  .strand-mark { forced-color-adjust: none; --mark-ink: CanvasText; --mark-ground: Canvas; }
   .seed-mark { forced-color-adjust: none; border-color: CanvasText; background: Canvas; }
 }
 
@@ -243,6 +193,6 @@
 .method pre { max-width: 100%; white-space: pre-wrap; margin: 0 0 var(--space-4); }
 
 @media (max-width: 720px) {
-  .part-label, .zone-kicker, .track-head, .method h2, .first-turn h2 { letter-spacing: .12em; }
+  .part-label, .zone-kicker, .method h2, .first-turn h2 { letter-spacing: .12em; }
   .method pre code { font: var(--type-note)/1.6 var(--font-data); }
 }

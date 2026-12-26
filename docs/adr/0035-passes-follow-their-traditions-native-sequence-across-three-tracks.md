@@ -4,7 +4,7 @@ Date: 2026-12-16
 
 ## Status
 
-Accepted, amended 2026-12-23 and 2026-12-25.
+Accepted, amended 2026-12-23, 2026-12-25, and 2026-12-26.
 
 Supersedes [ADR 0017](0017-whether-a-working-clears-or-charges-is-said-once-by-the-strand-it-stands-in.md)
 as to two-strand braided sets, keeping its rule that a working's force is
@@ -41,7 +41,8 @@ reading. The Braid follows the three tracks replacing forced alternation.
 1. **The Apex stays a dyad.** Banishing (`clearing`) and Strength
    (`charging`) remain the Hub's unelaborated two-station Apex (`apex = true`).
    Superseded by the operator's decision of 2026-12-23, as the first
-   amendment below says.
+   amendment below says. The tracks it names left the stations by the
+   decision of 2026-12-25, as the amendment of 2026-12-26 says.
 2. **Three tracks with emergent topology.** Every station in a pass declares
    `track = "clearing" | "charging" | "third-force"`. Stations appear in one
    ordered `[[pass.station]]` list per `[[pass]]` in their tradition's
@@ -50,7 +51,8 @@ reading. The Braid follows the three tracks replacing forced alternation.
    operational reading, revised through wear rather than asserted as
    doctrine of the source tradition.
    Amended by the operator's decision of 2026-12-23, as the amendment
-   below says: a station may leave its track out.
+   below says: a station may leave its track out. Superseded as to tracks
+   by the decision of 2026-12-25, as the amendment of 2026-12-26 says.
 3. **Nine single-tradition passes on the Hub (№ 0–61).** Pass 1 holds the
    five *vāyus* whole (№ 2–6); Pass 2 holds full alchemy (*solve et
    coagula*, № 7–13, adding Conjunction, Fermentation, Distillation, and
@@ -68,13 +70,16 @@ reading. The Braid follows the three tracks replacing forced alternation.
 5. **Declared once.** A working's track is derived solely from its station
    in `site/wheel/`. `site check` refuses tags under `direction`, `strand`,
    and `track`.
+   Amended by the operator's decision of 2026-12-25, as the amendment of
+   2026-12-26 says: no station or working has a track.
 6. **Three-column ledger.** Passes render on desktop (`>= 721px`) as a
    three-column ledger (Clearing · Charging · Third Force) with one station
    per row in Map order so each tradition's trajectory reads visually,
    collapsing below `721px` to one sequential column with inline track marks
    and labels. The Apex renders as a two-column dyad.
    Amended by the operator's decision of 2026-12-23, as the amendment
-   below says.
+   below says, and superseded by the decision of 2026-12-25, as the
+   amendment of 2026-12-26 says.
 
 ## Consequences
 
@@ -173,3 +178,31 @@ from the two decisions:
   no track for the seven gates new to the Map, so each leaves `track` out.
 - The Hub's last station is № 66 while the pass holds all twelve. No
   address of a published page changes.
+
+## Amendment of 2026-12-26
+
+Amended 2026-12-26, to record the operator's decision of 2026-12-25 (23:08Z).
+It takes the tracks off the stations.
+
+**No station is labeled Clearing, Charging, or Third Force,** in data or in
+text, and the lines that leaned on those labels leave the Hub, the Quarters'
+layers, and two glossary entries.
+
+Reason: the operator doubts that the assignment holds.
+
+**The Braid stays,** with its glossary terms and the philosophy page. The
+decision reaches the stations' labels and the lines that lean on them.
+
+The points and amendments above are read with the decision as follows, and
+what they say of tracks is kept as history.
+
+- **Points 2 and 5.** No station states a track, and no working has one
+  derived for it. `site/wheel/` has no `track` key, and `site check` refuses
+  one. It still refuses a tag under `direction`, `strand`, or `track`.
+- **Point 1,** as the first amendment reads it. The apex opens with its pair,
+  Banishing and then Strength, by the order of the file. `site check` held
+  the pair by its tracks, and holds nothing of it now.
+- **Point 6.** A pass, the apex among them, is one list of its stations in
+  the Map's order, on a wide screen as on a phone, with no column, mark, or
+  name of a track.
+- **The second amendment.** Conjunction and Fermentation keep no track.

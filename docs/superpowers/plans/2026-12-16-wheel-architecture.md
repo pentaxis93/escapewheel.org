@@ -25,6 +25,12 @@ Date: 2026-12-16
 
 **Spec:** `docs/superpowers/specs/2026-12-16-wheel-architecture-design.md`
 
+Amended on December 26, 2026: the operator's decision of December 25 takes
+the three tracks off the stations. No station states a `track`, and each pass
+is one list in the Map's order. It supersedes what this plan says of a station's
+track, which is kept as history
+([ADR 0035](../../adr/0035-passes-follow-their-traditions-native-sequence-across-three-tracks.md#amendment-of-2026-12-26)).
+
 ## Leveled on December 23, 2026
 
 The inventory was read again with the site at `69ed7fd1` and Pages at

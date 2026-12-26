@@ -4,7 +4,9 @@ Date: 2026-12-15
 
 ## Status
 
-Accepted, amended 2026-12-16.
+Accepted, amended 2026-12-16 and 2026-12-26.
+
+Amended 2026-12-26 by [ADR 0035](0035-passes-follow-their-traditions-native-sequence-across-three-tracks.md#amendment-of-2026-12-26): no station has a track.
 
 Amended 2026-12-16 by [ADR 0035](0035-passes-follow-their-traditions-native-sequence-across-three-tracks.md). The graph supplies a station’s pass and track. A pass has an array of operation references.
 

@@ -325,7 +325,7 @@ fn the_welcome_requires_resolvable_card_rows_after_its_two_rules() {
         root,
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"Made up\"\n\n[[pass]]\nname = \"Pass 1\"\n\n[[pass.station]]\nname = \"Clearing\"\ntrack = \"clearing\"\n\n[[pass.station]]\nname = \"Strength\"\ntrack = \"charging\"\ncaption = \"Its caption.\"\ntext = \"Its account.\"\n\n[[pass.station]]\nname = \"Water\"\ntrack = \"third-force\"\n",
+            "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"Made up\"\n\n[[pass]]\nname = \"Pass 1\"\n\n[[pass.station]]\nname = \"Clearing\"\n\n[[pass.station]]\nname = \"Strength\"\ncaption = \"Its caption.\"\ntext = \"Its account.\"\n\n[[pass.station]]\nname = \"Water\"\n",
             "",
         )],
     );
@@ -533,7 +533,7 @@ fn an_entry_whose_code_is_not_kept_has_no_face_and_no_prayer() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"A\"\ntrack = \"clearing\"\nfaces = [\"meniscus\"]\n",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"A\"\nfaces = [\"meniscus\"]\n",
             "Told.\n",
         )],
     );
@@ -1106,13 +1106,13 @@ fn meeting() -> tempfile::TempDir {
     };
     edit(
         "site/wheel/1-far.toml",
-        "track = \"clearing\"\n",
-        "track = \"clearing\"\nline = \"A line.\"\ntext = \"An account.\"\nclaim = [\n  { stance = \"takes\", terms = [\"Tonos\"], lenses = [\"tension\"], text = \"Held apart.\" },\n  { stance = \"sets-aside\", own = true, lenses = [\"cord\"], text = \"Not tied.\" },\n]\n",
+        "name = \"Water\"\n",
+        "name = \"Water\"\nline = \"A line.\"\ntext = \"An account.\"\nclaim = [\n  { stance = \"takes\", terms = [\"Tonos\"], lenses = [\"tension\"], text = \"Held apart.\" },\n  { stance = \"sets-aside\", own = true, lenses = [\"cord\"], text = \"Not tied.\" },\n]\n",
     );
     edit(
         "site/wheel/0-hub.toml",
-        "track = \"clearing\"\n",
-        "track = \"clearing\"\nclaim = [{ stance = \"extends\", own = true, lenses = [\"cord\"], text = \"No page.\" }]\n",
+        "name = \"Clearing\"\n",
+        "name = \"Clearing\"\nclaim = [{ stance = \"extends\", own = true, lenses = [\"cord\"], text = \"No page.\" }]\n",
     );
     edit(
         "entries/tryst/entry.toml",
@@ -1340,7 +1340,7 @@ fn a_face_is_cast_at_one_station_once() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"A\"\ntrack = \"clearing\"\nfaces = [\"panthera\"]\n[[pass.station]]\nname = \"B\"\ntrack = \"charging\"\nfaces = [\"panthera\"]\n",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"A\"\nfaces = [\"panthera\"]\n[[pass.station]]\nname = \"B\"\nfaces = [\"panthera\"]\n",
             "Told.\n",
         )],
     );
@@ -1355,7 +1355,7 @@ fn a_face_is_cast_at_one_station_once() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"A\"\ntrack = \"clearing\"\nfaces = [\"panthera\", \"panthera\"]\n",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"A\"\nfaces = [\"panthera\", \"panthera\"]\n",
             "Told.\n",
         )],
     );
@@ -1388,7 +1388,7 @@ fn a_station_lists_its_faces_and_names_no_face_alone() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"A\"\ntrack = \"clearing\"\nface = \"panthera\"\n",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"A\"\nface = \"panthera\"\n",
             "Told.\n",
         )],
     );
@@ -1402,7 +1402,7 @@ fn a_parts_anchors_are_unique() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"The Gap\"\n[[pass.station]]\nname = \"The gap\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Other\"\ntrack = \"charging\"\n[[pass]]\nname = \"Later\"\n[[pass.station]]\nname = \"other!\"\ntrack = \"clearing\"\n",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"The Gap\"\n[[pass.station]]\nname = \"The gap\"\n[[pass.station]]\nname = \"Other\"\n[[pass]]\nname = \"Later\"\n[[pass.station]]\nname = \"other!\"\n",
             "Told.\n",
         )],
     );
@@ -1423,7 +1423,7 @@ fn a_parts_anchors_are_unique() {
 fn a_station_takes_its_own_slug_where_its_name_stands_twice() {
     let twice = |slug: &str| {
         format!(
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Viriya\"\ntrack = \"clearing\"\n[[pass]]\nname = \"Pass 2\"\n[[pass.station]]\nname = \"Viriya\"\n{slug}track = \"clearing\"\n"
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Viriya\"\n[[pass]]\nname = \"Pass 2\"\n[[pass.station]]\nname = \"Viriya\"\n{slug}"
         )
     };
     let s = site();
@@ -1466,8 +1466,8 @@ fn a_station_takes_its_own_slug_where_its_name_stands_twice() {
 
 /// A hub as the Hub is: an apex of two, and a first pass of eight; then a
 /// far part of two. It lists no face: each test's entries list their own.
-const NUMBERED: &str = "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"The apex\"\napex = true\n[[pass.station]]\nname = \"Banishing\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Strength\"\ntrack = \"charging\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Calcination\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Prāṇa\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Dissolution\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Apāna\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Separation\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Samāna\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Udāna\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Vyāna\"\ntrack = \"charging\"\n";
-const FAR: &str = "label = \"Quarter I\"\nname = \"Far\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Water\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Block\"\ntrack = \"charging\"\n";
+const NUMBERED: &str = "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"The apex\"\napex = true\n[[pass.station]]\nname = \"Banishing\"\n[[pass.station]]\nname = \"Strength\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Calcination\"\n[[pass.station]]\nname = \"Prāṇa\"\n[[pass.station]]\nname = \"Dissolution\"\n[[pass.station]]\nname = \"Apāna\"\n[[pass.station]]\nname = \"Separation\"\n[[pass.station]]\nname = \"Samāna\"\n[[pass.station]]\nname = \"Udāna\"\n[[pass.station]]\nname = \"Vyāna\"\n";
+const FAR: &str = "label = \"Quarter I\"\nname = \"Far\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Water\"\n[[pass.station]]\nname = \"Block\"\n";
 
 /// The site of these parts, with each `(from, to)` of `changes` made in the hub's
 /// source and each of `far` in the far part's.
@@ -1508,7 +1508,7 @@ fn the_map_numbers_the_stations_as_the_files_list_them() {
         s.path(),
         &[(
             "[[pass.station]]\nname = \"Dissolution\"",
-            "[[pass.station]]\nname = \"Between\"\ntrack = \"third-force\"\n[[pass.station]]\nname = \"Dissolution\"",
+            "[[pass.station]]\nname = \"Between\"\n[[pass.station]]\nname = \"Dissolution\"",
         )],
         &[],
     );
@@ -1522,102 +1522,22 @@ fn the_map_numbers_the_stations_as_the_files_list_them() {
 }
 
 #[test]
-fn a_station_writes_its_track_and_no_number() {
+fn a_station_writes_no_track_and_no_number() {
     let s = site();
-    numbered(
-        s.path(),
-        &[(
-            "name = \"Samāna\"\ntrack = \"charging\"\n",
-            "name = \"Samāna\"\ntrack = \"solve\"\n",
-        )],
-        &[],
-    );
-    has(s.path(), "unknown variant `solve`");
-    numbered(
-        s.path(),
-        &[("name = \"Samāna\"\n", "name = \"Samāna\"\nseq = 7\n")],
-        &[],
-    );
-    has(s.path(), "unknown field `seq`");
-}
-
-#[test]
-fn the_apex_opens_with_one_clearing_and_one_charging_station() {
-    let s = site();
-    let refused = "site/wheel/0-hub.toml: pass \"The apex\": the apex opens with one clearing station and one charging station";
-    for (from, to) in [
-        // Two of one track,
-        (
-            "name = \"Strength\"\ntrack = \"charging\"",
-            "name = \"Strength\"\ntrack = \"clearing\"",
-        ),
-        // one of the third force,
-        (
-            "name = \"Strength\"\ntrack = \"charging\"",
-            "name = \"Strength\"\ntrack = \"third-force\"",
-        ),
-        // one alone, and one set inside the pair.
-        (
-            "[[pass.station]]\nname = \"Strength\"\ntrack = \"charging\"\n",
-            "",
-        ),
-        (
-            "[[pass.station]]\nname = \"Strength\"",
-            "[[pass.station]]\nname = \"Third\"\ntrack = \"third-force\"\n[[pass.station]]\nname = \"Strength\"",
-        ),
+    for (line, problem) in [
+        ("track = \"clearing\"", "unknown field `track`"),
+        ("seq = 7", "unknown field `seq`"),
     ] {
-        numbered(s.path(), &[(from, to)], &[]);
-        assert_eq!(problems(s.path()), [refused], "{to}");
-    }
-    // One with no track is not of the pair.
-    numbered(
-        s.path(),
-        &[(
-            "name = \"Strength\"\ntrack = \"charging\"",
-            "name = \"Strength\"",
-        )],
-        &[],
-    );
-    assert_eq!(problems(s.path()), [refused]);
-    // A station of any track, or of none, may follow the pair.
-    for track in [
-        "track = \"clearing\"",
-        "track = \"charging\"",
-        "track = \"third-force\"",
-        "",
-    ] {
-        let after = format!(
-            "name = \"Strength\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Third\"\n{track}"
-        );
         numbered(
             s.path(),
-            &[("name = \"Strength\"\ntrack = \"charging\"", &after)],
+            &[(
+                "name = \"Samāna\"\n",
+                &format!("name = \"Samāna\"\n{line}\n"),
+            )],
             &[],
         );
-        assert_eq!(problems(s.path()), Vec::<String>::new(), "{track}");
+        has(s.path(), problem);
     }
-}
-
-/// A station whose track the Wheel has not read is passed, in any pass, and
-/// is said; a track that is none of the three is refused.
-#[test]
-fn a_station_with_no_track_passes_with_a_notice() {
-    let s = site();
-    let root = s.path();
-    let said = |root: &Path| -> Vec<String> {
-        let checked = check(root).unwrap();
-        let notices = checked.notices.into_iter();
-        notices.filter(|n| n.contains("no track")).collect()
-    };
-    numbered(root, &[], &[]);
-    assert_eq!(said(root), Vec::<String>::new());
-    let strength = "name = \"Strength\"\ntrack = \"charging\"";
-    let third = format!("{strength}\n[[pass.station]]\nname = \"Third\"");
-    numbered(root, &[(strength, &third)], &[]);
-    assert_eq!(said(root), ["site/wheel/0-hub.toml: Third states no track"]);
-    let mistaken = format!("{third}\ntrack = \"none\"");
-    numbered(root, &[(strength, &mistaken)], &[]);
-    has(root, "unknown variant `none`");
 }
 
 /// The Thread: a working's number is its own, from 1, and never moves.
@@ -1768,7 +1688,7 @@ fn a_station_lists_a_face_plainly() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"A\"\ntrack = \"clearing\"\nfaces = [\"No Such\"]\n",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"A\"\nfaces = [\"No Such\"]\n",
             "Told.\n",
         )],
     );
@@ -2555,19 +2475,19 @@ fn a_tag_is_a_facet_and_a_value_under_the_facets_rules() {
             "[\"body:fixture\", \"body:fixture\"]",
             "entries/panthera: the tag \"body:fixture\" is listed twice",
         ),
-        // No tag says which force a working works by, under any name the
-        // track has had: its station's track says it.
+        // No tag says which force a working works by, under any name that
+        // key has had.
         (
             "[\"condition:made-up\", \"direction:clearing\"]",
-            "entries/panthera: the tag \"direction:clearing\": the force a working works by is not tagged; its station's track says it, in site/wheel/",
+            "entries/panthera: the tag \"direction:clearing\": the force a working works by is not tagged",
         ),
         (
             "[\"track:third-force\"]",
-            "entries/panthera: the tag \"track:third-force\": the force a working works by is not tagged; its station's track says it, in site/wheel/",
+            "entries/panthera: the tag \"track:third-force\": the force a working works by is not tagged",
         ),
         (
             "[\"strand:charging\"]",
-            "entries/panthera: the tag \"strand:charging\": the force a working works by is not tagged; its station's track says it, in site/wheel/",
+            "entries/panthera: the tag \"strand:charging\": the force a working works by is not tagged",
         ),
         // Two values that would share a page are one value written two ways.
         (
@@ -2729,7 +2649,7 @@ fn a_sign_is_plain_and_names_the_station_once_at_most() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\nsign = \"Solve · {} {}\"\n[[pass.station]]\nname = \"A\"\ntrack = \"clearing\"\n[[pass]]\nname = \"Pass 2\"\nsign = \" Alchemical\"\n",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\nsign = \"Solve · {} {}\"\n[[pass.station]]\nname = \"A\"\n[[pass]]\nname = \"Pass 2\"\nsign = \" Alchemical\"\n",
             "Told.\n",
         )],
     );
@@ -3736,7 +3656,6 @@ fn a_wordless_vocalise_is_a_lyric_and_keeps_its_song() {
 #[test]
 fn destination_metadata_projects_wheel_relationships() {
     use site::destination::{DestinationId, DestinationKind, PassKey};
-    use site::source::Track;
     let site = site();
     let root = site.path();
     common::chords(root);
@@ -3748,8 +3667,8 @@ fn destination_metadata_projects_wheel_relationships() {
         root,
         at,
         &hub.replacen(
-            "track = \"clearing\"",
-            "track = \"clearing\"\ntext = \"A station account.\"",
+            "name = \"Banishing\"",
+            "name = \"Banishing\"\ntext = \"A station account.\"",
             1,
         ),
     );
@@ -3777,7 +3696,7 @@ fn destination_metadata_projects_wheel_relationships() {
             DestinationId::Working("nadir".into()),
         ]
     );
-    let held: Vec<(u32, Option<Track>, usize)> = [
+    let held: Vec<(u32, usize)> = [
         "banishing",
         "strength",
         "calcination",
@@ -3788,20 +3707,12 @@ fn destination_metadata_projects_wheel_relationships() {
     ]
     .map(|slug| {
         let facts = station(slug);
-        (facts.seq, facts.track, facts.pass.index)
+        (facts.seq, facts.pass.index)
     })
     .into();
     assert_eq!(
         held,
-        [
-            (0, Some(Track::Clearing), 0),
-            (1, Some(Track::Charging), 0),
-            (2, Some(Track::Clearing), 1),
-            (3, Some(Track::Charging), 1),
-            (4, Some(Track::Clearing), 1),
-            (5, Some(Track::ThirdForce), 1),
-            (6, None, 1),
-        ]
+        [(0, 0), (1, 0), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1),]
     );
     let pass = |index| {
         &destinations.passes[&PassKey {
@@ -4047,7 +3958,7 @@ fn destination_metadata_style_and_unshown_text_take_the_voice_check() {
         root,
         station,
         &format!(
-            "{north}\n[[seed]]\nname = \"Made\"\n\n[[pass]]\nname = \"Pass 1\"\n\n[[pass.station]]\nname = \"Pageless\"\ntrack = \"clearing\"\n[[pass.station.claim]]\nstance = \"extends\"\nown = true\ntext = \"A zorps.\"\n"
+            "{north}\n[[seed]]\nname = \"Made\"\n\n[[pass]]\nname = \"Pass 1\"\n\n[[pass.station]]\nname = \"Pageless\"\n[[pass.station.claim]]\nstance = \"extends\"\nown = true\ntext = \"A zorps.\"\n"
         ),
     );
     write(

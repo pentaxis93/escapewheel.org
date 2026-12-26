@@ -1,3 +1,3 @@
 This working is Apāna Vāyu, the second of the five principal vāyus of yogic physiology, to which the *Śiva Saṃhitā* (3.3–7) gives the anus for its seat, the *Praśna Upaniṣad* (3.8) assigns the support of the deity in the earth, and the *Bṛhadāraṇyaka Upaniṣad* (3.9.26) assigns the holding of *prāṇa* in the body. Taking that terrestrial support as uninterrupted gravitational attraction and crossing from the vital sheath (*prāṇamaya-kośa*) into the mental sheath (*manomaya-kośa*), the working names the body held continuously close by the earth.
 
-In the Wheel it stands in the pass of the five vāyus as the third harmonic in the chord of Apāna, beside Nadir and Efflux. Apāna is the second of the five, on the clearing track, between Prāṇa and Samāna.
+In the Wheel it stands in the pass of the five vāyus as the third harmonic in the chord of Apāna, beside Nadir and Efflux. Apāna is the second of the five, between Prāṇa and Samāna.

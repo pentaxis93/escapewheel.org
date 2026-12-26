@@ -56,12 +56,10 @@ apex = true
 
 [[pass.station]]
 name = "Banishing"
-track = "clearing"
 faces = ["isobar"]
 
 [[pass.station]]
 name = "Strength"
-track = "charging"
 faces = ["marrow"]
 
 [[pass]]
@@ -69,27 +67,22 @@ name = "Pass 1"
 
 [[pass.station]]
 name = "Prāṇa"
-track = "charging"
 faces = ["diastole"]
 
 [[pass.station]]
 name = "Apāna"
-track = "clearing"
 faces = ["efflux"]
 
 [[pass.station]]
 name = "Calcination"
-track = "clearing"
 faces = ["other", "calx"]
 
 [[pass.station]]
 name = "Dissolution"
-track = "clearing"
 faces = ["lamina"]
 
 [[pass.station]]
 name = "Separation"
-track = "charging"
 faces = ["interval"]
 "#;
 

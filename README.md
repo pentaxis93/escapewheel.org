@@ -490,14 +490,14 @@ numbers.
 | [0039](docs/adr/0039-the-code-is-under-mit-the-content-under-cc-by-4-0-and-a-face-is-content.md) | The code is under MIT, the content under CC BY 4.0, and a face is content | 2026-12-18; amended 2026-12-19, 2026-12-20, and 2026-12-22 | Accepted, amended |
 | [0038](docs/adr/0038-the-glossary-excludes-lineages-by-an-ignore-list.md) | The glossary excludes lineages by an ignore list | 2026-12-17 | Accepted |
 | [0037](docs/adr/0037-a-new-entry-follows-the-sealing-and-field-notes-close.md) | A new entry follows the sealing and Field Notes close | 2026-12-17 | Accepted, amended |
-| [0036](docs/adr/0036-published-entries-are-revised-under-change-warrant.md) | Published entries are living records revised under change warrant, with one empirical guard | 2026-12-16 | Accepted |
+| [0036](docs/adr/0036-published-entries-are-revised-under-change-warrant.md) | Published entries are living records revised under change warrant, with one empirical guard | 2026-12-16 | Accepted, amended |
 | [0035](docs/adr/0035-passes-follow-their-traditions-native-sequence-across-three-tracks.md) | Passes follow their tradition's native sequence across three tracks | 2026-12-16 | Accepted, amended |
 | [0034](docs/adr/0034-the-map-and-the-thread-are-separate.md) | The Map and the Thread are separate, and URLs carry no numbers | 2026-12-16 | Accepted, amended |
 | [0033](docs/adr/0033-a-destination-s-metadata-is-claims-indexed-by-the-wheel-s-own-lenses.md) | A destination's metadata is claims that say where they come from, indexed by the Wheel's own lenses | 2026-12-16 | Accepted, amended |
 | [0032](docs/adr/0032-cognitive-instructions-are-removed-from-published-pages.md) | Cognitive instructions are removed from published pages | 2026-12-16 | Accepted, amended |
 | [0031](docs/adr/0031-an-entry-s-morphology-stays-in-its-source-and-no-surface-shows-it.md) | An entry's Morphology stays in its source, and no surface shows it | 2026-12-16 | Accepted |
 | [0030](docs/adr/0030-guided-practice-has-a-separate-member-service-and-one-public-practice.md) | Guided Practice has a separate member service and one public practice | 2026-12-16; amended 2026-12-16 | Accepted, amended |
-| [0029](docs/adr/0029-every-destination-carries-multi-resolution-metadata-in-toml.md) | Every destination carries typed metadata and takes its structural facts from the graph | 2026-12-15; amended 2026-12-16 | Accepted, amended |
+| [0029](docs/adr/0029-every-destination-carries-multi-resolution-metadata-in-toml.md) | Every destination carries typed metadata and takes its structural facts from the graph | 2026-12-15; amended 2026-12-16 and 2026-12-26 | Accepted, amended |
 | [0028](docs/adr/0028-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md) | The site's statistics are drawn from its own server's requests and identify no visitor | 2026-12-12; amended 2026-12-16 and 2026-12-19 | Accepted, amended |
 | [0027](docs/adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md) | Navigation is a priority throughout the site | 2026-12-14; amended 2026-12-15, 2026-12-16, and 2026-12-19 | Accepted, amended |
 | [0026](docs/adr/0026-the-starter-kit-is-built-outside-the-public-site.md) | The starter kit is built outside the public site | 2026-12-12; amended 2026-12-15 and 2026-12-23 | Accepted, amended |

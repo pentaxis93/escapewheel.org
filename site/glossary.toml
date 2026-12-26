@@ -1656,9 +1656,9 @@ own = true
 [[term]]
 name = "Taḥliya"
 forms = ["taḥliya", "tahliya"]
-definition = "Arabic, 'adornment': in Sufi discipline, virtue as an adornment by which God beautifies a person, for which the wayfarer readies himself by takhliya ([St Andrews Encyclopaedia of Theology, \"Sufism\"](https://www.saet.ac.uk/Islam/Sufism), 2.5). Here it names the charging track of the Hub's Pass 5, the heart-will."
+definition = "Arabic, 'adornment': in Sufi discipline, virtue as an adornment by which God beautifies a person, for which the wayfarer readies himself by takhliya ([St Andrews Encyclopaedia of Theology, \"Sufism\"](https://www.saet.ac.uk/Islam/Sufism), 2.5)."
 lineage = "sufism"
-sealed = "51e93cbccd87"
+sealed = "91d27d0e5d9e"
 
 [[term.source]]
 cite = "St Andrews Encyclopaedia of Theology, \"Sufism\" (Aiyub Palmer)"
@@ -1669,9 +1669,9 @@ rung = 2
 [[term]]
 name = "Takhliya"
 forms = ["takhliya"]
-definition = "Arabic, 'removal': in Sufi discipline, the removal of the negative traits of the lower self, by which the wayfarer readies himself for taḥliya, the adornment of virtue ([St Andrews Encyclopaedia of Theology, \"Sufism\"](https://www.saet.ac.uk/Islam/Sufism), 2.5). Here it names the clearing track of the Hub's Pass 5, the heart-will."
+definition = "Arabic, 'removal': in Sufi discipline, the removal of the negative traits of the lower self, by which the wayfarer readies himself for taḥliya, the adornment of virtue ([St Andrews Encyclopaedia of Theology, \"Sufism\"](https://www.saet.ac.uk/Islam/Sufism), 2.5)."
 lineage = "sufism"
-sealed = "5f5daaeed836"
+sealed = "806b7a7bd420"
 
 [[term.source]]
 cite = "St Andrews Encyclopaedia of Theology, \"Sufism\" (Aiyub Palmer)"

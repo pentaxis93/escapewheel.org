@@ -1,9 +1,8 @@
 # A made-up Hub with chords, for the tests of a station that holds more
 # than one face: a chord of two at the apex, whose second face is cast after
 # faces of three higher stations; a chord of three, two of its faces
-# published on one day; and after the last station with a face, one of the
-# first track, one of the third force, and one with no track, all three
-# with none.
+# published on one day; and after the last station with a face, three with
+# none.
 # tools/test/chord/entries.tsv gives the entries.
 label = "The Hub"
 name = "The vessel and the engine"
@@ -16,13 +15,11 @@ apex = true
 
 [[pass.station]]
 name = "Banishing"
-track = "clearing"
 line = "A made-up line."
 faces = ["salt-and-void", "panthera"]
 
 [[pass.station]]
 name = "Strength"
-track = "charging"
 faces = ["datum-zero"]
 
 [[pass]]
@@ -30,21 +27,17 @@ name = "Pass 1 · The body"
 
 [[pass.station]]
 name = "Calcination"
-track = "clearing"
 faces = ["tide-basin", "meniscus", "nadir"]
 
 [[pass.station]]
 name = "Prāṇa"
-track = "charging"
 faces = ["cupel"]
 
 [[pass.station]]
 name = "Dissolution"
-track = "clearing"
 
 [[pass.station]]
 name = "Conjunction"
-track = "third-force"
 
 [[pass.station]]
 name = "Fermentation"

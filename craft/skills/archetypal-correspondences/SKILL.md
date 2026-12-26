@@ -165,7 +165,7 @@ stands in the Wheel's scheme.
 
 #### Synthesis
 
-Flowing prose paragraphs, and prose alone, explaining mechanism, polarity, and architectural position in the Braid.
+Flowing prose paragraphs, and prose alone, explaining mechanism and architectural position on the Wheel.
 
 #### Formulation
 

@@ -4,7 +4,9 @@ Date: 2026-12-16
 
 ## Status
 
-Accepted.
+Accepted, amended 2026-12-26.
+
+Amended 2026-12-26 by [ADR 0035](0035-passes-follow-their-traditions-native-sequence-across-three-tracks.md#amendment-of-2026-12-26): no station has a track.
 
 Supersedes the 17:23Z guards and per-entry operator gate of
 [ADR 0014](0014-the-site-keeps-nothing-that-is-no-longer-true.md), while

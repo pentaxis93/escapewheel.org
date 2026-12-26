@@ -27,7 +27,7 @@ use crate::redirects::{MovedEntry, MovedStation, Redirects};
 use crate::served;
 use crate::source::{
     self, Apart, Entry, Essay, Face, Facet, Kind, Layers, Part, Pass, Settings, Song, Stance,
-    Station, Term, Track, Words, json_escape,
+    Station, Term, Words, json_escape,
 };
 
 /// The file that marks a directory as one `site render` made.
@@ -783,7 +783,6 @@ fn text_of(html: &str, known: &[String]) -> String {
         ("<div class=\"reading\"", "</div>"),
         ("<a class=\"anchor\"", "</a>"),
         ("<a class=\"up\"", "</a>"),
-        ("<span class=\"track-of\"", "</span>"),
         ("<p class=\"standing\"", "</p>"),
         ("<figure class=\"wheel-figure\"", "</figure>"),
         ("<span class=\"zone-arrow\"", "</span>"),
@@ -2026,17 +2025,14 @@ fn named(entry: &Entry, parts: &[Part]) -> (String, String) {
     }
 }
 
-/// A track's mark: an open circle for a clearing, a closed one for a
-/// charging, and a ringed dot for the third force. The mark is the Braid's
-/// alone.
-fn track_mark(track: Track) -> String {
-    format!(
-        "<span class=\"track-mark {}\" aria-hidden=\"true\"></span>",
-        track.class()
-    )
+/// A mark of one of the Braid's strands, named by its class: an open circle
+/// for the clearing, a closed one for the charging, and a ringed dot for the
+/// third force.
+fn strand_mark(strand: &str) -> String {
+    format!("<span class=\"strand-mark {strand}\" aria-hidden=\"true\"></span>")
 }
 
-/// An anchor seed's mark, which is no track's: a lozenge.
+/// An anchor seed's mark, which is no strand's: a lozenge.
 const SEED: &str = "<span class=\"seed-mark\" aria-hidden=\"true\"></span>";
 
 const MAGIC: &str = "magic-as-technique";
@@ -2261,9 +2257,8 @@ fn headings_anchored(html: &str, text: &str) -> String {
 }
 
 /// The essay that opens the Philosophy page. Where it opens with its ideas, they and the
-/// paragraph on what comes of them stand as one figure, drawn beside them
-/// in a pass's own grammar: one rule down the gutter, as between a pass's
-/// two columns; the first idea's mark, open, on one side of it, and the
+/// paragraph on what comes of them stand as one figure, drawn beside them:
+/// one rule down the gutter; the first idea's mark, open, on one side of it, and the
 /// second's, closed, on the other; beside the third, their alternation, the
 /// two marks taking turns down the rule, each on its side; and at the rule's
 /// end, beside what comes of them, the mark. Nothing in it crosses. `mark`
@@ -2274,7 +2269,7 @@ fn lead(copy: &str, links: &Links, mark: &str) -> Result<String, String> {
         return Ok(blocks.iter().map(|block| markdown::lines(block)).collect());
     }
     let mark = without(mark, "<style>", "</style>");
-    let [clearing, charging, third] = Track::ALL.map(track_mark);
+    let [clearing, charging, third] = ["clearing", "charging", "third-force"].map(strand_mark);
     Ok(format!(
         "<div class=\"genesis\">\n<div class=\"pole clearing\">\n{clearing}{}</div>\n<div class=\"pole charging\">\n{charging}{}</div>\n<div class=\"alternation\">\n<span class=\"braid\">{clearing}{charging}{third}</span>\n{}</div>\n<div class=\"issue\">\n<span class=\"issue-mark\" aria-hidden=\"true\">{}</span>\n{}</div>\n</div>\n{}",
         blocks[0],
@@ -2360,7 +2355,6 @@ struct HomeCard<'a> {
     path: &'a str,
     dial: Option<(&'a Entry, &'a Face)>,
     kicker: Option<String>,
-    track: Option<Track>,
     theme: Option<&'a str>,
     /// The compact phrase and the lead claim, as one paragraph.
     body: Option<String>,
@@ -2415,7 +2409,6 @@ impl<'a> HomeCards<'a> {
             path: &page.path,
             dial: None,
             kicker: None,
-            track: None,
             theme: None,
             body: Some(page.description()).filter(|body| !body.is_empty()),
             footing: Vec::new(),
@@ -2441,8 +2434,6 @@ impl<'a> HomeCards<'a> {
                 if let Some(slug) = station {
                     let facts = &self.destinations.stations[slug];
                     kicker.push(station_title(facts.seq, &facts.name));
-                    kicker.extend(facts.track.map(|track| track.label().to_owned()));
-                    card.track = facts.track;
                 }
                 card.kicker = Some(kicker.join(" · "));
                 card.footing.extend(touchstones);
@@ -2457,14 +2448,10 @@ impl<'a> HomeCards<'a> {
             (DestinationId::Station(_), DestinationKind::Station(slug)) => {
                 let facts = &self.destinations.stations[slug];
                 let kind = if mixed { "Station · " } else { "" };
-                let track = facts
-                    .track
-                    .map_or_else(String::new, |track| format!(" · {}", track.label()));
                 card.kicker = Some(format!(
-                    "{kind}№ {} · {}{track}",
+                    "{kind}№ {} · {}",
                     facts.seq, self.destinations.passes[&facts.pass].short
                 ));
-                card.track = facts.track;
                 card.footing.extend(touchstones);
                 let names: Vec<_> = facts
                     .faces
@@ -2582,14 +2569,7 @@ impl HomeCard<'_> {
         }
         let mut lines = Vec::new();
         if let Some(kicker) = &self.kicker {
-            let mark = self
-                .track
-                .map_or_else(String::new, |track| format!("{} ", track_mark(track)));
-            let _ = writeln!(
-                html,
-                "<p class=\"home-card-kicker\">{mark}{}</p>",
-                escape(kicker)
-            );
+            let _ = writeln!(html, "<p class=\"home-card-kicker\">{}</p>", escape(kicker));
             lines.push(door_line(kicker));
         }
         let _ = writeln!(
@@ -3058,58 +3038,21 @@ fn zones(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
     out
 }
 
-/// A pass as a ledger of its stations. Each track's name stands at the head
-/// of its column under its mark: the apex has two columns while none of its
-/// stations is of the third force, and every other pass three, whether or not
-/// a station of it stands in each. The stations
-/// stand in one list in the Map's order, which is the markup's order; the
-/// stylesheet sets each in its track's column, and in a pass of three, in a
-/// row of its own, so that a wide screen shows the way the tradition's
-/// sequence takes through the three forces. On a phone the list is one
-/// column in that sequence. A station carries its track's name as text,
-/// which a wide screen shows to a reader who cannot see its column alone and
-/// a phone shows to all. A station with no track takes a row across the
-/// columns that stand, and nothing on it speaks of a track.
-fn ledger(
-    places: &[Place<'_>],
-    pass: &Pass,
-    entries: &[(Entry, Option<Face>)],
-    links: &Links,
-) -> String {
-    let pair = pass.apex
-        && pass
-            .stations
-            .iter()
-            .all(|s| s.track != Some(Track::ThirdForce));
-    let (kind, tracks) = if pair {
-        ("dyad", &Track::ALL[..2])
-    } else {
-        ("triad", &Track::ALL[..])
-    };
-    let mut out = format!("<div class=\"ledger ledger--{kind}\">\n");
-    for track in tracks {
-        let _ = writeln!(
-            out,
-            "<h3 class=\"track-head {}\">{}{}</h3>",
-            track.class(),
-            track_mark(*track),
-            markdown::link_plain(track.label(), links)
-        );
+/// A pass as its stations, one list in the Map's order.
+fn ledger(places: &[Place<'_>], entries: &[(Entry, Option<Face>)], links: &Links) -> String {
+    if places.is_empty() {
+        return String::new();
     }
-    if !places.is_empty() {
-        out.push_str("<ol class=\"turns\">\n");
-        for place in places {
-            out.push_str(&cell(place, entries, links));
-        }
-        out.push_str("</ol>\n");
-    }
-    out.push_str("</div>\n");
-    out
+    let turns: String = places
+        .iter()
+        .map(|place| cell(place, entries, links))
+        .collect();
+    format!("<ol class=\"turns\">\n{turns}</ol>\n")
 }
 
 /// A station of a domain's page as one cell, whether it holds no face, one,
-/// or a chord, under its slug. Its track's mark leads it. Its head holds its
-/// number, its name and its track, where it has one. Then its line, and where it is made, each
+/// or a chord, under its slug. Its head holds its number and its name. Then
+/// its line, and where it is made, each
 /// of its faces in casting order: the dial, linked for a pointer, over the
 /// face's own number and name, which is the link a keyboard meets.
 fn cell(place: &Place<'_>, entries: &[Kept], links: &Links) -> String {
@@ -3150,18 +3093,8 @@ fn cell(place: &Place<'_>, entries: &[Kept], links: &Links) -> String {
         || format!("<span class=\"name\">{name}</span>"),
         |path| format!("<a class=\"name\" href=\"{path}\">{name}</a>"),
     );
-    let (track, mark, label) = station.track.map_or_else(
-        || ("across", String::new(), String::new()),
-        |track| {
-            (
-                track.class(),
-                track_mark(track),
-                format!("<span class=\"track-of\">{}</span>", track.label()),
-            )
-        },
-    );
     format!(
-        "<li class=\"turn {track}{class}\" id=\"{slug}\">{mark}<div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ {seq}</span> {name}{label}</div>{line}{faces}</div></li>\n",
+        "<li class=\"turn{class}\" id=\"{slug}\"><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ {seq}</span> {name}</div>{line}{faces}</div></li>\n",
         slug = station.slug(),
         seq = place.seq,
     )
@@ -3315,7 +3248,7 @@ fn part_page(
             .filter(|place| std::ptr::eq(place.pass, pass))
             .copied()
             .collect();
-        out.push_str(&ledger(&stations, pass, &checked.entries, links));
+        out.push_str(&ledger(&stations, &checked.entries, links));
         out.push_str("</section>\n");
     }
     // A part's neighbours are the parts beside it, and its place is the
@@ -3725,9 +3658,6 @@ fn entry_page(
             p.pass.anchor(),
             escape(&p.pass.name)
         );
-        if let Some(track) = p.station.track {
-            let _ = write!(head, " / {}", track.label());
-        }
         head.push_str("</nav>");
         let _ = write!(
             head,
@@ -4051,8 +3981,7 @@ mod twin {
             }
         }
         // A station's line, under the bookmark its page's cell has: its number,
-        // its name and its track, where it has one, then, where
-        // it holds a face, its faces, each a link to its entry, and its line
+        // and its name, then, where it holds a face, its faces, each a link to its entry, and its line
         // after them.
         let station_line = |place: &Place<'_>| {
             let station = place.station;
@@ -4061,9 +3990,6 @@ mod twin {
                 |path| format!("[{}]({path})", station.name),
             );
             let mut out = format!("<a id=\"{}\"></a>№ {} {name}", station.slug(), place.seq);
-            if let Some(track) = station.track {
-                let _ = write!(out, " ({})", track.label());
-            }
             let of = entries_of(station, entries);
             if of.is_empty() {
                 if let Some(line) = &station.line {
@@ -4148,13 +4074,9 @@ mod twin {
                 Some(path) => station_md(&p.title(), &path),
                 None => p.title(),
             };
-            let track = p
-                .station
-                .track
-                .map_or_else(String::new, |track| format!(" / {}", track.label()));
             let _ = writeln!(
                 out,
-                "- Place: [{}]({}index.md) / {}{track}: {name}",
+                "- Place: [{}]({}index.md) / {}: {name}",
                 p.part.facts.label,
                 part_path(p.part),
                 p.pass.name,

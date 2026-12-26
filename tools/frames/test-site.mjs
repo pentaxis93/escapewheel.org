@@ -26,13 +26,8 @@
 // the site is at a phone's width, the foot row's centre, the forms' keys
 // under a finger, and the focused link past the head clear of the mark); the
 // Wheel's figure reads at a phone's width, every label of it, and each
-// domain on it is a link the keyboard reaches; a pass's ledger sets its three
-// tracks in three columns on a wide screen, at 100% and at 150%, a row to
-// each station in the Map's order, the apex sets its pair side by
-// side, and each reads as one column on a phone, in the Map's order, each
-// station's track shown once at its head's right; a ledger places a station
-// by its track alone, whichever track a pass opens or closes on or leaves
-// empty; every former address of an entry or a station leads to its page
+// domain on it is a link the keyboard reaches; each pass reads as one column
+// in the Map's order, on a phone and on a wide screen, at 100% and at 150%; every former address of an entry or a station leads to its page
 // with the bookmark it was opened at; a song's page plays its
 // audio
 // (the host serves the audio; the test mounts the fixture); the type scale and the
@@ -1060,57 +1055,18 @@ window.ready = true;
   site.close();
 }
 {
-  // The Wheel's figure and a pass's ledger, in the rendered site.
+  // The Wheel's figure and a pass's stations, in the rendered site.
   const site = await serve(join(root, "target/check-a"));
-  // What a ledger's stations measure: each one's track, its place, where its
-  // name begins, and its face where it has one; and whether the ledger is the
-  // apex's.
-  const TRACKS = ["clearing", "charging", "third-force"];
-  const turns = p => p.evaluate(tracks => [...document.querySelectorAll(".ledger")].map(ledger => [...ledger.querySelectorAll(".turn")].map(turn => {
-    const [box, name, face] = [turn.getBoundingClientRect(), turn.querySelector(".name").getBoundingClientRect(), turn.querySelector(".face-link")?.getBoundingClientRect()];
-    return { apex: ledger.classList.contains("ledger--dyad"), track: tracks.find(track => turn.classList.contains(track)), top: box.top, left: box.left, right: box.right, bottom: box.bottom, name: name.left, nameTop: name.top, face: face && { left: face.left, right: face.right, bottom: face.bottom, width: face.width } };
-  })).filter(found => found.length > 0), TRACKS);
+  // What a pass's stations measure: each one's place, and its face where it
+  // has one.
+  const turns = p => p.evaluate(() => [...document.querySelectorAll(".turns")].map(list => [...list.querySelectorAll(".turn")].map(turn => {
+    const [box, face] = [turn.getBoundingClientRect(), turn.querySelector(".face-link")?.getBoundingClientRect()];
+    return { top: box.top, left: box.left, right: box.right, bottom: box.bottom, face: face && { left: face.left, right: face.right, width: face.width } };
+  })).filter(found => found.length > 0));
   const near = (a, b) => Math.abs(a - b) < 1;
-  // A wide ledger. Each track is one column, in the tracks' order from the
-  // left, every station of it on one left edge.
-  const columns = found => {
-    const held = TRACKS.map(track => found.filter(t => t.track === track)).filter(column => column.length > 0);
-    return held.every((column, i) => column.every(t => near(t.left, column[0].left)) && (i === 0 || held[i - 1].every(t => t.right <= column[0].left + 1)));
-  };
-  // A phone's ledger is one column in the Map's order: every station on one
-  // left edge, each below the one before it.
-  const oneColumn = found => found.length > 0 && found.every((t, i) => near(t.left, found[0].left) && (i === 0 || t.top > found[i - 1].top));
-  // What a ledger shows of each station's track: its name is written once, by
-  // `.track-of`, at the right of the station's head, and appears nowhere else
-  // in the station's text; and which of the ledger's own heads, one to a
-  // track, are shown. A station whose track is left open stands across the
-  // columns, and holds neither name nor mark.
-  const tracks = p => p.evaluate(() => [...document.querySelectorAll(".ledger")].map(ledger => {
-    const heads = [...ledger.querySelectorAll(".track-head")].map(h => { const r = h.getBoundingClientRect(); return { text: h.textContent.trim().replace(/\s+/g, " "), marked: !!h.querySelector(".track-mark"), left: r.left, top: r.top, shown: r.height > 4 }; });
-    const turns = [...ledger.querySelectorAll(".turn")].map(turn => {
-      const own = turn.querySelectorAll(".track-of");
-      const shown = [...own].filter(o => { const r = o.getBoundingClientRect(); return r.width > 4 && r.height > 4 && getComputedStyle(o).visibility === "visible"; });
-      const head = turn.querySelector(".station-head").getBoundingClientRect();
-      const tag = own[0]?.getBoundingClientRect();
-      const mark = turn.querySelector(":scope > .track-mark")?.getBoundingClientRect();
-      // textContent, not innerText: the tag's uppercase is a style, and
-      // innerText would read it as "CLEARING" and never match the heading.
-      const text = turn.textContent.replace(/\s+/g, " ");
-      return {
-        open: turn.classList.contains("across"), bare: own.length === 0 && !turn.querySelector(".track-mark") && !heads.some(h => text.includes(h.text)),
-        count: own.length, shown: shown.length, marked: !!mark && mark.width > 4 && mark.right <= head.left,
-        right: !!tag && tag.right > head.left + head.width / 2 && tag.right <= head.right + 1,
-        twice: heads.some(h => text.split(h.text).length > 2),
-        quiet: shown.length > 0 && getComputedStyle(shown[0]).textTransform === "uppercase" && parseFloat(getComputedStyle(shown[0]).fontSize) < parseFloat(getComputedStyle(turn.querySelector(".name")).fontSize) + 1,
-      };
-    });
-    return { apex: ledger.classList.contains("ledger--dyad"), heads, turns };
-  }));
-  const headed = l => l.heads.map(h => h.text).join() === (l.apex ? "Clearing,Charging" : "Clearing,Charging,Third Force") && l.heads.every(h => h.marked);
-  // Read down the page, a pass's stations come in the Map's order, each in a
-  // row of its own; the apex's pair stands in one row, and what follows the
-  // pair below it.
-  const rows = found => found.every((t, i) => i === 0 || (t.apex && i === 1 ? near(t.top, found[0].top) : t.top >= found[i - 1].bottom - 1));
+  // A pass is one column in the Map's order: every station on one left edge,
+  // each below the one before it.
+  const oneColumn = found => found.length > 0 && found.every((t, i) => near(t.left, found[0].left) && (i === 0 || t.top >= found[i - 1].bottom - 1));
   let hub = "/wheel/";
   {
     // A phone.
@@ -1150,43 +1106,21 @@ window.ready = true;
     check(zones.links.length === 5 && reached.every(status => status === 200), `at 390 px every zone link reaches its page (${reached})`);
     const sideways = await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
     check(sideways, "at 390 px the Wheel's page fits the screen");
-    // The Wheel's page sets no pass, station or ledger: each domain's page does.
-    check(await p.evaluate(() => !document.querySelector(".ledger, .turn, .map-faces, .domains")), "the Wheel's page holds no ledger, station or grid of faces");
+    // The Wheel's page sets no pass or station: each domain's page does.
+    check(await p.evaluate(() => !document.querySelector(".turn, .map-faces, .domains")), "the Wheel's page holds no station or grid of faces");
     await p.goto(`${site.origin}${hub}`);
     await p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: SETTLE_MS });
     await p.evaluate(() => document.fonts.ready);
     const ledgers = await turns(p);
     // A phone reads a pass as one column, in the Map's order.
     check(ledgers.length > 0 && ledgers.every(oneColumn), `at a phone's width every station of a pass stands in one column, in the Map's order (${ledgers.length} passes)`);
-    const legend = await tracks(p);
-    check(legend.length > 0 && legend.every(l => headed(l) && l.heads.every(h => !h.shown)), "at a phone's width a pass's columns are one, and their heads are not shown");
-    const stations = legend.flatMap(l => l.turns);
-    const tags = stations.filter(t => !t.open);
-    check(tags.length > 0 && tags.every(t => t.count === 1 && t.shown === 1 && t.marked), `at a phone's width each station shows its track once, and its track's mark (${tags.length} stations)`);
-    check(tags.every(t => t.right && t.quiet), "and it stands at the right of the station's head, in quiet uppercase mono");
-    // As many as the Map leaves open, so that a track lost on the way is seen.
-    const map = (await readFile(join(root, "site/wheel/0-hub.toml"), "utf8")).split("[[pass.station]]").slice(1);
-    const open = map.filter(station => !/^track = /m.test(station)).length;
-    check(stations.length === map.length && stations.length - tags.length === open && stations.every(t => !t.open || t.bare), `and the ${open} stations whose track the Map leaves open show no name of one, and no mark (${stations.length - tags.length})`);
-    check(tags.every(t => !t.twice), "and no track's name appears twice in one station's text");
-    // The measure can fail: a second copy of the name, outside the tag, is
-    // found (transient, in the page alone).
-    await p.evaluate(() => {
-      const turn = document.querySelector(".ledger .turn");
-      const tag = turn.querySelector(".track-of").textContent.trim();
-      const copy = document.createElement("span");
-      copy.className = "copy-probe";
-      copy.textContent = tag;
-      turn.querySelector(".station-head").after(copy);
-    });
-    const copied = (await tracks(p)).flatMap(l => l.turns);
-    check(copied.filter(t => t.twice).length === 1, `and the measure finds a track written a second time (${copied.filter(t => t.twice).length} of ${copied.length} stations)`);
-    await p.evaluate(() => document.querySelector(".copy-probe").remove());
+    const map = (await readFile(join(root, "site/wheel/0-hub.toml"), "utf8")).split("[[pass.station]]").length - 1;
+    check(ledgers.flat().length === map, `every station of the Map stands on the page (${ledgers.flat().length} of ${map})`);
     const faces = ledgers.flat().filter(t => t.face);
     check(faces.length > 0 && faces.every(t => t.face.left >= t.left - 1 && t.face.right <= t.right + 1 && t.face.width >= 72), `at a phone's width a working's face stands whole in its station (${faces.length} faces)`);
     // The narrowest phone: a word longer than its column breaks inside it.
     await p.setViewportSize({ width: 320, height: 844 });
-    const cells = await p.evaluate(() => [...document.querySelectorAll(".turn, .track-head")].map(cell => {
+    const cells = await p.evaluate(() => [...document.querySelectorAll(".turn")].map(cell => {
       // A cell's own padding stands between its words and the rule.
       const box = cell.getBoundingClientRect();
       const style = getComputedStyle(cell);
@@ -1194,9 +1128,7 @@ window.ready = true;
       const walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
       const out = [];
       for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-        // A track's tag that is not shown (clipped to a pixel) holds no word to place.
-        const tag = n.parentElement.closest(".track-of");
-        if (!n.textContent.trim() || (tag && tag.getBoundingClientRect().width < 4)) continue;
+        if (!n.textContent.trim()) continue;
         const range = document.createRange();
         range.selectNodeContents(n);
         if ([...range.getClientRects()].some(r => r.right > right + 0.5 || r.left < left - 0.5)) out.push(n.textContent.trim().split(/\s+/)[0]);
@@ -1215,17 +1147,12 @@ window.ready = true;
     await p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: SETTLE_MS });
     await p.evaluate(() => document.fonts.ready);
     const ledgers = await turns(p);
-    check(ledgers.length > 0 && ledgers.every(columns), `wide at ${zoom}: each track of a pass is one column (${ledgers.length} passes)`);
-    check(ledgers.every(rows), `wide at ${zoom}: read down, a pass's stations stand in the Map's order, each in a row of its own, and the apex's pair in one`);
-    const legend = await tracks(p);
-    check(legend.filter(l => l.apex).length <= 1 && legend.every(l => headed(l) && l.heads.every((h, i) => h.shown && near(h.top, l.heads[0].top) && (i === 0 || h.left > l.heads[i - 1].left))), `wide at ${zoom}: the apex has two columns while it has no third force and every other pass three, each under its track's mark and name, a column with no station too`);
-    check(legend.flatMap(l => l.turns).every(t => t.open ? t.bare : t.count === 1 && t.shown === 0), `wide at ${zoom}: a station's track is told by its column, and its tag is kept for a screen reader alone, and one left open has none`);
+    check(ledgers.length > 0 && ledgers.every(oneColumn), `wide at ${zoom}: each pass is one column, in the Map's order (${ledgers.length} passes)`);
     await context.close();
   }
   for (const [width, height] of [[1280, 900], [390, 844]]) {
-    // The directory and a pass's ledgers keep their layout in both themes: a
-    // theme's rules must not collapse the Quarters at a wide screen, nor leave
-    // a phone's ledger in two columns.
+    // The directory and a pass's stations keep their layout in both themes: a
+    // theme's rules must not collapse the Quarters at a wide screen.
     for (const colorScheme of ["light", "dark"]) {
       const context = await full.newContext({ viewport: { width, height }, colorScheme });
       const p = await context.newPage();
@@ -1242,32 +1169,9 @@ window.ready = true;
       await p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: SETTLE_MS });
       await p.evaluate(() => document.fonts.ready);
       const ledgers = await turns(p);
-      if (width === 1280) {
-        check(ledgers.length > 0 && ledgers.every(columns) && ledgers.every(rows), `${where}, each track of a pass is one column, and its stations stand in order, a row to each (${ledgers.length} passes)`);
-      } else {
-        check(ledgers.length > 0 && ledgers.every(oneColumn), `${where}, every station of a pass stands in one column, in the Map's order (${ledgers.length} passes)`);
-      }
+      check(ledgers.length > 0 && ledgers.every(oneColumn), `${where}, every station of a pass stands in one column, in the Map's order (${ledgers.length} passes)`);
       await context.close();
     }
-  }
-  {
-    // A ledger places a station by its track alone, in a row of its own: a
-    // pass that opens on its third track and closes on two clearings, and one
-    // that leaves a track empty.
-    const p = await full.newPage({ viewport: { width: 1280, height: 900 } });
-    for (const [order, expected] of [
-      [["third-force", "charging", "clearing", "third-force", "clearing", "clearing"], "0:3 1:2 2:1 3:3 4:1 5:1"],
-      [["charging", "clearing", "charging"], "0:2 1:1 2:2"],
-    ]) {
-      await p.setContent(`<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="${site.origin}${stylesheet}"><body><div class="ledger ledger--triad">${TRACKS.map(track => `<h3 class="track-head ${track}">${track}</h3>`).join("")}<ol class="turns">${order.map((track, i) => `<li class="turn ${track}"><span class="track-mark ${track}"></span><div class="what"><span class="name">Station ${i}</span></div></li>`).join("")}</ol></div>`, { waitUntil: "load" });
-      const [found] = await turns(p);
-      const heads = await p.evaluate(() => [...document.querySelectorAll(".track-head")].map(h => h.getBoundingClientRect().left));
-      const row = i => found.filter((t, j) => j < i && t.bottom <= found[i].top + 1).length;
-      const column = t => heads.findIndex(left => Math.abs(left - t.left) <= 1) + 1;
-      const placed = found.map((t, i) => `${row(i)}:${column(t)}`).join(" ");
-      check(placed === expected, `a pass of ${order.join(", ")} sets each in its own row, under its track's head (${placed})`);
-    }
-    await p.close();
   }
   site.close();
 }
@@ -1278,7 +1182,6 @@ window.ready = true;
   // stands; a station of one face stands where it would without them; a
   // face's page shows its chord after its face, its own face unlinked and
   // fetched once; and the dial's mark for a chord stands clear of the rest.
-  // And a station with no track, whose row runs across a ledger's columns.
   const site = await serve(join(root, "target/check-chord"));
   const settle = p => p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: 60000 });
   // Each chord's wells on a page, as boxes, in the order of their links.
@@ -1315,9 +1218,9 @@ window.ready = true;
     // A chord's dials are the design's small face, as a station's one face is.
     const wideDials = await dials(p);
     check(wideDials.sizes.length > 0 && wideDials.small > 0 && wideDials.sizes.every(w => Math.abs(w - wideDials.small) < 1), `wide, in ${colorScheme}, every dial of a station is the design's small face (${wideDials.small} px; ${[...new Set(wideDials.sizes)]})`);
-    // Each track's station heads begin on one line.
-    const lined = await p.evaluate(() => [...document.querySelectorAll(".ledger")].map(ledger => ["clearing", "charging", "third-force"].map(track => [...ledger.querySelectorAll(`.turn.${track} .station-head`)].map(n => n.getBoundingClientRect().left))));
-    check(lined.length > 0 && lined.every(ledger => ledger.every(col => col.every(left => Math.abs(left - col[0]) < 1))), `wide, in ${colorScheme}, the station heads of each column of a ledger with chords begin on one line`);
+    // A pass's station heads begin on one line, with a chord or without.
+    const lined = await p.evaluate(() => [...document.querySelectorAll(".turns")].map(list => [...list.querySelectorAll(".station-head")].map(n => n.getBoundingClientRect().left)));
+    check(lined.length > 0 && lined.every(col => col.every(left => Math.abs(left - col[0]) < 1)), `wide, in ${colorScheme}, the station heads of a pass with chords begin on one line`);
     await context.close();
   }
   for (const colorScheme of ["light", "dark"]) {
@@ -1356,60 +1259,6 @@ window.ready = true;
         }
       }
     }
-    await p.close();
-  }
-  for (const width of [1280, 390, 320]) {
-    // A station with no track: its row runs across the columns that stand,
-    // three in its own pass, and two in the apex, where a copy of it is set
-    // after the pair. Its name stands where a clearing station's does, no
-    // mark or tag tells a track, and no rule between the columns shows in it.
-    const p = await full.newPage({ viewport: { width, height: 900 } });
-    await p.goto(`${site.origin}/wheel/hub/`);
-    await settle(p);
-    const across = await p.evaluate(() => {
-      const own = document.querySelector("#fermentation");
-      const copy = own.cloneNode(true);
-      copy.id = "copy";
-      document.querySelector(".ledger--dyad .turns").append(copy);
-      return [own, copy].map(turn => {
-        const list = turn.parentElement.getBoundingClientRect();
-        const [box, name] = [turn.getBoundingClientRect(), turn.querySelector(".name").getBoundingClientRect()];
-        const clearing = turn.parentElement.querySelector(".turn.clearing .name").getBoundingClientRect();
-        const before = [...turn.parentElement.children].filter(t => t !== turn).map(t => t.getBoundingClientRect().bottom);
-        return {
-          wide: Math.abs(box.left - list.left) < 1 && Math.abs(box.right - list.right) < 1,
-          under: before.every(bottom => box.top >= bottom - 1),
-          lined: Math.abs(name.left - clearing.left) < 1,
-          silent: !turn.querySelector(".track-mark, .track-of") && !/Clearing|Charging|Third Force/.test(turn.textContent),
-          covered: getComputedStyle(turn).backgroundColor === getComputedStyle(document.body).backgroundColor,
-        };
-      });
-    });
-    check(across.length === 2 && across.every(a => Object.values(a).every(Boolean)), `at ${width} px a station with no track takes a row across the columns, under the pair in the apex, and says nothing of a track (${across.map(a => Object.entries(a).filter(([, ok]) => !ok).map(([k]) => k).join("+") || "ok").join(", ")})`);
-    check(await sideways(p), `at ${width} px a ledger with a station of no track fits the screen`);
-    // The apex as it may grow: its pair in the other order, and two more
-    // stations of the same two tracks after them.
-    await p.evaluate(() => {
-      document.querySelector("#copy").remove();
-      const list = document.querySelector(".ledger--dyad .turns");
-      const [clearing, charging] = list.children;
-      for (const own of [clearing, charging]) {
-        const copy = own.cloneNode(true);
-        copy.removeAttribute("id");
-        list.append(copy);
-      }
-      list.prepend(charging);
-    });
-    const grown = await p.evaluate(() => [...document.querySelectorAll(".ledger--dyad .turn")].map(turn => {
-      const { left, right, top, bottom } = turn.getBoundingClientRect();
-      return { track: turn.classList.contains("charging") ? "charging" : "clearing", left, right, top, bottom };
-    }));
-    const [first, second, ...later] = grown;
-    const under = [second, ...later].every((t, i) => t.top >= grown[i].bottom - 1);
-    const paired = Math.abs(first.top - second.top) < 1 && later.every((t, i) => t.top >= Math.max(...grown.slice(0, i + 2).map(before => before.bottom)) - 1);
-    const [clearings, chargings] = ["clearing", "charging"].map(track => grown.filter(t => t.track === track));
-    const columned = clearings.every(c => Math.abs(c.left - clearings[0].left) < 1 && chargings.every(t => Math.abs(t.left - chargings[0].left) < 1 && c.right <= t.left + 1));
-    check(grown.length === 4 && (width > 720 ? paired && columned : under), `at ${width} px a grown apex sets its pair, in either order, ${width > 720 ? "side by side" : "one under the other"}, and each later station below (${grown.map(t => `${t.track} ${t.left.toFixed(0)},${t.top.toFixed(0)}`).join(" ")})`);
     await p.close();
   }
   for (const width of [1280, 390]) {
@@ -1961,8 +1810,8 @@ window.ready = true;
       check(layout.mixed === (width > 720 ? 3 : 1) && layout.workings === (width > 720 ? 2 : 1),
         `${profile}, the mixed and two-working rows use their expected columns`);
       check(layout.fits && !layout.overflow && layout.dialFits, `${profile}, cards, long text, dials, and native players fit`);
-      check(await p.locator(".station-cards .home-card-kicker").textContent().then(text => text.trim() === "№ 3 · Pass 1 · Charging"),
-        `${profile}, the station card gives its number, its pass and its track`);
+      check(await p.locator(".station-cards .home-card-kicker").textContent().then(text => text.trim() === "№ 3 · Pass 1"),
+        `${profile}, the station card gives its number and its pass`);
       check(await p.locator(".mix-cards .home-card-footing").first().textContent().then(text => text.includes("a narrow aperture")),
         `${profile}, the song card carries the long touchstone`);
       const initiallyPaused = await p.locator("main audio").evaluateAll(els =>
@@ -2234,7 +2083,6 @@ window.ready = true;
         single: document.querySelectorAll(".turns .turn.made:not(.chord)").length,
         chordFaces: chord ? [...chord.querySelectorAll(".station-faces li")].map(li => !!li.querySelector(".dial") && !!li.querySelector("a.face-name")) : [],
         unmade: [...document.querySelectorAll(".turns .turn:not(.made)")].map(e => e.querySelector(".station-num")?.textContent.trim() ?? "none"),
-        ledgers: [...document.querySelectorAll(".ledger")].map(e => e.querySelectorAll(".track-head").length),
         sections: document.querySelectorAll(".zones, .turns").length,
         wide: Math.max(0, ...[...document.querySelectorAll(".zones, .turns")].map(e => e.scrollWidth - e.clientWidth), ...[...document.querySelectorAll(".zones, .turns")].map(e => e.getBoundingClientRect().right - document.documentElement.clientWidth)),
       };
@@ -2247,7 +2095,6 @@ window.ready = true;
     check(shown.hub === 1 && shown.quarters.join() === "East,South,West,North" && shown.heads, `at ${width} px the specimen shows the directory: the Hub's row over the four Quarters in the Wheel's order, each zone's head a kicker, a name and an arrow (${shown.hub}, ${shown.quarters}, ${shown.heads})`);
     check(shown.single >= 1 && shown.chordFaces.length === 2 && shown.chordFaces.every(Boolean), `at ${width} px the specimen shows a made station and a chord, each face named under its dial (${shown.single} made, ${shown.chordFaces.length} in the chord)`);
     check(shown.unmade.length >= 1 && shown.unmade.every(t => /^№ \d+$/.test(t)), `at ${width} px the specimen shows a station with no face, numbered as the rest are (${shown.unmade.join(", ") || "none"})`);
-    check(shown.ledgers.join() === "2,3", `at ${width} px the specimen shows an apex of two tracks and a pass of three (${shown.ledgers})`);
     check(shown.sections >= 2 && shown.wide <= 0, `at ${width} px the specimen's directory and cell stand within the screen (${shown.sections} sections, ${shown.wide} px over)`);
     await p.close();
   }

@@ -3,7 +3,7 @@ name = "Lamina"
 line = "The easy swing of a joint through its full arc."
 face = "lamina"
 published = 2026-12-10
-corrected = 2026-12-25
+corrected = 2026-12-26
 tags = [
   "condition:rigidity",
   "condition:bracing",

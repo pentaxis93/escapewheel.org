@@ -3,8 +3,8 @@
 The placement is what this working states, by the glossary's terms and the
 Wheel's lenses, as claims, with the phrase that introduces it. Through what
 its claims name, the working meets every other destination that shares a
-term or a lens. The working's place on the Wheel, its station's number,
-track, and neighbors, comes from the published Wheel. The placement is the
+term or a lens. The working's place on the Wheel, its station's number
+and neighbors, comes from the published Wheel. The placement is the
 circle's to find. Its ground is found in the formulation, while the wish is
 shaped, and it is completed at the build's gathering from the finished forms.
 
@@ -25,8 +25,7 @@ with its `name` and its `line`, or its `theme` where it has no line. Its
 passes are its `[[pass]]` tables, each with its `name` and, where it has
 them, its `tradition` and `operations`. A pass's stations are its
 `[[pass.station]]` tables in the Map's order, each with its `name`, its
-`track` where the Wheel has read one, its `caption` and `line`, and the
-`faces` cast there. A station's slug is its
+`caption` and `line`, and the `faces` cast there. A station's slug is its
 `slug`, or, where it gives none, its name in lowercase kebab case with
 diacritics dropped. Each Philosophy essay is a table of
 `site/copy/philosophy.toml`, with its `line`. Any of them can carry claims:
@@ -206,7 +205,7 @@ the voice reference the opening read, and hold the working's matter alone,
 as the entry standard's privacy rule keeps it. A claim source's `cite` and
 `at` are the source's own words. The line and the claims speak of the working itself:
 it meets another destination through a term or a lens they share. The site
-draws its station, number, and track from its own record of the Wheel.
+draws its station and number from its own record of the Wheel.
 
 ## The file
 

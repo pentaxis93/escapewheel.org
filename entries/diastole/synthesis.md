@@ -4,4 +4,4 @@ In that anatomy, *prāṇa* is not atmospheric air alone, and its seat is the he
 
 As a second harmonic in the chord of Prāṇa, this working stands beside Tide Basin without competing with it or replacing it. Where Tide Basin names effortless hydraulic reception—an open basin receiving an incoming tide—and extends into diffused visual awareness, this harmonic stays within the vital-somatic domain and names active organic intake at the heart itself. Its scope stops there: it does not name the unelaborated animal vitality of Strength at the Hub's apex, the downward release of Apāna, the abdominal assimilation of Samāna, the upward carriage of Udāna, the pervasive whole-body circulation of Vyāna, or the coherence of all five sheaths together.
 
-Its position opens the sequence of the five *vāyus*, on the charging track. Apāna, Samāna, Udāna, and Vyāna complete it.
+Its position opens the sequence of the five *vāyus*. Apāna, Samāna, Udāna, and Vyāna complete it.

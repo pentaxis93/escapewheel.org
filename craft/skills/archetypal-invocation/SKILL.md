@@ -103,8 +103,8 @@ private record names its file, whose words stay where they lie.
 
 ## The working's place on the Wheel
 
-The Wheel is a Map of stations. A station's `№` number, its track, its
-pass, and its immediate neighbors (the stations before and after it) are
+The Wheel is a Map of stations. A station's `№` number, its pass, and
+its immediate neighbors (the stations before and after it) are
 taken from the Wheel as escapewheel.org publishes it, which the orientation
 read. They are always the Wheel's own, as published. A `№` number is a
 station's place on the Map and moves when a station is placed before it, so
@@ -174,7 +174,7 @@ build's renderers, which orient themselves. Read it with the
 domains' twins, `/wheel/hub/index.md`, `/wheel/east/index.md`,
 `/wheel/south/index.md`, `/wheel/west/index.md` and `/wheel/north/index.md`.
 They give the domains, the passes, and the stations in the Map's order, each
-with its `№` number, its track, its line, and the workings cast there. Each
+with its `№` number, its line, and the workings cast there. Each
 working stands with its `#k` and leads to its entry.
 `/wheel/thread/index.md` lists the workings by that number. An observation
 and an interview go straight to their own material, and a reading reads what
@@ -203,7 +203,7 @@ clauses, and the sections for the surfaces it writes, and the companion
 at `.agents/escapewheel.org/craft/voice/voice-passages.md`, for its passages of those
 sections, where it holds any. Hold, from the domains'
 twins, the lines of every station this working relates to: what came
-before it, its pass, the other stations of its track there, and its
+before it, its pass, and its
 counterparts in the other passes.
 
 Then read all the previous craft, because that is the standard this working
@@ -274,13 +274,8 @@ across five facets:
   `fire`, `air`.
 - `body:`, one to three.
 
-The track its station stands on in the published Wheel alone says whether
-a working is of Clearing, of Charging, or of the Third Force, and the site
-shows it from there, so a tag beside it could only agree with the Wheel or
-be wrong. Where the station has no track there, the Wheel has not read it
-yet: say nothing of a track, and choose none for it. Write tags in the five
-facets alone; a `direction:`, a `strand:`, or a `track:` tag is one the site
-refuses.
+Write tags in the five facets alone. Which force a working works by is none
+of them, and the site refuses a `direction:`, a `strand:`, or a `track:` tag.
 
 Reuse an existing tag before coining one, so that the tag pages link
 workings across the Wheel. The existing tags are those of the site's tag

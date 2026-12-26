@@ -39,6 +39,12 @@ coagula are two poles that work through the whole pass and do not divide it.
 [Alchemy's pass in twelve gates](#alchemys-pass-in-twelve-gates) gives them
 and what they change in this design.
 
+Amended on December 26, 2026: the operator's decision of December 25 takes
+the three tracks off the stations. No station states a `track`, and each pass
+is one list in the Map's order. It supersedes what this design says of a station's
+track, which is kept as history
+([ADR 0035](../../adr/0035-passes-follow-their-traditions-native-sequence-across-three-tracks.md#amendment-of-2026-12-26)).
+
 ## Intent
 
 Separate the Escape Wheel's evolving **Map** (stations in a mutable traversal order,

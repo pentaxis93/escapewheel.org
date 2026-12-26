@@ -389,7 +389,7 @@ that `AGENTS.md` lays out for such a casting, and its `working.toml` says, as
 `AGENTS.md` gives it, that the station is not yet named. Every act then runs on
 that folder as on any other: the working is numbered on the Thread when it is
 cast, and it counts toward no station. Never show the handle as a name, and
-name no pass, neighbor, or track for the station until the Map has it. Once
+name no pass or neighbor for the station until the Map has it. Once
 the operator names the station, the folder and its record take the station's
 slug, in one commit, and the working keeps its number on the Thread. That
 comes before the station is written into the Map. Where `AGENTS.md` lays out

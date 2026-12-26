@@ -3,7 +3,7 @@ name = "Diastole"
 line = "The heart drinking in life between beats."
 face = "diastole"
 published = 2026-12-09
-corrected = 2026-12-25
+corrected = 2026-12-26
 tags = [
   "condition:constriction",
   "condition:depletion",

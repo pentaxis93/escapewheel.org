@@ -3,7 +3,7 @@
 # Quarter's page shows them. `pending` stands with them on the page of a
 # Quarter that has no pass yet.
 title = "The four layers"
-text = "A Quarter is, like the Hub, a braided pyramid of passes, from gross to subtle, in four layers. Each pass follows one tradition in its own sequence, and its stations stand on three tracks: Clearing, Charging, and Third Force."
+text = "A Quarter is, like the Hub, a braided pyramid of passes, from gross to subtle, in four layers. Each pass follows one tradition in its own sequence."
 pending = "Its passes are worked out when the Wheel reaches it."
 
 [[layer]]

@@ -8,6 +8,8 @@ Superseded in part
 
 Amended 2026-12-16 by [ADR 0035](0035-passes-follow-their-traditions-native-sequence-across-three-tracks.md). The track belongs to the station once. Three tracks across one ordered pass supersede the interleaved sets.
 
+Amended 2026-12-26 by [ADR 0035](0035-passes-follow-their-traditions-native-sequence-across-three-tracks.md#amendment-of-2026-12-26). No station states a force. The rule that no tag states one stands.
+
 ## Context
 
 Each pass of the Wheel is a braid of two strands, a clearing strand and a
