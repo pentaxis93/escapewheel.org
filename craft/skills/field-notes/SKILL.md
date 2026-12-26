@@ -1,254 +1,196 @@
 ---
 name: field-notes
-description: Write a working's Field notes, the second half of the interview, at once when wear-interview has gathered; or write a published working's public Field notes again by the site's voice, the re-pass. Use in an open circle when wear-interview ends, which follows the operator's "interview", or "field notes" of a working not published; when the operator explicitly closes an unpublished working's Field Notes or says to close them with none; and when the operator asks for the field notes of a published working or names the re-pass. After an interview of a working not published, writes the private, dated Field Notes and the public Field notes in one act, into two different files, and records the wear's close where none is recorded; after an interview of a published working, and in the re-pass, writes the public Field notes alone. The public text is worded by field-notes-voice.
+description: Write a working's Field notes from what is on file, show the public text once, and close it at the operator's yes; or write a published working's public Field notes again by the site's voice, the re-pass. Use for "field notes" or "close the Field Notes" of a working not yet published, or on word that its sealing is in; and when the operator asks for the field notes of a published working or names the re-pass. Followed by the operator's own project, in the thread where they spoke their notes, or by a circle in which they ask for it. The public text is worded by field-notes-voice.
 ---
 # Field Notes
 
-Two texts, one act, two files. Each is its own text, in its own file.
+The act writes from what is on file and asks the operator nothing about the
+wear (their decision of 25 December 2026: questions put after each wear often
+asked for what the notes already held). Where it says to push, push as this
+session pushes.
 
-| Text | File | Reader |
-| --- | --- | --- |
-| the private Field Notes | `private-field-notes.md`, at the folder's root | the operator alone |
-| the public Field notes | `entry/field-notes.md` | everyone |
+## The record
 
-This is the interview's second half: `wear-interview` gathers, and this
-skill writes, in the same circle, going straight on from the gathering
-to the writing.
-It reads the wear from the folder, so that a later circle can write what
-an earlier one gathered.
+Until a working is published, two files in its folder, `workings/<casting>/`,
+read on `main`, give the state of its Field notes.
 
-Before anything is written, the circle holds the site's voice reference
-and its companion. The opening reads them for an interview and for the
-re-pass. Where the circle does not hold them, read them now, from the
-craft's own copy in the circle's checkout of it, at
-`.agents/escapewheel.org/craft/voice/voice.md`: its stance, its general clauses, and its
-section for the Field notes; and with it its companion, at
-`.agents/escapewheel.org/craft/voice/voice-passages.md`.
+| `entry/field-notes.md` | `field-notes.closed` | The state | The act |
+| --- | --- | --- | --- |
+| absent | absent, or a blob ID | No text is on record: unwritten, or written and not landed | [write](#write), then [show](#the-showing) |
+| stands | absent, or anything but its blob ID | A draft waits for the operator's yes | [show](#the-showing) it as it stands |
+| stands | its blob ID | Closed by their yes to that exact text | say so in one line and leave it |
+| absent | `none` | The entry goes up without the section | say so in one line and leave it |
 
-Where they still cannot be read, the writing waits for them: say so in
-one line, and ask the operator to choose: to wait for them, or to leave
-the writing to a later circle. A
-working at `interviewed` is taken up by "field notes", and that circle
-asks only for what is still missing, taking the rest from the record. A
-published working stays `published`, and is taken up by its re-pass.
+Every act here, the re-pass and a close with none among them, first puts [their
+words on file](#their-words-on-file). A working at `published` takes [the
+re-pass](#the-re-pass) instead of the table's acts. A draft this session wrote
+waits as one on `main` does, and a change they ask for to a closed record is
+taken as [at the showing](#what-they-say-at-the-showing). Their word to close
+with none is taken at any point, by [the close](#the-close).
 
-Sources for both: every file in `notes/`, every file in `interviews/`,
-`intent.md`, and the crafting notes and the song's notes, each where the
-folder has them, for what the working is. The operator's first reactions to the face and to the song,
-which those notes keep in their words, are sources of the wear as a note
-is.
+`main` can lag the session that writes, so an absence there tells nothing of
+what the wear held. The record of no finding is `none`, written on purpose.
+For a working with a face, the session that finds no finding writes it. For a
+working that answers, whose `working.toml` holds `answers`, the operator's
+word alone writes it: it has no sealing, so nothing else gives their word to
+publish.
 
-A file in `notes/` whose name ends `-reading.md` is a reading: the circle's,
-not the operator's. The private Field Notes record a reading where it fell,
-as the circle's. The public Field notes draw on a reading only through
-what the operator said of it, in their words.
+## Their words on file
 
-Where a record says that the operator withdrew an observation, the private
-Field Notes keep it with the withdrawal beside it, and the public Field
-notes leave it out.
+What the operator has said of the wear in this session that the folder lacks,
+and what they add, correct, withdraw, or release at the showing, is kept first
+as a note, `workings/<casting>/notes/<moment>.md`, their words alone, as said.
+The moment is `date -u +%Y-%m-%dT%H%MZ`, with `-2` where the name is taken. The
+note is written before any text rests on it, and is committed and pushed
+whatever the act comes to.
 
-## 1. The private Field Notes
+Where a note cannot be understood without the text it answers, a reading beside
+it says what that was: `notes/<moment>-reading.md`, whose first line names the
+note, `Reads: notes/<the note's file>`, with the session's account below it.
 
-Write `workings/<casting>/private-field-notes.md`. They are dated and
-complete: what happened during the wear, in order, with the people, places
-and events as the operator gave them, every detail kept. This is the
-distilling of the wear that the circle's charter asks for. End with the
-close of the wear and its date: `The wear closed on <date>.`, the date
-`wear_closed` holds where it is set, or else the day the operator gives.
+## Write
 
-## 2. The public Field notes
+The sources of both texts, each where the folder has it:
 
-Load `archetypal-invocation`'s `references/site_entry_standard.md`, then
-write `workings/<casting>/entry/field-notes.md` as below, by the
-common reference's rules on dates, register, ceremony and privacy.
+- every file in `notes/`, and every file in `interviews/`, where earlier wears
+  were recorded;
+- their first reactions to the face and to the song, as `crafting-notes.md`
+  and `song-notes.md` keep them;
+- their own words in `formulation-insights.md` and `intent.md`.
 
-They are written by `field-notes-voice`, fresh from the sources.
-`private-field-notes.md` keeps its own words, and `entry/` is written
-apart from it, by the voice.
+Only the operator's words are taken as theirs: what a model says in these files
+is the model's. A file in `notes/` whose name ends `-reading.md` is a reading:
+the private Field Notes record it where it fell, as a reading, and the public
+ones draw on it through what the operator said of it. Beyond the operator's own
+words, `intent.md`, the crafting notes, and the song's notes make clear what
+they meant: how a face charges or releases, a cue pointed out at delivery, and
+a candidate set aside stay in the private record. An observation they withdrew
+stays in the private Field Notes, with the withdrawal and its date beside it,
+and leaves the public ones.
 
-### The voice
+Hold the site's voice reference, `craft/voice/voice.md` of escapewheel.org (its
+stance, its general clauses, and its section for the Field notes), and its
+companion, `craft/voice/voice-passages.md`. A circle reads both under
+`.agents/escapewheel.org/`. Load `field-notes-voice`, and
+`archetypal-invocation`'s `references/site_entry_standard.md`. Where the voice
+cannot be read or loaded, the writing waits, whole: keep their words on file,
+and say in one line what is missing.
 
-The voice is the site's: the section for the Field notes in the voice
-reference, with its clauses A to D, and the general clauses.
-`field-notes-voice` finds the findings in the sources, orders them, words
-them, keeps out what stays private, and reads the text back before the
-showing. Load it now.
+1. **The private Field Notes,** `private-field-notes.md`, are for the operator
+   alone, dated and complete: what happened during the wear, in order, with the
+   people, places, and events as the operator gave them, every detail kept.
+   This is the distilling of the wear that the circle's charter asks for.
+2. **The public Field notes.** Give `field-notes-voice` the sources whole, and
+   with them the working's entry, as it stands in `entry/` or, once published,
+   on the site, the published entry of each working the operator compared it
+   with, and, for a working that answers, that of the face it answers. The
+   evidence of a finding is taken from those pages. For a working that answers,
+   whose wear is a pair, a finding bears on the song, alone or as heard with
+   the face, or on the statement, the archetype, the place, or what it names in
+   the world, and that face is shown as its own entry shows it.
+   `field-notes-voice` writes `entry/field-notes.md` fresh from the sources,
+   reads it back, and says what it left out and why. A gap in an observation
+   stays as the operator left it.
+3. **The wear's close.** Where `working.toml` has no `wear_closed`, write
+   `wear_closed = YYYY-MM-DD` there, an unquoted date, above every table: the
+   day the operator named, or else the sealing's, which comes with the word
+   that the sealing is in. Where they ask for the Field notes before any
+   sealing, they are saying that the wear is over, and the day they ask is its
+   close. A close already recorded stands.
 
-Where it cannot be loaded, the circle's craft lacks it: after an
-interview of a working not published, write the private Field Notes and
-the wear's close, and leave the public text for the voice; in a re-pass,
-leave the folder as it stands. Say in one line that the craft's skill
-`field-notes-voice` is missing and that a circle on the craft's latest
-will have it. A working at `interviewed` is
-then taken up by "field notes", and a published one by its re-pass.
+## Nothing left to write
 
-### The writing
+Where nothing is left for a public text, for any reason, there is no text, and
+any earlier draft and any close are removed.
 
-1. Give `field-notes-voice` the sources whole, and with them the working's
-   published entry, or what stands in `entry/` where there is none yet, and
-   the published entry of each working the operator compared it with, and,
-   for a working that answers, of the face it answers. The evidence of a finding is taken from those pages. `intent.md`, the
-   crafting notes, and the song's notes make clear what the operator meant,
-   and no more: how a face charges or releases, a cue pointed out at
-   delivery, and a candidate set aside stay in the private record.
-2. For a working that answers, whose wear is a pair, a finding bears on the
-   song, alone or as heard with the face it answers, or on the statement,
-   the archetype, the place, or what it names in the world, and that face is
-   shown as its own published entry shows it.
-3. It writes `entry/field-notes.md`, and says what it left out and why.
-4. Where nothing is written, tell three cases apart.
-   - The wear held nothing to find, and the sources say so. That nil
-     result is written, in a line or a short paragraph.
-   - The operator noticed things, and none came with what it bore on or
-     rested on. That is missing material: the private Field Notes alone are
-     written, where this act writes them, holding everything, and the public
-     text waits for the material. The interview has by then asked what it
-     could; the showing says what was set aside, and why.
-   - There was a finding, and the whole of it was held back, or was only
-     that the face or the song pleased. A nil result would deny it, so the
-     entry goes without the section, as clause D says, and an earlier
-     `entry/field-notes.md` is removed. The showing says what was held back,
-     by kind.
+- **For a working with a face,** [close with none](#the-close), and tell the
+  operator in one line that the entry goes up without Field notes, and why,
+  where something was left out.
+- **For a working that answers,** say the same line and ask whether the entry
+  may go up so. Their yes closes with none. Until then the record stays open.
 
-The section holds what the wear gave, whole and unpadded.
+The one nil result still written as text is the one the operator themselves
+reported, that the wear gave nothing, as the voice reference's clause D has it.
 
-## 3. The wear's close
+## The showing
 
-A close the interview or a closing recorded stands: leave `wear_closed`
-as it is. Where `working.toml` has none, record it as `wear-interview`
-does, with the date the private notes give.
+Show the public text whole, and say that this is the text the entry will
+publish. Then say what was left out and why, and what was held back as private,
+by kind. For a draft that waited, draw that account from the sources. It stays
+in this conversation, and `entry/` holds the public text alone.
 
-## 4. The readings
+Their yes to this exact text closes it. "Close the Field Notes", said of a
+text they have been shown, is that yes.
 
-`field-notes-voice` reads the public text back before the showing, by its
-step 5, and fixes what fails. Wherever the text changes after, it is
-changed by `field-notes-voice`, which reads it back again.
+## The close
 
-## 5. Seal the act, and show the operator what will be public
-
-```bash
-git add workings/<casting>
-git commit -m "Write the field notes of <casting>"
-git push
-```
-
-Show the operator the public Field notes, whole, here in the circle, and
-say that this is the text the entry will publish. They read it as it is
-written. The writing can end here. Publication waits for their explicit
-close in section 6.
-
-Say also, here in the circle and nowhere else, what
-`field-notes-voice` left out, and why, and what it held back as private,
-by kind. The private Field Notes hold everything, so nothing is lost: the
-operator learns what the public text omits and why, and can say where the
-choosing or the voice judged wrongly. This stays in the circle, and
-`entry/` holds the public text alone.
-
-Anything they add there of the wear is a source. Before the text changes,
-append it as spoken to the day's file in `interviews/`, making the file
-where a re-pass has none, under a line saying that it was said at the
-showing. Their word there that the wear held nothing is such a source, and
-the nil result is then written from it. So is a word that withdraws an
-observation: it is recorded there, and the observation leaves the public
-text. Where this act writes `private-field-notes.md`, a line beside the
-observation says that it was withdrawn, and when. A request to reword is carried out, and only what they add
-of the wear is recorded.
-
-**A release.** The operator may release what was held back by saying how
-it may be told, and narrow or lift a mark of confidence by their word.
-That word is a source like any other said here, and is appended as
-spoken in the same way, before the text changes; a later writing reads
-it there, so a release holds and a confidence stays marked.
-`field-notes-voice` says what a release may bring into the text.
-
-A release, and a wording asked for here, work within the clauses. Where
-the operator asks for a wording that brings in a cause, a medical claim
-or a private detail, make the change as far as the clauses allow, and say
-in one line which clause held the rest. The clauses are the operator's
-own decisions, and each stands until they decide to change it, as a
-decision of its own.
-
-Then have `field-notes-voice` make the change and read the text back
-again, and commit and push. Show the changed text whole, and say that it
-was read back again.
-
-## The field notes, again
-
-A working whose entry is published can have its public Field notes written
-again by the present rule. This is the re-pass, a second act of this
-skill.
-
-- **Begun by** "field notes" for a working the operator names whose stage
-  is `published`, or by the operator naming the re-pass. After an
-  interview of a published working, this skill writes as the re-pass
-  does, from its "Write" on.
-- **Read** the voice reference, as above; `intent.md`, the crafting
-  notes, and the song's notes where it has them; and the wear's sources.
-  For a working with `notes/` those are `notes/` and `interviews/`. A
-  working older than the circle has no `notes/`: its source is its
-  `private-field-notes.md`, read as the raw record of the wear, and with
-  it every file in `interviews/`, where an interview has been recorded
-  since. `field-notes-voice` treats the private record as any source: the
-  public text is written from what it tells, in the voice's own words, and the
-  private text's words stay in it.
-- **Write** `entry/field-notes.md` alone, making `entry/` where the folder
-  has none, by section 2. Leave
-  `private-field-notes.md`, `wear_closed`, and the stage as they are.
-- **Where material is missing,** do as step 4 of the writing says, and
-  the showing says what was set aside. Where the operator says
-  "interview", load `wear-interview`, which the act calls for from that
-  moment, and read, before the first question, what the opening gives an
-  interview of a published working and this circle has not yet read. Then
-  interview in this circle, and write again from what it gathered.
-- **End** as sections 4 and 5 do: the text read back, then shown to the
-  operator whole, with what was left out and what was held back. The commit
-  is:
-
-  ```bash
-  git add workings/<casting>
-  git commit -m "Write the field notes of <casting> again by the site's voice" \
-    -m "The published entry now differs from the folder's."
-  git push
-  ```
-
-  Then say in one line that the published entry now differs from the
-  folder's, so that the city carries the section to the site.
-
-The re-pass writes the Field notes alone, and with them what the
-operator adds of the wear at the showing, which the showing records in
-`interviews/`.
-
-## 6. The operator closes the Field Notes
-
-For an unpublished working, take “close the Field Notes” on the
-operator's word. They can close the public section as it stands, or
-close with none. The writing and the showing leave the close open.
-Where the operator is still choosing, keep it open.
-
-The close belongs to the working whose notes the operator closes. If
-that is another working, take it up in its own circle. At their word,
-note the public text's blob ID with `git hash-object` on its path, or
-note their close with none. At the circle's closing, compare the
-intended public section with the close they gave. If the text changed,
-show it again and take their word on the new text.
-
-Set `w` to this working's folder. For a close with a public section,
-stage only that section and copy its staged blob ID to the marker.
+At their yes, write the close:
 
 ```sh
+w=workings/<casting>
 git add -- "$w/entry/field-notes.md" || exit 1
 blob=$(git rev-parse --verify ":$w/entry/field-notes.md") || exit 1
 printf '%s\n' "$blob" > "$w/field-notes.closed"
 ```
 
-For a close with none, remove any public Field Notes draft from
-`entry/` and leave the private Field Notes in their place. Record the
-absence of the section.
+To close with none, at their word or where a face's notes leave nothing to
+write:
 
 ```sh
+w=workings/<casting>
+rm -f -- "$w/entry/field-notes.md"
 printf 'none\n' > "$w/field-notes.closed"
 ```
 
-Include the marker in the circle's closing commit and push. A later
-change to the public section needs the operator's close on its new
-bytes. For an entry already published, follow the re-pass.
+With the wear's close written where it is still missing, commit the text and
+its close together with all the act wrote, and push at once:
+
+```sh
+git add -A -- "$w"
+git commit -m "Close the field notes of <casting>"
+```
+
+An act that ends with no close commits and pushes what it wrote all the same.
+A draft then has no close beside it, and so waits.
+
+## What they say at the showing
+
+Keep it [on file](#their-words-on-file), and enter it in the private Field
+Notes, outside the re-pass. Then have `field-notes-voice` make the change and
+read the text back, and show it whole again, since their yes is to the exact
+text.
+
+A release, and a wording they ask for, work within the clauses. Where a wording
+would bring in a cause, a medical claim, or a private detail, make the change
+as far as the clauses allow, and say in one line which clause held the rest.
+The clauses are the operator's own decisions, and each stands until they decide
+to change it, as a decision of its own.
+
+## The re-pass
+
+A published working's public Field notes, written again by the present rule.
+Later notes are kept with the working, and the published text changes only when
+the operator asks: by "field notes" for a published working they name, or by
+naming the re-pass.
+
+- **Read** as [Write](#write) says. A working older than the circle kept no
+  note of its wear: its source is its `private-field-notes.md`, read as the
+  raw record of the wear, with every file in `interviews/` and any note added
+  since. The public text is written from what that record tells, in the
+  voice's own words.
+- **Write** `entry/field-notes.md` alone, making `entry/` where the folder has
+  none. `private-field-notes.md`, `field-notes.closed`, `wear_closed`, and the
+  stage stay as they are. Where nothing is left to write, remove an earlier
+  draft, say why in one line, and leave the published section to their word.
+- **Show** it as [the showing](#the-showing) says. At their yes, commit and
+  push:
+
+  ```sh
+  git add workings/<casting>
+  git commit -m "Write the field notes of <casting> again by the site's voice" \
+    -m "The published entry now differs from the folder's."
+  ```
+
+  Then say in one line that the published entry now differs from the folder's,
+  so that the city carries the section to the site. With no yes, leave
+  `entry/` as the re-pass found it, and commit and push their notes alone.

@@ -75,8 +75,9 @@ the root alone.
 - the Field notes of the answered face's published entry, where it has
   them;
 - the wear's sources in the answered working's folder, read where they
-  lie: every file in `notes/`, or, where the folder has no `notes/`, its
-  `private-field-notes.md`, and with either every file in `interviews/`;
+  lie: every file in `notes/` and in `interviews/`, and, for a face worn
+  before the circle, which kept no note of its wear, its
+  `private-field-notes.md`;
 - what the operator says of that wear as they ask for the song. It is
   theirs to offer, and the act goes on with what they gave.
 
@@ -177,7 +178,7 @@ They give the domains, the passes, and the stations in the Map's order, each
 with its `№` number, its line, and the workings cast there. Each
 working stands with its `#k` and leads to its entry.
 `/wheel/thread/index.md` lists the workings by that number. An observation
-and an interview go straight to their own material, and a reading reads what
+and the Field notes go straight to their own material, and a reading reads what
 `circle-opening`'s row for a reading names, and that alone.
 
 If the `read_escapewheel` tool is not among your tools, say so in one

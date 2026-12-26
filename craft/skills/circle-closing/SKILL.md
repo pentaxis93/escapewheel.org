@@ -71,7 +71,7 @@ a working, and every formulation reads `research/` whole.
 - After a build, `crafting-notes.md` holds the cues pointed out at delivery
   and the operator's first reaction to the face. At the song's first
   delivery, `song-notes.md` holds their first reaction to the song.
-  Keep both first reactions in their words for the interview to draw on.
+  Keep both first reactions in their words for the Field notes to draw on.
 
 Bring `stage` in `working.toml` true:
 
@@ -80,18 +80,17 @@ Bring `stage` in `working.toml` true:
 | the validated face and its rule checked out for the first time | `built` |
 | the song of a working that answers was kept for the first time | `built` |
 | GitHub is back, and either one, kept in an earlier circle, still stands at `forming` | `built` |
-| the face was put on, or a first observation was noted | `wearing` |
-| an interview was recorded, of a working not published | `interviewed` |
-| a published working was interviewed, or its field notes were written again | unchanged: `published` |
+| the face of a working at `built` was put on, or its first observation was noted | `wearing` |
 
 A stage that leaves `forming` here for the first time numbers the working by
 `archetypal-invocation`'s rule for its number on the Thread.
 `published` is set by the city's entry routine alone.
 
-Where the working is at stage `wearing`, the operator said in this circle
-that the wear has closed, and no interview was recorded, record the close
-as `wear-interview` does, with the day they gave, or today's where they
-gave none. Its stage stays `wearing`. A close already recorded stands.
+Where the operator said in this circle that an unpublished working's wear has
+closed, record the close by the form in
+[field-notes](../field-notes/SKILL.md#write), with the day they gave, or
+today's where they gave none. Its stage stays as it is. A close already
+recorded stands.
 
 ## 2. Log the circle
 
@@ -144,11 +143,6 @@ run at all, add `- Quota cost: unknown (<the reason>)`. Its lines are for the lo
 alone.
 
 ## 3. Commit and push
-
-Where the operator explicitly closed an unpublished working's Field
-Notes in this circle, record their close by
-[field-notes](../field-notes/SKILL.md#6-the-operator-closes-the-field-notes)
-and include it in this commit.
 
 Commit this working's folder, and the craft's pointer where the opening
 moved it, and those two alone:

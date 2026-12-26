@@ -91,13 +91,13 @@ showed. The operator wears the face again with the song, and the song has
 its own notes and its own entry. The closed working stays as it is.
 
 The operator wears the face, notes what the wear brings, and may ask
-the circle what an observation means. An interview follows the wear.
-Its second half gives the private and public Field notes and finishes
-the *entry*, the working's page on escapewheel.org.
+the circle what an observation means. The Field notes are then written
+from what they have already said. They are shown the public text once, and their yes closes it and finishes the *entry*, the
+working's page on escapewheel.org.
 
 ## The skills
 
-The ten skills are best read and adapted for use outside the circle.
+The nine skills are best read and adapted for use outside the circle.
 Running them as written takes access to private working folders, a
 Git submodule, and private tools. The [map of the circle](docs/workflows.md)
 gives the skills, files, and order of work for each act.
@@ -121,8 +121,7 @@ Each skill has a directory under [`skills/`](skills/) in the
 | `circle-opening` | [Opens the circle](skills/circle-opening/SKILL.md), finds the working and the act, names the next casting by the vāyus-first rule, and loads what the act needs. |
 | `circle-closing` | [Writes what the circle made](skills/circle-closing/SKILL.md), including `formulation-insights.md` from a thread returned at the lock. It records the close of the wear where needed, logs the circle, commits and pushes, and sends a newly ready song if the send still waits. Step 4 is the send to the operator's phone. A formulation that closes with no lock leaves its insights in the circle's research instead. |
 | `working-note` | [Keeps one observation](skills/working-note/SKILL.md) from the wear as the operator said it. |
-| `wear-interview` | [Gathers what the Field notes still lack](skills/wear-interview/SKILL.md) after the wear and records its close. |
-| `field-notes` | [Writes the private and public Field notes](skills/field-notes/SKILL.md) in the interview's second half and writes a published working's public notes anew. It records the close of the wear where it is still unrecorded. |
+| `field-notes` | [Writes the private and public Field notes](skills/field-notes/SKILL.md) from what is on file, takes the operator's yes to the public text, and writes a published working's public notes anew. It records the close of the wear where it is still unrecorded. |
 | `field-notes-voice` | [Words the public Field notes](skills/field-notes-voice/SKILL.md) in the site's voice from the operator's own speech, holding back what the operator would keep private. |
 
 ## The site's voice
@@ -185,7 +184,7 @@ keeps the recording and sends it to the operator's phone.
 The circle uses a checkout of this repository as a Git submodule
 at `.agents/escapewheel.org`. A link for each skill under its
 `craft/skills/` goes in the project's `.agents/skills/`. Only
-Antigravity sessions started there have the ten skills. On Babbie
+Antigravity sessions started there have the nine skills. On Babbie
 the skills are the circle's alone, with no global links or
 installations. The opening brings the submodule to this repository's
 `main`, so a change here is live in the next circle.
@@ -193,7 +192,7 @@ installations. The opening brings the submodule to this repository's
 ### The plugin manifests
 
 For other harnesses and hosts the manifests describe the whole
-circle as one plugin, `sigil-craft`. It covers the ten skills under
+circle as one plugin, `sigil-craft`. It covers the nine skills under
 `skills/`. The glossary pass and the prose editor stand outside it.
 
 - Claude has [a plugin manifest](.claude-plugin/plugin.json) and

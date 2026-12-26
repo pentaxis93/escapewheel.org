@@ -1,6 +1,6 @@
 ---
 name: working-note
-description: Enter an observation on a working. Use in an open circle whenever the operator jots, notes or reports something they noticed while a working is worn, or says "note", "jot" or "observation". Writes the operator's words as they said them into the working's folder and pushes them at once.
+description: Enter an observation on a working. Use in an open circle whenever the operator jots, notes or reports something they noticed of a working, worn or already published, or says "note", "jot" or "observation". Writes the operator's words as they said them into the working's folder and pushes them at once.
 ---
 # Working Note
 
@@ -34,5 +34,5 @@ of the wear that the circle's charter asks for is `field-notes`' act.
 
 For an observation alone, the confirmation is the whole reply; where the
 operator also asks for an answer, a question or a reading, the reply gives
-what they ask. The observation is theirs, unrestrained and private. The interview is
-where it is taken up.
+what they ask. The observation is theirs, unrestrained and private. `field-notes`
+is where it is taken up.

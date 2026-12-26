@@ -1,11 +1,11 @@
 # The craft
 
-The craft of the Wheel's archetypal invocation: ten skills at
+The craft of the Wheel's archetypal invocation: nine skills at
 `craft/skills/<name>/SKILL.md`. Four are the craft (`archetypal-invocation`,
-`archetypal-correspondences`, `pujie-sigils`, `suno-sigils`), and six are
+`archetypal-correspondences`, `pujie-sigils`, `suno-sigils`), and five are
 the crafting circle (`circle-opening`, `circle-closing`, `working-note`,
-`wear-interview`, `field-notes`, `field-notes-voice`). A circle reads them
-and never writes them; the city changes them.
+`field-notes`, `field-notes-voice`). A circle reads them and never writes
+them; the city changes them.
 
 - The craft is `craft/` of escapewheel.org. The section "Everything
   committed is public" in that repository's root `AGENTS.md` holds here.
@@ -49,8 +49,8 @@ repository's `bin/check` runs both.
   wish, reducing it to a mark, building and delivering the face, casting
   the song, keeping its audio, placing the working in the Wheel's graph,
   sending the song to the operator's phone, tagging and writing the notes
-  and the entry, interviewing, and reading the wear back. The line is drawn by actor, not by word. Doctrine that
-  tells the practitioner how to conduct a rite or manage their own
+  and the entry, and reading the wear back. The line is drawn by actor,
+  not by word. Doctrine that tells the practitioner how to conduct a rite or manage their own
   attention goes. Mechanics built into the wish, the face or the song
   stay, though they share that vocabulary: a kinetic loop by which
   checking the time charges, an ambient release on wake and sleep, a mark

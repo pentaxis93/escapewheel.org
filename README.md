@@ -74,7 +74,7 @@ need a plan that grants them.
 ### The agent skills
 
 The *crafting circle* is the session in which the maker and the agents
-work together. Four of its ten [Agent Skills](https://agentskills.io)
+work together. Four of its nine [Agent Skills](https://agentskills.io)
 hold the making of a working.
 
 - [Archetypal Correspondences](craft/skills/archetypal-correspondences/SKILL.md)
@@ -90,9 +90,8 @@ hold the making of a working.
 - [Suno Sigils](craft/skills/suno-sigils/SKILL.md) makes the song and
   gives the listening tests by which a recording is kept.
 
-The [six other skills](craft/README.md) open and close a circle, keep
-observations made while a face is worn, conduct the interview that
-follows, and write the Field notes. The [map of the circle](craft/docs/workflows.md)
+The [five other skills](craft/README.md) open and close a circle, keep
+observations made while a face is worn, and write the Field notes. The [map of the circle](craft/docs/workflows.md)
 gives the skills that take part in each act.
 
 The skills were written for a circle in Antigravity, in the private

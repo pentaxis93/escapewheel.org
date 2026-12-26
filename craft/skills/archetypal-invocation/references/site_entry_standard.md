@@ -36,18 +36,16 @@ The `Site entry` is timeless: it speaks of the working, its face and its song as
 - `Function` (`function.md`), `Synthesis` (`synthesis.md`), and `Formulation` (`formulation.md`): written by `archetypal-correspondences`, at the lock.
 - `Morphology` (`crafting.md`) and `Reflections` (`reflections.md`): written by `pujie-sigils`, in its step 7.
 - `Song` (`song.md`) and the `Sonic Transmutation` of Morphology (`song-crafting.md`): written by `suno-sigils`, in its Step 7. The city's entry routine sets the song's group after the face's in Morphology.
-- `Field notes` (`field-notes.md`): written by `field-notes`, in the interview that follows the wear.
+- `Field notes` (`field-notes.md`): written by `field-notes`, from what is on file.
 
-An entry is **finished, and handed on,** only once `entry/field-notes.md` stands.
+An entry is **finished, and handed on,** once its Field notes are closed, with the section or without it.
 
 The entry of a working that answers, a song cast for a closed face, holds
 these parts alone: the placement, `Song`, the `Sonic Transmutation`, and,
-where the operator closed them with a section, `Field notes`. It is
-finished, and handed on, at their close of its Field Notes, with a section
-or with none. Its `Function`, `Synthesis`, and `Formulation` are those of
-the entry it answers and stand there, and `Reflections` is written from a
-face's making. What it says of that face is what the face's own published
-entry shows.
+where the operator closed them with a section, `Field notes`. Its
+`Function`, `Synthesis`, and `Formulation` are those of the entry it answers
+and stand there, and `Reflections` is written from a face's making. What it
+says of that face is what the face's own published entry shows.
 
 Where placement is missing, hand on the entry. The city's entry routine
 makes the placement.
