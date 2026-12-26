@@ -117,14 +117,14 @@ own = true
 [[term]]
 name = "Athanor"
 forms = ["athanor"]
-definition = "The alchemists' furnace: Ruland's *Lexicon of Alchemy* calls it, 'both philosophical and arcane', 'an oven adapted for composing the stone of the philosophers', in which 'the required heat is suitably and uniformly imparted' ([Ruland, *Lexicon of Alchemy*, trans. Waite, s.v. Athanor](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt)); Newman's glossary of Newton's chymistry has it, simply, as 'A chemical furnace' ([*The Chymistry of Isaac Newton*, Glossary, s.v. Athanor](https://webapp1.dlib.indiana.edu/newton/reference/glossary.do)). Here the face Athanor takes its name from it."
+definition = "The alchemists' furnace: Ruland's *Lexicon Alchemiae* (1612) says that it 'is called both philosophical and secret', and that this 'composite furnace' gives 'a suitable heat for working the secret stone of the philosophers' ([Ruland, *Lexicon Alchemiae*, the Wheel's translation, s.v. Athanor](https://archive.org/details/bub_gb_a-NEOmbzlgoC)); Newman's glossary of Newton's chymistry has it, simply, as 'A chemical furnace' ([*The Chymistry of Isaac Newton*, Glossary, s.v. Athanor](https://webapp1.dlib.indiana.edu/newton/reference/glossary.do)). Here the face Athanor takes its name from it."
 lineage = "alchemy"
-sealed = "79fc245482a3"
+sealed = "f1f5843540ec"
 
 [[term.source]]
-cite = "Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893)"
-url = "https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt"
-at = "s.v. Athanor (\"Called both philosophical and arcane\")"
+cite = "Martin Ruland, *Lexicon Alchemiae* (Frankfurt, 1612), the Wheel's translation"
+url = "https://archive.org/details/bub_gb_a-NEOmbzlgoC"
+at = "s.v. Athanor, p. 76 (\"The athanor, which is called both philosophical and secret\")"
 rung = 1
 
 [[term.source]]
@@ -574,14 +574,14 @@ rung = 2
 [[term]]
 name = "Cupel"
 forms = ["cupellation", "cupel", "assay vessel"]
-definition = "Ruland's *Lexicon of Alchemy* names 'a species of crucible which is vulgarly called a Cupel', and gives the *catillus cinereus*, 'A Coppel', as 'a Melting Vessel with two parts of moistened cinders of light wood' and 'one part of cinders properly ground out of bones'. In probatory liquefaction, he writes, 'the body is tested, and the imperfect part separated from the perfect, either by antimony or earth ashes', and he speaks of 'the Flowers of Cupellated Silver, in the cleansing thereof with lead' ([Ruland, *Lexicon of Alchemy*, trans. Waite, s.vv. Crucibulum, Catillus cinereus, Liquefactio, Fulmen](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt)). Here the term names the parting of pure gold from base metal in a bone-ash cupel, which the entry for Cupel takes for its image of Separation."
+definition = "Ruland's *Lexicon Alchemiae* (1612) gives the *catillus cinereus*, the 'ash cupel', as 'a melting vessel, made of two parts of the ashes of light wood' and 'one part of the ashes of marrowless bones, very well ground', and names beside it a kind of crucible 'suited to melting metals', the *testa*, in German *Treibscherb*. In probatory liquefaction, he writes, 'the melted body is tested, and the imperfect is separated from the perfect', and 'this is done by the cupel or by antimony'. He also speaks of 'the flowers of cupelled silver, in its purging with lead' ([Ruland, *Lexicon Alchemiae*, the Wheel's translation, s.vv. Catillus cinereus, Crucibulum, Liquefactio, Fulmen](https://archive.org/details/bub_gb_a-NEOmbzlgoC)). Here the term names the parting of pure gold from base metal in a bone-ash cupel, which the entry for Cupel takes for its image of Separation."
 lineage = "alchemy"
-sealed = "15b003cc814c"
+sealed = "e1d3f9d7f177"
 
 [[term.source]]
-cite = "Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893)"
-url = "https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt"
-at = "s.vv. Crucibulum (\"vulgarly called a Cupel\"); Catillus Cinereus (\"A Coppel\"; \"is a Melting Vessel with two parts of moistened cinders\"); Liquefactio (\"Probatory Liquefaction\"); Fulmen (\"the Flowers of Cupellated Silver\")"
+cite = "Martin Ruland, *Lexicon Alchemiae* (Frankfurt, 1612), the Wheel's translation"
+url = "https://archive.org/details/bub_gb_a-NEOmbzlgoC"
+at = "s.vv. Catillus cinereus, p. 136 (\"The ash cupel is a melting vessel\"); Crucibulum, pp. 176–177 (\"commonly called a testa\"); Liquefactio, p. 305 (\"Probatory liquefaction\"); Fulmen, p. 224 (\"the flowers of cupelled silver\")"
 rung = 1
 
 [[term]]
@@ -1518,14 +1518,14 @@ rung = 2
 [[term]]
 name = "Solve"
 forms = ["solve et coagula", "solve", "solutio", "balneum Mariae", "Separatio", "separatio", "segregatio", "calcination"]
-definition = "In these notes *solve*, from the Latin phrase *solve et coagula*, 'dissolve and coagulate', is the site's own name for the alchemists' solution, and the gloss is the site's. Ruland's *Lexicon of Alchemy* gives the philosophers' dogma behind it, 'that chemistry consists in solution and coagulation', which, he adds, 'refers chiefly to the mystery of the stone', and defines solution as 'the first part of Practical Chemistry, whereby the bonds of coagulated substances are dissolved and attenuated', of two kinds, 'Melting or Liquation, and Segregation or Separation, otherwise, Calcination and Dissolution' ([Ruland, *Lexicon of Alchemy*, trans. Waite](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt)). Calcination is 'Combustion, which takes place in a strong heat; or ... the solution of coagulated matters into Calx'. Separation (*segregatio*, *separatio*) is the 'Separation of a Composite Substance into its Elements', whose portions 'remain intact one from another'; of the separation of the elements he says that 'no such thing takes place', but only 'an alteration which separates the pure from the impure'. For Dissolution, the other of solution's kinds that Ruland names with Calcination, the site takes his bath of Mary, which 'is the dissolution of a substance in a suitable vessel of warm water'. Here the term names one of the two poles of Pass 2, Alchemy, whose stations follow the twelve gates of George Ripley's [*Compound of Alchymy*](https://raw.githubusercontent.com/textcreationpartnership/A10786/master/A10786.xml) (1591). Ripley calls 'loosing and knitting' the 'principles two / Of this hard science, and poles most principall'. In the Wheel the loosing shows first in Calcination, Dissolution, and Separation. In Ripley it also returns late, when Multiplication dissolves the finished powders and congeals them again."
+definition = "In these notes *solve*, from the Latin phrase *solve et coagula*, 'dissolve and coagulate', is the site's own name for the alchemists' solution, and the gloss is the site's. Ruland's *Lexicon Alchemiae* (1612) gives the philosophers' dogma behind it, 'that the chymical art consists in solution and coagulation', which, he adds, 'looks rather to the mystery of the stone', and defines solution as 'the first part of practical chymistry, by which the structure of coagulated things is loosened and thinned', of two kinds, 'liquation and segregation, or calcination and dissolution' ([Ruland, *Lexicon Alchemiae*, the Wheel's translation](https://archive.org/details/bub_gb_a-NEOmbzlgoC)). Calcination of bodies is 'combustion, which is done with a stronger fire; or it is the solution of coagulated things into calx'. Separation, as *segregatio*, is 'the solution of a whole into disjointed members', in which each part 'is held separately'; of the separation of the elements (*separatio elementorum*) he says that 'none takes place, but only a change, a cleansing, in which the pure is set apart from the impure'. For Dissolution, the other of solution's kinds that Ruland names with Calcination, the site takes his bath of Mary, in which 'a thing to be dissolved is set, in a suitable vessel, in hot water held in its own kettle'. Here the term names one of the two poles of Pass 2, Alchemy, whose stations follow the twelve gates of George Ripley's [*Compound of Alchymy*](https://raw.githubusercontent.com/textcreationpartnership/A10786/master/A10786.xml) (1591). Ripley calls 'loosing and knitting' the 'principles two / Of this hard science, and poles most principall'. In the Wheel the loosing shows first in Calcination, Dissolution, and Separation. In Ripley it also returns late, when Multiplication dissolves the finished powders and congeals them again."
 lineage = "alchemy"
-sealed = "0ef31ac8a5b7"
+sealed = "4fb76aed7fd3"
 
 [[term.source]]
-cite = "Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893)"
-url = "https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt"
-at = "s.vv. Coadunatio (\"hence that dogma of the philosophers\"); Solutio Diakrisis (\"The first part of Practical Chemistry\"); Calcinatio (\"Calcination of Bodies is Combustion\"); Segregatio (\"Separation of a Composite Substance\"); Separatio Elementorum (\"Much has been said\"); Balneum Maris or Mariae (\"is the dissolution of a substance\")"
+cite = "Martin Ruland, *Lexicon Alchemiae* (Frankfurt, 1612), the Wheel's translation"
+url = "https://archive.org/details/bub_gb_a-NEOmbzlgoC"
+at = "s.vv. Coadunatio, p. 157 (\"that dogma of the philosophers\"); Solutio, p. 438 (\"the first part of practical chymistry\"); Calcinatio, pp. 125–126 (\"Calcination of bodies\"); Segregatio, p. 429 (\"the solution of a whole into disjointed members\"); Separatio elementorum, p. 430 (\"Much is said\"); Balneum maris, pp. 98–99 (\"The bath of the sea, or of Mary\")"
 rung = 1
 
 [[term.source]]

@@ -1,0 +1,15 @@
+title = "Lexicon Alchemiae"
+author = "Martin Ruland"
+translator = "The Wheel"
+edition = "Lexicon alchemiae sive Dictionarium alchemisticum, Frankfurt: Zacharias Palthenius, 1612"
+source = "https://archive.org/details/bub_gb_a-NEOmbzlgoC"
+held = "Eleven entries in the Wheel's own English, with the Latin and German of 1612, read against the page images. Athanor is given by its opening only, and Calcinatio by its definitions."
+license = "cc-by-4.0"
+credit = "Translation: pentaxis93, https://escapewheel.org."
+basis = "The book was printed in 1612 and its author signed the dedication in 1611, so the work is out of copyright in the United States and under a term of life plus 70 years. The English was made for the Wheel in 2026 from the book's own Latin and German, and is under the site's own content license."
+checked = 2026-12-26
+cited_as = ["https://archive.org/details/bub_gb_a-NEOmbzlgoC"]
+# The entries were read 2026-12-25 against the page images in the source's own
+# viewer, and again 2026-12-26 against this scan.
+# Fetched 2026-12-26, the scan: https://archive.org/download/bub_gb_a-NEOmbzlgoC/bub_gb_a-NEOmbzlgoC.pdf
+#   SHA-256 9c22c875c7ec339b69d3b9ed4bb7736207b161cdc450fa0b8ae21a47febd7141, 27821922 bytes

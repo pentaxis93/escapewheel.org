@@ -86,16 +86,17 @@ twelve gates of George Ripley's *The Compound of Alchymy*.
   [its transcription](https://github.com/textcreationpartnership/A10786)
   under CC0.
 
-The accounts of Calcination, Dissolution, and Separation rest on Martin
-Ruland's *A Lexicon of Alchemy* in Arthur Edward Waite's translation, as do
-four terms of the glossary: [Athanor](/glossary/#athanor),
-[Cupel](/glossary/#cupel), [Solve](/glossary/#solve), and
-[Vessel](/glossary/#vessel). The translation was privately issued in London in
-1893, and John M. Watkins brought out its
+- [*Lexicon Alchemiae*](/library/ruland-lexicon-alchemiae/), by Martin Ruland,
+  printed in Frankfurt, 1612. The library holds eleven of its entries in the
+  Wheel's own English, with the Latin and German beneath. The accounts of
+  Calcination, Dissolution, and Separation rest on them, as do three terms of
+  the glossary: [Athanor](/glossary/#athanor), [Cupel](/glossary/#cupel), and
+  [Solve](/glossary/#solve).
+
+The glossary's [Vessel](/glossary/#vessel) rests on the entries Convert and
+Vase in the Supplement to *A Lexicon of Alchemy*, Arthur Edward Waite's edition
+of Ruland in English. It was privately issued in London in 1893, and John M.
+Watkins brought out its
 [first public edition](https://wellcomecollection.org/works/uf4hsw7u) in 1964.
 The library holds none of its words, since it has not been established that it
-is out of copyright in the United States. The passages are the entries Athanor,
-Balneum Maris or Mariae, Calcinatio, Catillus Cinereus, Coadunatio,
-Crucibulum, Fulmen, Liquefactio, Segregatio, Separatio Elementorum, and Solutio
-Diakrisis, with Convert and Vase in the Supplement printed with the
-translation.
+is out of copyright in the United States.

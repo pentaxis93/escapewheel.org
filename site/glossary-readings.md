@@ -200,14 +200,14 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 1. "A weight used for counterbalancing a force or another weight, or for maintaining them in equilibrium, which Berner's dictionary says includes counterpoise levers, pallets, and hands.": supported. "Weight used for counterbalancing a force or another weight or for maintaining them in equilibrium. They include counterpoise levers, pallets and hands"
 2. "Here the term names the weighted tail of a seconds hand: …": the site's own, marked so.
 
-## Athanor (79fc245482a3)
+## Athanor (f1f5843540ec)
 
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+Read on 2026-12-26 by a fresh subagent, Claude Sonnet 5.6.
 
-- Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893), at s.v. Athanor: opened at the passage; names the term; of its tradition; rung 1.
-- *The Chymistry of Isaac Newton*, Glossary (Indiana University), at Athanor: opened at the passage; names the term; of its tradition; rung 2.
+- Martin Ruland, *Lexicon Alchemiae* (Frankfurt, 1612), the Wheel's translation, at s.v. Athanor, p. 76: opened at the passage, in the item's page images; names the term; of its tradition; rung 1.
+- *The Chymistry of Isaac Newton*, Glossary (Indiana University), at Athanor: read in the Wayback Machine's copy of the address dated 2026-10-10, since the live address answered only with a check for a human; names the term; of its tradition; rung 2.
 
-1. "The alchemists' furnace: Ruland's *Lexicon of Alchemy* calls it, 'both philosophical and arcane', 'an oven adapted for composing the stone of the philosophers', in which 'the required heat is suitably and uniformly imparted'; Newman's glossary of Newton's chymistry has it, simply, as 'A chemical furnace'.": supported. "Called both philosophical and arcane, is an oven adapted for composing the stone of the philosophers. The fire does not touch the base, and the required heat is suitably and uniformly imparted."; "Athanor A chemical furnace."
+1. "The alchemists' furnace: Ruland's *Lexicon Alchemiae* (1612) says that it 'is called both philosophical and secret', and that this 'composite furnace' gives 'a suitable heat for working the secret stone of the philosophers'; Newman's glossary of Newton's chymistry has it, simply, as 'A chemical furnace'.": supported. "Athanor, qui & philosophicus, & arcanus dicitur, est furnus compositus, arcano philosophorum lapidi elaborando calorem, vbi ignis ad vas non pertingit, conuenientem tribuens."; "A chemical furnace."
 2. "Here the face Athanor takes its name from it.": the site's own, marked so.
 
 ## Silsila (04da6b6f845c)
@@ -663,19 +663,19 @@ Read on 2026-12-25 by a fresh subagent, Claude Opus 5.6, after the operator's de
 5. "Here the term names one of the two poles of Pass 2, Alchemy.": the site's own, marked so.
 6. "It is not a half of the pass, since both poles work through its stations.": the site's own, going on from the sentence before it.
 
-## Solve (0ef31ac8a5b7)
+## Solve (4fb76aed7fd3)
 
-Read on 2026-12-25 by a fresh subagent, Claude Opus 5.6. An earlier reading of the same day refused "The loosing shows first in Calcination, Dissolution, and Separation", which neither source says and nothing marked as the site's reading; the sentence now opens with "In the Wheel".
+Read on 2026-12-26 by a fresh subagent, Claude Sonnet 5.6.
 
-- Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893), at s.vv. Coadunatio, Solutio Diakrisis, Calcinatio, Segregatio, Separatio Elementorum, and Balneum Maris: opened at the passage; names the solution the term stands for, as the definition says; of its tradition; rung 1.
+- Martin Ruland, *Lexicon Alchemiae* (Frankfurt, 1612), the Wheel's translation, at s.vv. Coadunatio, Solutio, Calcinatio, Segregatio, Separatio elementorum, and Balneum maris: opened at the passages, in the item's page images; names the solution the term stands for, as the definition says; of its tradition; rung 1.
 - George Ripley, *The Compound of Alchymy* (London, 1591), Text Creation Partnership transcription A10786, at the headings of the twelve gates, the fourth gate, and the eleventh: opened at the passage; names the term, as "solution", "dissolue", and "Loosing"; of its tradition; rung 1.
 
 1. "In these notes *solve*, from the Latin phrase *solve et coagula*, … is the site's own name for the alchemists' solution, and the gloss is the site's.": the site's own, marked so.
-2. "Ruland's *Lexicon of Alchemy* gives the philosophers' dogma behind it, … and defines solution as 'the first part of Practical Chemistry, …' of two kinds, …": supported. "hence that dogma of the philosophers, that chemistry consists in solution and coagulation, which, nevertheless, refers chiefly to the mystery of the stone"; "Solution is of two kinds: Melting or Liquation, and Segregation or Separation, otherwise, Calcination and Dissolution."
-3. "Calcination is 'Combustion, which takes place in a strong heat; …'": supported. "Calcination of Bodies is Combustion, which takes place in a strong heat; or it is the solution of coagulated matters into Calx."
-4. "Separation … whose portions 'remain intact one from another'; of the separation of the elements he says that 'no such thing takes place', but only 'an alteration which separates the pure from the impure'.": supported. "the resolved or separated portions remain intact one from another"; "yet no such thing takes place. There is simply an alteration which separates the pure from the impure"
-5. "For Dissolution, … the site takes his bath of Mary, which 'is the dissolution of a substance in a suitable vessel of warm water'.": supported, the choice marked the site's. "is the dissolution of a substance in a suitable vessel of warm water"
-6. "Here the term names one of the two poles of Pass 2, Alchemy, whose stations follow the twelve gates of George Ripley's *Compound of Alchymy* (1591).": the site's own, marked so; the gates are the source's. "contayning twelue gates"
+2. "Ruland's *Lexicon Alchemiae* (1612) gives the philosophers' dogma behind it, … and defines solution as 'the first part of practical chymistry, …', of two kinds, …": supported. "quod Chymicum artificium in solutione & coagulatione consistat, quo tamen respicitur ad lapidis mysterium potius."; "est prior chymicae practicae pars, qua rerum coagulatarum compages soluitur, & attenuatur"; "Solutio est duplex: liquatio, & segregatio, vel calcinatio, & dissolutio."
+3. "Calcination of bodies is 'combustion, which is done with a stronger fire; or it is the solution of coagulated things into calx'.": supported. "combustio, quae fit igne maiori, vel est rerum coagulatarum in calcem solutio."
+4. "Separation, as *segregatio*, is 'the solution of a whole into disjointed members' … in which the pure is set apart from the impure'.": supported. "Segregatio est solutio integri in membra dislocata … quaelibet pars secretim tenetur."; "so doch keine geschicht, allein ein Verenderung, Reinigung, da das Reyn von Vnreinem wird abgesondert"
+5. "For Dissolution, … the site takes his bath of Mary …": supported, the choice marked the site's. "quando res dissoluenda in conueniente vase aquae calidae in suo aheno contentae imponitur"
+6. "Here the term names one of the two poles of Pass 2, Alchemy, whose stations follow the twelve gates of George Ripley's *Compound of Alchymy* (1591).": the site's own, marked so; the gates are the source's.
 7. "Ripley calls 'loosing and knitting' the 'principles two / Of this hard science, and poles most principall'.": supported. "Loosing and knitting thereof be principles two / Of this hard science, and poles most principall"
 8. "In the Wheel the loosing shows first in Calcination, Dissolution, and Separation.": the site's own, marked so.
 9. "In Ripley it also returns late, when Multiplication dissolves the finished powders and congeals them again.": supported. "One way if thou dissolue our pouders drye, / And make often times of them Congelation"
@@ -756,17 +756,16 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside revie
 3. "Here, the site's workings descend from it.": the site's own, marked so.
 4. "Kia … and Zos … are his terms.": supported. "Kia: The absolute freedom which being free is mighty enough to be “reality”"; "Know me as Zos the Goatherd, saviour of myself"
 
-## Cupel (15b003cc814c)
+## Cupel (e1d3f9d7f177)
 
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside review, under the name Cupel, which the term took in place of Cupellation since Ruland names the cupel and not cupellation.
+Read on 2026-12-26 by a fresh subagent, Claude Sonnet 5.6.
 
-- Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893), at s.vv. Crucibulum, Catillus cinereus, Liquefactio, and Fulmen: opened at the passage; names the term ("Cupel", "Coppel"); of its tradition; rung 1.
+- Martin Ruland, *Lexicon Alchemiae* (Frankfurt, 1612), the Wheel's translation, at s.vv. Catillus cinereus, Crucibulum, Liquefactio, and Fulmen: opened at the passages, in the item's page images; names the term; of its tradition; rung 1.
 
-1. "Ruland's *Lexicon of Alchemy* names 'a species of crucible which is vulgarly called a Cupel'": supported. "There is also a species of crucible which is vulgarly called a Cupel, and is adapted for melting metals."
-2. "and gives the *catillus cinereus*, 'A Coppel', as 'a Melting Vessel with two parts of moistened cinders of light wood' and 'one part of cinders properly ground out of bones'.": supported. "CATILLUS CINEREUS --- A Coppel."; "is a Melting Vessel with two parts of moistened cinders of light wood … and with one part of cinders properly ground out of bones that have no marrow"
-3. "In probatory liquefaction, he writes, 'the body is tested, and the imperfect part separated from the perfect, either by antimony or earth ashes'": supported, the quotation exact.
-4. "and he speaks of 'the Flowers of Cupellated Silver, in the cleansing thereof with lead'": supported, the quotation exact.
-5. "Here the term names the parting of pure gold from base metal in a bone-ash cupel, which the entry for Cupel takes for its image of Separation.": the site's own, marked so; it is not drawn from Ruland.
+1. "Ruland's *Lexicon Alchemiae* (1612) gives the *catillus cinereus*, the 'ash cupel', as 'a melting vessel, made of two parts of the ashes of light wood' and 'one part of the ashes of marrowless bones, very well ground', and names beside it a kind of crucible 'suited to melting metals', the *testa*, in German *Treibscherb*.": supported. "Catillus cinereus est vas fusorium, ex cinerum de leui ligno elixatorum … partibus duabus, nec non cinerum de ossibus medulla carentibus … optime tritorum parte vna"; "Fit etiam crucibuli species, quae vulgo testa, Treibscherb appellatur, fundendis metallis adaequatum."
+2. "In probatory liquefaction, he writes, 'the melted body is tested, and the imperfect is separated from the perfect', and 'this is done by the cupel or by antimony'.": supported. "quando corpus liquatum probatur, imperfectumq; a perfecto separatur: idque per cinericium aut per antimonium."
+3. "He also speaks of 'the flowers of cupelled silver, in its purging with lead'.": supported. "flores cupellati argenti in ipsius cum plumbo repurgatione"
+4. "Here the term names the parting of pure gold from base metal in a bone-ash cupel, which the entry for Cupel takes for its image of Separation.": the site's own, marked so.
 
 ## Nāḍī (dc7b07d7ae70)
 
