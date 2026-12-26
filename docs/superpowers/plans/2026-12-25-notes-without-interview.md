@@ -110,7 +110,7 @@ the next face in that time names its working.
 | --- | --- | --- |
 | 1. weforge-method: the sweep | at once | the city's installed programs and pin hold the merge |
 | 2. escapewheel.org: the craft and the routine | part 1 is live | merged: the next session that opens on the craft and the next entry hand read it |
-| 3. weforge-internal: the field-notes session | part 2 is merged | the pin holds the merge and the session has restarted |
+| 3. weforge-internal: the field-notes session retired | at once | the city's pin holds the merge and the session is closed |
 
 The reader goes first, and accepts both ways before anyone writes the new one
 (library record, 1 and 2). At each step:
@@ -119,9 +119,6 @@ The reader goes first, and accepts both ways before anyone writes the new one
   both closes, which the sweep accepts. Its hand follows the old routine, whose
   checks they meet. A close with no wear's date waits there and is told, as it
   is today.
-- **Part 2 merged, part 3 not live.** The field-notes session still keeps every
-  word and still draws nothing out of the operator. Only the reason it holds
-  for that is old.
 - **A working under way at any of these moments** is read by the table above,
   whichever way its text was written.
 
@@ -369,38 +366,37 @@ sealed working with a closed text, with a waiting draft, and with `none`, none
 of them with a `wear_closed`: only the second waits. Follow it for an answering
 one with `none`: it waits without `wear_closed` and goes up with it.
 
-### Part 3: weforge-internal, The field-notes session after the interview
+### Part 3: weforge-internal, The field-notes session retired
 
-The repository is private, so this part names what it delivers and quotes
-nothing. The city's own session that keeps the operator's notes during a wear
-is told what its notes now carry: the public text is written from them, with no
-interview after. How the worn working is found stays as it is. The part is
-complete when its patch is merged, the city's pin holds it, and the session has
-restarted on it.
+On 26 December 2026 the operator decided that they are done with the city's own
+session that kept their notes during a wear. Their reason: their notes then have
+one home, the threads of the Escape Wheel project, which already do this job,
+and there is one session less to look after. So this part retires the session,
+in place of bringing its instructions to the new way.
 
-**Waits on:** Part 2 merged
+It waits on neither other part, since no program reads the session: the sweep
+reads the sealings and the working's files, and so does the entry's routine.
+The part is complete when the session is gone and starts nowhere again and
+nothing in the city waits for it or sends to it.
 
 **Requirements**
 
-1. The session's instructions expect no later interview, and rest no rule on
-   one.
-2. The session still keeps every message word for word, still keeps its own
-   words out of an observation, and still asks nothing to draw the operator
-   out.
+1. The notes already kept stay where they are, and a wear that is open goes on
+   to its entry from them.
+2. Whatever the operator told the session that is not saved is saved before it
+   is closed.
+3. The skill by which any session keeps a note at the operator's request stays.
 
-#### Task 3.1: Bring the session's instructions to the new way
+#### Task 3.1: Retire the session
 
-**Covers:** 1, 2
+**Covers:** 1, 2, 3
 
-The liaison gives the hand the places, privately. Each rule that rested on the
-interview keeps its act and gets the reason that now holds: what the operator
-says is published from the note itself, so an idea put to them first would be
-published as theirs. Nothing tells the session to ask for a missing piece: such
-an observation stays private, by the operator's decision.
+The session leaves the pack that defines it and the city's configuration, and
+its open session is closed. weforge-internal is private, so this plan names no
+file of it.
 
-Verify: a search of the instructions finds no interview still to come, and
-after the pin has moved the restarted session answers that it has resumed on
-the new ones.
+Verify: the city's session list and its composed configuration name no such
+session, after a restart too.
 
 ## What proves the whole
 
