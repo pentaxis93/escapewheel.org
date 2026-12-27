@@ -5,10 +5,11 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 
+use pulldown_cmark::{Event, Options, Parser, Tag, TagEnd};
 use serde::Deserialize;
 
 use crate::source::{self, Entry, Face, Part};
-use crate::{check, destination, markdown};
+use crate::{check, destination};
 
 /// The line that follows the Insights heading where one stands there or is
 /// pointed to.
@@ -123,12 +124,14 @@ pub type Insights = Vec<Insight>;
 
 /// Gives each record `load` read its home. One that is not of its form, that
 /// names a casting it may not, or that can have no home, is refused and left
-/// out. The problems `load` found come first.
+/// out. The problems `load` found come first. `origin` is the site's own,
+/// which no link of a record's texts spells out.
 #[must_use]
 pub fn check(
     loaded: (BTreeMap<String, Record>, Vec<String>),
     parts: &[Part],
     entries: &[(Entry, Option<Face>)],
+    origin: &str,
 ) -> (Insights, Vec<String>) {
     let (records, mut problems) = loaded;
     let stands = stands(parts);
@@ -146,7 +149,7 @@ pub fn check(
     for (id, record) in records {
         let at = format!("site/insights/{id}.toml");
         let before = problems.len();
-        form(&at, &record, &mut problems);
+        form(&at, &record, origin, &mut problems);
         castings(&at, &record, &faces, &order, &mut problems);
         match home(&record.about, &stands) {
             Ok((home, page)) if problems.len() == before => insights.push(Insight {
@@ -166,7 +169,7 @@ pub fn check(
 
 /// Refuses, each by its key, what a record's standing does not let it hold
 /// or leave out, a day with a time, and a text of another form.
-fn form(at: &str, record: &Record, problems: &mut Vec<String>) {
+fn form(at: &str, record: &Record, origin: &str, problems: &mut Vec<String>) {
     if check::date(&record.on).is_none() {
         problems.push(format!("{at}: on: must be a date with no time"));
     }
@@ -188,7 +191,7 @@ fn form(at: &str, record: &Record, problems: &mut Vec<String>) {
             }
         }
         let at = format!("{at}: not_held.text");
-        prose(&at, &not_held.text, 60, Shape::Paragraph, problems);
+        prose(&at, &not_held.text, 60, Shape::Paragraph, origin, problems);
         return;
     }
     for (key, held) in standing {
@@ -203,10 +206,12 @@ fn form(at: &str, record: &Record, problems: &mut Vec<String>) {
         destination::validate(&format!("{at}: statement"), statement, Some(160), problems);
     }
     if let Some(text) = &record.text {
-        prose(&format!("{at}: text"), text, 120, Shape::Free, problems);
+        let at = format!("{at}: text");
+        prose(&at, text, 120, Shape::Free, origin, problems);
     }
     if let Some(test) = &record.test {
-        prose(&format!("{at}: test"), test, 40, Shape::Paragraph, problems);
+        let at = format!("{at}: test");
+        prose(&at, test, 40, Shape::Paragraph, origin, problems);
     }
 }
 
@@ -278,41 +283,109 @@ fn castings(
     }
 }
 
-/// Whether a text may be parted by blank lines.
+/// How many paragraphs a text may have.
 #[derive(PartialEq, Eq)]
 enum Shape {
     Free,
     Paragraph,
 }
 
-/// Holds one of a record's Markdown texts to its form: Markdown the site
-/// renders, with no heading, of one to `limit` words, each link a path within
-/// the site or a whole web address.
-fn prose(at: &str, text: &str, limit: usize, shape: Shape, problems: &mut Vec<String>) {
+/// What a record's text may hold, as a message says it.
+const HELD: &str = "paragraphs of words, emphasis, and links written [words](address)";
+
+/// Holds one of a record's Markdown texts to its form, which the page and its
+/// twin tell alike: one to `limit` words in paragraphs, with emphasis and
+/// links, and nothing else.
+fn prose(
+    at: &str,
+    text: &str,
+    limit: usize,
+    shape: Shape,
+    origin: &str,
+    problems: &mut Vec<String>,
+) {
     let words = text.split_whitespace().count();
     let problem = if words == 0 || words > limit {
         Some(format!("must have from 1 to {limit} words"))
-    } else if let Err(e) = markdown::render(text) {
-        Some(e)
-    } else if !markdown::headings(text).is_empty() {
-        Some("must have no heading".to_owned())
-    } else if shape == Shape::Paragraph && text.trim().lines().any(|l| l.trim().is_empty()) {
-        Some("must have no blank line".to_owned())
     } else {
-        // The render's check of links reads a path from the root, and passes
-        // a relative path and a bare fragment unread.
-        markdown::links(text)
-            .into_iter()
-            .find(|to| {
-                !["/", "https://", "http://"]
-                    .iter()
-                    .any(|b| to.starts_with(b))
-            })
-            .map(|to| format!("links to {to}; a link here begins with /, https://, or http://"))
+        other_than_prose(text, shape, origin)
     };
     if let Some(problem) = problem {
         problems.push(format!("{at}: {problem}"));
     }
+}
+
+/// The first thing in `text` that its form does not allow.
+fn other_than_prose(text: &str, shape: Shape, origin: &str) -> Option<String> {
+    let parser = Parser::new_ext(text, Options::empty());
+    // A definition leaves a text without an event.
+    if parser.reference_definitions().iter().next().is_some() {
+        return Some(format!(
+            "holds a definition, [label]: address, and may hold {HELD}"
+        ));
+    }
+    let mut paragraphs = 0;
+    for (event, range) in parser.into_offset_iter() {
+        let other = match event {
+            Event::Start(Tag::Paragraph) => {
+                paragraphs += 1;
+                continue;
+            }
+            Event::Start(Tag::Link { dest_url, .. }) => {
+                // The one comparison shuts out every other form of link.
+                let source = &text[range];
+                if !source.starts_with('[') || !source.ends_with(&format!("]({dest_url})")) {
+                    return Some(format!(
+                        "holds the link {source}, and a link is written [words](address)"
+                    ));
+                }
+                if !is_address(&dest_url, origin) {
+                    return Some(format!(
+                        "links to {dest_url}; a link leads to a page of the site by its path, \
+                         as /method/ or /glossary/#a-term, or to an outside source at its \
+                         https address"
+                    ));
+                }
+                continue;
+            }
+            Event::Start(Tag::Emphasis | Tag::Strong)
+            | Event::End(TagEnd::Paragraph | TagEnd::Emphasis | TagEnd::Strong | TagEnd::Link)
+            | Event::Text(_)
+            | Event::SoftBreak => continue,
+            Event::Start(Tag::Heading { .. }) => "a heading",
+            Event::Start(Tag::List(_)) => "a list",
+            Event::Start(Tag::BlockQuote(_)) => "a quotation",
+            Event::Start(Tag::CodeBlock(_)) | Event::Code(_) => "code",
+            Event::Start(Tag::HtmlBlock) | Event::Html(_) | Event::InlineHtml(_) => "HTML",
+            Event::Start(Tag::Image { .. }) => "an image",
+            Event::HardBreak => "a forced line break",
+            Event::Rule => "a rule",
+            _ => "other markup",
+        };
+        return Some(format!("holds {other}, and may hold {HELD}"));
+    }
+    (shape == Shape::Paragraph && paragraphs > 1)
+        .then(|| format!("has {paragraphs} paragraphs, and may have one"))
+}
+
+/// Whether a text may link to `to`: a page of the site by its path from the
+/// root, which ends in `/` before any fragment, or an outside source at its
+/// `https` address.
+fn is_address(to: &str, origin: &str) -> bool {
+    if to.starts_with('/') {
+        let path = to.split_once('#').map_or(to, |(path, _)| path);
+        // Two slashes open another host's address.
+        return !to.starts_with("//") && path.ends_with('/');
+    }
+    let own = to
+        .split_at_checked(origin.len())
+        .is_some_and(|(head, rest)| {
+            head.eq_ignore_ascii_case(origin)
+                && (rest.is_empty() || rest.starts_with(['/', '?', '#', ':']))
+        });
+    !own && to
+        .strip_prefix("https://")
+        .is_some_and(|rest| !rest.is_empty())
 }
 
 /// Where one station stands in the Map.

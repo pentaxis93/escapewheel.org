@@ -10,6 +10,7 @@ pub mod git;
 pub mod glossary;
 pub mod html;
 pub mod insight;
+mod insight_page;
 pub mod library;
 pub mod links;
 pub mod markdown;

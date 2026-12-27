@@ -3,11 +3,13 @@
 
 mod common;
 
+use std::collections::BTreeMap;
 use std::path::Path;
 
-use common::{apart, parts, site, unkept_entry, write};
+use common::{FakeCards, apart, chords, parts, quarters, site, unkept_entry, write};
 use site::check::{Text, check, texts, voice};
 use site::insight::{self, Home, Insights};
+use site::render::{Mode, render};
 use site::voice::Place;
 
 /// The hub: an apex of two stations, and a pass of two, of which Damson has
@@ -209,8 +211,12 @@ fn refused(root: &Path, id: &str, part: &str) {
         .into_iter()
         .map(|entry| (entry, None))
         .collect();
-    let (insights, problems) =
-        insight::check(insight::load(root), &site::source::parts(root).0, &entries);
+    let (insights, problems) = insight::check(
+        insight::load(root),
+        &site::source::parts(root).0,
+        &entries,
+        "https://escapewheel.org",
+    );
     assert!(insights.is_empty(), "{id} is not left out");
     assert_eq!(problems.len(), 1, "{id}: {problems:#?}");
     let at = format!("site/insights/{id}.toml: ");
@@ -349,6 +355,31 @@ fn a_record_that_breaks_a_rule_of_its_form_is_refused_for_it_alone() {
         "text",
         Some(r#""[Ember](mailto:a@example.org) sets it.""#),
     );
+    // Section 2.2's form: what a text may hold is on a short list, a link is
+    // written one way, and its address is a page of the site or an outside
+    // source.
+    for (id, text) in [
+        ("listed-text", r#""- Ember sets it.""#),
+        (
+            "titled-link",
+            r#""[Alder](/wheel/stations/alder/ 'Alder') keeps it.""#,
+        ),
+        ("unused-definition", r#""Ember sets it.\n\n[a]: /method/""#),
+        (
+            "unended-path",
+            r#""[Alder](/wheel/stations/alder) keeps it.""#,
+        ),
+        (
+            "own-origin",
+            r#""[Alder](https://escapewheel.org/wheel/stations/alder/) keeps it.""#,
+        ),
+        (
+            "plain-address",
+            r#""[The record](http://example.org/horizon) sets it.""#,
+        ),
+    ] {
+        standing(id, "text", Some(text));
+    }
     for (id, text) in [
         ("empty-telling", r#""""#.to_owned()),
         ("long-telling", words(61)),
@@ -388,11 +419,6 @@ fn a_sound_record_passes_at_the_limits_of_its_form() {
         "whole-address",
         "text",
         r#""[The record](https://example.org/horizon) sets it.""#,
-    );
-    standing(
-        "plain-address",
-        "text",
-        r#""[The record](http://example.org/horizon) sets it.""#,
     );
     standing("site-path", "text", r#""[Alder](/wheel/stations/alder/).""#);
     // A string of three quotes ends in a new line, which parts nothing.
@@ -688,4 +714,489 @@ fn the_voice_reads_the_lines_the_tool_sets_on_a_page() {
         assert_eq!(read.len(), 1, "{line}");
         assert_eq!(read[0].place, Place::Elsewhere);
     }
+}
+
+/// `site render` of the tree at `root`, into a new folder: a preview, since
+/// the made-up faces have no kept code to publish.
+fn rendered(root: &Path) -> tempfile::TempDir {
+    let out = tempfile::tempdir().unwrap();
+    let mode = Mode {
+        preview: true,
+        cards: &FakeCards,
+    };
+    render(root, out.path(), &mode).unwrap();
+    out
+}
+
+#[test]
+fn a_station_page_tells_its_insights_whole_in_both_forms() {
+    let dir = wheel();
+    let root = dir.path();
+    // One that stands at Alder, one told at its pass, and one not held.
+    for (id, toml) in [
+        (
+            "one-line",
+            "about = [\"alder\"]\nraised = \"brine\"\non = 2027-01-10\n\
+             statement = \"A made-up statement.\"\ntext = \"Its evidence.\"\n\
+             rests = [\"brine\"]\ntest = \"A face that differs would go against it.\"\n\
+             borne_out = [{ by = \"moss\", how = \"making\" }, \
+             { by = \"lantern\", how = \"wear\" }]\n",
+        ),
+        (
+            "one-pair",
+            "about = [\"alder\", \"birch\"]\nraised = \"brine\"\non = 2027-01-10\n\
+             statement = \"A wider statement.\"\ntext = \"Its evidence.\"\n\
+             rests = [\"brine\"]\ntest = \"A face that differs would go against it.\"\n",
+        ),
+        (
+            "one-lost",
+            "about = [\"alder\"]\nraised = \"ember\"\non = 2027-01-10\n\
+             [not_held]\ntext = \"It was proposed.\"\n\
+             against = { by = \"lantern\", how = \"wear\" }\n",
+        ),
+    ] {
+        write(root, &format!("site/insights/{id}.toml"), toml);
+    }
+    let out = rendered(root);
+    let read = |name: &str| {
+        std::fs::read_to_string(out.path().join("wheel/stations/alder").join(name)).unwrap()
+    };
+
+    // After Workings, and before the path.
+    let lead = insight::LEAD.replace('\'', "&#39;");
+    let section = format!(
+        r#"<section class="insights">
+<h2>Insights</h2>
+<p>{lead}</p>
+<h3 id="one-line">A made-up statement.</h3>
+<p>Its evidence.</p>
+<p>Rests on: <a href="/entries/brine/">Brine</a>.</p>
+<p><strong>Held.</strong> Raised at the making of Brine. Borne out by <a href="/entries/moss/">Moss</a> and in the wear of <a href="/entries/lantern/#field-notes">Lantern</a>.</p>
+<p>What would test it: A face that differs would go against it.</p>
+<p>{beyond}</p>
+<ul>
+<li><a href="/wheel/hub/#one-pair">A wider statement.</a> Untested.</li>
+</ul>
+<h3>Raised and not held</h3>
+<ul>
+<li id="one-lost"><p>It was proposed.</p>
+<p>Raised at the making of Ember. Gone against in the wear of <a href="/entries/lantern/#field-notes">Lantern</a>.</p>
+</li>
+</ul>
+</section>
+"#,
+        beyond = insight::BEYOND,
+    );
+    let html = read("index.html");
+    let want = format!("</ul></section>\n{section}<nav class=\"path-nav\"");
+    assert!(html.contains(&want), "{html}");
+
+    let section = format!(
+        r#"## Insights
+
+{lead}
+
+<a id="one-line"></a>
+### A made-up statement.
+
+Its evidence.
+
+Rests on: [Brine](/entries/brine/index.md).
+
+**Held.** Raised at the making of Brine. Borne out by [Moss](/entries/moss/index.md) and in the wear of [Lantern](/entries/lantern/index.md#field-notes).
+
+What would test it: A face that differs would go against it.
+
+{beyond}
+
+- [A wider statement.](/wheel/hub/index.md#one-pair) Untested.
+
+### Raised and not held
+
+- <a id="one-lost"></a>It was proposed.
+
+  Raised at the making of Ember. Gone against in the wear of [Lantern](/entries/lantern/index.md#field-notes).
+"#,
+        lead = insight::LEAD,
+        beyond = insight::BEYOND,
+    );
+    let md = read("index.md");
+    let want = format!("- [#3 Lantern](/entries/lantern/index.md)\n\n{section}\n[Stations](");
+    assert!(md.contains(&want), "{md}");
+}
+
+/// Writes a record that stands, its `rest` the keys that differ, as TOML.
+fn stated(root: &Path, id: &str, about: &[&str], statement: &str, text: &str, rest: &str) {
+    write(
+        root,
+        &format!("site/insights/{id}.toml"),
+        &format!(
+            "about = {about:?}\non = 2027-01-10\nstatement = \"{statement}\"\n\
+             text = \"{text}\"\n\
+             test = \"A face that differs would go against it.\"\n{rest}"
+        ),
+    );
+}
+
+/// The keys of a record raised at Brine's making and resting on it.
+const AT_BRINE: &str = "raised = \"brine\"\nrests = [\"brine\"]\n";
+
+/// The one section of `page` that `heading` opens, whole.
+fn section_of<'a>(page: &'a str, heading: &str) -> &'a str {
+    let start = page
+        .find(&format!("<section class=\"insights\">\n{heading}"))
+        .unwrap_or_else(|| panic!("no section under {heading}: {page}"));
+    let end = start + page[start..].find("</section>\n").unwrap();
+    &page[start..end + "</section>\n".len()]
+}
+
+#[test]
+fn each_other_kind_of_home_tells_its_insights_in_both_forms() {
+    let dir = wheel();
+    let root = dir.path();
+    let terms = std::fs::read_to_string(root.join("site/glossary.toml")).unwrap();
+    write(
+        root,
+        "site/glossary.toml",
+        &format!(
+            "{terms}\n[[term]]\nname = \"Zorple\"\nforms = [\"zorple\"]\n\
+             definition = \"A made-up term.\"\nown = true\n"
+        ),
+    );
+    // The apex's, with a statement that a heading in Markdown would end at.
+    stated(
+        root,
+        "apex-one",
+        &["alder", "birch"],
+        "Alder and Birch keep one #",
+        "The zorple again.",
+        "raised = \"brine\"\nrests = [\"ember\", \"brine\"]\n",
+    );
+    // A pass with a station that has no page.
+    stated(
+        root,
+        "body-one",
+        &["cedar", "damson"],
+        "A body statement.",
+        "Its evidence.",
+        AT_BRINE,
+    );
+    stated(
+        root,
+        "domain-one",
+        &["birch", "cedar"],
+        "A domain statement.",
+        "The zorple is level.",
+        &format!("{AT_BRINE}reworded_after = \"lantern\"\n"),
+    );
+    write(
+        root,
+        "site/insights/domain-lost.toml",
+        "about = [\"birch\", \"cedar\"]\nraised = \"brine\"\non = 2027-01-10\n\
+         [not_held]\ntext = \"It was proposed.\"\n\
+         against = { by = \"lantern\", how = \"making\" }\n",
+    );
+    stated(
+        root,
+        "wheel-one",
+        &["alder", "elder"],
+        "A statement of the whole.",
+        "Its evidence.",
+        "raised = \"brine\"\nrests = [\"brine\", \"ember\", \"reed\"]\n\
+         borne_out = [{ by = \"moss\", how = \"making\" }, { by = \"lantern\", how = \"wear\" }, \
+         { by = \"flint\", how = \"making\" }]\n",
+    );
+    let out = rendered(root);
+    let read = |name: &str| std::fs::read_to_string(out.path().join(name)).unwrap();
+    let untested = "No later casting is recorded as testing it.";
+
+    // The domain's own stands directly before the passes' index.
+    let hub = read("wheel/hub/index.html");
+    let domain = section_of(&hub, "<h2>Insights</h2>");
+    assert!(
+        hub.contains(&format!("{domain}<nav class=\"passes\"")),
+        "{hub}"
+    );
+    assert!(domain.contains("<h3 id=\"domain-one\">A domain statement.</h3>"));
+    assert!(domain.contains(&format!(
+        "<p><strong>Untested.</strong> Raised at the making of Brine and reworded after \
+         Lantern. {untested}</p>"
+    )));
+    assert!(domain.ends_with(
+        "<h3>Raised and not held</h3>\n<ul>\n<li id=\"domain-lost\"><p>It was proposed.</p>\n\
+         <p>Raised at the making of Brine.</p>\n</li>\n</ul>\n</section>\n"
+    ));
+
+    // A pass's stands after its stations, its headings one level lower.
+    let apex = section_of(&hub, "<h3>Insights</h3>");
+    assert!(hub.contains(&format!(
+        "{apex}</section>\n<section class=\"pass\" id=\"pass-1-the-body\">"
+    )));
+    assert!(apex.contains("<h4 id=\"apex-one\">Alder and Birch keep one #</h4>"));
+    assert!(apex.contains(
+        "<p>Rests on: <a href=\"/entries/ember/\">Ember</a> and \
+         <a href=\"/entries/brine/\">Brine</a>.</p>"
+    ));
+    assert!(apex.contains(&format!(
+        "<p><strong>Untested.</strong> Raised at the making of Brine. {untested}</p>"
+    )));
+    assert!(hub.contains("id=\"body-one\">A body statement.</h4>"));
+
+    // A term links at its first use on the page, and the glossary counts it.
+    let term = "<a class=\"term\" href=\"/glossary/#zorple\">zorple</a>";
+    assert_eq!(hub.matches(term).count(), 1);
+    assert!(domain.contains(term));
+    let glossary = read("glossary/index.html");
+    let start = glossary.find("<dt id=\"zorple\">").unwrap();
+    let definition = &glossary[start..start + glossary[start..].find("</dd>").unwrap()];
+    let locators = definition.split_once("<p class=\"locators\">").unwrap().1;
+    assert!(locators.contains("href=\"/wheel/hub/\""), "{definition}");
+
+    let md = read("wheel/hub/index.md");
+    let at = |needle: &str| md.find(needle).unwrap_or_else(|| panic!("{needle}: {md}"));
+    assert!(at("\n## Insights\n") < at("<a id=\"domain-one\"></a>\n### A domain statement.\n"));
+    at(
+        "- <a id=\"domain-lost\"></a>It was proposed.\n\n  Raised at the making of Brine.\n\n## The apex\n",
+    );
+    at("\n### Insights\n");
+    at("<a id=\"apex-one\"></a>\n#### Alder and Birch keep one \\#\n");
+    at("go against it.\n\n## Pass 1 · The body\n");
+
+    // The Wheel's is last on its page.
+    let map = read("wheel/index.html");
+    let whole = section_of(&map, "<h2>Insights</h2>");
+    assert!(map.contains(&format!("{whole}\n</main>")), "{map}");
+    assert!(whole.contains(
+        "<p>Rests on: <a href=\"/entries/brine/\">Brine</a>, \
+         <a href=\"/entries/ember/\">Ember</a>, and <a href=\"/entries/reed/\">Reed</a>.</p>"
+    ));
+    assert!(whole.contains(
+        "<p><strong>Held.</strong> Raised at the making of Brine. Borne out by \
+         <a href=\"/entries/moss/\">Moss</a> and <a href=\"/entries/flint/\">Flint</a>, and in \
+         the wear of <a href=\"/entries/lantern/#field-notes\">Lantern</a>.</p>"
+    ));
+    let map = read("wheel/index.md");
+    assert!(map.contains("\n\n## Insights\n\n"), "{map}");
+    assert!(map.ends_with("What would test it: A face that differs would go against it.\n"));
+
+    // A station points to each that stands elsewhere, and a station with no
+    // page has none to point from.
+    let cedar = read("wheel/stations/cedar/index.html");
+    assert!(section_of(&cedar, "<h2>Insights</h2>").ends_with(
+        "<ul>\n<li><a href=\"/wheel/hub/#body-one\">A body statement.</a> Untested.</li>\n\
+         <li><a href=\"/wheel/hub/#domain-one\">A domain statement.</a> Untested.</li>\n\
+         </ul>\n</section>\n"
+    ));
+    assert!(
+        read("wheel/stations/elder/index.md")
+            .contains("- [A statement of the whole.](/wheel/index.md#wheel-one) Held.\n")
+    );
+    assert!(!out.path().join("wheel/stations/damson").exists());
+}
+
+#[test]
+fn a_text_of_several_paragraphs_and_links_is_told_alike_in_both_forms() {
+    let dir = wheel();
+    let root = dir.path();
+    let to_wear = "[the *wear*\\nof Lantern](/entries/lantern/#field-notes)";
+    stated(
+        root,
+        "one-line",
+        &["alder"],
+        "A made-up statement.",
+        &format!("See [a **record**](https://example.org/horizon#line).\\n\\nAnd {to_wear}."),
+        AT_BRINE,
+    );
+    write(
+        root,
+        "site/insights/one-lost.toml",
+        &format!(
+            "about = [\"alder\"]\nraised = \"ember\"\non = 2027-01-10\n\
+             [not_held]\ntext = \"Against {to_wear}.\"\n"
+        ),
+    );
+    let out = rendered(root);
+    let read = |name: &str| {
+        std::fs::read_to_string(out.path().join("wheel/stations/alder").join(name)).unwrap()
+    };
+
+    let html = read("index.html");
+    let linked = "<a href=\"/entries/lantern/#field-notes\">the <em>wear</em>\nof Lantern</a>";
+    for want in [
+        "<p>See <a href=\"https://example.org/horizon#line\">a <strong>record</strong></a>.</p>\n"
+            .to_owned(),
+        format!("<p>And {linked}.</p>"),
+        format!("<p>Against {linked}.</p>"),
+    ] {
+        assert!(html.contains(&want), "{want}: {html}");
+    }
+    // The twin carries each text as written, its link led to the page's twin.
+    let md = read("index.md");
+    let led = "[the *wear*\nof Lantern](/entries/lantern/index.md#field-notes)";
+    for want in [
+        format!(
+            "\n\nSee [a **record**](https://example.org/horizon#line).\n\nAnd {led}.\n\nRests on:"
+        ),
+        // In a line not held, the second line stays in the list's item.
+        format!("</a>Against {}.\n", led.replace('\n', "\n  ")),
+    ] {
+        assert!(md.contains(&want), "{want}: {md}");
+    }
+}
+
+#[test]
+fn a_broken_library_link_in_an_insight_fails_the_render() {
+    let dir = wheel();
+    let root = dir.path();
+    stated(
+        root,
+        "one-line",
+        &["alder"],
+        "A made-up statement.",
+        "See [a text](/library/nothing/).",
+        AT_BRINE,
+    );
+    let out = tempfile::tempdir().unwrap();
+    let mode = Mode {
+        preview: true,
+        cards: &FakeCards,
+    };
+    let problems = render(root, out.path(), &mode).unwrap_err();
+    assert!(
+        problems.iter().any(|p| p.contains("/library/nothing/")),
+        "{problems:#?}"
+    );
+}
+
+/// Every file under `dir`, by its path from there.
+fn files(dir: &Path) -> BTreeMap<String, Vec<u8>> {
+    let mut found = BTreeMap::new();
+    let mut open = vec![dir.to_path_buf()];
+    while let Some(at) = open.pop() {
+        for entry in std::fs::read_dir(at).unwrap() {
+            let path = entry.unwrap().path();
+            if path.is_dir() {
+                open.push(path);
+            } else {
+                let rel = path.strip_prefix(dir).unwrap().to_str().unwrap();
+                found.insert(rel.to_owned(), std::fs::read(path).unwrap());
+            }
+        }
+    }
+    found
+}
+
+/// The files of `before`, each address that `after` gives a search file in
+/// place of the one it had: in the paths, the assets and their list, the
+/// search page, and `llms.txt`, and nowhere else. The index holds each
+/// page's text, and it and the script that reads it are named by their
+/// bytes, so a change to any page's text renames them (ADR 0021).
+fn readdressed(
+    before: BTreeMap<String, Vec<u8>>,
+    after: &BTreeMap<String, Vec<u8>>,
+) -> BTreeMap<String, Vec<u8>> {
+    let addresses = |files: &BTreeMap<String, Vec<u8>>| -> BTreeMap<String, String> {
+        serde_json::from_slice(&files[site::assets::MANIFEST]).unwrap()
+    };
+    let new = addresses(after);
+    let renamed: Vec<(String, String)> = addresses(&before)
+        .into_iter()
+        .filter(|(source, old)| new[source] != *old)
+        .map(|(source, old)| {
+            assert!(
+                ["assets/search.js", "assets/search.json"].contains(&source.as_str()),
+                "{source} was renamed"
+            );
+            (old, new[&source].clone())
+        })
+        .collect();
+    let put = |text: String| {
+        renamed
+            .iter()
+            .fold(text, |text, (old, new)| text.replace(old, new))
+    };
+    before
+        .into_iter()
+        .map(|(path, bytes)| {
+            let names = path.starts_with("assets/")
+                || [site::assets::MANIFEST, "search/index.html", "llms.txt"]
+                    .contains(&path.as_str());
+            let bytes = match String::from_utf8(bytes) {
+                Ok(text) if names => put(text).into_bytes(),
+                Ok(text) => text.into_bytes(),
+                Err(binary) => binary.into_bytes(),
+            };
+            (put(path), bytes)
+        })
+        .collect()
+}
+
+#[test]
+fn records_change_only_the_pages_that_show_them() {
+    let dir = site();
+    let root = dir.path();
+    chords(root);
+    quarters(root);
+    // The Quarters have no stations, and the Wheel's own insight needs one
+    // beyond the Hub.
+    let east = std::fs::read_to_string(root.join("site/wheel/1-east.toml")).unwrap();
+    write(
+        root,
+        "site/wheel/1-east.toml",
+        &format!(
+            "{east}\n[[pass]]\nname = \"Pass 1 · The shore\"\n\n[[pass.station]]\nname = \"Shore\"\n"
+        ),
+    );
+    let before = files(rendered(root).path());
+    for (id, about) in [
+        ("apex-one", ["banishing", "strength"]),
+        ("domain-one", ["banishing", "calcination"]),
+        ("wheel-one", ["banishing", "shore"]),
+    ] {
+        stated(
+            root,
+            id,
+            &about,
+            "A made-up statement.",
+            "Its evidence.",
+            "raised = \"panthera\"\nrests = [\"salt-and-void\"]\n",
+        );
+    }
+    let out = rendered(root);
+    let after = files(out.path());
+    // Lists of pages, and Statistics, keep their very bytes.
+    for path in [
+        "sitemap.xml",
+        "feed.xml",
+        "statistics/index.html",
+        "statistics/index.md",
+    ] {
+        assert_eq!(before[path], after[path], "{path}");
+    }
+    let before = readdressed(before, &after);
+    assert!(before.keys().eq(after.keys()));
+    let changed: Vec<&str> = after
+        .iter()
+        .filter(|(path, bytes)| before.get(*path) != Some(bytes))
+        .map(|(path, _)| path.as_str())
+        .collect();
+    // So `llms.txt` differs only in the search index's address.
+    let index = changed
+        .iter()
+        .position(|path| path.starts_with("assets/search-"))
+        .expect("the search index holds the new text");
+    let mut changed = changed;
+    changed.remove(index);
+    assert_eq!(
+        changed,
+        [
+            "wheel/hub/index.html",
+            "wheel/hub/index.md",
+            "wheel/index.html",
+            "wheel/index.md",
+        ]
+    );
+    // On the Wheel's page the section follows the faces apart.
+    let map = std::fs::read_to_string(out.path().join("wheel/index.html")).unwrap();
+    assert!(map.find("class=\"apart\"").unwrap() < map.find("class=\"insights\"").unwrap());
 }

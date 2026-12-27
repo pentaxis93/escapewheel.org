@@ -19,6 +19,8 @@ use crate::destination::{
 use crate::dial;
 use crate::door::{Block, RowKind, Welcome};
 use crate::html::{escape, fill};
+use crate::insight::Home;
+use crate::insight_page;
 use crate::library;
 use crate::markdown::{self, Links};
 use crate::output;
@@ -3197,7 +3199,7 @@ fn part_page(
     held: &[Place<'_>],
     (before, after): (Option<&Part>, Option<&Part>),
     links: &Links,
-) -> Result<String, String> {
+) -> Result<(String, String), String> {
     let f = &part.facts;
     let aspect = f
         .aspect()
@@ -3217,6 +3219,11 @@ fn part_page(
     if let Some(layers) = checked.layers.as_ref().filter(|_| !part.center()) {
         out.push_str(&layers_of(part, layers, links)?);
     }
+    let told =
+        |home: Home| insight_page::section(&home, &checked.insights, &checked.entries, links);
+    let domain = told(Home::Domain(part.slug.clone()))?;
+    out.push_str(&domain.html);
+    let mut passes = Vec::new();
     // A part of several passes, as the Hub is, opens with their index.
     if f.passes.len() > 1 {
         out.push_str("<nav class=\"passes\" aria-label=\"On this page\"><ol>");
@@ -3268,6 +3275,12 @@ fn part_page(
             .copied()
             .collect();
         out.push_str(&ledger(&stations, &checked.entries, links));
+        let section = told(Home::Pass {
+            domain: part.slug.clone(),
+            pass: id,
+        })?;
+        out.push_str(&section.html);
+        passes.push(section);
         out.push_str("</section>\n");
     }
     // A part's neighbours are the parts beside it, and its place is the
@@ -3278,7 +3291,8 @@ fn part_page(
         Some(after.map_or_else(method_step, part_step)),
     ));
     out.push_str("</article>\n");
-    Ok(out)
+    let md = twin::part(checked, part, held, (before, after), (&domain, &passes));
+    Ok((out, md))
 }
 
 fn station_index(stations: &StationPages<'_>) -> (String, String) {
@@ -3349,9 +3363,14 @@ fn thread_page(parts: &[Part], entries: &[Kept], apart: Option<&Apart>) -> (Stri
     (html, md)
 }
 
-fn station_md(label: &str, path: &str) -> String {
-    let mut out = String::from("[");
-    for c in label.chars() {
+pub(crate) fn station_md(label: &str, path: &str) -> String {
+    format!("[{}]({path})", md_text(label))
+}
+
+/// `text`, a plain line, as Markdown that reads as it.
+pub(crate) fn md_text(text: &str) -> String {
+    let mut out = String::new();
+    for c in text.chars() {
         if matches!(
             c,
             '\\' | '[' | ']' | '*' | '_' | '`' | '<' | '>' | '&' | '~'
@@ -3360,7 +3379,6 @@ fn station_md(label: &str, path: &str) -> String {
         }
         out.push(c);
     }
-    let _ = write!(out, "]({path})");
     out
 }
 
@@ -3374,7 +3392,7 @@ fn station_page(
     destination: &Destination,
     text: &str,
     url: &str,
-    entries: &[Kept],
+    checked: &Checked,
     links: &Links,
     stations: &StationPages<'_>,
 ) -> Result<(String, String), String> {
@@ -3385,6 +3403,7 @@ fn station_page(
     let line = &destination.compact;
     let h1 = escape(title);
     let wrong = |e: String| format!("site/wheel/{}.toml: {title}: {e}", place.part.stem);
+    let entries = &checked.entries;
     let (head, lead, text, body) = match place.station.primer() {
         Some((own, rest)) => {
             let lead = format!("[{own}]({up})");
@@ -3449,6 +3468,10 @@ fn station_page(
         }
         html.push_str("</ul></section>\n");
     }
+    let home = Home::Station(place.station.slug());
+    let told = insight_page::section(&home, &checked.insights, entries, links)?;
+    html.push_str(&told.html);
+    told.after(&mut md);
     let before = stations.range(..seq).next_back();
     let after = stations.range(seq..).nth(1);
     let step = |(&seq, &page): (&u32, &&Destination)| Step {
@@ -3508,7 +3531,7 @@ fn time(value: &toml::value::Datetime) -> String {
 }
 
 /// A section's anchor on its entry's page: its file's stem, as `crafting`.
-fn section_anchor(label: &str) -> &'static str {
+pub(crate) fn section_anchor(label: &str) -> &'static str {
     source::SECTIONS
         .iter()
         .find(|(_, l)| *l == label)
@@ -3853,14 +3876,15 @@ mod twin {
     use std::fmt::Write as _;
 
     use super::{
-        APPROACHES, Apart, DestinationId, Destinations, Entry, EntryPath, Face, Facet, Faceted,
-        INSTALL, INSTALLED, Kept, LIBRARY_DESCRIPTION, Layers, METHOD, Part, Place, Redirects,
+        APPROACHES, Apart, Checked, DestinationId, Destinations, Entry, EntryPath, Face, Facet,
+        Faceted, INSTALL, INSTALLED, Kept, LIBRARY_DESCRIPTION, METHOD, Part, Place, Redirects,
         SHELF, STATIONS, STATISTICS, STATISTICS_WORDS, Settings, TAGS, THREAD, Tagged, Term, Use,
         Words, answer_to, answered_path, apart_step, as_typed, casting, code, common, count_word,
         day, describe, domains_heading, entries_of, entry_linked_md, entry_path, face_path,
         facet_path, format_words, latest, named, part_path, place, song_path, station_md,
         station_path, station_title, tag_path,
     };
+    use crate::insight_page::Section;
     use crate::library::{Library, holds};
     use crate::package;
 
@@ -3927,6 +3951,7 @@ mod twin {
         entries: &[(Entry, Option<Face>)],
         apart: Option<&Apart>,
         has_stations: bool,
+        insights: &Section,
     ) -> String {
         let mut out = format!("# The Wheel\n\n## {}\n\n", domains_heading(parts));
         // What the page's figure points at.
@@ -3968,6 +3993,7 @@ mod twin {
             let _ = writeln!(out, "\n{}", indexes.join(" · "));
         }
         out.push_str(&apart_section(apart, entries));
+        insights.after(&mut out);
         out
     }
 
@@ -4003,14 +4029,19 @@ mod twin {
     }
 
     pub fn part(
+        checked: &Checked,
         part: &Part,
         held: &[Place<'_>],
-        entries: &[(Entry, Option<Face>)],
-        redirects: &Redirects,
         (before, after): (Option<&Part>, Option<&Part>),
-        layers: Option<&Layers>,
-        library: &Library,
+        (domain, passes): (&Section, &[Section]),
     ) -> String {
+        let Checked {
+            entries,
+            redirects,
+            library,
+            ..
+        } = checked;
+        let layers = checked.layers.as_ref();
         let f = &part.facts;
         let mut out = format!("# {} · {}\n\n{}\n", f.label, f.name, aspected(part));
         if !part.telling.trim().is_empty() {
@@ -4078,7 +4109,8 @@ mod twin {
             }
             out
         };
-        for pass in &f.passes {
+        domain.after(&mut out);
+        for (pass, section) in f.passes.iter().zip(passes) {
             let former: String = redirects
                 .bookmarks(&part.slug, &pass.anchor())
                 .map(|old| format!("<a id=\"{old}\"></a>\n\n"))
@@ -4099,6 +4131,7 @@ mod twin {
             for place in held.iter().filter(|place| std::ptr::eq(place.pass, pass)) {
                 let _ = writeln!(out, "- {}", station_line(place));
             }
+            section.after(&mut out);
         }
         let on = after.map_or_else(
             || format!("[{}]({}index.md)", METHOD.1, METHOD.0),
@@ -5420,13 +5453,19 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     } else {
         format!("<nav class=\"stations-link\" aria-label=\"Indexes\">\n{indexes}</nav>\n")
     };
+    let apart = apart_section(checked.apart.as_ref(), parts, entries, &links).map_err(one)?;
+    // The Wheel's own insights are last, and their terms link after those
+    // of the faces apart.
+    let told =
+        insight_page::section(&Home::Wheel, &checked.insights, entries, &links).map_err(one)?;
     let wheel = format!(
-        "<header class=\"part-head wheel-head\"><div class=\"part-label\">{}</div><h1>{}</h1></header>\n{}{}{index_links}{}",
+        "<header class=\"part-head wheel-head\"><div class=\"part-label\">{}</div><h1>{}</h1></header>\n{}{}{index_links}{}{}",
         escape(&domains_heading(parts)),
         WHEEL.1,
         figure(parts, entries),
         zones(parts, entries),
-        apart_section(checked.apart.as_ref(), parts, entries, &links).map_err(one)?,
+        apart,
+        told.html,
     );
     let wheel_description = format!(
         "A map of the Wheel's {} domains, the Hub at the center and the Quarters round it, each leading to its page, which holds its stations and faces.",
@@ -5447,6 +5486,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             entries,
             checked.apart.as_ref(),
             !stations.is_empty(),
+            &told,
         )),
     )?;
     uses.push(Use {
@@ -5539,7 +5579,8 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             .filter(|place| std::ptr::eq(place.part, part))
             .copied()
             .collect();
-        let content = part_page(&checked, part, &held, (before, after), &links).map_err(one)?;
+        let (content, md) =
+            part_page(&checked, part, &held, (before, after), &links).map_err(one)?;
         let page = &destinations.pages[&DestinationId::Quarter(part.slug.clone())];
         let path = &page.path;
         let title = format!("{} · {} · escapewheel.org", part.facts.label, page.title);
@@ -5554,15 +5595,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 ..Page::default()
             },
             &content,
-            Some(&twin::part(
-                part,
-                &held,
-                entries,
-                redirects,
-                (before, after),
-                checked.layers.as_ref(),
-                library,
-            )),
+            Some(&md),
         )?;
         uses.push(Use {
             path: path.clone(),
@@ -5579,7 +5612,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 .ok_or_else(|| one(format!("{slug} needs a station page's data")))?;
             let url = format!("{}{}", settings.origin, destination.path);
             let (html, md) =
-                station_page(place, destination, text, &url, entries, &links, &stations)
+                station_page(place, destination, text, &url, &checked, &links, &stations)
                     .map_err(one)?;
             let former = redirects.station(&slug).map(MovedStation::path);
             emit(

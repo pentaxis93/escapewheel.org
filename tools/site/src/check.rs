@@ -444,7 +444,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         Ok(None) => {}
         Err(e) => problems.push(e),
     }
-    let (practice, first_turn) = match source::settings(root) {
+    let (practice, first_turn, origin) = match source::settings(root) {
         Ok(settings) => {
             if let Some(security) = &settings.security {
                 if !security_contact(&security.contact) {
@@ -495,11 +495,12 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             (
                 practice_offer(root, &settings, &mut problems),
                 first_turn_offer(root, &settings, &mut problems),
+                settings.origin,
             )
         }
         Err(e) => {
             problems.push(e);
-            (None, None)
+            (None, None, String::new())
         }
     };
     // Each page sets its own title, so its copy holds neither a level-1
@@ -725,7 +726,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         Redirects::default()
     });
     problems.extend(redirects.problems(&live(&parts, &ready)));
-    let (insights, found) = insight::check(insight::load(root), &parts, &ready);
+    let (insights, found) = insight::check(insight::load(root), &parts, &ready, &origin);
     problems.extend(found);
     let layers = match source::layers(root) {
         Ok(layers) => {
