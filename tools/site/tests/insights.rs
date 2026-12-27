@@ -375,10 +375,10 @@ fn a_record_that_breaks_a_rule_of_its_form_is_refused_for_it_alone() {
             "unended-path",
             r#""[Alder](/wheel/stations/alder) keeps it.""#,
         ),
-        // The slash is the query's, and the path is `/method`.
+        // Its path ends as a page's does, so the query alone refuses it.
         (
-            "slash-in-query",
-            r#""[The Method](/method?next=/) keeps it.""#,
+            "queried-path",
+            r#""[The Method](/method/?view=plain#a-part) keeps it.""#,
         ),
         (
             "own-origin",
@@ -442,6 +442,12 @@ fn a_sound_record_passes_at_the_limits_of_its_form() {
         r#""[The record](https://example.org/horizon) sets it.""#,
     );
     standing("site-path", "text", r#""[Alder](/wheel/stations/alder/).""#);
+    standing("site-fragment", "text", r#""[Terms](/glossary/#a-term).""#);
+    standing(
+        "queried-address",
+        "text",
+        r#""[The record](https://example.org/horizon?view=plain) sets it.""#,
+    );
     // A string of three quotes ends in a new line, which parts nothing.
     standing("ended-test", "test", r#""A third face,\nset elsewhere.\n""#);
     standing("parted-text", "text", r#""Ember.\n\nBrine.""#);
