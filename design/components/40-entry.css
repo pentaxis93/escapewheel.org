@@ -80,12 +80,13 @@
 .section li > ul { list-style: "\2013\00a0"; }
 .section li > p { margin: 0; }
 /* The statement: set between two fine rules, as printing on a dial's plate,
-   in ink, since the accent marks links and active states alone. */
-.section blockquote {
+   in ink, since the accent marks links and active states alone. A wish on a
+   station's page is set as the statement is. */
+.section blockquote, .telling blockquote {
   margin: var(--space-6) 0; padding: var(--space-6) 0; border: 0; border-block: 1px solid var(--color-ink-quiet);
   font: var(--font-weight-medium) var(--type-number)/1.7 var(--font-data); letter-spacing: .18em; text-transform: uppercase; text-wrap: balance;
 }
-.section blockquote p { margin: 0; }
+.section blockquote p, .telling blockquote p { margin: 0; }
 /* Under the art, the statement's section supplies its rule and label. */
 .section .statement { margin: 0; padding: 0; border: 0; }
 
@@ -119,7 +120,7 @@
 }
 @media (max-width: 720px) {
   .tags dt { letter-spacing: .12em; }
-  .section blockquote { letter-spacing: .14em; }
+  .section blockquote, .telling blockquote { letter-spacing: .14em; }
   .path-nav { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
   .path-nav > [rel="up"], .path-nav > :last-child { grid-column: 1; text-align: left; }
   .path-nav > span { display: none; }

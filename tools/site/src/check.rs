@@ -1597,6 +1597,7 @@ fn places(parts: &[Part], apart: Option<&Apart>, entries: &[(Entry, Option<Face>
     let mut slugs = BTreeSet::new();
     let mut faces = BTreeSet::new();
     let mut stations = BTreeSet::new();
+    let seqs = source::station_seqs(parts);
     for part in parts {
         let at = format!("site/wheel/{}.toml", part.stem);
         for (slug, page) in [("stations", "the station index"), ("thread", "the Thread")] {
@@ -1684,7 +1685,7 @@ fn places(parts: &[Part], apart: Option<&Apart>, entries: &[(Entry, Option<Face>
         for pass in &f.passes {
             passed(&at, pass, &mut problems);
             for station in &pass.stations {
-                told(&at, station, &mut problems);
+                told(&at, station, seqs[&station.slug()], &mut problems);
                 for face in &station.faces {
                     if !faces.insert(face.as_str()) {
                         problems.push(format!(
@@ -1953,8 +1954,8 @@ fn signed(at: &str, sign: Option<&str>, problems: &mut Vec<String>) {
     }
 }
 
-/// A station's name, lines, sign and account.
-fn told(at: &str, station: &Station, problems: &mut Vec<String>) {
+/// A station's name, lines, sign and account. `seq` is its number.
+fn told(at: &str, station: &Station, seq: u32, problems: &mut Vec<String>) {
     if !plain(&station.name) {
         problems.push(format!(
             "{at}: a station's name {:?} is not plain",
@@ -1983,11 +1984,37 @@ fn told(at: &str, station: &Station, problems: &mut Vec<String>) {
     if let Err(e) = markdown::render(text) {
         problems.push(format!("{at}: {}'s account: {e}", station.name));
     }
-    if markdown::headings(text)
+    let body = match station.primer() {
+        Some((place, rest)) => {
+            let own = format!("*№ {seq} · ");
+            if !place.starts_with(&own) || place.contains('\n') {
+                problems.push(format!(
+                    "{at}: {}'s text gives its place as {place}; under its title it is one line that opens with {own}, with a blank line after it",
+                    station.name
+                ));
+            }
+            // An address cannot be taken back once it is published.
+            for (_, heading) in markdown::headings(rest) {
+                let address = source::harmonic_anchor(&heading);
+                if !address.is_ascii() || !address.starts_with(|c: char| c.is_ascii_lowercase()) {
+                    problems.push(format!(
+                        "{at}: {}'s section {heading} would stand at #{address}; an address opens with a letter and holds only a to z, digits, and hyphens, and a harmonic's heading is written 1 · Name",
+                        station.name
+                    ));
+                }
+            }
+            rest
+        }
+        None => text,
+    };
+    if markdown::headings(body)
         .iter()
         .any(|(level, _)| *level == 1)
     {
-        problems.push(format!("{at}: {}'s page sets its own title", station.name));
+        problems.push(format!(
+            "{at}: a level-1 heading in {}'s text; only its name, on the first line with a blank line after it, is the page's title",
+            station.name
+        ));
     }
 }
 

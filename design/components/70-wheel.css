@@ -143,8 +143,14 @@
 .part-head h1 { margin: var(--space-2) 0 0; }
 .part-head .theme { font-size: var(--type-lead); margin-top: var(--space-3); }
 .part-head, .telling, .pass-theme, .seeds-of, .layers-of { max-width: calc(var(--measure-text) * 1ch); }
+/* The line of place that a station's own text brings: the text's face has no №. */
+.part-head p .up { font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); }
 .telling { margin-top: var(--space-8); }
 .telling p { margin: 0 0 var(--space-4); }
+/* The sections of a station's own text, each with an address, and its lists. */
+.telling h2[id] ~ ul { margin: 0; padding-left: var(--space-6); }
+.telling h2[id] ~ ul li { margin-bottom: var(--space-2); }
+.telling h2[id] { margin: var(--space-12) 0 var(--space-3); scroll-margin-top: var(--space-6); font: var(--font-weight-bold) var(--type-part)/1.2 var(--font-text); text-wrap: balance; }
 .seeds-of, .layers-of { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--color-ink-quiet); }
 .seed-list, .layers { list-style: none; margin: var(--space-3) 0 0; padding: 0; }
 .seed-list > li, .layers > li { display: grid; grid-template-columns: 9px minmax(0, 1fr); column-gap: var(--space-3); padding-block: var(--space-3); border-top: 1px solid var(--color-hairline); scroll-margin-top: var(--space-6); }

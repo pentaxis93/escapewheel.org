@@ -1994,6 +1994,103 @@ fn the_door_sets_the_welcome_beside_its_newest_entrys_face() {
     );
 }
 
+/// A station whose text is a primer, with two faces of which it lists one.
+fn primer(text: &str) -> tempfile::TempDir {
+    let s = common::site();
+    let hub = format!(
+        "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"Clearing\"\n\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Banishing\"\ncaption = \"A clear room.\"\nfaces = [\"salt-and-void\", \"panthera\"]\ntext = '''\n{text}'''\n"
+    );
+    common::parts(s.path(), &[("0-hub", &hub, "")]);
+    common::entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    common::entry(s.path(), 0, "panthera", "Panthera");
+    s
+}
+
+const PRIMER: &str = "# Banishing
+
+*№ 0 · The Hub, the first*
+
+**A made-up claim.**
+
+## 1 · A walled field
+
+> THIS MY WISH THE FIELD HOLDS
+
+The [wall](https://example.org/wall) stands.
+
+## 2 · The seat in Saṅgha & Suññatā
+
+> THIS MY WISH THE SEAT HOLDS
+
+## Workings
+
+The apex.
+
+- [#1 Salt & Void](/entries/salt-and-void/)
+";
+
+#[test]
+fn a_primer_is_shown_as_written_and_its_harmonics_stand_at_their_names() {
+    let s = primer(PRIMER);
+    let dir = tempfile::tempdir().unwrap();
+    let out = dir.path().join("out");
+    rendered(s.path(), &out, false);
+    let read = |file: &str| fs::read_to_string(out.join(file)).unwrap();
+    let html = read("wheel/stations/banishing/index.html");
+    for expected in [
+        "<header class=\"part-head\"><h1>Banishing</h1>\n<p><a class=\"up\" href=\"/wheel/hub/#banishing\"><em>№ 0 · The Hub, the first</em></a></p>\n</header>",
+        "<h2 id=\"a-walled-field\">1 · A walled field</h2>\n<blockquote>\n<p>THIS MY WISH THE FIELD HOLDS</p>\n</blockquote>",
+        "<h2 id=\"the-seat-in-sangha-and-sunnata\">2 · The seat in Saṅgha &amp; Suññatā</h2>",
+        // The working that the text does not list stands after it.
+        "<section class=\"telling\"><h2>Workings</h2>\n<ul>\n<li><a href=\"/entries/panthera/\">",
+    ] {
+        assert!(html.contains(expected), "{expected} in {html}");
+    }
+    assert!(!html.contains("<p class=\"theme\">"));
+    // The glossary has "apex", and the text gives it no link.
+    assert!(html.contains("<p>The apex.</p>") && !html.contains("class=\"term\""));
+    assert_eq!(html.matches("href=\"/entries/salt-and-void/\"").count(), 1);
+
+    // The twin is the text, with each section's address over it.
+    let md = read("wheel/stations/banishing/index.md");
+    let at = "https://escapewheel.org/wheel/stations/banishing/";
+    assert!(md.contains(&format!(
+        "\n\n<a id=\"a-walled-field\" href=\"{at}#a-walled-field\"></a>\n\n## 1 · A walled field\n\n> THIS MY WISH THE FIELD HOLDS\n\n"
+    )));
+    let bare: String = md
+        .split_inclusive("\n\n")
+        .filter(|block| !block.starts_with("<a id="))
+        .collect();
+    let text = PRIMER
+        .replace(
+            "*№ 0 · The Hub, the first*",
+            "[*№ 0 · The Hub, the first*](/wheel/hub/index.md#banishing)",
+        )
+        .replace("/salt-and-void/", "/salt-and-void/index.md");
+    assert!(
+        bare.starts_with(&format!(
+            "{text}\n## Workings\n\n- [#2 Panthera](/entries/panthera/index.md)\n"
+        )),
+        "{bare}"
+    );
+}
+
+#[test]
+fn a_primer_that_lists_every_working_gets_no_second_list_until_one_is_answered() {
+    let s = primer(&format!("{PRIMER}- [#2 Panthera](/entries/panthera/)\n"));
+    let page = || {
+        let dir = tempfile::tempdir().unwrap();
+        let out = dir.path().join("out");
+        rendered(s.path(), &out, false);
+        fs::read_to_string(out.join("wheel/stations/banishing/index.html")).unwrap()
+    };
+    assert_eq!(page().matches(">Workings</h2>").count(), 1);
+    let slug = common::answering_entry(s.path(), "salt-and-void", "Low Water");
+    let answered = page();
+    assert_eq!(answered.matches(">Workings</h2>").count(), 2);
+    assert!(answered.contains(&format!("href=\"/entries/{slug}/\"")));
+}
+
 #[test]
 fn a_station_account_keeps_the_ledger_bookmark_and_links_its_workings() {
     let s = common::site();
@@ -2825,7 +2922,11 @@ fn philosophy_and_wheel_destinations_have_their_own_pages() {
             };
             let html = read(&format!("{path}index.html"));
             let twin = read(&format!("{path}index.md"));
-            assert!(twin.contains(station.caption.as_deref().unwrap()), "{slug}");
+            // A primer brings its own head; a short account stands under the caption.
+            assert!(
+                station.primer().is_some() || twin.contains(station.caption.as_deref().unwrap()),
+                "{slug}"
+            );
             // A station cites its source, outside the site or on a library shelf.
             assert!(
                 text.contains("](https://") || text.contains("](/library/"),

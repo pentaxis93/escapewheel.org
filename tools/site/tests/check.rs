@@ -1522,6 +1522,57 @@ fn the_map_numbers_the_stations_as_the_files_list_them() {
 }
 
 #[test]
+fn a_primer_opens_with_its_stations_name_and_number_and_its_addresses_hold() {
+    let found = |text: &str| {
+        let s = site();
+        let hub = format!(
+            "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"Made up\"\n\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Clearing\"\n[[pass.station]]\nname = \"Water\"\ncaption = \"Its caption.\"\ntext = '''\n{text}'''\n"
+        );
+        common::parts(s.path(), &[("0-hub", &hub, "")]);
+        problems(s.path())
+    };
+    let place = "*№ 1 · The Hub, the first*";
+    assert_eq!(
+        found(&format!("# Water\n\n{place}\n\nIts text.\n")),
+        Vec::<String>::new()
+    );
+    for own in ["*№ 11 · The Hub*", "*№ 1 · The Hub*\n**Its claim.**"] {
+        assert_eq!(
+            found(&format!("# Water\n\n{own}\n\nIts text.\n")),
+            [format!(
+                "site/wheel/0-hub.toml: Water's text gives its place as {own}; under its title it is one line that opens with *№ 1 · , with a blank line after it"
+            )]
+        );
+    }
+    // A number that would stay in an address, and names that give none.
+    for (heading, address) in [("1 — A ring", "1-a-ring"), ("1 · —", ""), ("1 · 空", "空")]
+    {
+        assert_eq!(
+            found(&format!(
+                "# Water\n\n{place}\n\n## {heading}\n\nIts text.\n"
+            )),
+            [format!(
+                "site/wheel/0-hub.toml: Water's section {heading} would stand at #{address}; an address opens with a letter and holds only a to z, digits, and hyphens, and a harmonic's heading is written 1 · Name"
+            )]
+        );
+    }
+    // Another name, a title with no blank line after it, and a second title.
+    for text in [
+        format!("# Fire\n\n{place}\n\nIts text.\n"),
+        format!("# Water\n{place}\n\nIts text.\n"),
+        format!("# Water\n\n{place}\n\nIts text.\n\n# Water\n"),
+    ] {
+        assert_eq!(
+            found(&text),
+            [
+                "site/wheel/0-hub.toml: a level-1 heading in Water's text; only its name, on the first line with a blank line after it, is the page's title"
+            ],
+            "{text}"
+        );
+    }
+}
+
+#[test]
 fn a_station_writes_no_track_and_no_number() {
     let s = site();
     for (line, problem) in [

@@ -2217,7 +2217,7 @@ fn philosophy_page(copy: &str, links: &Links, mark: &str) -> Result<String, Stri
 /// and a heading with no letter or digit is a `section`.
 fn headings_anchored(html: &str, text: &str) -> String {
     let mut taken: BTreeSet<String> = BTreeSet::from(["main".to_owned()]);
-    let mut ids = markdown::headings(text)
+    let ids = markdown::headings(text)
         .into_iter()
         .filter(|(level, _)| matches!(level, 2 | 3))
         .map(|(_, words)| {
@@ -2239,9 +2239,12 @@ fn headings_anchored(html: &str, text: &str) -> String {
                 .unwrap_or_default();
             taken.insert(id.clone());
             id
-        })
-        .collect::<Vec<_>>()
-        .into_iter();
+        });
+    with_ids(html, ids)
+}
+
+/// `html` with each `<h2>` and `<h3>` given the next of `ids`.
+fn with_ids(html: &str, mut ids: impl Iterator<Item = String>) -> String {
     let mut out = String::with_capacity(html.len());
     let mut rest = html;
     while let Some(at) = ["<h2>", "<h3>"].iter().filter_map(|o| rest.find(o)).min() {
@@ -3345,10 +3348,16 @@ fn station_md(label: &str, path: &str) -> String {
     out
 }
 
+/// A station's page and its twin. A primer brings its own title, its line of
+/// place, which leads to that place, its links, and its list of workings; any
+/// other text stands under the site's own head and links the glossary. `url`
+/// is the page's whole address, which the twin gives with each section's, so
+/// that a copy of it says where a harmonic stands.
 fn station_page(
     place: &Place<'_>,
     destination: &Destination,
     text: &str,
+    url: &str,
     entries: &[Kept],
     links: &Links,
     stations: &StationPages<'_>,
@@ -3358,17 +3367,56 @@ fn station_page(
     let label = place.name();
     let title = &destination.title;
     let line = &destination.compact;
-    let body = markdown::render_linked(text, links)
-        .map_err(|e| format!("site/wheel/{}.toml: {title}: {e}", place.part.stem))?;
+    let h1 = escape(title);
+    let wrong = |e: String| format!("site/wheel/{}.toml: {title}: {e}", place.part.stem);
+    let (head, lead, text, body) = match place.station.primer() {
+        Some((own, rest)) => {
+            let lead = format!("[{own}]({up})");
+            let place = markdown::render(&lead).map_err(wrong)?;
+            (
+                format!(
+                    "<h1>{h1}</h1>\n{}",
+                    place.replacen("<a ", "<a class=\"up\" ", 1)
+                ),
+                lead,
+                rest,
+                markdown::render(rest),
+            )
+        }
+        None => (
+            format!(
+                "<a class=\"up\" href=\"{up}\">{}</a><h1>{h1}</h1>\n<p class=\"theme\">{}</p>",
+                escape(&label),
+                escape(line)
+            ),
+            format!("[{label}]({up})\n\n{line}"),
+            text,
+            markdown::render_linked(text, links),
+        ),
+    };
+    let body = body.map_err(wrong)?;
     let mut html = format!(
-        "<article class=\"part-page\">\n<header class=\"part-head\"><a class=\"up\" href=\"{up}\">{}</a><h1>{}</h1>\n<p class=\"theme\">{}</p></header>\n<div class=\"telling\">\n{}</div>\n",
-        escape(&label),
-        escape(title),
-        escape(line),
-        headings_anchored(&body, text),
+        "<article class=\"part-page\">\n<header class=\"part-head\">{head}</header>\n<div class=\"telling\">\n{}</div>\n",
+        with_ids(
+            &body,
+            markdown::headings(text)
+                .iter()
+                .filter(|(level, _)| matches!(level, 2 | 3))
+                .map(|(_, words)| source::harmonic_anchor(words)),
+        ),
     );
-    let mut md = twin::page(title, &format!("[{label}]({up})\n\n{line}\n\n{text}"));
-    let workings = entries_of(place.station, entries);
+    let addressed = markdown::over_headings(text, |words| {
+        let id = source::harmonic_anchor(words);
+        format!("<a id=\"{id}\" href=\"{url}#{id}\"></a>\n\n")
+    });
+    let mut md = twin::page(title, &format!("{lead}\n\n{addressed}"));
+    // The workings that the text does not list itself.
+    let linked = markdown::links(text);
+    let told = |entry: &Entry| linked.contains(&entry_path(entry));
+    let mut workings = entries_of(place.station, entries);
+    workings.retain(|(entry, _)| {
+        !told(entry) || !answer_to(entries, entry.pictured()).is_none_or(told)
+    });
     if !workings.is_empty() {
         html.push_str("<section class=\"telling\"><h2>Workings</h2>\n<ul>\n");
         md.push_str("\n## Workings\n\n");
@@ -5513,8 +5561,10 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             let destination = destinations
                 .get(&DestinationId::Station(slug.clone()))
                 .ok_or_else(|| one(format!("{slug} needs a station page's data")))?;
+            let url = format!("{}{}", settings.origin, destination.path);
             let (html, md) =
-                station_page(place, destination, text, entries, &links, &stations).map_err(one)?;
+                station_page(place, destination, text, &url, entries, &links, &stations)
+                    .map_err(one)?;
             let former = redirects.station(&slug).map(MovedStation::path);
             emit(
                 &Page {

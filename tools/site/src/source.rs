@@ -1149,6 +1149,30 @@ impl Station {
     pub fn slug(&self) -> String {
         self.slug.clone().unwrap_or_else(|| anchor(&self.name))
     }
+
+    /// Its line of place and what follows, where its text is a primer: a
+    /// text that opens with the station's name as the page's title.
+    #[must_use]
+    pub fn primer(&self) -> Option<(&str, &str)> {
+        self.text
+            .as_deref()?
+            .strip_prefix("# ")?
+            .strip_prefix(self.name.as_str())?
+            .strip_prefix("\n\n")?
+            .split_once("\n\n")
+    }
+}
+
+/// The address of a section on a station's page: its heading's name, without
+/// the number a harmonic's opens with, as `a-fortified-circle` for
+/// `1 · A fortified circle`. The order may change, and an address may not.
+#[must_use]
+pub fn harmonic_anchor(heading: &str) -> String {
+    let name = heading
+        .split_once(" · ")
+        .filter(|(number, _)| number.parse::<u32>().is_ok())
+        .map_or(heading, |(_, name)| name);
+    directory_name(&unmarked(name))
 }
 
 /// Every station's number in the Map, by its slug: its place from 0, the

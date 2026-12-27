@@ -509,6 +509,27 @@ pub fn headings(text: &str) -> Vec<(u8, String)> {
     out
 }
 
+/// `text` with what `over` makes of the words of each heading of level 2 or
+/// 3 set above it.
+#[must_use]
+pub fn over_headings(text: &str, over: impl Fn(&str) -> String) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut from = 0;
+    for (event, range) in Parser::new_ext(text, Options::empty()).into_offset_iter() {
+        if let Event::Start(Tag::Heading { level, .. }) = event
+            && matches!(level as u8, 2 | 3)
+        {
+            out.push_str(&text[from..range.start]);
+            for (_, words) in headings(&text[range.clone()]) {
+                out.push_str(&over(&words));
+            }
+            from = range.start;
+        }
+    }
+    out.push_str(&text[from..]);
+    out
+}
+
 /// `text`'s events, once it is known to hold no raw HTML, no image and no
 /// unsafe link.
 fn checked(text: &str) -> Result<Vec<Event<'_>>, String> {

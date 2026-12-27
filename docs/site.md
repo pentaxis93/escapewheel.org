@@ -1025,9 +1025,10 @@ when there is a neighboring page in that direction.
 
 A station's slug gives its card ID and its address
 `/wheel/stations/<slug>/`. Its `caption` is the short description used on
-the station page and cards. Its `line` still describes the station in the
-domain ledger and on the pages of its workings. Its `text` is the Markdown
-account set under the caption. The station page links back to the station's
+its cards, in its search result, and on a page with a short account. Its `line` still describes the station in the
+domain ledger and on the pages of its workings. Its `text` is the page's
+own: a [primer](#a-stations-primer), or a short account in Markdown set under
+the caption. The station page links back to the station's
 anchor on its domain page. The domain keeps that anchor and links the
 station name to its page.
 The browser title and search result include the number so stations
@@ -1046,6 +1047,56 @@ seeds keep their places on the Quarter page and their own anchors.
 Each uses `source = { cite = "Passage", url = "https://…" }` to link a
 public source beside its line. Station and Quarter copy links the
 glossary where it takes up a term and cites the passage it draws on.
+
+#### A station's primer
+
+A `text` that opens with the station's name as a level-1 heading is a primer,
+and the page is that text
+([ADR 0049](adr/0049-a-station-s-page-is-its-primer-and-a-harmonic-s-address-is-its-name.md)).
+The operator locks it, so it goes whole and unchanged into the `text` of the
+station's table in `site/wheel/<n>-<domain>.toml`, between `'''` lines, in
+place of the short account. The station keeps its `line` and `caption`, and one
+that has neither needs one of them, since its cards show it. No other source and
+no code changes. Its form:
+
+```markdown
+# <the station's name>
+
+*№ <its number> · <its place>*
+
+**<what the station does, in a sentence>**
+
+## <n> · <a harmonic's name>
+
+> <the harmonic's wish, on one line>
+
+<the passage, with a link to its source>
+
+## Workings
+
+- [#<k> <Face>](/entries/<face>/)
+
+## Sources
+```
+
+- The title is the text's first line and the station's `name` letter for
+  letter. The title and the line of place are one line each, with a blank line
+  after. The page leads the line of place to the station's place on its domain's
+  page, and `site check` refuses a number that is not the station's.
+- A harmonic's address is its name without the number, as
+  `/wheel/stations/banishing/#a-fortified-circle`, so its heading is written
+  with the number, a space, `·`, a space, and the name. Every other section has
+  the address of its heading. The twin gives each above its heading. `site
+  check` refuses an address that would open with a number or hold more than
+  plain letters, and `site render` refuses two alike on the page.
+- A working at the station that the text does not link by its address
+  `/entries/<face>/`, or whose answering song it does not, follows the text in a
+  list of the site's own.
+- The page adds no glossary link to it, so a primer writes each link it is to
+  have, as `[baseline vacuity](/glossary/#baseline-vacuity)`.
+
+If a check refuses a word of a locked text, the text stays as it is and the
+refusal goes to the operator.
 
 ### Destination metadata
 
