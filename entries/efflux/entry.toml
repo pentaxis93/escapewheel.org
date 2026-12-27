@@ -22,6 +22,44 @@ tags = [
   "body:nervous-system",
 ]
 
+[[claim]]
+stance = "extends"
+own = true
+terms = ["Apāna Vāyu"]
+lenses = ["moving-downward"]
+text = "A body's spent matter passes down and out while the belly and the pelvic floor stay unbraced, and the passing is counted among the active works of being alive."
+
+[[claim]]
+stance = "takes"
+terms = ["Apāna Vāyu"]
+lenses = ["moving-downward"]
+text = "A breath that goes down, apāna, is in the organs of excretion and generation, says the Praśna Upaniṣad, a sacred text of India, where prāṇa, the spirit, gives the other breaths their separate work as a king tells officials which villages to rule."
+
+[[claim]]
+stance = "takes"
+terms = ["Vāyus", "Apāna Vāyu"]
+text = "The wind of the body seated at the anus, apāna, is one of the two that the Śiva Saṃhitā, a yoga text of India, calls \"the highest agents, in my opinion\"; the other is prāṇa, seated in the heart."
+
+[[claim]]
+stance = "sets-aside"
+own = true
+text = "Giving up a thought or a feeling is set aside: the release meant is the body's own, in the digestive tract and the pelvic floor."
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Bare heels on boards, boots just off"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "A slow sigh sinking through the trunk"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Eleven strands, each letting fall its drop"
+
 [song]
 title = "The Easy Drop"
 credit = "A slow dub track for low male baritone, backing vocals, deep bass, offbeat chords, percussion, airy pads, and tape delay."

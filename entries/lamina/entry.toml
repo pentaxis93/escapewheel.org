@@ -20,6 +20,39 @@ tags = [
   "body:nervous-system",
 ]
 
+[[claim]]
+stance = "extends"
+own = true
+terms = ["Solve"]
+lenses = ["vessel"]
+text = "In an alchemist's bath, a vessel stands in hot water while the hard thing inside it loosens and is not destroyed, and it serves as the picture of a body that loses its stiffness and keeps its frame and strength."
+
+[[claim]]
+stance = "takes"
+terms = ["Solve"]
+lenses = ["vessel"]
+text = "The alchemists' bath of Mary sets one vessel within another: the thing to be dissolved goes into a suitable vessel, and the vessel into hot water held in a kettle, in Martin Ruland's dictionary of alchemy of 1612."
+
+[[claim]]
+stance = "extends"
+own = true
+text = "Water has a form at every instant and is bound to none, and a body that moves without rigidity is likened to it, since the shape it holds now does not dictate the next."
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Reeds that bow and stand again"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "A warm current slipping past stone"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "A small bead swaying between brass ends"
+
 [song]
 title = "Where the Current Turns"
 credit = "A cycling acoustic folk song for warm female voice and rolling plucked strings."

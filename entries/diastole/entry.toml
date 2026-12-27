@@ -19,6 +19,46 @@ tags = [
   "body:nervous-system",
 ]
 
+[[claim]]
+stance = "extends"
+own = true
+terms = ["Prāṇa Vāyu"]
+lenses = ["heart"]
+text = "A wind of the body called prāṇa has its seat in the heart, says the Śiva Saṃhitā, a yoga text of India, and the working reads prāṇa as more than the air that fills the lungs."
+
+[[claim]]
+stance = "takes"
+terms = ["Vāyus", "Prāṇa Vāyu"]
+lenses = ["heart"]
+text = "Ten principal winds perform all the body's functions, and two of them, prāṇa, seated in the heart, and apāna, are \"the highest agents, in my opinion,\" says the Śiva Saṃhitā, a yoga text of India."
+
+[[claim]]
+stance = "extends"
+own = true
+terms = ["Vāyus", "Prāṇa Vāyu"]
+lenses = ["heart"]
+text = "The ten winds named in the Śiva Saṃhitā, a yoga text of India, are all modifications of one prāṇa, and the working makes the heart's own wind stand for that one force, life itself."
+
+[[claim]]
+stance = "sets-aside"
+own = true
+text = "A basin waiting to be filled and a pump moving gas are both set aside as pictures of the heart, which takes part in what it receives."
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Deep water beneath young roots"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "A maple cup lowered into brook water"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Coral circles gathering along sage-green stems"
+
 [song]
 title = "First Taste of Morning"
 credit = "A slow gospel-soul ballad for male lead, call-and-response choir, acoustic piano, and sustained keyboard."

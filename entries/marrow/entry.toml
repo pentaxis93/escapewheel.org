@@ -20,6 +20,49 @@ tags = [
   "body:nervous-system",
 ]
 
+[[claim]]
+stance = "extends"
+own = true
+terms = ["Zoe"]
+text = "A warm-blooded body's vitality, apart from deliberate effort or a life story, is what the working calls zōē, a Greek word for natural life."
+
+[[claim]]
+stance = "takes"
+terms = ["Zoe", "Bios"]
+text = "Natural life, zōē, is told apart from a particular form of life, bios, in the ancient Greek distinction that the philosopher Giorgio Agamben draws on."
+
+[[claim]]
+stance = "takes"
+terms = ["Zos", "Austin Osman Spare"]
+lenses = ["animal"]
+text = "The speaker of a sermon by the artist Austin Osman Spare, a goatherd named Zos, enjoys his body \"with unweary tread\" and would rather \"pack with wolves\" than enter the \"pest-houses\" of his hearers."
+
+[[claim]]
+stance = "extends"
+own = true
+terms = ["Zos", "Zoe"]
+text = "Zos, the goatherd who speaks in a sermon by the artist Austin Osman Spare, is paired with zōē, a Greek word for life, as two names for the living body taken whole."
+
+[[claim]]
+stance = "sets-aside"
+terms = ["Sigil"]
+text = "The figure of a single animal, such as the tiger whose strength is wished for in Austin Osman Spare's example of a sigil, is set aside for the warm-blooded life of a mammal's whole body."
+
+[[claim]]
+stance = "figures"
+form = true
+text = "A limber animal on red earth"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Feet sure on level rock"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "An ember that brightens with heart rate"
+
 [song]
 title = "Sun on the Hide"
 credit = "A Dorian funk groove for male lead, call-and-response group vocals, bass, drums, clipped guitar, and keyboards."

@@ -22,6 +22,37 @@ tags = [
   "body:cardiovascular",
 ]
 
+[[claim]]
+stance = "extends"
+own = true
+terms = ["Gṛhṇāti", "Samāna Vāyu"]
+text = "Taking food in is an act of the gut in the Aṣṭāṅga Hṛdaya, a medical text of India, and the working carries it up to the moment of tasting, where it becomes a welcome."
+
+[[claim]]
+stance = "takes"
+terms = ["Gṛhṇāti", "Samāna Vāyu"]
+text = "Taking food in, gṛhṇāti in Sanskrit, is the first of four acts of samāna, a wind of the body, which then digests the food, separates it, and releases it, says the Aṣṭāṅga Hṛdaya, a medical text of India."
+
+[[claim]]
+stance = "sets-aside"
+own = true
+text = "A beloved held at a distance is set aside for a lover, who comes close and takes part."
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Two waiting chairs and bread broken in two"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Figs with dew still on the skin"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Two circles that meet as one, then part"
+
 [song]
 title = "Ripe on the Tongue"
 credit = "A soft bossa nova and bolero ballad for breathy female lead, layered refrain harmonies, fingerpicked acoustic guitar, light hand percussion, and soft flute."

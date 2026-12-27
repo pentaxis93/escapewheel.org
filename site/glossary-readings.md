@@ -588,14 +588,19 @@ Its claims and lenses were read on 2026-12-27 by a fresh subagent, Claude Opus 5
 
 Claim 1, "In James Legge's translation of the Daodejing, the Dao in its regular course does nothing for the sake of doing it, and so there is nothing that it does not do.": supported. "The Tao in its regular course does nothing (for the sake of doing it), and so there is nothing which it does not do."
 
-## Jaṭharāgni (03e4e2f04e06)
+## Jaṭharāgni (7accba5e8df6)
 
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+Read on 2026-12-27 by a fresh subagent, Claude Opus 5.6. The definition's verdicts and sources are carried from the reading it replaces, the definition and its sources being unchanged.
 
 - *Caraka Saṃhitā*, Cikitsāsthāna 15, Charak Samhita Research, Training and Skill Development Centre (2020), at verses 38–39 and 56: opened at the passage; names the term; of its tradition; rung 1.
 
 1. "Sanskrit: in Āyurveda, the digestive fire, which the Charak Samhita Research Centre's online edition of the *Caraka Saṃhitā* names *jaṭharāgni* and calls \"the King among all the forms of agni\", …": supported. "Jatharagni is known as the King among all the forms of agni. The intensification and diminution of all other forms of agni is in fact dependent on jatharagni"; "Grahani is seat of agni".
 2. "Here Athanor's synthesis names it as the fire that Samāna steadies.": the site's own, marked so.
+
+Claim 1, "In the Caraka Saṃhitā, a text of Āyurveda, the digestive fire is known as the king among all the forms of agni, and the intensification and diminution of all the others depend on it.": supported. "Jatharagni is known as the King among all the forms of agni. The intensification and diminution of all other forms of agni is in fact dependent on jatharagni"
+- `fire`: stated, and literal, on the term's own name. "Jatharagni"
+
+The recorded page answered one try of several for this claim's reading; the verses around 39 were read in the Internet Archive's copy of the same address, dated 2022-06-30, whose verse 39 has the same words.
 
 ## Paramparā (d34f458d94f5)
 
@@ -632,9 +637,9 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 4. "and the worlds receive from it the *shefa*, the influence or abundance of the Ein Sof": supported. "ודרך הקו הזה נמשך האור והשפע הצריך לכל א' וא' מהם"; "ימשיך להם שפע כדי צרכם". The English gloss is the site's.
 5. "The English is the site's own rendering of the Hebrew.": the site's own, marked so.
 
-## Vāyus (4fd896c896d3)
+## Vāyus (b6f65146204f)
 
-Read on 2026-12-23 by a fresh subagent, Claude Opus 5.6.
+Read on 2026-12-27 by a fresh subagent, Claude Opus 5.6. The definition's verdicts and sources are carried from the reading it replaces, the definition and its sources being unchanged.
 
 - *Śiva Saṃhitā*, trans. Rai Bahadur Srisa Chandra Vasu (1914), at Chapter III, "On Yoga Practice. The Vayus.", verses 3–7: opened at the passage; names the term; of its tradition; rung 1.
 - Sadānanda, *Vedāntasāra*, in G. A. Jacob, *A Manual of Hindu Pantheism* (1888), at pp. 59–60: opened at the passage; names the term, as "vital airs" with *prāṇa*, *apāna*, *vyāna*, *udāna*, and *samāna*; of its tradition, Vedānta, which the definition names; rung 1.
@@ -645,6 +650,8 @@ Read on 2026-12-23 by a fresh subagent, Claude Opus 5.6.
 4. "In Vedānta, Sadānanda's *Vedāntasāra*, in G. A. Jacob's translation, holds that the five vital airs, together with the organs of action, form the respiratory sheath": supported. "The five, together with the organs of action, form the respiratory sheath."
 5. "which these notes call the vital sheath, the *prāṇamaya-kośa*": the site's own, marked so.
 6. "In the Wheel the five are the stations of Pass 1, the vāyus.": the site's own, marked so.
+
+Claim 1, "In the Śiva Saṃhitā, the ten principal winds perform all the functions; the first five are the leading ones, and even among these, prāṇa and apāna are "the highest agents, in my opinion."": supported. "These are the ten principal names, described by me in this Sastra; they perform all the functions"; "the first five are the leading ones; even among these, the Prana and Apana are the highest agents, in my opinion"
 
 ## OLED (956a1aee5e04)
 
@@ -693,9 +700,9 @@ Read on 2026-12-25 by a fresh subagent, Claude Opus 5.6, after the operator's de
 5. "Here the term names one of the two poles of Pass 2, Alchemy.": the site's own, marked so.
 6. "It is not a half of the pass, since both poles work through its stations.": the site's own, going on from the sentence before it.
 
-## Solve (4fb76aed7fd3)
+## Solve (be0573e4645a)
 
-Read on 2026-12-26 by a fresh subagent, Claude Sonnet 5.6.
+Read on 2026-12-27 by a fresh subagent, Claude Opus 5.6. The definition's verdicts and sources are carried from the reading it replaces, the definition and its sources being unchanged.
 
 - Martin Ruland, *Lexicon Alchemiae* (Frankfurt, 1612), the Wheel's translation, at s.vv. Coadunatio, Solutio, Calcinatio, Segregatio, Separatio elementorum, and Balneum maris: opened at the passages, in the item's page images; names the solution the term stands for, as the definition says; of its tradition; rung 1.
 - George Ripley, *The Compound of Alchymy* (London, 1591), Text Creation Partnership transcription A10786, at the headings of the twelve gates, the fourth gate, and the eleventh: opened at the passage; names the term, as "solution", "dissolue", and "Loosing"; of its tradition; rung 1.
@@ -709,6 +716,14 @@ Read on 2026-12-26 by a fresh subagent, Claude Sonnet 5.6.
 7. "Ripley calls 'loosing and knitting' the 'principles two / Of this hard science, and poles most principall'.": supported. "Loosing and knitting thereof be principles two / Of this hard science, and poles most principall"
 8. "In the Wheel the loosing shows first in Calcination, Dissolution, and Separation.": the site's own, marked so.
 9. "In Ripley it also returns late, when Multiplication dissolves the finished powders and congeals them again.": supported. "One way if thou dissolue our pouders drye, / And make often times of them Congelation"
+
+Claim 1, "In the German entry of Martin Ruland's Lexicon Alchemiae, calcination is when the matter is snow-white like lime, hot and thirsty, and that is the dragon that drinks the water, from which it dies and bursts.": supported. "when the matter is snow-white like lime, hot and thirsty. And that is the dragon that drinks the water, from which it dies and bursts"
+
+Claim 2, "In the Latin entry of Martin Ruland's Lexicon Alchemiae, the calcination of bodies is combustion, which is done with a stronger fire, or it is the solution of coagulated things into calx; it is of two kinds, by corrosion or by ignition.": supported. "combustion, which is done with a stronger fire; or it is the solution of coagulated things into calx. And calcination is of two kinds, by corrosion or by ignition"
+- `fire`: stated, and literal. "done with a stronger fire"
+
+Claim 3, "In Martin Ruland's Lexicon Alchemiae, the bath of Mary is when a thing to be dissolved is set, in a suitable vessel, in hot water held in its own kettle, and the work is completed there.": supported. "when a thing to be dissolved is set, in a suitable vessel, in hot water held in its own kettle, and the work is completed there"
+- `vessel`: stated, and literal. "in a suitable vessel"
 
 ## Tonos (d7b17a47ad9d)
 
@@ -1034,14 +1049,17 @@ Read on 2026-12-14 by a fresh Claude Sonnet 5.5 session.
 1. "Sanskrit, ‘waste’.": the site’s translation of the Sanskrit. "sāra-kiṭṭau".
 2. "In Āyurveda, the fraction separated from the essence (*sāra*) of food by the digesting pitta (*Aṣṭāṅga Hṛdaya*, Sūtrasthāna 12.11–12).": supported. "pacaty annaṃ vibhajate".
 
-## Pācaka pitta (88a0edc0af9d)
+## Pācaka pitta (1ef42efe6e29)
 
-Read on 2026-12-14 by a fresh Claude Sonnet 5.5 session.
+Read on 2026-12-27 by a fresh subagent, Claude Opus 5.6. The definition's verdicts and sources are carried from the reading it replaces, the definition and its sources being unchanged.
 
 - Vāgbhaṭa, *Aṣṭāṅgahṛdaya*, GRETIL Sanskrit text, at Sūtrasthāna 12.10–12: opened at the passage; names the term; of its tradition; rung 1.
 
 1. "Sanskrit, ‘digesting pitta’.": the site’s translation of the Sanskrit. "pācakaṃ nāma tat smṛtam".
 2. "In Āyurveda, the *Aṣṭāṅga Hṛdaya* names the pitta that digests food and divides it into essence (*sāra*) and waste (*kiṭṭa*) *pācaka*.": supported. "pittaṃ pañcātmakaṃ".
+
+Claim 1, "In the Aṣṭāṅga Hṛdaya, a text of Āyurveda, the pitta called pācaka digests food and divides it into essence and waste, each apart from the other.": supported. "pacaty annaṃ vibhajate sāra-kiṭṭau pṛthak tathā"; "pācakaṃ nāma tat smṛtam"
+- `separating`: stated, and literal. "vibhajate sāra-kiṭṭau pṛthak"
 
 ## Sāra (aada3b518a24)
 
@@ -1161,12 +1179,12 @@ Claim 1, "In the Śiva Saṃhitā, prāṇa is the first named of the body's ten
 Claim 2, "In the Aṣṭāṅga Hṛdaya, a text of Āyurveda, prāṇa has its place in the head and moves through the chest and the throat.": supported. "prāṇo 'tra mūrdha-gaḥ | uraḥ-kaṇṭha-caro"
 - `throat`: stated, and literal. "uraḥ-kaṇṭha-caro"
 
-## Apāna Vāyu (202ad282d316)
+## Apāna Vāyu (7f991f9363ce)
 
-Read on 2026-12-27 by a fresh subagent, Claude Opus 5.6. Two earlier readings of the same day refused it: the first because a source of it is not of yoga, which passed under the glossary pass's rule for a yoga term, that it rests on a yoga text and a line from another tradition names its text, and because the translator's note stood on rung 1, so the note has a source of its own on rung 2; the second because the downward breath stood with no text named for it, and the sentence names one now.
+Read on 2026-12-27 by a fresh subagent, Claude Opus 5.6.
 
 - Śiva Saṃhitā, trans. Rai Bahadur Srisa Chandra Vasu (1914), at Chapter III, verses 3–7: opened at the passage; names the term; of its tradition; rung 1.
-- The Upanishads, Part II, trans. F. Max Müller (Sacred Books of the East, vol. 15), at Praśna Upaniṣad 3.8: opened at the passage; names the term; of its tradition, Vedānta, whose text the definition names; rung 1.
+- The Upanishads, Part II, trans. F. Max Müller (Sacred Books of the East, vol. 15), at Praśna Upaniṣad 3.4–3.5 and 3.8: opened at the passage; names the term; of its tradition, Vedānta, whose text the definition names; rung 1.
 - F. Max Müller, note to Bṛhadāraṇyaka Upaniṣad 3.9.26, in The Upanishads, Part II (Sacred Books of the East, vol. 15), at p. 148, note 2, on prāṇa and apāna: opened at the passage; names the term; of its tradition, Vedānta, whose text the definition names; rung 2.
 
 1. "One of the five leading winds of the body, to which the *Śiva Saṃhitā* gives the anus for its seat.": supported. "the first five are the leading ones"; "of the apana, anus"
@@ -1177,6 +1195,9 @@ Claim 1, "In the Praśna Upaniṣad, the deity that exists in the earth is there
 - `moving-downward`: stated, and literal. "in support of man's Apana (down-breathing)"
 
 Claim 2, "In F. Max Müller's note to the Bṛhadāraṇyaka Upaniṣad, prāṇa would run away if it were not held back by apāna.": supported. "would run away, if it were not held back by the apana"
+
+Claim 3, "In the Praśna Upaniṣad, prāṇa disposes the other breaths, each for its separate work, as a king tells officials which villages to rule, and apāna, the down-breathing, is in the organs of excretion and generation.": supported. "As a king commands officials, saying to them: Rule these villages or those"; "each for their separate work"; "The Apana (the down-breathing) in the organs of excretion and generation"
+- `moving-downward`: stated, and literal. "the down-breathing"
 
 ## Samāna Vāyu (dba1ef230bc4)
 
@@ -1225,9 +1246,9 @@ Read on 2026-12-27 by a fresh subagent, Claude Opus 5.6. Two earlier readings of
 Claim 1, "In the Aṣṭāṅga Hṛdaya, a text of Āyurveda, vyāna stands in the heart, and nearly all the actions of embodied beings depend on it, such as moving about, lowering, raising, and closing and opening the eyes.": supported. "vyāno hṛdi sthitaḥ kṛtsna-deha-cārī mahā-javaḥ || 6 || gaty-apakṣepaṇotkṣepa-nimeṣonmeṣaṇādikāḥ | prāyaḥ sarvāḥ kriyās tasmin pratibaddhāḥ śarīriṇām"
 - `heart`: stated, and literal. "vyāno hṛdi sthitaḥ"
 
-## Separatio (d89bec5193ef)
+## Separatio (e9740dd122dd)
 
-Read on 2026-12-27 by a fresh subagent, Claude Opus 5.6.
+Read on 2026-12-27 by a fresh subagent, Claude Opus 5.6. The definition's verdicts and sources are carried from the reading it replaces, the definition and its sources being unchanged.
 
 - Martin Ruland, Lexicon Alchemiae (Frankfurt, 1612), the Wheel's translation, at s.vv. Segregatio, p. 429; Separatio elementorum, p. 430: opened at the passage; names the term; of its tradition; rung 1.
 - George Ripley, The Compound of Alchymy (London, 1591), Text Creation Partnership transcription A10786, at The third gate, Of Seperation, first stanza: opened at the passage; names the term, as "Seperation"; of its tradition; rung 1.
@@ -1242,6 +1263,9 @@ Claim 1, "In Martin Ruland's Lexicon Alchemiae, no separation of the elements ta
 
 Claim 2, "In George Ripley's Compound of Alchymy, separation divides the subtle from the gross and the thick from the thin; separating by hand is left to fools, while nature goes on dividing the qualities of the elements.": supported. "SEperation doth each part from other diuide, The subtile from the grosse, the thick frō the thinn"; "But Seperation manuall looke thou set a side, For that pertaines to fooles"; "But in our Seperation Nature doth not blinn, Making diuision of qualities elementall"
 - `separating`: stated, and literal. "doth each part from other diuide"
+
+Claim 3, "In Martin Ruland's Lexicon Alchemiae, segregation loosens a whole into disjointed members, and the loosened parts do not flow together, as things that melt into one another do, but each is held separately.": supported. "the solution of a whole into disjointed members"; "the parts, once loosed, do not flow together, as things that melt into one another do, but each is held separately"
+- `separating`: stated, and literal. "each is held separately"
 
 ## Liber Resh (506f535c59de)
 

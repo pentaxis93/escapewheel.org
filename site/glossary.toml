@@ -857,7 +857,7 @@ name = "Jaṭharāgni"
 forms = ["jaṭharāgni", "Jaṭharāgni", "digestive fire"]
 definition = "Sanskrit: in Āyurveda, the digestive fire, which the [Charak Samhita Research Centre's online edition](https://www.carakasamhitaonline.com/index.php?title=Grahani_Chikitsa) of the *Caraka Saṃhitā* names *jaṭharāgni* and calls \"the King among all the forms of agni\", on whose intensification and diminution all the other forms depend (Cikitsāsthāna 15.39), with the *grahaṇī* for its seat (15.56). Here Athanor's synthesis names it as the fire that Samāna steadies."
 lineage = "ayurveda"
-sealed = "03e4e2f04e06"
+sealed = "7accba5e8df6"
 
 
 [[term.source]]
@@ -865,6 +865,10 @@ cite = "Caraka Saṃhitā, Cikitsāsthāna 15 (Grahaṇī Cikitsā), Sanskrit an
 url = "https://www.carakasamhitaonline.com/index.php?title=Grahani_Chikitsa"
 at = "verses 38–39 (heading \"Significance of jatharagni\") and 56; the chapter's introduction"
 rung = 1
+
+[[term.claim]]
+lenses = ["fire"]
+text = "In the Caraka Saṃhitā, a text of Āyurveda, the digestive fire is known as the king among all the forms of agni, and the intensification and diminution of all the others depend on it."
 
 [[term]]
 name = "Jhāna"
@@ -1168,13 +1172,17 @@ name = "Pācaka pitta"
 forms = ["pācaka pitta", "Pācaka pitta"]
 definition = "Sanskrit, ‘digesting pitta’. In Āyurveda, the [*Aṣṭāṅga Hṛdaya*](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/7_ayur/vagaah_u.htm) names the pitta that digests food and divides it into essence (*sāra*) and waste (*kiṭṭa*) *pācaka*."
 lineage = "ayurveda"
-sealed = "88a0edc0af9d"
+sealed = "1ef42efe6e29"
 
 [[term.source]]
 cite = "Vāgbhaṭa, *Aṣṭāṅgahṛdaya*, GRETIL Sanskrit text"
 url = "https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/7_ayur/vagaah_u.htm"
 at = "Sūtrasthāna 12.10–12"
 rung = 1
+
+[[term.claim]]
+lenses = ["separating"]
+text = "In the Aṣṭāṅga Hṛdaya, a text of Āyurveda, the pitta called pācaka digests food and divides it into essence and waste, each apart from the other."
 
 [[term]]
 name = "Pañca-kośa"
@@ -1545,7 +1553,7 @@ name = "Solve"
 forms = ["solve et coagula", "solve", "solutio", "balneum Mariae", "calcination"]
 definition = "In these notes *solve*, from the Latin phrase *solve et coagula*, 'dissolve and coagulate', is the site's own name for the alchemists' solution, and the gloss is the site's. Ruland's *Lexicon Alchemiae* (1612) gives the philosophers' dogma behind it, 'that the chymical art consists in solution and coagulation', which, he adds, 'looks rather to the mystery of the stone', and defines solution as 'the first part of practical chymistry, by which the structure of coagulated things is loosened and thinned', of two kinds, 'liquation and segregation, or calcination and dissolution' ([Ruland, *Lexicon Alchemiae*, the Wheel's translation](https://archive.org/details/bub_gb_a-NEOmbzlgoC)). Calcination of bodies is 'combustion, which is done with a stronger fire; or it is the solution of coagulated things into calx'. Separation, as *segregatio*, is 'the solution of a whole into disjointed members', in which each part 'is held separately'; of the separation of the elements (*separatio elementorum*) he says that 'none takes place, but only a change, a cleansing, in which the pure is set apart from the impure'. For Dissolution, the other of solution's kinds that Ruland names with Calcination, the site takes his bath of Mary, in which 'a thing to be dissolved is set, in a suitable vessel, in hot water held in its own kettle'. Here the term names one of the two poles of Pass 2, Alchemy, whose stations follow the twelve gates of George Ripley's [*Compound of Alchymy*](https://raw.githubusercontent.com/textcreationpartnership/A10786/master/A10786.xml) (1591). Ripley calls 'loosing and knitting' the 'principles two / Of this hard science, and poles most principall'. In the Wheel the loosing shows first in Calcination, Dissolution, and Separation. In Ripley it also returns late, when Multiplication dissolves the finished powders and congeals them again."
 lineage = "alchemy"
-sealed = "4fb76aed7fd3"
+sealed = "be0573e4645a"
 
 [[term.source]]
 cite = "Martin Ruland, *Lexicon Alchemiae* (Frankfurt, 1612), the Wheel's translation"
@@ -1559,12 +1567,23 @@ url = "https://raw.githubusercontent.com/textcreationpartnership/A10786/master/A
 at = "the headings of the twelve gates, from Of Calcination to Of Proiection; the fourth gate, Of Coniunction, last stanza (\"Loosing and knitting thereof\"); the eleventh gate, Of Multiplication, third stanza (\"One way if thou dissolue our pouders drye\")"
 rung = 1
 
+[[term.claim]]
+text = "In the German entry of Martin Ruland's Lexicon Alchemiae, calcination is when the matter is snow-white like lime, hot and thirsty, and that is the dragon that drinks the water, from which it dies and bursts."
+
+[[term.claim]]
+lenses = ["fire"]
+text = "In the Latin entry of Martin Ruland's Lexicon Alchemiae, the calcination of bodies is combustion, which is done with a stronger fire, or it is the solution of coagulated things into calx; it is of two kinds, by corrosion or by ignition."
+
+[[term.claim]]
+lenses = ["vessel"]
+text = "In Martin Ruland's Lexicon Alchemiae, the bath of Mary is when a thing to be dissolved is set, in a suitable vessel, in hot water held in its own kettle, and the work is completed there."
+
 [[term]]
 name = "Separatio"
 forms = ["Separatio", "separatio", "segregatio"]
 definition = "Latin, 'separation'. Martin Ruland's [*Lexicon Alchemiae*](https://archive.org/details/bub_gb_a-NEOmbzlgoC) (1612) calls *segregatio* the solution of a whole into disjointed members, each held separately. It says of the separation of the elements that none takes place, but only a change, a cleansing, in which the pure is set apart from the impure. In George Ripley's [*Compound of Alchymy*](https://raw.githubusercontent.com/textcreationpartnership/A10786/master/A10786.xml) (1591), the third gate says that separation divides the subtle from the gross and the thick from the thin, and has the reader set aside separation done by hand, which belongs to fools."
 lineage = "alchemy"
-sealed = "d89bec5193ef"
+sealed = "e9740dd122dd"
 
 [[term.source]]
 cite = "Martin Ruland, Lexicon Alchemiae (Frankfurt, 1612), the Wheel's translation"
@@ -1585,6 +1604,10 @@ text = "In Martin Ruland's Lexicon Alchemiae, no separation of the elements take
 [[term.claim]]
 lenses = ["separating"]
 text = "In George Ripley's Compound of Alchymy, separation divides the subtle from the gross and the thick from the thin; separating by hand is left to fools, while nature goes on dividing the qualities of the elements."
+
+[[term.claim]]
+lenses = ["separating"]
+text = "In Martin Ruland's Lexicon Alchemiae, segregation loosens a whole into disjointed members, and the loosened parts do not flow together, as things that melt into one another do, but each is held separately."
 
 [[term]]
 name = "Somatic voltage"
@@ -1832,7 +1855,7 @@ name = "Vāyus"
 forms = ["five vāyus", "vāyus", "vāyu", "five vayus", "vayus", "vayu", "Vāyu"]
 definition = "The five principal *vāyus* of yogic physiology, which these notes render in English as 'winds'. The [*Śiva Saṃhitā*](https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt) (3.3–7) gives ten names to the modifications of the one *prāṇa*, holds the first five to be the leading ones, and gives each of them its seat. *Prāṇa* has its seat in the heart. *Apāna* has its seat in the anus. *Samāna* has its seat in the region about the navel. *Udāna* has its seat in the throat. *Vyāna* moves all over the body. In Vedānta, Sadānanda's [*Vedāntasāra*](https://archive.org/stream/amanualofhindu00jacouoft/amanualofhindu00jacouoft_djvu.txt), in G. A. Jacob's translation, holds that the five vital airs, together with the organs of action, form the respiratory sheath, which these notes call the vital sheath, the *prāṇamaya-kośa*. In the Wheel the five are the stations of Pass 1, the vāyus."
 lineage = "yoga"
-sealed = "4fd896c896d3"
+sealed = "b6f65146204f"
 
 [[term.source]]
 cite = "Śiva Saṃhitā, trans. Rai Bahadur Srisa Chandra Vasu (1914)"
@@ -1845,6 +1868,9 @@ cite = "Sadānanda, *Vedāntasāra*, in G. A. Jacob, *A Manual of Hindu Pantheis
 url = "https://archive.org/stream/amanualofhindu00jacouoft/amanualofhindu00jacouoft_djvu.txt"
 at = "pp. 59–60, from \"The 'vital airs' are respiration (prâna)\" to \"form the respiratory sheath\""
 rung = 1
+
+[[term.claim]]
+text = "In the Śiva Saṃhitā, the ten principal winds perform all the functions; the first five are the leading ones, and even among these, prāṇa and apāna are \"the highest agents, in my opinion.\""
 
 [[term]]
 name = "Vyāna Vāyu"
@@ -1932,7 +1958,7 @@ name = "Apāna Vāyu"
 forms = ["Apāna Vāyu"]
 definition = "One of the five leading winds of the body, to which the [*Śiva Saṃhitā*](https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt) gives the anus for its seat. In F. Max Müller's translation of the [*Praśna Upaniṣad*](https://archive.org/stream/p2upanishads00mluoft/p2upanishads00mluoft_djvu.txt) (3.8), it is the down-breathing, and the deity in the earth supports it. In the same volume, Müller's note to the *Bṛhadāraṇyaka Upaniṣad* (3.9.26) says that *prāṇa* would run away if *apāna* did not hold it back."
 lineage = "yoga"
-sealed = "202ad282d316"
+sealed = "7f991f9363ce"
 
 [[term.source]]
 cite = "Śiva Saṃhitā, trans. Rai Bahadur Srisa Chandra Vasu (1914)"
@@ -1943,7 +1969,7 @@ rung = 1
 [[term.source]]
 cite = "The Upanishads, Part II, trans. F. Max Müller (Sacred Books of the East, vol. 15)"
 url = "https://archive.org/stream/p2upanishads00mluoft/p2upanishads00mluoft_djvu.txt"
-at = "Praśna Upaniṣad 3.8"
+at = "Praśna Upaniṣad 3.4–3.5 and 3.8"
 rung = 1
 
 [[term.source]]
@@ -1958,6 +1984,10 @@ text = "In the Praśna Upaniṣad, the deity that exists in the earth is there t
 
 [[term.claim]]
 text = "In F. Max Müller's note to the Bṛhadāraṇyaka Upaniṣad, prāṇa would run away if it were not held back by apāna."
+
+[[term.claim]]
+lenses = ["moving-downward"]
+text = "In the Praśna Upaniṣad, prāṇa disposes the other breaths, each for its separate work, as a king tells officials which villages to rule, and apāna, the down-breathing, is in the organs of excretion and generation."
 
 [[term]]
 name = "Prāṇa Vāyu"

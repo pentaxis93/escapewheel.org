@@ -19,6 +19,39 @@ tags = [
   "body:nervous-system",
 ]
 
+[[claim]]
+stance = "takes"
+terms = ["Pācaka pitta", "Sāra", "Kiṭṭa"]
+lenses = ["separating"]
+text = "Something in the body digests food and separates its essence, sāra, from its waste, kiṭṭa, says the Aṣṭāṅga Hṛdaya, a medical text of India, which names it the digesting pitta, pācaka."
+
+[[claim]]
+stance = "takes"
+terms = ["Jaṭharāgni"]
+lenses = ["fire"]
+text = "The fire that digests food, jaṭharāgni, is king among all the forms of agni, or fire, and the others grow stronger or weaker with it, says the Caraka Saṃhitā, a medical text of India."
+
+[[claim]]
+stance = "extends"
+own = true
+terms = ["Sāra", "Kiṭṭa"]
+text = "Each morsel, however small, is pictured as holding a virtue of its own, an active potency that it gives up, and that virtue is read as sāra, the essence that a medical text of India tells apart from waste."
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Dark bread from a hot stone"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Chaff on one side, grain on the other"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Twelve small lights around one reserve"
+
 [song]
 title = "Kettle on the Hearth"
 credit = "A slow acoustic blues song for solo raspy male voice and fingerpicked acoustic guitar."

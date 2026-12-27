@@ -21,6 +21,38 @@ tags = [
   "body:respiratory",
 ]
 
+[[claim]]
+stance = "takes"
+terms = ["Banishing"]
+lenses = ["clearing-first"]
+text = "A \"feeling of cleanliness\" in the atmosphere marks success in banishing, the kind of rite that should open any ceremony whatever, says Aleister Crowley's Liber O, a text on ritual from 1909."
+
+[[claim]]
+stance = "extends"
+own = true
+terms = ["Banishing", "Chora"]
+text = "The cleared air of a ceremony is paired with chōra, the space in Plato's Timaeus that gives a place to whatever enters it and disappears from it, and has no character of its own."
+
+[[claim]]
+stance = "sets-aside"
+own = true
+text = "An inward mood and a wall drawn around a person are both set aside: what is clean is the air around the body, in which impressions and attention occur."
+
+[[claim]]
+stance = "figures"
+form = true
+text = "An open window in a plain room"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "A sharp ridge with the mist gone"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "An upright bar crossing the dial, then gone"
+
 [song]
 title = "After the Squall"
 credit = "A strophic folk ballad for one voice and sparse acoustic guitar."

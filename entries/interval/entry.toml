@@ -19,6 +19,39 @@ tags = [
   "body:nervous-system",
 ]
 
+[[claim]]
+stance = "extends"
+own = true
+terms = ["Separatio"]
+lenses = ["separating"]
+text = "Each note of a dense sound is pictured standing clear beside its neighbors, neither smeared into them nor forced away, as the parts of a whole are held separately in the parting that alchemy calls separatio."
+
+[[claim]]
+stance = "takes"
+terms = ["Separatio"]
+lenses = ["separating"]
+text = "A whole can be loosened into parts that do not flow together, as things that melt into one another do, but are each held separately, says Martin Ruland's dictionary of alchemy of 1612, which calls it segregatio."
+
+[[claim]]
+stance = "sets-aside"
+terms = ["Cupel"]
+text = "The assay of metals, which parts gold and silver from what is base, is set aside: every note is kept whole, and none is named as waste."
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Two white cups in slatted window light"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Three hands turning on three separate axles"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Red light and blue keeping different measures"
+
 [song]
 title = "Clear Across the Room"
 credit = "A relaxed jazz swing song for female voice, guitar, upright bass, brushed drums, and sparse piano."

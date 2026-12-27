@@ -21,6 +21,43 @@ tags = [
   "body:musculoskeletal",
 ]
 
+[[claim]]
+stance = "extends"
+own = true
+terms = ["Solve"]
+text = "Limestone in strong heat gives up the gas bound inside it and turns to dry lime, ready for water, and a person who drops a false self built on control or approval is pictured the same way, open to change."
+
+[[claim]]
+stance = "takes"
+terms = ["Solve"]
+text = "Calcination is when matter is \"snow-white like lime, hot and thirsty,\" the dragon that drinks the water and dies and bursts from it, in the German entry of Martin Ruland's dictionary of alchemy of 1612."
+
+[[claim]]
+stance = "takes"
+terms = ["Solve"]
+lenses = ["fire"]
+text = "The calcination of bodies is combustion \"done with a stronger fire,\" or it is \"the solution of coagulated things into calx,\" in the Latin entry of Martin Ruland's dictionary of alchemy of 1612."
+
+[[claim]]
+stance = "sets-aside"
+own = true
+text = "Burning as a punishment is set aside: the heat is taken as a preparation, and what it leaves is ready for the work that follows."
+
+[[claim]]
+stance = "figures"
+form = true
+text = "A tall flue drawing over old coals"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Dark bands burning down to bright lines"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Dry lime before the dew falls"
+
 [song]
 title = "White in the Kiln"
 credit = "A folk waltz for female voice, layered refrain harmonies, picked acoustic guitar, and bowed strings."
