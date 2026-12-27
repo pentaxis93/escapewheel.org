@@ -370,11 +370,11 @@ fn other_than_prose(text: &str, shape: Shape, origin: &str) -> Option<String> {
 }
 
 /// Whether a text may link to `to`: a page of the site by its path from the
-/// root, which ends in `/` before any fragment, or an outside source at its
+/// root, which ends in `/` before any query or fragment, or an outside source at its
 /// `https` address.
 fn is_address(to: &str, origin: &str) -> bool {
     if to.starts_with('/') {
-        let path = to.split_once('#').map_or(to, |(path, _)| path);
+        let path = to.split(['?', '#']).next().unwrap_or(to);
         return markdown::safe(to) && path.ends_with('/');
     }
     // `Url` passes over more slashes, and so takes `https:///a` for the host

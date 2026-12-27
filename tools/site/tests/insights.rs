@@ -7,6 +7,7 @@ use std::collections::BTreeMap;
 use std::path::Path;
 
 use common::{FakeCards, apart, chords, parts, quarters, site, unkept_entry, write};
+use pulldown_cmark::{Event, Parser, Tag};
 use site::check::{Text, check, texts, voice};
 use site::insight::{self, Home, Insights};
 use site::render::{Mode, render};
@@ -368,6 +369,11 @@ fn a_record_that_breaks_a_rule_of_its_form_is_refused_for_it_alone() {
         (
             "unended-path",
             r#""[Alder](/wheel/stations/alder) keeps it.""#,
+        ),
+        // The slash is the query's, and the path is `/method`.
+        (
+            "slash-in-query",
+            r#""[The Method](/method?next=/) keeps it.""#,
         ),
         (
             "own-origin",
@@ -1084,7 +1090,7 @@ fn a_mark_that_closes_no_link_reads_in_the_twin_as_on_the_page() {
     let html = read("index.html");
     assert!(html.contains(&format!("<p>{mark}</p>")), "{html}");
     let md = read("index.md");
-    let written = "The mark ]\\(/method/) recurs.";
+    let written = "The mark \\]\\(/method/) recurs.";
     for want in [
         format!(" The mark \\]\\(/method/) recurs.\n\n{written}\n\n"),
         // The mark in a link's words stays, and the link itself is led.
@@ -1093,6 +1099,58 @@ fn a_mark_that_closes_no_link_reads_in_the_twin_as_on_the_page() {
     ] {
         assert!(md.contains(&want), "{want}: {md}");
     }
+}
+
+/// Whether some link of the Markdown `md` leads to `to`.
+fn leads(md: &str, to: &str) -> bool {
+    Parser::new(md)
+        .any(|event| matches!(event, Event::Start(Tag::Link { dest_url, .. }) if *dest_url == *to))
+}
+
+#[test]
+fn a_definition_of_the_page_makes_no_link_of_an_insights_words() {
+    let dir = wheel();
+    let root = dir.path();
+    // Alder's account defines a label, which the whole twin reads by.
+    let account = "text = \"Made up for the tests.\"";
+    let hub = root.join("site/wheel/0-hub.toml");
+    let defined = std::fs::read_to_string(&hub).unwrap().replacen(
+        account,
+        "text = \"Made up.\\n\\n[reference]: https://example.org/source\"",
+        1,
+    );
+    std::fs::write(&hub, defined).unwrap();
+    // In words alone, and in a link's own words.
+    let words = "The notation [reference] appears, and [a [reference] too](/method/).";
+    stated(
+        root,
+        "one-line",
+        &["alder"],
+        "A made-up statement.",
+        words,
+        AT_BRINE,
+    );
+    write(
+        root,
+        "site/insights/one-lost.toml",
+        &format!(
+            "about = [\"alder\"]\nraised = \"ember\"\non = 2027-01-10\n\
+             [not_held]\ntext = \"{words}\"\n"
+        ),
+    );
+    let out = rendered(root);
+    let read = |name: &str| {
+        std::fs::read_to_string(out.path().join("wheel/stations/alder").join(name)).unwrap()
+    };
+
+    let html = read("index.html");
+    assert!(html.contains("The notation [reference] appears"), "{html}");
+    let md = read("index.md");
+    let written = "The notation \\[reference\\] appears, and \
+                   [a \\[reference\\] too](/method/index.md).";
+    assert_eq!(md.matches(written).count(), 2, "{md}");
+    assert!(!leads(&md, "https://example.org/source"), "{md}");
+    assert!(leads(&md, "/method/index.md"), "{md}");
 }
 
 #[test]

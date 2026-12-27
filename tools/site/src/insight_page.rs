@@ -56,9 +56,25 @@ fn unled(text: &str) -> String {
     text.replace("](", "]\\(")
 }
 
-/// A record's text as the twin carries it: as written, each of its links
-/// closed as before and every other `](` unled. In an address the `]` of such
-/// a mark is written `%5D`, as the page's link writes it.
+/// A record's words as the twin carries them: each bracket that nothing yet
+/// escapes is escaped, so that no definition elsewhere on the page makes a
+/// link of them, and every `](` is unled. They read the same.
+fn literal(text: &str) -> String {
+    let mut out = String::new();
+    let mut slashes = 0;
+    for c in text.chars() {
+        if matches!(c, '[' | ']') && slashes % 2 == 0 {
+            out.push('\\');
+        }
+        slashes = if c == '\\' { slashes + 1 } else { 0 };
+        out.push(c);
+    }
+    unled(&out)
+}
+
+/// A record's text as the twin carries it: as written, but for the brackets
+/// and marks that are not a link's own. In an address the `]` of a `](` is
+/// written `%5D`, as the page's link writes it.
 fn twin_text(text: &str) -> String {
     let mut out = String::new();
     let mut from = 0;
@@ -66,13 +82,15 @@ fn twin_text(text: &str) -> String {
         if let Event::Start(Tag::Link { dest_url, .. }) = event {
             // The check holds a link's source to `[words](address)`.
             let address = range.end - dest_url.len() - ")".len();
-            out.push_str(&unled(&text[from..address - "](".len()]));
+            out.push_str(&literal(&text[from..range.start]));
+            out.push('[');
+            out.push_str(&literal(&text[range.start + 1..address - "](".len()]));
             out.push_str("](");
             out.push_str(&text[address..range.end].replace("](", "%5D("));
             from = range.end;
         }
     }
-    out.push_str(&unled(&text[from..]));
+    out.push_str(&literal(&text[from..]));
     out
 }
 
