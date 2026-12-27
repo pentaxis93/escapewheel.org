@@ -26,6 +26,22 @@ fn copy(from: &Path, to: &Path) {
     }
 }
 
+/// `text` without its claim tables, which name terms and lenses of the
+/// repository's glossary, which a made-up one lacks.
+fn without_claims(text: &str) -> String {
+    let mut in_claim = false;
+    text.lines()
+        .filter(|line| {
+            if line.starts_with('[') {
+                let table = line.trim_start_matches('[');
+                in_claim = table.starts_with("claim") || table.starts_with("pass.station.claim");
+            }
+            !in_claim
+        })
+        .map(|line| format!("{line}\n"))
+        .collect()
+}
+
 /// The site with no entries, in `dir`.
 pub fn site_in(dir: &Path) {
     let repo = repo();
@@ -48,9 +64,6 @@ pub fn site_in(dir: &Path) {
     let _ = fs::remove_file(dir.join("site/concept-gaps.toml"));
     // The old addresses lead to the repository's own entries and stations.
     let _ = fs::remove_file(dir.join("site/redirects.toml"));
-    // A lens stands only on a sealed term's claim, which a made-up glossary
-    // lacks; a test that wants lenses writes its own.
-    let _ = fs::remove_file(dir.join("site/lenses.toml"));
     // The repository's door is the operator's welcome, which a made-up site
     // sets as each test needs. A site with no door's copy has no door.
     let _ = fs::remove_file(dir.join("site/copy/door.md"));
@@ -93,7 +106,7 @@ pub fn site_in(dir: &Path) {
     // repository's glossary, which a made-up one lacks.
     for (name, path) in site::source::listing(&dir.join("site/wheel")).unwrap() {
         if name.ends_with(".toml") {
-            let text = fs::read_to_string(&path).unwrap();
+            let text = without_claims(&fs::read_to_string(&path).unwrap());
             let mut in_account = false;
             let kept: String = text
                 .lines()
@@ -321,11 +334,16 @@ pub fn two_parts(root: &Path) {
 }
 
 /// Replaces `site/glossary.toml` with `toml`, and removes the repository's
-/// readings' file, which a made-up glossary does not answer; a test that
-/// wants a readings' file writes one after.
+/// readings' file and lenses, which a made-up glossary does not answer: a
+/// lens stands only on a sealed term's claim. A test that wants a readings'
+/// file writes one after; lenses a test has written are left as they are.
 pub fn glossary(root: &Path, toml: &str) {
     write(root, "site/glossary.toml", toml);
     let _ = fs::remove_file(root.join("site/glossary-readings.md"));
+    let lenses = root.join("site/lenses.toml");
+    if fs::read(&lenses).ok() == fs::read(repo().join("site/lenses.toml")).ok() {
+        let _ = fs::remove_file(lenses);
+    }
 }
 
 /// Writes `site/glossary-readings.md`.
@@ -504,7 +522,7 @@ pub fn quarters(root: &Path) {
         write(
             root,
             &format!("site/wheel/{name}"),
-            &fs::read_to_string(from.join(name)).unwrap(),
+            &without_claims(&fs::read_to_string(from.join(name)).unwrap()),
         );
     }
 }

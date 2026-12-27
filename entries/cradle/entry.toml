@@ -21,6 +21,43 @@ tags = [
   "body:pelvic-floor",
 ]
 
+[[claim]]
+stance = "takes"
+terms = ["Apāna Vāyu"]
+lenses = ["moving-downward"]
+text = "The deity in the earth supports the breath that goes down in a person, apāna, says the Praśna Upaniṣad, a sacred text of India."
+
+[[claim]]
+stance = "takes"
+terms = ["Apāna Vāyu"]
+text = "One breath would run away if another did not hold it back: in a note to the Bṛhadāraṇyaka Upaniṣad, F. Max Müller has apāna, the down-breathing, keep prāṇa in place."
+
+[[claim]]
+stance = "extends"
+own = true
+terms = ["Apāna Vāyu", "Pañca-kośa"]
+text = "Vedānta tells of five sheaths, one inside another, and the earth's support of the breath is carried from the vital sheath into the mental one, as a feeling of being held close."
+
+[[claim]]
+stance = "sets-aside"
+own = true
+text = "Grounding as an effort is set aside, since gravity already draws the body near, whether it is resting, walking, or in the middle of a leap."
+
+[[claim]]
+stance = "figures"
+form = true
+text = "A green hill with dimples of its own"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "A ball that climbs, slows, and turns"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "One white sheet dipping below"
+
 [song]
 title = "At the Top of My Swing"
 style = "Folk-pop lullaby"

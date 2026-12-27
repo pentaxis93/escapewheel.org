@@ -2381,8 +2381,24 @@ fn folded_name(text: &str) -> String {
     UniCase::unicode(unmarked).to_folded_case()
 }
 
+/// Whether `shown` already says `name`, as a word or a run of words.
+fn says(shown: &str, name: &str) -> bool {
+    let words = |text: &str| {
+        let folded = folded_name(text);
+        let words: Vec<_> = folded
+            .split(|ch: char| !ch.is_alphanumeric())
+            .filter(|word| !word.is_empty())
+            .collect();
+        format!(" {} ", words.join(" "))
+    };
+    words(shown).contains(&words(name))
+}
+
 fn home_touchstones(page: &Destination) -> Option<String> {
-    let title = folded_name(&page.title);
+    let mut shown = vec![page.title.as_str()];
+    if let DestinationKind::Domain(domain) = &page.kind {
+        shown.extend(domain.seeds.iter().map(|seed| seed.name.as_str()));
+    }
     let touchstones: Vec<_> = page
         .claims
         .iter()
@@ -2392,7 +2408,7 @@ fn home_touchstones(page: &Destination) -> Option<String> {
             page.concepts()
                 .iter()
                 .map(|term| term.name.as_str())
-                .filter(|name| folded_name(name) != title),
+                .filter(|name| !shown.iter().any(|said| says(said, name))),
         )
         .take(3)
         .collect();
@@ -6384,6 +6400,14 @@ mod tests {
         assert_eq!(folded_name("Samāna"), folded_name("SAMANA"));
         assert_eq!(folded_name("Sama\u{304}na"), folded_name("SAMANA"));
         assert_eq!(folded_name("Straße"), folded_name("STRASSE"));
+    }
+
+    #[test]
+    fn a_card_says_a_name_as_its_whole_words() {
+        assert!(says("Chora, Zoe, and the Braid", "Zōē"));
+        assert!(says("Wu Wei", "Wu wei"));
+        assert!(!says("Samāna", "Samāna Vāyu"));
+        assert!(!says("Separation", "Separatio"));
     }
 
     #[test]

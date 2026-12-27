@@ -1169,6 +1169,7 @@ fn claims_meet_on_their_lenses() {
 #[test]
 fn the_lens_report_refuses_an_id_the_file_lacks() {
     let s = site();
+    common::glossary(s.path(), common::TWO_TERMS);
     // With no lens there is nothing to list.
     let output = lens_report(s.path(), &[]);
     assert!(output.status.success(), "{output:?}");

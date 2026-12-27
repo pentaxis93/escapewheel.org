@@ -34,3 +34,25 @@ source = { cite = "AN 4.125", url = "https://www.dhammatalks.org/suttas/AN/AN4_1
 name = "Muditā"
 line = "Delight in another person’s happiness."
 source = { cite = "AN 4.125", url = "https://www.dhammatalks.org/suttas/AN/AN4_125.html" }
+
+[[claim]]
+stance = "extends"
+own = true
+text = "Two people can bring a table through a narrow doorway when one turns a shoulder and the other gives a little at the right moment."
+
+[[claim]]
+stance = "takes"
+terms = ["Wu wei"]
+text = "In its regular course, says the Daodejing in James Legge's translation, the Dao, or Way, does nothing for the sake of doing it, and so there is nothing that it does not do."
+
+[[claim]]
+stance = "takes"
+terms = ["The Brahmavihāras"]
+lenses = ["four-directions"]
+text = "Loving-kindness is sent out in one direction, then a second, a third, and a fourth, and then above, below, and all around, in a passage often met in the Buddhist discourses."
+
+[[claim]]
+stance = "extends"
+own = true
+lenses = ["moving-downward"]
+text = "Rain comes down and finds the lowest part of a yard, and strength can give way in the same manner and take its course from what it meets."

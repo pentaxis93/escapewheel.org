@@ -1,11 +1,90 @@
 [chora-zoe-and-the-braid]
 line = "Room for life to come in."
 
+[[chora-zoe-and-the-braid.claim]]
+stance = "takes"
+terms = ["Chora"]
+text = "The space that receives all things must have no character of its own, in Plato's account of chōra, just as makers of perfume start from a liquid as free of scent as they can make it."
+
+[chora-zoe-and-the-braid.claim.source]
+cite = "Plato, Timaeus, trans. Benjamin Jowett"
+at = "50d–51a"
+url = "https://classics.mit.edu/Plato/timaeus.html"
+
+[[chora-zoe-and-the-braid.claim]]
+stance = "extends"
+own = true
+terms = ["Zoe", "Bios"]
+text = "A rosebush and the perfumer who bends to smell it are both alive, which is zōē, though only one of them makes a living as a perfumer, which is bios."
+
+[[chora-zoe-and-the-braid.claim]]
+stance = "extends"
+own = true
+terms = ["Vessel", "Clearing"]
+lenses = ["clearing-first", "vessel"]
+text = "Attention is treated as a vessel to be cleared first, since yesterday's quarrel can linger in it as lavender lingers in a bottle."
+
+[[chora-zoe-and-the-braid.claim]]
+stance = "extends"
+own = true
+terms = ["The Braid", "Third Force"]
+text = "Two strands make only a twist, so a third is woven in: the relation in which a cleared vessel and a living charge meet and hold."
+
+[[chora-zoe-and-the-braid.claim]]
+stance = "figures"
+own = true
+text = "A window opened after a storm"
+
 [the-five-domains]
 line = "Four ways to put a single breath to work."
 
+[[the-five-domains.claim]]
+stance = "extends"
+own = true
+text = "The players of a string quartet breathe in together, and their music asks four things of them: to hear a flat string, to commit to the first note, to give time to a cellist who lingers, and to know where the beat is."
+
+[[the-five-domains.claim]]
+stance = "takes"
+terms = ["Lesser Banishing Ritual of the Pentagram"]
+lenses = ["four-directions"]
+text = "Whoever performs the Lesser Ritual of the Pentagram in Aleister Crowley's Liber O turns to the east, the south, the west, and the north, and makes a five-pointed star at each."
+
+[[the-five-domains.claim]]
+stance = "takes"
+text = "The four elements describe the human spirit in Franz Bardon's Initiation into Hermetics: fire is the will, air the intellect, water life and feeling, and earth the union of the three in the consciousness of a self."
+
+[the-five-domains.claim.source]
+cite = "Franz Bardon, Initiation into Hermetics"
+at = "Theory, 13. The Spirit"
+url = "https://www.hermetics.com/theory/"
+
+[[the-five-domains.claim]]
+stance = "figures"
+own = true
+text = "Four bows poised above the strings"
+
+[[the-five-domains.claim]]
+stance = "figures"
+own = true
+text = "A cough drop, too late to unwrap"
+
 [magic-as-technique]
 line = "What becomes of magic once its method is understood."
+
+[[magic-as-technique.claim]]
+stance = "extends"
+own = true
+text = "Any sufficiently advanced technology is indistinguishable from magic, says Arthur C. Clarke's third law, and read backwards, the law makes a technology of any magic that is known well enough."
+
+[magic-as-technique.claim.source]
+cite = "The Encyclopedia of Science Fiction, \"Clarke's Laws\""
+at = "The third law in the list of three"
+url = "https://sf-encyclopedia.com/entry/clarkes_laws"
+
+[[magic-as-technique.claim]]
+stance = "extends"
+own = true
+text = "A magician can know exactly what he did and still be mistaken about what made it rain."
 
 ["magic-as-technique/an-idea-met-again"]
 line = "A wish met again in a watch dial and a song."

@@ -12,3 +12,57 @@
 # kind = "operation"  # operation, locus, or motif
 # line = "..."        # one line of plain text: what the lens names
 # own = true          # required: the lens is the Wheel's own
+
+[[lens]]
+id = "separating"
+kind = "operation"
+line = "Separating a thing into parts, or one part of a thing from another."
+own = true
+
+[[lens]]
+id = "clearing-first"
+kind = "operation"
+line = "Clearing a place or a vessel before anything is called or put into it."
+own = true
+
+[[lens]]
+id = "four-directions"
+kind = "operation"
+line = "Facing or reaching in each of the four directions in turn."
+own = true
+
+[[lens]]
+id = "moving-downward"
+kind = "operation"
+line = "Moving downward, as breath in the body or rain on the ground does."
+own = true
+
+[[lens]]
+id = "throat"
+kind = "locus"
+line = "The throat, as a place where breath sits or passes."
+own = true
+
+[[lens]]
+id = "heart"
+kind = "locus"
+line = "The heart, as the seat of a breath or wind of the body."
+own = true
+
+[[lens]]
+id = "fire"
+kind = "motif"
+line = "A fire, whether kindled by hand or burning in the belly."
+own = true
+
+[[lens]]
+id = "animal"
+kind = "motif"
+line = "An animal, such as a tiger, a wolf, or a horse."
+own = true
+
+[[lens]]
+id = "vessel"
+kind = "motif"
+line = "A vessel made to hold something, such as a flask, a bottle, or a bowl."
+own = true

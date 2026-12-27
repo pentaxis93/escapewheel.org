@@ -6,6 +6,34 @@ published = 2026-12-17
 corrected = 2026-12-26
 tags = ["condition:fragmentation", "condition:disembodiment", "condition:depletion", "condition:lethargy", "state:coherence", "state:vitality", "state:physical-grace", "lineage:yoga", "lineage:spare", "element:air", "element:fire", "body:musculoskeletal", "body:fascia", "body:cardiovascular"]
 
+[[claim]]
+stance = "takes"
+terms = ["Vīryavanti karmāṇi"]
+lenses = ["fire"]
+text = "Kindling fire by rubbing, running a race, and stringing a strong bow all take strength, and all are done \"without breathing up or down,\" says the Chāndogya Upaniṣad, a sacred text of India."
+
+[[claim]]
+stance = "takes"
+terms = ["Vyāna Vāyu"]
+lenses = ["heart"]
+text = "Nearly all the actions of embodied beings, such as moving about, lowering, raising, and closing and opening the eyes, depend on one wind in the heart, vyāna, says the Aṣṭāṅga Hṛdaya, a medical text of India."
+
+[[claim]]
+stance = "extends"
+own = true
+terms = ["Sandhi", "Vyāna Vāyu"]
+text = "The junction where the up-breath and the down-breath meet, sandhi, is read as an effort in which trunk and limbs act together."
+
+[[claim]]
+stance = "figures"
+form = true
+text = "A crew heaving on one long line"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Six bronze screws around a dark bezel"
+
 [song]
 title = "All Weight in the Pull"
 style = "Folk work song"

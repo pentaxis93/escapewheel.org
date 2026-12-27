@@ -7,3 +7,13 @@ candidate = "Ūrjā"
 kind = "concept"
 path = "/entries/cradle/"
 candidate = "Gravity"
+
+[[gap]]
+kind = "concept"
+path = "/wheel/west/"
+candidate = "Water in the Daodejing (chapters 8 and 78), which settles in low places and wears down what is hard, as a term that could carry the lens moving-downward"
+
+[[gap]]
+kind = "concept"
+path = "/wheel/south/"
+candidate = "The Golden Dawn's account of the elements by the winds, which the four Quarters and the essay on the domains all cite, as a term they could share"

@@ -245,13 +245,17 @@ name = "Banishing"
 forms = ["banishing"]
 definition = "In Aleister Crowley's *Liber O vel Manus et Sagittae*, one of the \"Rituals of 'Banishing' and 'Invoking'\" to be mastered before the methods of its chapters V and VI, which he calls dangerous, the banishing rituals \"should be used at the commencement of any ceremony whatever,\" before a general invocation and a special one; success in banishing \"is known by a 'feeling of cleanliness' in the atmosphere\" ([Crowley, *Liber O*, *The Equinox* I:2, 1909](https://archive.org/stream/Equinoxs/Eq1v2_djvu.txt)). Here the term names the working Banishing and a banishing as the Wheel's faces use it: the clearing that establishes baseline vacuity."
 lineage = "thelema"
-sealed = "abfc364487e0"
+sealed = "f8a85d68b1cb"
 
 [[term.source]]
 cite = "Aleister Crowley, Liber O vel Manus et Sagittae sub figura VI, The Equinox vol. I no. 2 (September 1909)"
 url = "https://archive.org/stream/Equinoxs/Eq1v2_djvu.txt"
 at = "Liber O, section II, paragraph 6, item (3) \"Rituals of 'Banishing' and 'Invoking'\" and the sentence after the list (\"before the dangerous Methods of Chapters V. and VI.\"); section IV, paragraphs 3 and 4"
 rung = 1
+
+[[term.claim]]
+lenses = ["clearing-first"]
+text = "In Aleister Crowley's Liber O, a banishing ritual opens any ceremony, before anything is invoked, and its success is known by a \"feeling of cleanliness\" in the atmosphere."
 
 [[term]]
 name = "Bare life"
@@ -386,12 +390,12 @@ name = "The Brahmavihāras"
 forms = ["Brahmavihāras", "brahmavihāras", "Brahmavihāra", "brahmavihāra", "Brahmaviharas", "brahmaviharas", "Brahmavihara", "brahmavihara", "Upekkhā"]
 definition = "The four *brahmavihāras* (Pāli, 'divine abodes'; literally, Ṭhānissaro Bhikkhu says, the 'dwelling place of brahmās'), also called the *appamaññā*, the boundless states: *mettā*, goodwill; *karuṇā*, compassion; *muditā*, empathetic joy; *upekkhā*, equanimity (Nyanatiloka, [*Buddhist Dictionary*, s.v. *brahma-vihāra*](https://www.palikanon.com/english/wtb/b_f/brahma_vihaara.htm); Ṭhānissaro Bhikkhu, [*The Sublime Attitudes*, Introduction, I](https://www.dhammatalks.org/books/SublimeAttitudes/Section0003.html)). Goodwill is the most fundamental of the four, compassion and empathetic joy are applications of it, and equanimity \"acts as an aid to and a check on the other three\" (Ṭhānissaro Bhikkhu). Here *mettā*, *karuṇā*, and *muditā* are anchor seeds of the West, and *upekkhā* is an anchor seed of the North, the last of the Quarters."
 lineage = "buddhism"
-sealed = "35dfee892e74"
+sealed = "35765bb39fc0"
 
 [[term.source]]
 cite = "Nyanatiloka, Buddhist Dictionary, s.v. brahma-vihāra"
 url = "https://www.palikanon.com/english/wtb/b_f/brahma_vihaara.htm"
-at = "the entry's opening sentence, \"the 4 'sublime' or 'divine abodes'…\""
+at = "the entry's opening sentence, \"the 4 'sublime' or 'divine abodes'…\"; the host's title page for the dictionary, naming Nyanatiloka and the Buddhist Publication Society's fourth edition, is https://www.palikanon.com/english/wtb/dic1-titel.html"
 rung = 2
 
 [[term.source]]
@@ -399,6 +403,13 @@ cite = "Ṭhānissaro Bhikkhu, The Sublime Attitudes: A Study Guide on the Brahm
 url = "https://www.dhammatalks.org/books/SublimeAttitudes/Section0003.html"
 at = "I : Head & Heart Together, the first four paragraphs (\"The term brahmavihāra literally means…\" to \"Equanimity (upekkhā) is a different attitude…\")"
 rung = 1
+
+[[term.claim]]
+lenses = ["four-directions"]
+text = "In a passage often met in the Buddhist discourses, a monk's mind full of loving-kindness pervades one direction, then a second, a third, and a fourth, then above, below, and all around; compassion, altruistic joy, and equanimity follow in the same way."
+
+[[term.claim]]
+text = "In Ṭhānissaro Bhikkhu's account, equanimity meets a suffering that cannot be stopped, keeps from creating more of it, and channels a person's energies to where they can be of help."
 
 [[term]]
 name = "The Braid"
@@ -735,13 +746,16 @@ name = "Free belief"
 forms = ["free belief"]
 definition = "Austin Osman Spare's term, in *The Book of Pleasure* (1913), glossed there as \"Free belief or energy, i.e., a disappointed desire, not yet an obsession\"; it is left when \"a belief [is] subtracted, that period when disillusionment has taken place,\" and sigils are \"the means of guiding and uniting the partially free belief with an organic desire\" ([*The Book of Pleasure*, \"The Complete Ritual and Doctrine of Magic\" and \"Sigils. Belief with Protection\"](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html)). Here the term names the belief left free when a working burns away fixed expectations and narrative commitments."
 lineage = "spare"
-sealed = "fe62008d14c4"
+sealed = "31687539bffe"
 
 [[term.source]]
 cite = "Austin Osman Spare, The Book of Pleasure (Self-Love): The Psychology of Ecstasy (1913), Thelemagick Library transcription"
 url = "https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html"
 at = "\"Ecstasy in Self-love the Obsession\" (\"Hence let him wait for a belief to be subtracted\"; its closing line \"depending on the amount of free belief\"); \"Sigils. Belief with Protection\" and its footnote beginning \"Free belief or energy\""
 rung = 1
+
+[[term.claim]]
+text = "In The Book of Pleasure, Austin Osman Spare has belief come free when disillusionment has taken place, as at the loss of faith in a friend, and has sigils unite that partly free belief with a desire he calls organic."
 
 [[term]]
 name = "Full unique set"
@@ -952,7 +966,7 @@ name = "Lesser Banishing Ritual of the Pentagram"
 forms = ["Lesser Banishing Ritual of the Pentagram", "Lesser Ritual of the Pentagram"]
 definition = "The ritual that Aleister Crowley gives in *Liber O vel Manus et Sagittae* as \"The Lesser Ritual of the Pentagram\": after the Qabalistic Cross, the practitioner turns to the East, the South, the West, and the North in turn, makes in each a pentagram, \"that of Earth,\" with the proper weapon, and vibrates *I H V H*, *A D N I*, *A H I H*, and *A G L A*; then, \"extending the arms in the form of a Cross,\" says, \"Before me Raphael; Behind me Gabriel; On my right hand Michael; On my left hand Auriel\" ([Crowley, *Liber O*, *The Equinox* I:2, 1909](https://archive.org/stream/Equinoxs/Eq1v2_djvu.txt)). In \"The Temple of Solomon the King\", in the same number of *The Equinox*, a vision is \"commenced by the 'Lesser Banishing Ritual'\" ([*The Equinox* I:2](https://archive.org/stream/Equinoxs/Eq1v2_djvu.txt)). The Quarters' elements (Air in the East, Fire in the South, Water in the West, Earth in the North), their hours, and the placing of the archangels in them are the site's own (Raphael in the East, Michael in the South, Gabriel in the West, Uriel in the North, as the ritual stands when faced to the East)."
 lineage = "thelema"
-sealed = "22563230ed28"
+sealed = "68cb523c982b"
 
 [[term.source]]
 cite = "Aleister Crowley, Liber O vel Manus et Sagittae sub figura VI, The Equinox vol. I no. 2 (September 1909)"
@@ -965,6 +979,10 @@ cite = "\"The Temple of Solomon the King (Book II)\", The Equinox vol. I no. 2 (
 url = "https://archive.org/stream/Equinoxs/Eq1v2_djvu.txt"
 at = "the visions No. 14 (\"I draw the circle and recite the 'Lesser Banishing Ritual'\") and No. 15 (\"commenced by the 'Lesser Banishing Ritual.'\")"
 rung = 1
+
+[[term.claim]]
+lenses = ["four-directions"]
+text = "In Aleister Crowley's Liber O, the person performing the ritual turns to the East, the South, the West, and the North, and makes a pentagram at each."
 
 [[term]]
 name = "Letter wheel"
@@ -1328,13 +1346,16 @@ name = "Pu"
 forms = ["pu", "Pu", "uncarved block"]
 definition = "Chinese, 'the uncarved block': in the *Daodejing*, 'a plain uncarved block of wood', 'utterly simple, unaffected, and seemingly valueless', which 'brings into sharp relief the integrity of Daoist virtue' (chs. 28, 32) ([Stanford Encyclopedia of Philosophy, \"Laozi\"](https://plato.stanford.edu/entries/laozi/)). Here the North's seed takes it as original simplicity, 'the superfluous stripped away before action begins'."
 lineage = "daoism"
-sealed = "63cd7a14965c"
+sealed = "4806c0e5b728"
 
 [[term.source]]
 cite = "Stanford Encyclopedia of Philosophy, \"Laozi\""
 url = "https://plato.stanford.edu/entries/laozi/"
 at = "7. Naturalness and Nonaction, the paragraph on symbols of Dao and de (\"Carefully crafted and ornately decorated objects…\")"
 rung = 2
+
+[[term.claim]]
+text = "In the Stanford Encyclopedia of Philosophy's reading of the Daodejing, a plain and seemingly valueless block of uncarved wood is a symbol that brings the integrity of Daoist virtue into relief."
 
 [[term]]
 name = "Quarter"
@@ -1475,13 +1496,17 @@ name = "Sigil"
 forms = ["sigil", "sigils"]
 definition = "Austin Osman Spare's term, in *The Book of Pleasure* (1913), for \"a mathematical means of symbolising desire and giving it form\" that is \"made by combining the letters of the alphabet simplified,\" which prevents any thought on the desire and so, \"escaping the detection of the Ego,\" \"allows it free passage to the sub-consciousness\" ([*The Book of Pleasure*, \"Sigils. Belief with Protection\"](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html)). When one is conscious of its form outside the magical time, it \"should be repressed, a deliberate striving to forget it\" (the same, \"The Psychology of Believing\")."
 lineage = "spare"
-sealed = "fa4b6221d808"
+sealed = "090dd3467e1e"
 
 [[term.source]]
 cite = "Austin Osman Spare, The Book of Pleasure (Self-Love): The Psychology of Ecstasy (1913), Thelemagick Library transcription"
 url = "https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html"
 at = "\"Sigils. Belief with Protection\" (\"Sigils are the means of guiding and uniting\"; \"Sigils are made by combining the letters\"); \"The Psychology of Believing\" (\"When conscious of the Sigil form\")"
 rung = 1
+
+[[term.claim]]
+lenses = ["animal"]
+text = "In The Book of Pleasure, Austin Osman Spare's worked example of a sigil starts from a sentence wishing for the strength of a tiger, whose parts are then combined as one sign."
 
 [[term]]
 name = "Sigil node"
@@ -1517,7 +1542,7 @@ rung = 2
 
 [[term]]
 name = "Solve"
-forms = ["solve et coagula", "solve", "solutio", "balneum Mariae", "Separatio", "separatio", "segregatio", "calcination"]
+forms = ["solve et coagula", "solve", "solutio", "balneum Mariae", "calcination"]
 definition = "In these notes *solve*, from the Latin phrase *solve et coagula*, 'dissolve and coagulate', is the site's own name for the alchemists' solution, and the gloss is the site's. Ruland's *Lexicon Alchemiae* (1612) gives the philosophers' dogma behind it, 'that the chymical art consists in solution and coagulation', which, he adds, 'looks rather to the mystery of the stone', and defines solution as 'the first part of practical chymistry, by which the structure of coagulated things is loosened and thinned', of two kinds, 'liquation and segregation, or calcination and dissolution' ([Ruland, *Lexicon Alchemiae*, the Wheel's translation](https://archive.org/details/bub_gb_a-NEOmbzlgoC)). Calcination of bodies is 'combustion, which is done with a stronger fire; or it is the solution of coagulated things into calx'. Separation, as *segregatio*, is 'the solution of a whole into disjointed members', in which each part 'is held separately'; of the separation of the elements (*separatio elementorum*) he says that 'none takes place, but only a change, a cleansing, in which the pure is set apart from the impure'. For Dissolution, the other of solution's kinds that Ruland names with Calcination, the site takes his bath of Mary, in which 'a thing to be dissolved is set, in a suitable vessel, in hot water held in its own kettle'. Here the term names one of the two poles of Pass 2, Alchemy, whose stations follow the twelve gates of George Ripley's [*Compound of Alchymy*](https://raw.githubusercontent.com/textcreationpartnership/A10786/master/A10786.xml) (1591). Ripley calls 'loosing and knitting' the 'principles two / Of this hard science, and poles most principall'. In the Wheel the loosing shows first in Calcination, Dissolution, and Separation. In Ripley it also returns late, when Multiplication dissolves the finished powders and congeals them again."
 lineage = "alchemy"
 sealed = "4fb76aed7fd3"
@@ -1533,6 +1558,33 @@ cite = "George Ripley, *The Compound of Alchymy* (London, 1591), Text Creation P
 url = "https://raw.githubusercontent.com/textcreationpartnership/A10786/master/A10786.xml"
 at = "the headings of the twelve gates, from Of Calcination to Of Proiection; the fourth gate, Of Coniunction, last stanza (\"Loosing and knitting thereof\"); the eleventh gate, Of Multiplication, third stanza (\"One way if thou dissolue our pouders drye\")"
 rung = 1
+
+[[term]]
+name = "Separatio"
+forms = ["Separatio", "separatio", "segregatio"]
+definition = "Latin, 'separation'. Martin Ruland's [*Lexicon Alchemiae*](https://archive.org/details/bub_gb_a-NEOmbzlgoC) (1612) calls *segregatio* the solution of a whole into disjointed members, each held separately. It says of the separation of the elements that none takes place, but only a change, a cleansing, in which the pure is set apart from the impure. In George Ripley's [*Compound of Alchymy*](https://raw.githubusercontent.com/textcreationpartnership/A10786/master/A10786.xml) (1591), the third gate says that separation divides the subtle from the gross and the thick from the thin, and has the reader set aside separation done by hand, which belongs to fools."
+lineage = "alchemy"
+sealed = "d89bec5193ef"
+
+[[term.source]]
+cite = "Martin Ruland, Lexicon Alchemiae (Frankfurt, 1612), the Wheel's translation"
+url = "https://archive.org/details/bub_gb_a-NEOmbzlgoC"
+at = "s.vv. Segregatio, p. 429; Separatio elementorum, p. 430"
+rung = 1
+
+[[term.source]]
+cite = "George Ripley, The Compound of Alchymy (London, 1591), Text Creation Partnership transcription A10786"
+url = "https://raw.githubusercontent.com/textcreationpartnership/A10786/master/A10786.xml"
+at = "The third gate, Of Seperation, first stanza"
+rung = 1
+
+[[term.claim]]
+lenses = ["separating"]
+text = "In Martin Ruland's Lexicon Alchemiae, no separation of the elements takes place, but only a change, a cleansing, in which the pure is set apart from the impure."
+
+[[term.claim]]
+lenses = ["separating"]
+text = "In George Ripley's Compound of Alchymy, separation divides the subtle from the gross and the thick from the thin; separating by hand is left to fools, while nature goes on dividing the qualities of the elements."
 
 [[term]]
 name = "Somatic voltage"
@@ -1777,7 +1829,7 @@ rung = 1
 
 [[term]]
 name = "Vāyus"
-forms = ["five vāyus", "vāyus", "vāyu", "five vayus", "vayus", "vayu", "Vāyu", "Prāṇa Vāyu", "Apāna Vāyu", "Samāna Vāyu", "Udāna Vāyu", "Vyāna Vāyu"]
+forms = ["five vāyus", "vāyus", "vāyu", "five vayus", "vayus", "vayu", "Vāyu"]
 definition = "The five principal *vāyus* of yogic physiology, which these notes render in English as 'winds'. The [*Śiva Saṃhitā*](https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt) (3.3–7) gives ten names to the modifications of the one *prāṇa*, holds the first five to be the leading ones, and gives each of them its seat. *Prāṇa* has its seat in the heart. *Apāna* has its seat in the anus. *Samāna* has its seat in the region about the navel. *Udāna* has its seat in the throat. *Vyāna* moves all over the body. In Vedānta, Sadānanda's [*Vedāntasāra*](https://archive.org/stream/amanualofhindu00jacouoft/amanualofhindu00jacouoft_djvu.txt), in G. A. Jacob's translation, holds that the five vital airs, together with the organs of action, form the respiratory sheath, which these notes call the vital sheath, the *prāṇamaya-kośa*. In the Wheel the five are the stations of Pass 1, the vāyus."
 lineage = "yoga"
 sealed = "4fd896c896d3"
@@ -1795,6 +1847,152 @@ at = "pp. 59–60, from \"The 'vital airs' are respiration (prâna)\" to \"form 
 rung = 1
 
 [[term]]
+name = "Vyāna Vāyu"
+forms = ["Vyāna Vāyu"]
+definition = "One of the five leading winds of the body, which moves all over the body in the [*Śiva Saṃhitā*](https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt). In Āyurveda the [*Aṣṭāṅga Hṛdaya*](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/7_ayur/vagaah_u.htm) places it in the heart and has it travel through the whole body at great speed. The same text binds nearly all the actions of embodied beings to it, among them moving about, lowering, raising, and closing and opening the eyes."
+lineage = "yoga"
+sealed = "1ffe6c4833d0"
+
+[[term.source]]
+cite = "Śiva Saṃhitā, trans. Rai Bahadur Srisa Chandra Vasu (1914)"
+url = "https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt"
+at = "Chapter III, verses 3–7"
+rung = 1
+
+[[term.source]]
+cite = "Vāgbhaṭa, Aṣṭāṅga Hṛdaya, GRETIL Sanskrit text"
+url = "https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/7_ayur/vagaah_u.htm"
+at = "Sūtrasthāna 12.6–7"
+rung = 1
+
+[[term.claim]]
+lenses = ["heart"]
+text = "In the Aṣṭāṅga Hṛdaya, a text of Āyurveda, vyāna stands in the heart, and nearly all the actions of embodied beings depend on it, such as moving about, lowering, raising, and closing and opening the eyes."
+
+[[term]]
+name = "Udāna Vāyu"
+forms = ["Udāna Vāyu"]
+definition = "One of the five leading winds of the body, with its seat in the throat in the [*Śiva Saṃhitā*](https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt). In Āyurveda the [*Aṣṭāṅga Hṛdaya*](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/7_ayur/vagaah_u.htm) gives it the chest for its place, has it move through the nose, the navel, and the throat, and names the uttering of speech, effort, vigor, strength, complexion, and memory as its work."
+lineage = "yoga"
+sealed = "c2a1c7899800"
+
+[[term.source]]
+cite = "Śiva Saṃhitā, trans. Rai Bahadur Srisa Chandra Vasu (1914)"
+url = "https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt"
+at = "Chapter III, verses 3–7"
+rung = 1
+
+[[term.source]]
+cite = "Vāgbhaṭa, Aṣṭāṅga Hṛdaya, GRETIL Sanskrit text"
+url = "https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/7_ayur/vagaah_u.htm"
+at = "Sūtrasthāna 12.5–6"
+rung = 1
+
+[[term.claim]]
+text = "In the Aṣṭāṅga Hṛdaya, a text of Āyurveda, the uttering of speech, effort, vigor, strength, complexion, and memory are the work of udāna, whose place is the chest."
+
+[[term.claim]]
+lenses = ["throat"]
+text = "In the Śiva Saṃhitā, udāna has its seat in the throat; in the Aṣṭāṅga Hṛdaya, its place is the chest, and it moves through the nose, the navel, and the throat."
+
+[[term]]
+name = "Samāna Vāyu"
+forms = ["Samāna Vāyu"]
+definition = "One of the five leading winds of the body, with its seat about the navel in the [*Śiva Saṃhitā*](https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt). In Āyurveda the [*Aṣṭāṅga Hṛdaya*](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/7_ayur/vagaah_u.htm) places it near the digestive fire and has it move all through the belly, taking in food, digesting it, separating it, and releasing it. In F. Max Müller's translation of the [*Praśna Upaniṣad*](https://archive.org/stream/p2upanishads00mluoft/p2upanishads00mluoft_djvu.txt) (3.5), it is in the middle and carries what has been sacrificed as food equally over the body."
+lineage = "yoga"
+sealed = "dba1ef230bc4"
+
+[[term.source]]
+cite = "Śiva Saṃhitā, trans. Rai Bahadur Srisa Chandra Vasu (1914)"
+url = "https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt"
+at = "Chapter III, verses 3–7"
+rung = 1
+
+[[term.source]]
+cite = "Vāgbhaṭa, Aṣṭāṅga Hṛdaya, GRETIL Sanskrit text"
+url = "https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/7_ayur/vagaah_u.htm"
+at = "Sūtrasthāna 12.8 and 12.10–11"
+rung = 1
+
+[[term.source]]
+cite = "The Upanishads, Part II, trans. F. Max Müller (Sacred Books of the East, vol. 15)"
+url = "https://archive.org/stream/p2upanishads00mluoft/p2upanishads00mluoft_djvu.txt"
+at = "Praśna Upaniṣad 3.5"
+rung = 1
+
+[[term.claim]]
+lenses = ["separating", "fire"]
+text = "In the Aṣṭāṅga Hṛdaya, a text of Āyurveda, samāna stands near the digestive fire and moves all through the belly; it takes in food, digests it, separates it, and releases it."
+
+[[term.claim]]
+text = "In the Praśna Upaniṣad, samāna, in the middle, carries what has been sacrificed as food equally over the body."
+
+[[term]]
+name = "Apāna Vāyu"
+forms = ["Apāna Vāyu"]
+definition = "One of the five leading winds of the body, to which the [*Śiva Saṃhitā*](https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt) gives the anus for its seat. In F. Max Müller's translation of the [*Praśna Upaniṣad*](https://archive.org/stream/p2upanishads00mluoft/p2upanishads00mluoft_djvu.txt) (3.8), it is the down-breathing, and the deity in the earth supports it. In the same volume, Müller's note to the *Bṛhadāraṇyaka Upaniṣad* (3.9.26) says that *prāṇa* would run away if *apāna* did not hold it back."
+lineage = "yoga"
+sealed = "202ad282d316"
+
+[[term.source]]
+cite = "Śiva Saṃhitā, trans. Rai Bahadur Srisa Chandra Vasu (1914)"
+url = "https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt"
+at = "Chapter III, verses 3–7"
+rung = 1
+
+[[term.source]]
+cite = "The Upanishads, Part II, trans. F. Max Müller (Sacred Books of the East, vol. 15)"
+url = "https://archive.org/stream/p2upanishads00mluoft/p2upanishads00mluoft_djvu.txt"
+at = "Praśna Upaniṣad 3.8"
+rung = 1
+
+[[term.source]]
+cite = "F. Max Müller, note to Bṛhadāraṇyaka Upaniṣad 3.9.26, in The Upanishads, Part II (Sacred Books of the East, vol. 15)"
+url = "https://archive.org/stream/p2upanishads00mluoft/p2upanishads00mluoft_djvu.txt"
+at = "p. 148, note 2, on prāṇa and apāna"
+rung = 2
+
+[[term.claim]]
+lenses = ["moving-downward"]
+text = "In the Praśna Upaniṣad, the deity that exists in the earth is there to support a person's apāna, the breath that goes down."
+
+[[term.claim]]
+text = "In F. Max Müller's note to the Bṛhadāraṇyaka Upaniṣad, prāṇa would run away if it were not held back by apāna."
+
+[[term]]
+name = "Prāṇa Vāyu"
+forms = ["Prāṇa Vāyu"]
+definition = "The wind that the [*Śiva Saṃhitā*](https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt) names first among the ten principal winds of the body, with its seat in the heart. In F. Max Müller's translation of the [*Chāndogya Upaniṣad*](https://upanishads.org.in/u/chhandogya/p/1.3.3) (1.3.3), it is the up-breathing. In Āyurveda the [*Aṣṭāṅga Hṛdaya*](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/7_ayur/vagaah_u.htm) places it in the head and has it move through the chest and the throat."
+lineage = "yoga"
+sealed = "4306b8aca433"
+
+[[term.source]]
+cite = "Śiva Saṃhitā, trans. Rai Bahadur Srisa Chandra Vasu (1914)"
+url = "https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt"
+at = "Chapter III, verses 3–7"
+rung = 1
+
+[[term.source]]
+cite = "Chāndogya Upaniṣad, Sanskrit with F. Max Müller's translation"
+url = "https://upanishads.org.in/u/chhandogya/p/1.3.3"
+at = "1.3.3"
+rung = 1
+
+[[term.source]]
+cite = "Vāgbhaṭa, Aṣṭāṅga Hṛdaya, GRETIL Sanskrit text"
+url = "https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/7_ayur/vagaah_u.htm"
+at = "Sūtrasthāna 12.4–5"
+rung = 1
+
+[[term.claim]]
+lenses = ["heart"]
+text = "In the Śiva Saṃhitā, prāṇa is the first named of the body's ten principal winds and has its seat in the heart."
+
+[[term.claim]]
+lenses = ["throat"]
+text = "In the Aṣṭāṅga Hṛdaya, a text of Āyurveda, prāṇa has its place in the head and moves through the chest and the throat."
+
+[[term]]
 name = "Verbless"
 forms = ["verbless", "Verbless"]
 definition = "Without a verb. In these notes a statement of intent is verbless so that it names its state as already so, without process or duration."
@@ -1805,13 +2003,17 @@ name = "Vessel"
 forms = ["the vessel", "The vessel", "ritual vessel"]
 definition = "In these notes, the field of attention into which a working is set: that which the Braid clears and charges, and in which the two meet and hold. The term is the Hub's own, whose name is the vessel and the engine. In alchemy, the Supplement to Ruland's *Lexicon of Alchemy* says that dissolving and coagulating, and the other terms for converting the elements, refer to one operation, which Nature, assisted by art, performs in one vessel, the Vase of the Philosophers, once the matter has been purified and sealed in the Hermetic Egg; it calls the Philosophical Vase the receptacle of all tinctures ([Ruland, *A Lexicon of Alchemy*, trans. Waite, Supplement, s.vv. Convert, Vase](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt))."
 lineage = "alchemy"
-sealed = "6bf32adb3da6"
+sealed = "fac105b60757"
 
 [[term.source]]
 cite = "Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893), \"A Supplement to the Alchemical Lexicon of Martinus Rulandus\""
 url = "https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt"
 at = "the Supplement, s.v. CONVERT (\"All these terms refer to one only operation\"), and s.v. VASE (\"it is indeed properly the Philosophical Vase\")"
 rung = 1
+
+[[term.claim]]
+lenses = ["vessel"]
+text = "In the Supplement to Martin Ruland's Lexicon of Alchemy, dissolving, coagulating, and the other terms for converting the elements name one operation, which nature, assisted by art, performs in one vessel, once the matter is purified and sealed."
 
 [[term]]
 name = "Vibrato"
@@ -1844,13 +2046,17 @@ name = "Vīryavanti karmāṇi"
 forms = ["vīryavanti karmāṇi"]
 definition = "Acts of strength in the [*Chāndogya Upaniṣad* (1.3.5)](https://upanishads.org.in/u/chhandogya/p/1.3.5). The passage gives kindling fire by friction, running a race, and stringing a strong bow as examples of such acts done while neither breathing up nor breathing down."
 lineage = "vedanta"
-sealed = "0a388ceaf430"
+sealed = "1ad36020bbeb"
 
 [[term.source]]
 cite = "Chāndogya Upaniṣad, Sanskrit with F. Max Müller's translation"
 url = "https://upanishads.org.in/u/chhandogya/p/1.3.5"
 at = "1.3.5, ato yāny anyāni vīryavanti karmāṇi"
 rung = 1
+
+[[term.claim]]
+lenses = ["fire"]
+text = "In the Chāndogya Upaniṣad, works that require strength, such as making fire by rubbing, running a race, and stringing a strong bow, are done \"without breathing up or down.\""
 
 [[term]]
 name = "Vocalic"
@@ -1926,7 +2132,7 @@ name = "Wu wei"
 forms = ["wu wei", "Wu Wei"]
 definition = "Chinese, 'nonaction': in the *Daodejing*, the concept that 'serves to explain naturalness in practice'. It 'does not mean total inaction', but is used 'as a contrast against any form of action driven by self-serving desire (e.g., chs. 3, 37)' ([Stanford Encyclopedia of Philosophy, \"Laozi\"](https://plato.stanford.edu/entries/laozi/), §7). So the *Daodejing* says of the Dao that it 'in its regular course does nothing (for the sake of doing it), and so there is nothing which it does not do' (ch. 37, tr. James Legge, [*Tao Te Ching*](https://www.terebess.hu/english/tao/legge.html)). Here the West's seed, Wu Wei, takes it as 'action without friction, where effort and outcome move as one wave', which is the Wheel's own."
 lineage = "daoism"
-sealed = "b254358f2461"
+sealed = "e9bcace69aef"
 
 [[term.source]]
 cite = "Stanford Encyclopedia of Philosophy, \"Laozi\""
@@ -1939,6 +2145,9 @@ cite = "James Legge, trans., The Tao Te Ching (The Sacred Books of the East, vol
 url = "https://www.terebess.hu/english/tao/legge.html"
 at = "chapter 37, \"The Tao in its regular course does nothing…\""
 rung = 1
+
+[[term.claim]]
+text = "In James Legge's translation of the Daodejing, the Dao in its regular course does nothing for the sake of doing it, and so there is nothing that it does not do."
 
 [[term]]
 name = "Zang thal"
@@ -1977,7 +2186,7 @@ name = "Zoe"
 forms = ["Zoe", "zōē"]
 definition = "Greek, 'life': in the Liddell–Scott–Jones lexicon, *zōē* is life, existence, as against death ([Liddell–Scott–Jones, *A Greek–English Lexicon*, entry *zōē*](https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.04.0057:entry=zwh/)); it is set against *bios*, life as a mode or manner of living ([entry *bios*](https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.04.0057:entry=bi/os1)). Agamben, in the ancient Greek distinction he draws on, takes *zōē* as natural life and *bios* as a particular form of life ([Internet Encyclopedia of Philosophy, \"Giorgio Agamben\"](https://iep.utm.edu/agamben/)). In these notes, Spare's Zos is its likeness."
 lineage = "philosophy"
-sealed = "fc61a7e6fb43"
+sealed = "2c6fbdcdedf0"
 
 [[term.source]]
 cite = "Liddell, Scott, and Jones, A Greek-English Lexicon, entry zōē (Perseus Digital Library)"
@@ -1997,15 +2206,38 @@ url = "https://iep.utm.edu/agamben/"
 at = "3. Politics, the paragraph beginning \"As provocative as it is, understanding this claim…\""
 rung = 2
 
+[[term.claim]]
+text = "Ancient Greek distinguishes natural life, zōē, from a particular form of life, bios, in the account that Giorgio Agamben draws on."
+
 [[term]]
 name = "Zos"
 forms = ["Zos"]
 definition = "The name Austin Osman Spare takes for the speaker of his *Anathema of Zos*: \"Know me as Zos the Goatherd, saviour of myself\" ([*Anathema of Zos*](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Anathema_of_Zos.html)). In these notes it is another name for Zoe: the body taken as a whole, with all its life."
 lineage = "spare"
-sealed = "f7a26c2996fd"
+sealed = "ce35b8245cf4"
 
 [[term.source]]
 cite = "Austin Osman Spare, Anathema of Zos: The Sermon to the Hypocrites, Thelemagick Library transcription"
 url = "https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Anathema_of_Zos.html"
 at = "The sermon's opening speech (\"O, ye whose future is in other hands!\")"
 rung = 1
+
+[[term.claim]]
+lenses = ["animal"]
+text = "In Austin Osman Spare's Anathema of Zos, the speaker, Zos the Goatherd, says that he enjoys his body \"with unweary tread\" and would rather pack with wolves than enter the pest-houses of his hearers."
+
+[[term]]
+name = "Liber Resh"
+forms = ["Liber Resh"]
+definition = "Aleister Crowley's *Liber Resh vel Helios*, a set of four adorations of the sun, made facing East at dawn, South at noon, West at sunset, and North at midnight ([Crowley, *Liber Resh*, *The Equinox* I:6](https://keepsilence.org/the-equinox/1.6/liber-resh_low.pdf)). At midnight the sun is greeted as Khephra, in hiding and in silence."
+lineage = "thelema"
+sealed = "506f535c59de"
+
+[[term.source]]
+cite = "Aleister Crowley, Liber Resh vel Helios sub figura CC, The Equinox vol. I no. 6"
+url = "https://keepsilence.org/the-equinox/1.6/liber-resh_low.pdf"
+at = "paragraphs 1–4"
+rung = 1
+
+[[term.claim]]
+text = "In Aleister Crowley's Liber Resh, the sun is greeted at midnight as Khephra, in hiding and in silence, traveling over the heavens in a boat."

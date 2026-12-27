@@ -243,9 +243,10 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 1. "The receptacle (*hupodochē*) of Plato's *Timaeus*, which Timaeus also calls *chōra*, 'space': a 'third kind' alongside the forms and their imitations, …": supported. "the 'receptacle (hupodochê) of all becoming' … and subsequently calls 'space' (chôra …)"; "a 'third kind' (triton genos) alongside forms and their imitations"; "to provide a spatial location for the things that enter it and disappear from it"; "a totally characterless subject that temporarily in its various parts gets characterized in various ways"
 2. "In these notes, Austin Osman Spare's Kia is its likeness.": the site's own, marked so.
 
-## Zoe (fc61a7e6fb43)
+## Zoe (2c6fbdcdedf0)
 
 Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+Its claims and lenses were read on 2026-12-27 by a fresh subagent, Claude Opus 5.6. The two Lexicon entries did not open for this reading; the claim does not rest on them.
 
 - Liddell, Scott, and Jones, *A Greek-English Lexicon*, entry *zōē* (Perseus), at sense 2: opened at the passage; names the term; of its tradition; rung 2.
 - The same, entry *bios*, at sense A: opened at the passage; names the term; of its tradition; rung 2.
@@ -255,6 +256,8 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 2. "it is set against *bios*, life as a mode or manner of living": supported. "life, i.e. not animal life (ζωή), but mode of life … manner of living."
 3. "Agamben … takes *zōē* as natural life and *bios* as a particular form of life.": supported. "the Ancient Greek distinction between natural life—zoe—and a particular form of life—bios."
 4. "In these notes, Spare's Zos is its likeness.": the site's own, marked so.
+
+Claim 1, "Ancient Greek distinguishes natural life, zōē, from a particular form of life, bios, in the account that Giorgio Agamben draws on.": supported. "the Ancient Greek distinction between natural life—zoe—and a particular form of life—bios"
 
 ## Bios (f55f1b80094d)
 
@@ -401,9 +404,10 @@ Read on 2026-12-23 by a fresh subagent, Claude Opus 5.6.
 3. "Ṭhānissaro Bhikkhu's table of the wings to awakening lists them, as the five strengths, among the seven sets of the wings to awakening.": supported. "The Five Strengths (bala)", under "I. The Seven Sets".
 4. "Here the Wheel's stations render them …": the site's own, marked so.
 
-## The Brahmavihāras (35dfee892e74)
+## The Brahmavihāras (35765bb39fc0)
 
 Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+Its claims and lenses were read on 2026-12-27 by a fresh subagent, Claude Opus 5.6. Nyanatiloka's source was read again with the host's title page, which its place now gives.
 
 - Nyanatiloka, *Buddhist Dictionary*, s.v. *brahma-vihāra*: opened at the passage; names the term; of its tradition; rung 2.
 - Ṭhānissaro Bhikkhu, *The Sublime Attitudes*, Introduction, I: opened at the passage; names the term; of its tradition; rung 1.
@@ -411,6 +415,11 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 1. "The four *brahmavihāras* (Pāli, 'divine abodes'; …), also called the *appamaññā*, the boundless states: …": supported. "the 4 'sublime' or 'divine abodes', also called the 4 boundless states (appamaññā)"; "The term brahmavihāra literally means, 'dwelling place (vihāra) of brahmās.'"
 2. "Goodwill is the most fundamental of the four, compassion and empathetic joy are applications of it, and equanimity \"acts as an aid to and a check on the other three\"": supported. "goodwill (mettā) is the most fundamental"; "essentially applications of goodwill"; "it acts as an aid to and a check on the other three".
 3. "Here *mettā*, *karuṇā*, and *muditā* are anchor seeds of the West, …": the site's own, marked so.
+
+Claim 1, "In a passage often met in the Buddhist discourses, a monk's mind full of loving-kindness pervades one direction, then a second, a third, and a fourth, then above, below, and all around; compassion, altruistic joy, and equanimity follow in the same way.": supported. "often met with in the Suttas"; "the monk with a mind full of loving-kindness pervading first one direction, then a second one, then a third one, then the fourth one, just so above, below and all around; and everywhere identifying himself with all, he is pervading the whole world with mind full of loving-kindness"; "Hereafter follows the same theme with compassion, altruistic joy, and equanimity."
+- `four-directions`: stated, and literal. "pervading first one direction, then a second one, then a third one, then the fourth one"
+
+Claim 2, "In Ṭhānissaro Bhikkhu's account, equanimity meets a suffering that cannot be stopped, keeps from creating more of it, and channels a person's energies to where they can be of help.": supported. "When you encounter suffering that you can’t stop no matter how hard you try, you need equanimity to avoid creating additional suffering and to channel your energies to areas where you can be of help."
 
 ## Iddhipāda (d3d2358bf579)
 
@@ -464,14 +473,17 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 2. "The \"eternal Kia\" is the one \"which burns up all belief,\" and \"the Kia which can be vaguely expressed in words\" is the \"Neither-Neither\"": supported. "is not the eternal Kia, which burns up all belief"; "The Kia which can be vaguely expressed in words is the 'Neither-Neither,'"
 3. "In these notes it is another name for Chora.": the site's own, marked so.
 
-## Free belief (fe62008d14c4)
+## Free belief (31687539bffe)
 
 Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+Its claims and lenses were read on 2026-12-27 by a fresh subagent, Claude Opus 5.6.
 
 - Austin Osman Spare, *The Book of Pleasure* (Thelemagick Library transcription), at "Ecstasy in Self-love the Obsession" and "Sigils. Belief with Protection" with its footnote: opened at the passage; names the term; of its tradition; rung 1.
 
 1. "Austin Osman Spare's term, …, glossed there as \"Free belief or energy, i.e., a disappointed desire, not yet an obsession\"; it is left when \"a belief [is] subtracted, …,\" and sigils are \"the means of guiding and uniting the partially free belief with an organic desire\"": supported. "Free belief or energy, i.e., a disappointed desire, not yet an obsession."; "let him wait for a belief to be subtracted, that period when disillusionment has taken place"; "Sigils are the means of guiding and uniting the partially free belief with an organic desire"
 2. "Here the term names the belief left free …": the site's own, marked so.
+
+Claim 1, "In The Book of Pleasure, Austin Osman Spare has belief come free when disillusionment has taken place, as at the loss of faith in a friend, and has sigils unite that partly free belief with a desire he calls organic.": supported. "Hence let him wait for a belief to be subtracted, that period when disillusionment has taken place"; "Sigils are the means of guiding and uniting the partially free belief"; "with an organic desire"; "Illustration, the loss of faith in a friend, or an union that did not fulfill expectations."; "Free belief or energy, i.e., a disappointed desire, not yet an obsession."
 
 ## Neither-Neither (dd3f3a1ec934)
 
@@ -483,14 +495,18 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 2. "It is \"the Kia which can be vaguely expressed in words\", and he bids the reader \"Kiaize desire by the 'Neither-Neither'\"": supported. "The Kia which can be vaguely expressed in words is the 'Neither-Neither,'"; "Therefore Kiaize desire by the 'Neither-Neither,' the most excellent formula"
 3. "Thermal's notes use the term for holding both outcomes of a hope on equal footing, …": the site's own, marked so.
 
-## Sigil (fa4b6221d808)
+## Sigil (090dd3467e1e)
 
 Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+Its claims and lenses were read on 2026-12-27 by a fresh subagent, Claude Opus 5.6.
 
 - Austin Osman Spare, *The Book of Pleasure* (Thelemagick Library transcription), at "Sigils. Belief with Protection" and "The Psychology of Believing": opened at the passage; names the term; of its tradition; rung 1.
 
 1. "Austin Osman Spare's term, …, for \"a mathematical means of symbolising desire and giving it form\" that is \"made by combining the letters of the alphabet simplified,\" which …": supported. "a mathematical means of symbolising desire and giving it form"; "Sigils are made by combining the letters of the alphabet simplified."; "the virtue of preventing any thought and association on that particular desire (at the magical time), escaping the detection of the Ego… but allows it free passage to the sub-consciousness"
 2. "When one is conscious of its form outside the magical time, it \"should be repressed, a deliberate striving to forget it\"": supported. "When conscious of the Sigil form (any time but the Magical) it should be repressed, a deliberate striving to forget it"
+
+Claim 1, "In The Book of Pleasure, Austin Osman Spare's worked example of a sigil starts from a sentence wishing for the strength of a tiger, whose parts are then combined as one sign.": supported. "This my wish to obtain the strength of a tiger."; "Combined as one Sigil"
+- `animal`: stated, and literal. "the strength of a tiger"
 
 ## Belief economy (7146260a0704)
 
@@ -503,14 +519,18 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 3. "belief, he writes, \"exhausts itself by confession and non-resistance,\" and he calls his formula and sigils \"an economy of energy\"": supported. "Belief exhausts itself by confession and non-resistance, i.e., consciousness."; "My formula and Sigils for sub-conscious activity are the means of inspiration… An economy of energy and method of learning by enjoyment."
 4. "Spare does not use the phrase \"belief economy\"; it is the notes' own.": the site's own, marked so.
 
-## Zos (f7a26c2996fd)
+## Zos (ce35b8245cf4)
 
 Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+Its claims and lenses were read on 2026-12-27 by a fresh subagent, Claude Opus 5.6.
 
 - Austin Osman Spare, *Anathema of Zos* (Thelemagick Library transcription), at the sermon's opening speech: opened at the passage; names the term; of its tradition; rung 1.
 
 1. "The name Austin Osman Spare takes for the speaker of his *Anathema of Zos*: \"Know me as Zos the Goatherd, saviour of myself\"": supported. "Know me as Zos the Goatherd, saviour of myself and of those things I have not yet regretted."
 2. "In these notes it is another name for Zoe: the body taken as a whole, with all its life.": the site's own, marked so.
+
+Claim 1, "In Austin Osman Spare's Anathema of Zos, the speaker, Zos the Goatherd, says that he enjoys his body 'with unweary tread' and would rather pack with wolves than enter the pest-houses of his hearers.": supported. "Know me as Zos the Goatherd"; "I, who enjoy my body with unweary tread, would rather pack with wolves than enter your pest-houses."
+- `animal`: stated, and literal. "would rather pack with wolves"
 
 ## Jhāna (49e57dc6375c)
 
@@ -541,18 +561,22 @@ Read on 2026-12-06 by a fresh subagent, Claude Opus 5.5, after the essay that ca
 1. "In the Medicine Buddha practice that Lama Zopa Rinpoche teaches, the visualized realm arranged around the deity at its center: …": supported. "In the center, you yourself, Medicine Buddha, are seated. Around you there are eight petals."; "At the four doors of the mandala are the four guardians, one in each door."; "The whole mandala is constructed from wisdom understanding emptiness, wisdom nondual with emptiness."
 2. "Here the Philosophy page calls the Wheel 'a mandala of five domains', …": the site's own, marked so.
 
-## Pu (63cd7a14965c)
+## Pu (4806c0e5b728)
 
 Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+Its claims and lenses were read on 2026-12-27 by a fresh subagent, Claude Opus 5.6.
 
 - Stanford Encyclopedia of Philosophy, "Laozi", at 7: opened at the passage; names the term; of its tradition; rung 2.
 
 1. "Chinese, 'the uncarved block': in the *Daodejing*, 'a plain uncarved block of wood', …": supported. "the utterly simple, unaffected, and seemingly valueless pu, a plain uncarved block of wood, brings into sharp relief the integrity of Daoist virtue and of the person who embodies it (e.g., chs. 28, 32)."
 2. "Here the North's seed takes it as original simplicity, …": the site's own, marked so.
 
-## Wu wei (b254358f2461)
+Claim 1, "In the Stanford Encyclopedia of Philosophy's reading of the Daodejing, a plain and seemingly valueless block of uncarved wood is a symbol that brings the integrity of Daoist virtue into relief.": supported. "the utterly simple, unaffected, and seemingly valueless pu, a plain uncarved block of wood, brings into sharp relief the integrity of Daoist virtue"
+
+## Wu wei (e9bcace69aef)
 
 Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+Its claims and lenses were read on 2026-12-27 by a fresh subagent, Claude Opus 5.6.
 
 - Stanford Encyclopedia of Philosophy, "Laozi", at 7: opened at the passage; names the term; of its tradition; rung 2.
 - James Legge, trans., *The Tao Te Ching*, ch. 37: opened at the passage; renders the term in English ("does nothing"); of its tradition; rung 1.
@@ -561,6 +585,8 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 2. "It 'does not mean total inaction', but is used 'as a contrast against any form of action driven by self-serving desire (e.g., chs. 3, 37)'": supported. "Wuwei does not mean total inaction."; "used more broadly as a contrast against any form of action driven by self-serving desire (e.g., chs. 3, 37)."
 3. "So the *Daodejing* says of the Dao that it 'in its regular course does nothing …'": supported. "The Tao in its regular course does nothing (for the sake of doing it), and so there is nothing which it does not do."
 4. "Here the West's seed, Wu Wei, takes it as …": the site's own, marked so.
+
+Claim 1, "In James Legge's translation of the Daodejing, the Dao in its regular course does nothing for the sake of doing it, and so there is nothing that it does not do.": supported. "The Tao in its regular course does nothing (for the sake of doing it), and so there is nothing which it does not do."
 
 ## Jaṭharāgni (03e4e2f04e06)
 
@@ -580,15 +606,19 @@ Read on 2026-12-06 by a fresh subagent, Claude Opus 5.5, after the essay that na
 1. "Sanskrit, 'succession': in the *Bhagavad Gītā*, the line by which a teaching is handed from one teacher to the next. The Lord says he taught the imperishable Yoga to Vivasvat, …": supported. "I taught this imperishable Yoga to Vivasvan; he told it to Manu; Manu proclaimed it to Ikshvaku."; "This, handed down thus in regular succession, the royal sages knew. This Yoga, by a long lapse of time, has been lost here".
 2. "Here the term names a chain of transmission from master to successor, as the Philosophy page says of the paramparā and the silsila, …": the site's own, marked so.
 
-## Vessel (6bf32adb3da6)
+## Vessel (fac105b60757)
 
 Read on 2026-12-23 by a fresh subagent, Claude Opus 5.6.
+Its claims and lenses were read on 2026-12-27 by a fresh subagent, Claude Opus 5.6. The Supplement's entries were read in the site's library.
 
 - Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893), "A Supplement to the Alchemical Lexicon of Martinus Rulandus", at s.vv. CONVERT and VASE: opened at the passage; names the term; of its tradition; rung 1. The reader compared its entries with Dom Pernety's *Dictionnaire mytho-hermétique* (1758) and found them an English rendering of Pernety, so their words are not Ruland's own; the definition names the Supplement for them.
 
 1. "In these notes, the field of attention into which a working is set: that which the Braid clears and charges, and in which the two meet and hold.": the site's own, marked so.
 2. "The term is the Hub's own, whose name is the vessel and the engine.": the site's own, marked so.
 3. "In alchemy, the Supplement to Ruland's *Lexicon of Alchemy* says that dissolving and coagulating, and the other terms for converting the elements, refer to one operation, which Nature, assisted by art, performs in one vessel, the Vase of the Philosophers, once the matter has been purified and sealed in the Hermetic Egg; it calls the Philosophical Vase the receptacle of all tinctures": supported. "All these terms refer to one only operation, which Nature, assisted by art, performs in one vessel, which is the Vase of the Philosophers, by the same process continuously persisted in, when the matter has been thoroughly purified and sealed in the Hermetic Egg."; "it is indeed properly the Philosophical Vase; it is the receptacle of all tinctures"
+
+Claim 1, "In the Supplement to Martin Ruland's Lexicon of Alchemy, dissolving, coagulating, and the other terms for converting the elements name one operation, which nature, assisted by art, performs in one vessel, once the matter is purified and sealed.": supported. "This expression of Hermetic Chemistry signifies to Dissolve and to Coagulate"; "All these terms refer to one only operation, which Nature, assisted by art, performs in one vessel, which is the Vase of the Philosophers, by the same process continuously persisted in, when the matter has been thoroughly purified and sealed in the Hermetic Egg."
+- `vessel`: stated, and literal. "one vessel, which is the Vase of the Philosophers"
 
 ## Tzimtzum (7d278b9b323e)
 
@@ -699,9 +729,10 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside revie
 1. "The zenith is the point on the celestial sphere directly above the observer, opposite the nadir.": supported. "Zenith -- The point on the celestial sphere directly above the observer. Opposite the nadir."
 2. "Here the two words name the top and the bottom of a dial: …": the site's own, marked so.
 
-## Banishing (abfc364487e0)
+## Banishing (f8a85d68b1cb)
 
 Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside review.
+Its claims and lenses were read on 2026-12-27 by a fresh subagent, Claude Opus 5.6.
 
 - Aleister Crowley, *Liber O vel Manus et Sagittae*, *The Equinox* I:2 (1909), at section II, paragraph 6, item (3), and section IV, paragraphs 3 and 4: opened at the passage; names the term; of its tradition; rung 1.
 
@@ -709,6 +740,9 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside revie
 2. "the banishing rituals 'should be used at the commencement of any ceremony whatever,' before a general invocation and a special one": supported. "The banishing rituals should be used at the commencement of any ceremony whatever. Next, the student should use a general invocation… as well as a special invocation"
 3. "success in banishing 'is known by a 'feeling of cleanliness' in the atmosphere'": supported. "Success in 'banishing' is known by a 'feeling of cleanliness' in the atmosphere"
 4. "Here the term names the working Banishing and a banishing as the Wheel's faces use it …": the site's own, marked so.
+
+Claim 1, "In Aleister Crowley's Liber O, a banishing ritual opens any ceremony, before anything is invoked, and its success is known by a 'feeling of cleanliness' in the atmosphere.": supported. "The banishing rituals should be used at the commencement of any ceremony whatever. Next, the student should use a general invocation"; "Success in “banishing” is known by a “feeling of cleanliness” in the atmosphere"
+- `clearing-first`: stated, and literal. "should be used at the commencement of any ceremony whatever"; "feeling of cleanliness"
 
 ## Electric potential (666c104db153)
 
@@ -721,9 +755,10 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside revie
 2. "That difference is the work done by an external force in moving a unit charge at constant velocity along any path between the two points": supported. "Physically, the difference between the electric potential at any two points is the amount of work done by an external force when moving a unit charge at constant velocity along any path connecting these two points."
 3. "Here Datum Zero's 'zero-potential' names …": the site's own, marked so.
 
-## Lesser Banishing Ritual of the Pentagram (22563230ed28)
+## Lesser Banishing Ritual of the Pentagram (68cb523c982b)
 
 Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside review.
+Its claims and lenses were read on 2026-12-27 by a fresh subagent, Claude Opus 5.6.
 
 - Aleister Crowley, *Liber O*, *The Equinox* I:2 (1909), at section IV, paragraph 1, items (i) to (xxi): opened at the passage; names "The Lesser Ritual of the Pentagram"; of its tradition; rung 1.
 - "The Temple of Solomon the King (Book II)", *The Equinox* I:2 (1909), at visions No. 14 and No. 15: opened at the passage; names the "Lesser Banishing Ritual"; of its tradition; rung 1. Together the two give the full name.
@@ -731,6 +766,9 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside revie
 1. "The ritual that Aleister Crowley gives in *Liber O vel Manus et Sagittae* as 'The Lesser Ritual of the Pentagram': after the Qabalistic Cross, the practitioner turns to the East, the South, the West, and the North in turn, makes in each a pentagram, 'that of Earth,' with the proper weapon, and vibrates *I H V H*, *A D N I*, *A H I H*, and *A G L A*; then, 'extending the arms in the form of a Cross,' says, 'Before me Raphael; …'": supported. "(vi) Turning to the East make a pentagram (that of Earth) with the proper weapon"; "I H V H… A D N I… A H I H… A G L A"; "Extending the arms in the form of a Cross say: Before me Raphael; Behind me Gabriel; On my right hand Michael. On my left hand Auriel;"
 2. "In 'The Temple of Solomon the King', in the same number of *The Equinox*, a vision is 'commenced by the 'Lesser Banishing Ritual''": supported. "it was commenced by the 'Lesser Banishing Ritual.'"; "I draw the circle and recite the 'Lesser Banishing Ritual'"
 3. "The Quarters' elements …, their hours, and the placing of the archangels in them are the site's own …": the site's own, marked so; the placing agrees with the ritual's order faced to the East.
+
+Claim 1, "In Aleister Crowley's Liber O, the person performing the ritual turns to the East, the South, the West, and the North, and makes a pentagram at each.": supported. "Turning to the East make a pentagram (that of Earth) with the proper weapon"; "Turning to the South, the same, but say A D N I. (viii) Turning to the West, the same, but say A H I H. (ix) Turning to the North, the same"
+- `four-directions`: stated, and literal. "Turning to the East"; "Turning to the South, the same"; "Turning to the West, the same"; "Turning to the North, the same"
 
 ## Nīvaraṇa (7f539dae63fd)
 
@@ -1051,14 +1089,18 @@ Read on 2026-12-17 by a fresh Claude Sonnet 5.5 session.
 1. A small dial: supported. “a small subdial showing seconds”.
 2. Sinew’s two readouts: the site’s own, marked by “Here”.
 
-## Vīryavanti karmāṇi (0a388ceaf430)
+## Vīryavanti karmāṇi (1ad36020bbeb)
 
 Read on 2026-12-17 by a fresh Claude Sonnet 5.5 session.
+Its claims and lenses were read on 2026-12-27 by a fresh subagent, Claude Opus 5.6.
 
 - *Chāndogya Upaniṣad* 1.3.5, deeds of strength. The passage opened, names the term, and is the primary text of the tradition, rung 1.
 
 1. Acts of strength: supported. “other works also which require strength”.
 2. The examples and breath: supported. “the production of fire by rubbing, running a race, stringing a strong bow” and “without breathing up or down”.
+
+Claim 1, "In the Chāndogya Upaniṣad, works that require strength, such as making fire by rubbing, running a race, and stringing a strong bow, are done 'without breathing up or down.'": supported. "And other works also which require strength, such as the production of fire by rubbing, running a race, stringing a strong bow, are performed without breathing up or down."
+- `fire`: stated, and literal. "the production of fire by rubbing"
 
 ## Gnomon (914d2ada36ae)
 
@@ -1100,3 +1142,114 @@ Read on 2026-12-20 by a fresh second reader, GPT-6.
 - Eric W. Weisstein, Wolfram MathWorld, "Tangent Circles", opening paragraph. The reference opened at the passage and names the term in its mathematical sense. Rung 2.
 
 1. "Two circles that touch at exactly one point." Supported. "Tangent circles are circles that meet at exactly one point."
+
+## Prāṇa Vāyu (4306b8aca433)
+
+Read on 2026-12-27 by a fresh subagent, Claude Opus 5.6. An earlier reading of the same day refused it, since two of its sources are not of yoga; it passed, with the yoga text put first, under the glossary pass's rule for a yoga term, that it rests on a yoga text and a line from another tradition names its text.
+
+- Śiva Saṃhitā, trans. Rai Bahadur Srisa Chandra Vasu (1914), at Chapter III, verses 3–7: opened at the passage; names the term; of its tradition; rung 1.
+- Chāndogya Upaniṣad, Sanskrit with F. Max Müller's translation, at 1.3.3: opened at the passage; names the term; of its tradition, Vedānta, whose text the definition names; rung 1.
+- Vāgbhaṭa, Aṣṭāṅga Hṛdaya, GRETIL Sanskrit text, at Sūtrasthāna 12.4–5: opened at the passage; names the term; of its tradition, Āyurveda, which the definition names; rung 1.
+
+1. "The wind that the *Śiva Saṃhitā* names first among the ten principal winds of the body, with its seat in the heart.": supported. "These are the ten principal names"; "The seat of the Prana is the heart"
+2. "In F. Max Müller's translation of the *Chāndogya Upaniṣad* (1.3.3), it is the up-breathing.": supported. "If we breathe up, that is prâna, the up-breathing."
+3. "In Āyurveda the *Aṣṭāṅga Hṛdaya* places it in the head and has it move through the chest and the throat.": supported. "prāṇo 'tra mūrdha-gaḥ | uraḥ-kaṇṭha-caro"
+
+Claim 1, "In the Śiva Saṃhitā, prāṇa is the first named of the body's ten principal winds and has its seat in the heart.": supported. "Prana, apana, samana, udana, vyana"; "These are the ten principal names"; "The seat of the Prana is the heart"
+- `heart`: stated, and literal. "The seat of the Prana is the heart"
+
+Claim 2, "In the Aṣṭāṅga Hṛdaya, a text of Āyurveda, prāṇa has its place in the head and moves through the chest and the throat.": supported. "prāṇo 'tra mūrdha-gaḥ | uraḥ-kaṇṭha-caro"
+- `throat`: stated, and literal. "uraḥ-kaṇṭha-caro"
+
+## Apāna Vāyu (202ad282d316)
+
+Read on 2026-12-27 by a fresh subagent, Claude Opus 5.6. Two earlier readings of the same day refused it: the first because a source of it is not of yoga, which passed under the glossary pass's rule for a yoga term, that it rests on a yoga text and a line from another tradition names its text, and because the translator's note stood on rung 1, so the note has a source of its own on rung 2; the second because the downward breath stood with no text named for it, and the sentence names one now.
+
+- Śiva Saṃhitā, trans. Rai Bahadur Srisa Chandra Vasu (1914), at Chapter III, verses 3–7: opened at the passage; names the term; of its tradition; rung 1.
+- The Upanishads, Part II, trans. F. Max Müller (Sacred Books of the East, vol. 15), at Praśna Upaniṣad 3.8: opened at the passage; names the term; of its tradition, Vedānta, whose text the definition names; rung 1.
+- F. Max Müller, note to Bṛhadāraṇyaka Upaniṣad 3.9.26, in The Upanishads, Part II (Sacred Books of the East, vol. 15), at p. 148, note 2, on prāṇa and apāna: opened at the passage; names the term; of its tradition, Vedānta, whose text the definition names; rung 2.
+
+1. "One of the five leading winds of the body, to which the *Śiva Saṃhitā* gives the anus for its seat.": supported. "the first five are the leading ones"; "of the apana, anus"
+2. "In F. Max Müller's translation of the *Praśna Upaniṣad* (3.8), it is the down-breathing, and the deity in the earth supports it.": supported. "The deity that exists in the earth, is there in support of man's Apana (down-breathing)."
+3. "In the same volume, Müller's note to the *Bṛhadāraṇyaka Upaniṣad* (3.9.26) says that *prāṇa* would run away if *apāna* did not hold it back.": supported. "would run away, if it were not held back by the apana"
+
+Claim 1, "In the Praśna Upaniṣad, the deity that exists in the earth is there to support a person's apāna, the breath that goes down.": supported. "The deity that exists in the earth, is there in support of man's Apana (down-breathing)."
+- `moving-downward`: stated, and literal. "in support of man's Apana (down-breathing)"
+
+Claim 2, "In F. Max Müller's note to the Bṛhadāraṇyaka Upaniṣad, prāṇa would run away if it were not held back by apāna.": supported. "would run away, if it were not held back by the apana"
+
+## Samāna Vāyu (dba1ef230bc4)
+
+Read on 2026-12-27 by a fresh subagent, Claude Opus 5.6. An earlier reading of the same day refused it, since two of its sources are not of yoga; it passed under the glossary pass's rule for a yoga term, that it rests on a yoga text and a line from another tradition names its text.
+
+- Śiva Saṃhitā, trans. Rai Bahadur Srisa Chandra Vasu (1914), at Chapter III, verses 3–7: opened at the passage; names the term; of its tradition; rung 1.
+- Vāgbhaṭa, Aṣṭāṅga Hṛdaya, GRETIL Sanskrit text, at Sūtrasthāna 12.8 and 12.10–11: opened at the passage; names the term; of its tradition, Āyurveda, which the definition names; rung 1.
+- The Upanishads, Part II, trans. F. Max Müller (Sacred Books of the East, vol. 15), at Praśna Upaniṣad 3.5: opened at the passage; names the term; of its tradition, Vedānta, whose text the definition names; rung 1.
+
+1. "One of the five leading winds of the body, with its seat about the navel in the *Śiva Saṃhitā*.": supported. "of the samana, the region about the navel"
+2. "In Āyurveda the *Aṣṭāṅga Hṛdaya* places it near the digestive fire and has it move all through the belly, taking in food, digesting it, separating it, and releasing it.": supported. "samāno 'gni-samīpa-sthaḥ koṣṭhe carati sarvataḥ | annaṃ gṛhṇāti pacati vivecayati muñcati"
+3. "In F. Max Müller's translation of the *Praśna Upaniṣad* (3.5), it is in the middle and carries what has been sacrificed as food equally over the body.": supported. "In the middle is the Samana"; "carries what has been sacrificed as food equally (over the body)"
+
+Claim 1, "In the Aṣṭāṅga Hṛdaya, a text of Āyurveda, samāna stands near the digestive fire and moves all through the belly; it takes in food, digests it, separates it, and releases it.": supported. "samāno 'gni-samīpa-sthaḥ koṣṭhe carati sarvataḥ | annaṃ gṛhṇāti pacati vivecayati muñcati"; "pākādi-karmaṇānala-śabditam | pacaty annaṃ"
+- `separating`: stated, and literal. "vivecayati"
+- `fire`: stated, and literal. "samāno 'gni-samīpa-sthaḥ koṣṭhe"
+
+Claim 2, "In the Praśna Upaniṣad, samāna, in the middle, carries what has been sacrificed as food equally over the body.": supported. "In the middle is the Samana"; "it carries what has been sacrificed as food equally (over the body)"
+
+## Udāna Vāyu (c2a1c7899800)
+
+Read on 2026-12-27 by a fresh subagent, Claude Opus 5.6. An earlier reading of the same day refused it, since a source of it is not of yoga; it passed under the glossary pass's rule for a yoga term, that it rests on a yoga text and a line from another tradition names its text.
+
+- Śiva Saṃhitā, trans. Rai Bahadur Srisa Chandra Vasu (1914), at Chapter III, verses 3–7: opened at the passage; names the term; of its tradition; rung 1.
+- Vāgbhaṭa, Aṣṭāṅga Hṛdaya, GRETIL Sanskrit text, at Sūtrasthāna 12.5–6: opened at the passage; names the term; of its tradition, Āyurveda, which the definition names; rung 1.
+
+1. "One of the five leading winds of the body, with its seat in the throat in the *Śiva Saṃhitā*.": supported. "of the udana, the throat"
+2. "In Āyurveda the *Aṣṭāṅga Hṛdaya* gives it the chest for its place, has it move through the nose, the navel, and the throat, and names the uttering of speech, effort, vigor, strength, complexion, and memory as its work.": supported. "uraḥ sthānam udānasya nāsā-nābhi-galāṃś caret"; "vāk-pravṛtti-prayatnorjā-bala-varṇa-smṛti-kriyaḥ"
+
+Claim 1, "In the Aṣṭāṅga Hṛdaya, a text of Āyurveda, the uttering of speech, effort, vigor, strength, complexion, and memory are the work of udāna, whose place is the chest.": supported. "uraḥ sthānam udānasya nāsā-nābhi-galāṃś caret"; "vāk-pravṛtti-prayatnorjā-bala-varṇa-smṛti-kriyaḥ"
+
+Claim 2, "In the Śiva Saṃhitā, udāna has its seat in the throat; in the Aṣṭāṅga Hṛdaya, its place is the chest, and it moves through the nose, the navel, and the throat.": supported. "of the udana, the throat"; "uraḥ sthānam udānasya nāsā-nābhi-galāṃś caret"
+- `throat`: stated, and literal. "of the udana, the throat"; "galāṃś caret"
+
+## Vyāna Vāyu (1ffe6c4833d0)
+
+Read on 2026-12-27 by a fresh subagent, Claude Opus 5.6. Two earlier readings of the same day refused it: the first because a source of it is not of yoga, which passed under the glossary pass's rule for a yoga term, that it rests on a yoga text and a line from another tradition names its text; the second because a sentence took the Aṣṭāṅga Hṛdaya's words without naming a text, and it names it now.
+
+- Śiva Saṃhitā, trans. Rai Bahadur Srisa Chandra Vasu (1914), at Chapter III, verses 3–7: opened at the passage; names the term; of its tradition; rung 1.
+- Vāgbhaṭa, Aṣṭāṅga Hṛdaya, GRETIL Sanskrit text, at Sūtrasthāna 12.6–7: opened at the passage; names the term; of its tradition, Āyurveda, which the definition names; rung 1.
+
+1. "One of the five leading winds of the body, which moves all over the body in the *Śiva Saṃhitā*.": supported. "while the vyana moves all over the body"
+2. "In Āyurveda the *Aṣṭāṅga Hṛdaya* places it in the heart and has it travel through the whole body at great speed.": supported. "vyāno hṛdi sthitaḥ kṛtsna-deha-cārī mahā-javaḥ"
+3. "The same text binds nearly all the actions of embodied beings to it, among them moving about, lowering, raising, and closing and opening the eyes.": supported. "gaty-apakṣepaṇotkṣepa-nimeṣonmeṣaṇādikāḥ | prāyaḥ sarvāḥ kriyās tasmin pratibaddhāḥ śarīriṇām"
+
+Claim 1, "In the Aṣṭāṅga Hṛdaya, a text of Āyurveda, vyāna stands in the heart, and nearly all the actions of embodied beings depend on it, such as moving about, lowering, raising, and closing and opening the eyes.": supported. "vyāno hṛdi sthitaḥ kṛtsna-deha-cārī mahā-javaḥ || 6 || gaty-apakṣepaṇotkṣepa-nimeṣonmeṣaṇādikāḥ | prāyaḥ sarvāḥ kriyās tasmin pratibaddhāḥ śarīriṇām"
+- `heart`: stated, and literal. "vyāno hṛdi sthitaḥ"
+
+## Separatio (d89bec5193ef)
+
+Read on 2026-12-27 by a fresh subagent, Claude Opus 5.6.
+
+- Martin Ruland, Lexicon Alchemiae (Frankfurt, 1612), the Wheel's translation, at s.vv. Segregatio, p. 429; Separatio elementorum, p. 430: opened at the passage; names the term; of its tradition; rung 1.
+- George Ripley, The Compound of Alchymy (London, 1591), Text Creation Partnership transcription A10786, at The third gate, Of Seperation, first stanza: opened at the passage; names the term, as "Seperation"; of its tradition; rung 1.
+
+1. "Latin, 'separation'.": supported. "Separatio"; "Scheidung"
+2. "Martin Ruland's *Lexicon Alchemiae* (1612) calls *segregatio* the solution of a whole into disjointed members, each held separately.": supported. "solutio integri in membra dislocata"; "quaelibet pars secretim tenetur"
+3. "It says of the separation of the elements that none takes place, but only a change, a cleansing, in which the pure is set apart from the impure.": supported. "so doch keine geschicht, allein ein Verenderung, Reinigung, da das Reyn von Unreinem wird abgesondert"
+4. "In George Ripley's *Compound of Alchymy* (1591), the third gate says that separation divides the subtle from the gross and the thick from the thin, and has the reader set aside separation done by hand, which belongs to fools.": supported. "The subtile from the grosse, the thick frō the thinn"; "Seperation manuall looke thou set a side, For that pertaines to fooles"
+
+Claim 1, "In Martin Ruland's Lexicon Alchemiae, no separation of the elements takes place, but only a change, a cleansing, in which the pure is set apart from the impure.": supported. "Es wird viel gesagt von der Scheidung der Elementen, so doch keine geschicht, allein ein Verenderung, Reinigung, da das Reyn von Unreinem wird abgesondert"
+- `separating`: stated, and literal. "das Reyn von Unreinem wird abgesondert"
+
+Claim 2, "In George Ripley's Compound of Alchymy, separation divides the subtle from the gross and the thick from the thin; separating by hand is left to fools, while nature goes on dividing the qualities of the elements.": supported. "SEperation doth each part from other diuide, The subtile from the grosse, the thick frō the thinn"; "But Seperation manuall looke thou set a side, For that pertaines to fooles"; "But in our Seperation Nature doth not blinn, Making diuision of qualities elementall"
+- `separating`: stated, and literal. "doth each part from other diuide"
+
+## Liber Resh (506f535c59de)
+
+Read on 2026-12-27 by a fresh subagent, Claude Opus 5.6.
+
+- Aleister Crowley, Liber Resh vel Helios sub figura CC, The Equinox vol. I no. 6, at paragraphs 1–4: opened at the passage; names the term; of its tradition; rung 1.
+
+1. "Aleister Crowley's *Liber Resh vel Helios*, a set of four adorations of the sun, made facing East at dawn, South at noon, West at sunset, and North at midnight (Crowley, *Liber Resh*, *The Equinox* I:6).": supported. "at dawn, facing East"; "facing South"; "facing West"; "facing North"
+2. "At midnight the sun is greeted as Khephra, in hiding and in silence.": supported. "Khephra in Thy hiding, even unto Thee who art Khephra in Thy silence"
+
+Claim 1, "In Aleister Crowley's Liber Resh, the sun is greeted at midnight as Khephra, in hiding and in silence, traveling over the heavens in a boat.": supported. "Hail unto Thee who art Khephra in Thy hiding, even unto Thee who art Khephra in Thy silence, who travellest over the Heavens in Thy bark"

@@ -19,3 +19,31 @@ source = { cite = "Rāmāyaṇa, Sundara Kāṇḍa 1", url = "https://sanskritd
 name = "Mahākāla"
 line = "The fierceness of a guardian."
 source = { cite = "Jamyang Khyentse Chökyi Lodrö, Prayer to Mahākāla", url = "https://www.lotsawahouse.org/tibetan-masters/jamyang-khyentse-chokyi-lodro/offering-and-prayer-to-mahakala" }
+
+[[claim]]
+stance = "takes"
+text = "Before he leaps across the sea, the great monkey of the Rāmāyaṇa, an epic of India, presses down on a mountain until it sheds water and the flowers fall from its trees."
+
+[claim.source]
+cite = "Vālmīki, Rāmāyaṇa, Sundara Kāṇḍa, English prose translation"
+at = "Canto 1, the crossing's opening verses"
+url = "https://www.valmikiramayan.net/utf8/sundara/sarga1/sundara_1_prose.htm"
+
+[[claim]]
+stance = "takes"
+text = "A Tibetan prayer asks the guardians of the Buddhist teachings to keep those teachings from ever waning, and to care for the people praying, and those around them, as a mother cares for her only child."
+
+[claim.source]
+cite = "Jamyang Khyentse Chökyi Lodrö, Offering and Prayer to Mahākāla, Lotsawa House"
+at = "The verses of request after the offering"
+url = "https://www.lotsawahouse.org/tibetan-masters/jamyang-khyentse-chokyi-lodro/offering-and-prayer-to-mahakala"
+
+[[claim]]
+stance = "extends"
+own = true
+text = "A leap is paired with a guardian's fierceness, so that an act carried across has something to protect."
+
+[[claim]]
+stance = "figures"
+own = true
+text = "A hand coming down on a door latch"

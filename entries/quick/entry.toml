@@ -6,6 +6,33 @@ published = 2026-12-19
 corrected = 2026-12-26
 tags = ["condition:disembodiment", "condition:rumination", "condition:fragmentation", "state:presence", "state:vitality", "state:coherence", "lineage:spare", "lineage:chaos-magic", "element:earth", "element:fire", "body:nervous-system", "body:musculoskeletal", "body:fascia"]
 
+[[claim]]
+stance = "takes"
+terms = ["Zoe"]
+text = "Ancient Greek had one word for the plain fact of being alive, zōē, and another for a particular way of living, bios."
+
+[[claim]]
+stance = "extends"
+own = true
+terms = ["Zos", "Zoe"]
+text = "The speaker of a sermon by the artist Austin Osman Spare is a goatherd named Zos, and his name is read as the living body taken whole, beside the Greek zōē, life itself."
+
+[[claim]]
+stance = "takes"
+terms = ["Zos", "Austin Osman Spare"]
+lenses = ["animal"]
+text = "Zos the Goatherd, who speaks in a sermon by the artist Austin Osman Spare, enjoys his body \"with unweary tread\" and would rather pack with wolves than enter the \"pest-houses\" of his hearers."
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Warm palms on rough oak grain"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Peach-amber light rising in one hour well"
+
 [song]
 title = "Both Feet Flat"
 style = "Boom-bap hip-hop"

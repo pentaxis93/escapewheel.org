@@ -113,6 +113,23 @@ strength into their different uses.
 '''
 faces = ["panthera", "marrow", "quick"]
 
+[[pass.station.claim]]
+stance = "takes"
+terms = ["Sigil", "Austin Osman Spare"]
+lenses = ["animal"]
+text = "The artist Austin Osman Spare shows how to make a sigil, a sign built by combining letters, from a sentence wishing for the strength of a tiger."
+
+[[pass.station.claim]]
+stance = "extends"
+own = true
+terms = ["Zoe"]
+text = "The vitality that a body has simply by being alive goes by an ancient Greek word for life, zōē, and a tiger serves as its picture."
+
+[[pass.station.claim]]
+stance = "extends"
+own = true
+text = "Vitality is treated as a fuel, to be made clear, directed, set flowing, and grounded."
+
 [[pass]]
 name = "Pass 1 · The vāyus"
 tradition = "Yogic vital winds"
@@ -170,6 +187,23 @@ it carries onward. It names the quiet work of making what has come in its
 own.
 '''
 faces = ["athanor", "tincture", "tryst"]
+
+[[pass.station.claim]]
+stance = "takes"
+terms = ["Samāna Vāyu"]
+text = "Food is spoken of as an offering in the Praśna Upaniṣad, a sacred text of India, where a breath in the middle carries it equally over the body."
+
+[[pass.station.claim]]
+stance = "takes"
+terms = ["Samāna Vāyu"]
+lenses = ["separating", "fire"]
+text = "The wind called samāna keeps near the digestive fire and moves all through the belly, taking in food, digesting it, separating it, and letting it go, in the Aṣṭāṅga Hṛdaya, a medical text of India."
+
+[[pass.station.claim]]
+stance = "extends"
+own = true
+terms = ["Samāna Vāyu"]
+text = "Digestion is read as quiet work, by which the body makes its own what it has taken in, before any of it is carried onward."
 
 [[pass.station]]
 name = "Udāna"
@@ -253,6 +287,24 @@ for Conjunction. The station names the parting of what is worth keeping from
 what is left over.
 '''
 faces = ["cupel", "interval"]
+
+[[pass.station.claim]]
+stance = "takes"
+terms = ["Separatio"]
+lenses = ["separating"]
+text = "Alchemists spoke of separating the elements, but Martin Ruland's lexicon of 1612 says that only a change takes place, a cleansing, in which the pure is set apart from the impure."
+
+[[pass.station.claim]]
+stance = "takes"
+terms = ["Separatio"]
+lenses = ["separating"]
+text = "Separating by hand is left to fools in George Ripley's alchemical poem of 1591, where the subtle is divided from the gross and the thick from the thin, and nature goes on dividing the qualities of the elements."
+
+[[pass.station.claim]]
+stance = "extends"
+own = true
+terms = ["Separatio"]
+text = "Separating is a preparation, since parts that have been held clear of one another are ready to be joined."
 
 [[pass.station]]
 name = "Conjunction"

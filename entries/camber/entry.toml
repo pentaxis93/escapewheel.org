@@ -6,6 +6,44 @@ published = 2026-12-17
 corrected = 2026-12-26
 tags = ["condition:hesitation", "condition:lethargy", "condition:stagnation", "condition:bracing", "state:vitality", "state:poise", "state:physical-grace", "state:presence", "lineage:yoga", "lineage:spare", "element:air", "element:fire", "body:musculoskeletal", "body:nervous-system", "body:respiratory"]
 
+[[claim]]
+stance = "extends"
+own = true
+terms = ["Udāna Vāyu", "Prayatna"]
+lenses = ["animal"]
+text = "A horse gathers its weight beneath the saddle before it gallops, and a person's whole frame is pictured gathering the same way, with the effort and vigor that a medical text of India gives to one wind of the body, udāna."
+
+[[claim]]
+stance = "takes"
+terms = ["Udāna Vāyu"]
+text = "Speaking, effort, vigor, strength, complexion, and memory are all the work of one wind of the body, udāna, in the Aṣṭāṅga Hṛdaya, a medical text of India."
+
+[[claim]]
+stance = "takes"
+terms = ["Udāna Vāyu"]
+lenses = ["throat"]
+text = "Two Indian traditions place the wind called udāna differently: yoga's Śiva Saṃhitā seats it in the throat, and the Aṣṭāṅga Hṛdaya of Āyurveda gives it the chest and has it move through the throat."
+
+[[claim]]
+stance = "sets-aside"
+own = true
+text = "Eagerness in its ordinary sense, as a name for desire, is set aside for the body's vigorous and pleasurable readiness to answer an intention that is already there."
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Heels springing light off the ground"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "A gold balance wheel rocking over its coils"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "The hour alone in a cream window"
+
 [song]
 title = "Lift in the Stride"
 style = "Soulful vocal house"

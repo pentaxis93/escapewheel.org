@@ -6,6 +6,38 @@ published = 2026-12-18
 corrected = 2026-12-25
 tags = ["condition:obsession", "condition:holding-on", "condition:rigidity", "condition:lust-of-result", "state:vacuity", "state:non-attachment", "state:receptivity", "state:neutrality", "lineage:spare", "lineage:chaos-magic", "element:void", "body:nervous-system"]
 
+[[claim]]
+stance = "takes"
+terms = ["Free belief", "Sigil", "Austin Osman Spare"]
+text = "A disillusionment, such as the loss of faith in a friend, leaves belief partly free, the artist Austin Osman Spare wrote in 1913, and sigils, signs made from a wish, can join it to what he calls an organic desire."
+
+[[claim]]
+stance = "extends"
+own = true
+terms = ["Free belief", "Belief economy"]
+text = "The freedom of belief that Austin Osman Spare found after a disappointment is taken as a standing condition: a person may spend belief or hold it back, belief in the Wheel itself included."
+
+[[claim]]
+stance = "takes"
+terms = ["Banishing"]
+lenses = ["clearing-first"]
+text = "A ceremony opens with a rite of clearing, banishing, before anything is invoked, in Aleister Crowley's Liber O, where success is known by a \"feeling of cleanliness\" in the atmosphere."
+
+[[claim]]
+stance = "figures"
+form = true
+text = "A bubble drifting in a figure eight"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "A pale sun turning opposite a shadow"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "A red clay bowl left on its tray"
+
 [song]
 title = "An Open Afternoon"
 style = "Classical art song"

@@ -21,6 +21,39 @@ tags = [
   "body:cardiovascular",
 ]
 
+[[claim]]
+stance = "takes"
+terms = ["Prāṇa Vāyu"]
+lenses = ["throat"]
+text = "A wind of the body called prāṇa has its place in the head and moves through the chest and the throat, says the Aṣṭāṅga Hṛdaya, a medical text of India."
+
+[[claim]]
+stance = "takes"
+terms = ["Prāṇa Vāyu"]
+lenses = ["heart"]
+text = "Prāṇa is the first of the ten principal winds of the body named in the Śiva Saṃhitā, a yoga text of India, which seats it in the heart."
+
+[[claim]]
+stance = "extends"
+own = true
+terms = ["Prāṇa Vāyu", "Pañca-kośa"]
+text = "Vedānta keeps the winds of the body in a vital sheath, apart from the mental one, and the touch of air on the throat is followed from the first into the second, as something the body welcomes."
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Cool air slipping in where shoulders rest"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Two translucent rings swelling in turn"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "A linen collar under maple shade"
+
 [song]
 title = "Soft Against the Skin"
 style = "Close-harmony vocal ballad"

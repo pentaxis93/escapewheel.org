@@ -52,7 +52,8 @@ its seeds, or its station and published-face counts when it has none.
 Stations name all their published faces in casting order. The card adds up
 to three touchstones, as plain text joined by middots: the texts of its
 `figures` claims in authored order, then the names of its concepts, passing
-over a name that matches the card's title. With neither, the card leaves
+over a name the card already says, as a word or words of its title or of a
+domain's seed. With neither, the card leaves
 that line out. A working with a song names it and adds its style when
 supplied. Each card keeps its available evidence
 in both editions, with live dials and native players in HTML and MP3

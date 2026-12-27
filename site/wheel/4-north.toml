@@ -24,3 +24,24 @@ source = { cite = "Gaṇapati Atharvaśīrṣa 5 and 10", url = "https://sanskri
 name = "Upekkhā"
 line = "An even heart that can stay with what is here."
 source = { cite = "AN 4.125", url = "https://www.dhammatalks.org/suttas/AN/AN4_125.html" }
+
+[[claim]]
+stance = "extends"
+own = true
+lenses = ["vessel"]
+text = "A bowl holds water because its sides keep their shape, and once the water settles, it can hold the reflection of a whole window."
+
+[[claim]]
+stance = "takes"
+terms = ["Liber Resh"]
+text = "The sun is greeted even while it is hidden, under the name Khephra, traveling over the heavens in a boat, in Aleister Crowley's Liber Resh."
+
+[[claim]]
+stance = "takes"
+terms = ["Pu"]
+text = "A plain block of uncarved wood, seemingly without value, is a symbol in the Daodejing that brings the integrity of Daoist virtue into relief, in the Stanford Encyclopedia of Philosophy's reading."
+
+[[claim]]
+stance = "takes"
+terms = ["The Brahmavihāras"]
+text = "When a suffering cannot be stopped, equanimity keeps from adding to it and turns a person's energies to where they can help, Ṭhānissaro Bhikkhu writes in a study guide to Buddhist teaching."
