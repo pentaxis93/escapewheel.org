@@ -337,6 +337,8 @@ fn other_than_prose(text: &str, shape: Shape, origin: &str) -> Option<String> {
         ));
     }
     let mut paragraphs = 0;
+    // The open link's source, until a word to see it by has come.
+    let mut unworded = None;
     for (event, range) in parser.into_offset_iter() {
         let other = match event {
             Event::Start(Tag::Paragraph) => {
@@ -358,11 +360,25 @@ fn other_than_prose(text: &str, shape: Shape, origin: &str) -> Option<String> {
                          https address"
                     ));
                 }
+                unworded = Some(source);
                 continue;
             }
+            Event::Text(words) => {
+                if words.chars().any(char::is_alphanumeric) {
+                    unworded = None;
+                }
+                continue;
+            }
+            Event::End(TagEnd::Link) => match unworded {
+                Some(source) => {
+                    return Some(format!(
+                        "holds the link {source}, and a link has words between its brackets"
+                    ));
+                }
+                None => continue,
+            },
             Event::Start(Tag::Emphasis | Tag::Strong)
-            | Event::End(TagEnd::Paragraph | TagEnd::Emphasis | TagEnd::Strong | TagEnd::Link)
-            | Event::Text(_)
+            | Event::End(TagEnd::Paragraph | TagEnd::Emphasis | TagEnd::Strong)
             | Event::SoftBreak => continue,
             Event::Start(Tag::Heading { .. }) => "a heading",
             Event::Start(Tag::List(_)) => "a list",

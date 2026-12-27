@@ -368,6 +368,9 @@ fn a_record_that_breaks_a_rule_of_its_form_is_refused_for_it_alone() {
             r#""[Alder](/wheel/stations/alder/ 'Alder') keeps it.""#,
         ),
         ("unused-definition", r#""Ember sets it.\n\n[a]: /method/""#),
+        ("unworded-link", r#""Ember sets it. [](/method/)""#),
+        // A no-break space written as an entity shows nothing either.
+        ("blank-link", r#""Ember sets it. [ &nbsp; ](/method/)""#),
         (
             "unended-path",
             r#""[Alder](/wheel/stations/alder) keeps it.""#,
