@@ -61,6 +61,7 @@ returned at the lock in `formulation-insights.md` by its
 [formulation insights rule](../skills/circle-closing/SKILL.md#formulation-insights),
 and those of a formulation that closed with no lock in a file of their
 own in `research/`.
+Each insight closes with the four lines the city's insights pass reads.
 It brings the stage true, records
 a wear the operator says closed, and logs
 the circle in `circles.md`, naming outstanding parts on `Waits:`. The

@@ -37,9 +37,24 @@ write the raw insights from the thread taken at the lock by
 the current casting's `intent.md`. Date the capture in UTC and name the
 person and each model that took part under **Voices**. Give each insight
 its own heading and keep the thread's words for the insight and the
-reasoning that brought it out. Add this capture after any earlier ones
-in the private file. If the thread is unavailable, say so when you say
-what the circle left in the folder.
+reasoning that brought it out.
+
+Close each insight with four lines, which the city reads when it carries a
+reader's insights to the site:
+
+- **About:** the station or stations it speaks of, or the pass, by name.
+- **Rests on:** each casting it draws on, by its face.
+- **Would test it:** what a later casting would have to show to go against
+  it.
+- **Already shown:** where this formulation bore out, sharpened, or went
+  against an insight the site shows, which of the three it did, and that
+  insight's id, which is its anchor on its page.
+
+Take each from the thread, and write `not said` where the thread leaves one
+open.
+
+Add this capture after any earlier ones in the private file. If the thread
+is unavailable, say so when you say what the circle left in the folder.
 
 The operator decided this on 17 December 2026, so each station keeps what
 its formulations find while the thread is still available.
