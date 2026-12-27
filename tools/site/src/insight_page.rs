@@ -3,11 +3,13 @@
 
 use std::fmt::Write as _;
 
+use pulldown_cmark::{Event, Parser, Tag};
+
 use crate::destination::entry_path;
 use crate::html::escape;
 use crate::insight::{BEYOND, Casting, Home, How, Insight, LEAD, Record, Standing};
 use crate::markdown::{self, Links};
-use crate::render::{md_text, section_anchor, station_md};
+use crate::render::{md_text, section_anchor};
 use crate::source::{Entry, Face};
 
 type Entries = [(Entry, Option<Face>)];
@@ -43,9 +45,34 @@ const HTML: Form = Form {
 };
 
 const MARKDOWN: Form = Form {
-    plain: md_text,
-    link: station_md,
+    plain: |text| unled(&md_text(text)),
+    link: |name, to| format!("[{}]({to})", (MARKDOWN.plain)(name)),
 };
+
+/// Markdown that closes no link, written so that the twin's writer, which
+/// reads every `](` as the start of an address, leaves it be. It reads the
+/// same.
+fn unled(text: &str) -> String {
+    text.replace("](", "]\\(")
+}
+
+/// A record's text as the twin carries it: as written, each of its links
+/// closed as before and every other `](` unled.
+fn twin_text(text: &str) -> String {
+    let mut out = String::new();
+    let mut from = 0;
+    for (event, range) in Parser::new(text).into_offset_iter() {
+        if let Event::Start(Tag::Link { dest_url, .. }) = event {
+            // The check holds a link's source to `[words](address)`.
+            let close = range.end - dest_url.len() - "]()".len();
+            out.push_str(&unled(&text[from..close]));
+            out.push_str(&text[close..range.end]);
+            from = range.end;
+        }
+    }
+    out.push_str(&unled(&text[from..]));
+    out
+}
 
 /// The section of `home`: the insights that stand there, the pointers from a
 /// station to those about it that stand elsewhere, and those that did not
@@ -161,13 +188,15 @@ fn in_full(
     let tested = tested.strip_prefix("<p>").unwrap_or(&tested);
     let _ = write!(out.html, "<p>What would test it: {tested}");
     // A # that ends a heading would close it.
-    let heading = md_text(statement).replace('#', "\\#");
+    let heading = (MARKDOWN.plain)(statement).replace('#', "\\#");
     let _ = write!(
         out.md,
         "\n<a id=\"{id}\"></a>\n{} {heading}\n\n{text}\n\n{}\n\n**{word}** {}\n\nWhat would test it: {test}\n",
         "#".repeat(level),
         rests(&MARKDOWN)?,
         standing(&MARKDOWN)?,
+        text = twin_text(text),
+        test = twin_text(test),
     );
     Ok(())
 }
@@ -202,7 +231,7 @@ fn did_not_hold(
     let _ = write!(
         out.md,
         "- <a id=\"{id}\"></a>{}\n\n  {}\n",
-        text.replace('\n', "\n  "),
+        twin_text(text).replace('\n', "\n  "),
         course(&MARKDOWN)?,
     );
     Ok(())

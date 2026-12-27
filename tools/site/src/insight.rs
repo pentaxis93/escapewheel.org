@@ -375,7 +375,7 @@ fn is_address(to: &str, origin: &str) -> bool {
     if to.starts_with('/') {
         let path = to.split_once('#').map_or(to, |(path, _)| path);
         // Two slashes open another host's address.
-        return !to.starts_with("//") && path.ends_with('/');
+        return !to.starts_with("//") && path.ends_with('/') && !to.contains("](");
     }
     let own = to
         .split_at_checked(origin.len())
@@ -383,9 +383,14 @@ fn is_address(to: &str, origin: &str) -> bool {
             head.eq_ignore_ascii_case(origin)
                 && (rest.is_empty() || rest.starts_with(['/', '?', '#', ':']))
         });
-    !own && to
-        .strip_prefix("https://")
-        .is_some_and(|rest| !rest.is_empty())
+    !own && !to.contains("](") && to.strip_prefix("https://").is_some_and(has_host)
+}
+
+/// Whether what follows `https://` names a host.
+fn has_host(rest: &str) -> bool {
+    let authority = rest.split(['/', '?', '#']).next().unwrap_or_default();
+    let host = authority.rsplit('@').next().unwrap_or_default();
+    host.starts_with(|c: char| c.is_alphanumeric() || c == '[')
 }
 
 /// Where one station stands in the Map.

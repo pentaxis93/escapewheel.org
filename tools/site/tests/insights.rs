@@ -377,6 +377,11 @@ fn a_record_that_breaks_a_rule_of_its_form_is_refused_for_it_alone() {
             "plain-address",
             r#""[The record](http://example.org/horizon) sets it.""#,
         ),
+        ("hostless-address", r#""See [the record](https://#note).""#),
+        (
+            "bracketed-address",
+            r#""See [the method](/method/#](/method/)).""#,
+        ),
     ] {
         standing(id, "text", Some(text));
     }
@@ -1039,6 +1044,47 @@ fn a_text_of_several_paragraphs_and_links_is_told_alike_in_both_forms() {
         ),
         // In a line not held, the second line stays in the list's item.
         format!("</a>Against {}.\n", led.replace('\n', "\n  ")),
+    ] {
+        assert!(md.contains(&want), "{want}: {md}");
+    }
+}
+
+#[test]
+fn a_mark_that_closes_no_link_reads_in_the_twin_as_on_the_page() {
+    let dir = wheel();
+    let root = dir.path();
+    let mark = "The mark ](/method/) recurs.";
+    let linked = "[A ](/method/) mark](/method/).";
+    stated(
+        root,
+        "one-line",
+        &["alder"],
+        mark,
+        &format!("{mark}\\n\\n{}", linked.replace("A ]", "A \\\\]")),
+        AT_BRINE,
+    );
+    write(
+        root,
+        "site/insights/one-lost.toml",
+        &format!(
+            "about = [\"alder\"]\nraised = \"ember\"\non = 2027-01-10\n\
+             [not_held]\ntext = \"{mark}\"\n"
+        ),
+    );
+    let out = rendered(root);
+    let read = |name: &str| {
+        std::fs::read_to_string(out.path().join("wheel/stations/alder").join(name)).unwrap()
+    };
+
+    let html = read("index.html");
+    assert!(html.contains(&format!("<p>{mark}</p>")), "{html}");
+    let md = read("index.md");
+    let written = "The mark ]\\(/method/) recurs.";
+    for want in [
+        format!(" The mark \\]\\(/method/) recurs.\n\n{written}\n\n"),
+        // The mark in a link's words stays, and the link itself is led.
+        "[A \\]\\(/method/) mark](/method/index.md).".to_owned(),
+        format!("</a>{written}\n"),
     ] {
         assert!(md.contains(&want), "{want}: {md}");
     }
