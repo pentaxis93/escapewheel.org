@@ -220,6 +220,22 @@ is no rung, and the standing of sources judged and not cited. Its entries are
 leads to verify, and no authority by itself: a source stands on a rung only when a
 session has opened it and found the term.
 
+### The Wheel's shelves
+
+`site/copy/library.md` lists the shelves of escapewheel.org's library, and
+each text held has its record in `library/texts/<text>/text.toml` and its
+checked words in `text.md` beside it. A held passage that names the term, from
+the term's own tradition, is read first. Its edition and place go into the
+source's `cite` and `at`, and the source meets the same tests as any other: an
+`https` address at which [the reader can open](#a-source-the-reader-can-open)
+that edition at the passage, its lineage, and its rung.
+
+A shelf may name a work and hold none of its words, or a text may hold less
+than the term needs, as its `held` says. The edition that the shelf or the
+record names then guides the search to a source the reader can open. While a
+shelf is being prepared, formulation, casting, and the pass go on with the
+sources at hand.
+
 ## The steps
 
 1. **Gather.** Read every section the entry's page shows, and list what it links now
@@ -248,11 +264,12 @@ session has opened it and found the term.
 
 4. **Find the source.** Ask the file what the lineage's terms already rest on:
    `target/bin/site sources <lineage>`. Read `sources.md` for what
-   was judged before. Look in the operator's reference library, in case it has
-   come to hold the lineage. Then search. Take the highest rung, in the term's
-   own tradition, that names the term and can be opened at the passage. Record
-   what it cites, its address, the place, and the rung. Where none is found,
-   the term is a gap.
+   was judged before. Look on [the Wheel's shelves](#the-wheels-shelves), and
+   in the operator's reference library, in case it has come to hold the
+   lineage. Then search. Take the highest rung, in the term's own tradition,
+   that names the term and can be opened at the passage. Record what it
+   cites, its address, the place, and the rung. Where none is found, the term
+   is a gap.
 
 5. **Write the definition.** Keep the glossary's form. For a word of another
    language: the language and the literal sense, then the tradition, then what
@@ -498,6 +515,8 @@ mail to the liaison:
   to ground a lens;
 - each `takes` claim, with its verdict;
 - each term or claim still to follow;
+- for a term of a tradition, each shelf, work, or passage that
+  [the library](#the-wheels-shelves) lacked;
 - the gaps.
 
 A gap is one of six things: a term with no rung found; a term whose only

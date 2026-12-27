@@ -142,7 +142,9 @@ serves neither.
 
 The [glossary pass](glossary/glossary-pass/SKILL.md) is the procedure
 that writes the site's glossary. A definition rests on a source in
-the term's own lineage. A second reader checks it against that source.
+the term's own lineage. In finding it, the pass reads the shelves of the
+Wheel's library before it searches. A second reader checks the definition
+against that source.
 The pass checks which words on the rendered page now link to the
 definition.
 

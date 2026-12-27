@@ -68,10 +68,22 @@ and write the reading into `intent.md` as soon as it is made:
 
 The Wheel gives the set's name and its tradition, in its pass's heading on
 the domain's page, and the glossary, where it has the set, a definition and
-sometimes a source's name. What they do not give is made from what you know
-of the tradition's own texts alone, the name, a neighboring scheme and what
-an earlier entry says of the tradition standing as pointers to them. Name
-the text or teacher a part rests on where you know it, and leave a gap
+sometimes a source's name. Before you recall the tradition's scheme, read
+what the Wheel's library holds of it, in the circle's checkout of
+escapewheel.org, `.agents/escapewheel.org/`. `site/copy/library.md` there
+gives a shelf to a pass, under the pass's heading, and one to the Apex. From
+the set's shelf, read the passages that bear on the scheme and the node, in
+`library/texts/<text>/text.md`. The `text.toml` beside each names its
+edition and, under `held`, how much of the work is there. Name the edition
+and the passage wherever the reading rests on them. A set with no shelf, a
+work the shelf names and holds no words of, and a passage beyond what is
+held are each a gap: mark it in the reading and go on with the sources at
+hand, as formulation and casting do while a shelf is being prepared.
+
+What the Wheel and its shelf do not give is made from what you know of the
+tradition's own texts alone, the name, a neighboring scheme and what an
+earlier entry says of the tradition standing as pointers to them. Name the
+text or teacher a part rests on where you know it, and leave a gap
 marked as a gap; mark what you recall without being sure of it. Give the
 operator the reading in a few lines, with what is unsure, in the same turn
 as the candidates and ahead of them: their look at it is the reading's
