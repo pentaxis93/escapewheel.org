@@ -11,7 +11,7 @@
 //
 // Usage: node tools/frames/measure-faces.mjs <url> <wide|phone> [loads]
 
-import { chromium } from "playwright";
+import { chromium } from "./chromium.mjs";
 
 const [url, profile, loads = "3"] = process.argv.slice(2);
 if (!url || !["wide", "phone"].includes(profile)) {

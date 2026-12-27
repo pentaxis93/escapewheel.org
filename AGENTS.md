@@ -24,8 +24,11 @@ the icons and the site's and proof page's tests, so it also needs Node 24 with
 corepack and the Chromium builds of the Playwright that `tools/frames/` pins.
 It also needs `ffmpeg` and `ffprobe`, from `PATH` or through Nix at the
 commit pinned in `tools/song-release/ffmpeg-pin`.
-Where `PLAYWRIGHT_BROWSERS_PATH` does not already provide them, install them
-once in `tools/frames/` with
+Where Nix is, `tools/frames/chromium.mjs` takes the Chromium builds from the
+same commit and passes over the host's browsers, so that an update of the host
+cannot move them. That commit's `playwright-driver` must be the version
+`tools/frames/` pins, so the two move together. Without Nix, install the
+builds once in `tools/frames/` with
 `corepack pnpm exec playwright install chromium chromium-headless-shell`.
 It also needs Python 3 for the craft's own check and PostgreSQL for the
 loopback course fixture. Use `initdb` and `pg_ctl` from `PATH` or let the

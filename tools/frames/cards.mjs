@@ -34,7 +34,7 @@
 
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { chromium } from "playwright";
+import { chromium } from "./chromium.mjs";
 import { serve } from "./serve.mjs";
 
 const [site, jobsFile] = process.argv.slice(2);

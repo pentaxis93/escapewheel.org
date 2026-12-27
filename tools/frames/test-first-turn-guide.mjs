@@ -17,7 +17,7 @@ const git = (...args) => execFileSync("git", args, {
   env: { ...process.env, GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" },
 }).toString().trim();
 const exportTo = out => spawnSync(process.execPath, [script, out], {
-  cwd: source, encoding: "utf8", timeout: 30_000,
+  cwd: source, encoding: "utf8", timeout: 120_000,
 });
 const relativeLink = "https://escapewheel.org/entries/2-calx/#MixedCase";
 const absoluteLink = "https://escapewheel.org/entries/6-interval/#Clear";

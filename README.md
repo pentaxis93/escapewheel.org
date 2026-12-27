@@ -423,10 +423,11 @@ previewing the site, and publishing it.
 The full check runs from the public checkout. It needs the pinned
 Rust toolchain, Node 24 with Corepack and pnpm, the Chromium builds
 of the Playwright version pinned in `tools/frames/`, Python 3,
-`ffmpeg`, `ffprobe`, and PostgreSQL. The runners can take the media
-and database tools from Nix at the pin in `tools/song-release/ffmpeg-pin`.
-[AGENTS.md](AGENTS.md) gives the prerequisites and the browser
-installation command.
+`ffmpeg`, `ffprobe`, and PostgreSQL. The runners can take the browsers,
+the media tools, and the database tools from Nix at the pin in
+`tools/song-release/ffmpeg-pin`. [AGENTS.md](AGENTS.md) gives the
+prerequisites and, for a host without Nix, the browser installation
+command.
 
 ```sh
 bin/check                              # repository checks and the loopback browser fixture

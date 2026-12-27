@@ -2,7 +2,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, join, relative, resolve, sep } from "node:path";
-import { chromium } from "playwright";
+import { chromium } from "./chromium.mjs";
 import { serve } from "./serve.mjs";
 
 const source = "guides/the-first-turn.html";

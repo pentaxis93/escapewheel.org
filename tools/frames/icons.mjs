@@ -15,7 +15,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
+import { chromium } from "./chromium.mjs";
 
 const root = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 const checking = process.argv[2] === "--check";

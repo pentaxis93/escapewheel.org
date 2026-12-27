@@ -20,7 +20,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { createInterface } from "node:readline";
 import { extname, join, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
+import { chromium } from "./chromium.mjs";
 import { proofAssets } from "./proof-assets.mjs";
 
 const root = resolve(fileURLToPath(new URL("../..", import.meta.url)));
