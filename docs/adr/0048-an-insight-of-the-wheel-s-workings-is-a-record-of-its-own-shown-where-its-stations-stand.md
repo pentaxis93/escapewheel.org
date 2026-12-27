@@ -4,7 +4,16 @@ Date: 2026-12-23
 
 ## Status
 
-Accepted.
+Accepted, amended 2026-12-27.
+
+Amended 2026-12-27 by the liaison's decision: an insight's texts are prose in
+paragraphs, with emphasis and with links written as `[words](address)`, to a
+page of the site or to an outside source. A list, a quotation, code, HTML, and
+any other form of link are refused. The evidence is
+at most 120 words of our own prose, so the page and its Markdown twin need to
+agree only on the forms such prose uses. Evidence set out casting by casting
+takes a sentence or a short paragraph for each. A real insight that cannot be
+told plainly without a list is the reason to open this again.
 
 ## Context
 
@@ -31,7 +40,7 @@ before it is published.
 ## Consequences
 
 A station's page carries statements about the station as a whole. A record
-survives a move of the Map, since it holds no path and no number, and an
-outside link to its old place lands on that page without its fragment. The
-site gains a routine that follows each published entry and each correction of
-one.
+survives a move of the Map, since its keys hold no path and no number, and an
+outside link to its old place lands on that page without its fragment. A link
+in its text to a page that moves is mended as any link of the site is. The site
+gains a routine that follows each published entry and each correction of one.

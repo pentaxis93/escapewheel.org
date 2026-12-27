@@ -173,16 +173,14 @@ and a test. One that did not hold has none of these, and no `reworded_after`
 and no `borne_out`. `on` is a date alone, by `check::date`.
 
 `destination::validate` holds the statement to plain text of 160 characters.
-The other texts are Markdown the site renders (`markdown::render`), with no
-heading, and hold between one word and 120, 40, or 60, counted by white space.
-A `test` and a `not_held`'s text hold no blank line. A link in any of them,
-by `markdown::links`, begins with `/`, `https://`, or `http://`: the render's
-check reads those that begin with `/`, and passes a relative path and a bare
-fragment unread.
+The other texts hold between one word and 120, 40, or 60, counted by white
+space, and are Markdown the site renders (`markdown::render`), which refuses
+HTML. Task 2.1 holds them to the rest of the form section 2.2 gives, beside the
+page that rests on it.
 
 Verify: `cargo test -p site --test insights` passes, with one table of records
 that each break one rule and are refused for it alone, and a sound record that
-links to a whole address.
+links to an outside source.
 
 #### Task 1.5: Hold an insight to the castings that can bear it out
 
@@ -267,7 +265,9 @@ against the amendment of 2026-12-05: it changes only where an insight stands.
 A station's page, a pass's section, a domain's page, and the Wheel's page tell
 the insights whose home they are, in HTML and in the twin (sections 2.4 and
 2.5). A page with none is byte for byte what it was, but for the stylesheet's
-address.
+address and, in `llms.txt` and on the search page, those of the search index's
+two files. An insight's texts are held to the one form that the page and the
+twin tell alike (section 2.2).
 
 **Waits on:** Part 1 merged
 
@@ -275,27 +275,58 @@ address.
 
 1. Each insight is told once, at its home, in both forms, and pointed to from
    each other station it is about that has a page.
-2. A page that shows no insight, and every list of pages, is unchanged.
+2. A page that shows no insight, and every list of pages, is unchanged, but
+   for the addresses of the search index's two files in `llms.txt` and on the
+   search page.
 3. The section is set by the design system, and its specimen shows it.
+4. `site check` refuses an insight's text that is not of section 2.2's form.
 
 #### Task 2.1: Tell each insight on the page of its home
 
-**Covers:** 1, 2
+**Covers:** 1, 2, 4
 
 Spec: `docs/superpowers/specs/2026-12-23-formulation-insights-shown-design.md`,
-sections 2.4 and 2.5. A section named below is one of the spec's.
+sections 1, 2.2, 2.4, and 2.5. A section named below is one of the spec's.
 
-Files: new `tools/site/src/insight_page.rs`; `tools/site/src/render.rs`,
-`tools/site/src/insight.rs`, `tools/site/src/lib.rs`;
-`tools/site/tests/insights.rs`.
+Files: new `tools/site/src/insight_page.rs`; `tools/site/src/insight.rs`,
+`tools/site/src/check.rs`, `tools/site/src/render.rs`,
+`tools/site/src/lib.rs`; `tools/site/tests/insights.rs`.
 
-One writer makes the section for the page and for its twin, so that the two
-cannot come to say different things. For a home with nothing to show it gives
-nothing. The section stands where section 2.4's table says: in `station_page`,
-which writes both forms, in `part_page` and `twin::part` for a domain and for
-each named group, and in the Wheel's page and its twin. This is the section of
-a station that has one insight that stands, one that it points to, and one
-that did not hold:
+**The check of the texts becomes narrower.** Today `prose`, in `insight.rs`,
+holds `text`, `test`, and a `not_held`'s text to their length in words, and
+otherwise allows any Markdown the site renders that has no heading, any link
+that begins with `/`, `https://`, or `http://`, and, in a `test` and a
+`not_held`'s text, anything without a blank line. The lengths stay. The rest
+becomes section 2.2's form:
+
+- What the parser finds in a text is on a short list: paragraphs, words,
+  emphasis, the breaks between a paragraph's lines, and links. Anything else is
+  refused, a forced break with it.
+- The paragraphs are counted: one in a `test` and in a `not_held`'s text.
+- A link's source is exactly `[words](address)`, with the address as the parser
+  gives it between the brackets. This one comparison shuts out every other form
+  of link. The address is then one of section 2.2's two kinds, and an address
+  on the site's own origin is refused, since a page of the site is given by its
+  path. The origin is that of the settings `check::check` reads.
+- A definition, `[label]: address`, is refused by a look of its own, since the
+  parser takes it out of a text without an event.
+
+A message names the file and the key, what stands there, and what may. No
+record is in the tree yet. One row of the tests' sound records links to an
+`http://` address, and becomes a refusal.
+
+**The section.** One writer makes it for the page and for its twin, so that the
+two cannot come to say different things. For a home with nothing to show it
+gives nothing. `check::Checked` has the insights, each with its `home` and its
+home's `page`. In `Home`, a station is named by its slug and a pass by its
+anchor, and on today's Map every station stands in a pass. The section stands
+where section 2.4's table says: in `station_page`, which writes both forms; in
+`part_page` and `twin::part`, for a domain and for each pass; and in the
+Wheel's page and its twin. A station whose text is a primer lists its workings
+in that text, and the site's own list of Workings may be short or absent. The
+section follows the text and that list, where there is one, and precedes the
+path. This is the section of a station that has one insight that stands, one
+that it points to, and one that did not hold:
 
 ```html
 <section class="insights">
@@ -303,8 +334,8 @@ that did not hold:
 <p>The statements below are the Wheel&#39;s own, …</p>
 <h3 id="one-line">A made-up statement.</h3>
 <p>Its evidence.</p>
-<p>Rests on: <a href="/entries/0-brine/">Brine</a>.</p>
-<p><strong>Held.</strong> Raised at the making of Brine. Borne out by <a href="/entries/1-copper/">Copper</a> and in the wear of <a href="/entries/0-lantern/#field-notes">Lantern</a>.</p>
+<p>Rests on: <a href="/entries/brine/">Brine</a>.</p>
+<p><strong>Held.</strong> Raised at the making of Brine. Borne out by <a href="/entries/moss/">Moss</a> and in the wear of <a href="/entries/lantern/#field-notes">Lantern</a>.</p>
 <p>What would test it: A face that differs would go against it.</p>
 <p>Insights that reach beyond this station, each told where it stands:</p>
 <ul>
@@ -313,7 +344,7 @@ that did not hold:
 <h3>Raised and not held</h3>
 <ul>
 <li id="one-lost"><p>It was proposed.</p>
-<p>Raised at the making of Ember. Gone against in the wear of <a href="/entries/0-lantern/#field-notes">Lantern</a>.</p>
+<p>Raised at the making of Ember. Gone against in the wear of <a href="/entries/lantern/#field-notes">Lantern</a>.</p>
 </li>
 </ul>
 </section>
@@ -324,23 +355,60 @@ its own over the insight's heading, and a line not held as one list item that
 opens with its anchor. Inside a pass the headings are one level lower. The
 fixed line stands only over an insight that stands or is pointed to.
 
-Three things to hold:
+What must hold:
 
+- The page and the twin tell the same prose and the same links. The form above
+  is what makes it so: the twin carries a text as it is written, and `to_twins`
+  leads its links, so the writer needs no reading of Markdown of its own.
 - The texts go through the page's own `Links`, so that a glossary term's first
-  use and its backlink count as an entry's do.
+  use and its backlink count as an entry's do. This holds on a primer's page
+  too, where the primer's own text gets no such link.
 - A statement is plain text. The twin escapes it as `station_md` escapes a
   station's name, so cut that loop out as a function both use. A `#` that ends
   a heading in Markdown closes it, and is escaped too.
 - The domain's own section stands directly before the passes' index.
 
-Verify: `cargo test -p site --test insights` passes, with the station's
-section above whole in both forms, the place of the section at each other
-kind of home in both, each standing line of section 2.5, a station with no
-page, a term linked and its backlink counted, and a broken `/library/` link in
-an insight failing the render. On `common::chords`' Wheel, records change only
-the pages that show them, and `sitemap.xml`, `feed.xml`, `llms.txt`, and the
-Statistics page stay the same. Share renders between these tests, since each
-takes seconds. `cargo test -p site --test render` still passes.
+What must not break: a page that shows no insight, and the rest of a page that
+shows one, stay byte for byte, in both forms. So `to_twins`, `output.rs`, and
+the way every other text reaches its twin stay as they are. Two exceptions
+follow from what an insight is. A glossary term in one adds its backlink to the
+glossary's page, and, where the insight is the page's first use of the term,
+takes the link that a later text on that page had. And the search index holds
+each page's text, so the addresses of its two files, the index and the script
+that reads it, change where `llms.txt` and the search page name them, and
+nothing else in either does (section 1).
+
+A fence that a station's, a pass's, or a domain's own text leaves open is
+outside this task: none of those texts holds one, and it would take in the
+page's own Workings with no insight there.
+
+Verify: `cargo test -p site --test insights` passes, with:
+
+- in the table of records refused for one fault alone, one row for each thing
+  caught in its own way: a form that is not on the list, a second paragraph, a
+  link that is not exactly `[words](address)`, a definition nothing uses, a
+  site address without its last `/`, one on the site's own origin, and one to
+  `http://`;
+- a sound record told the same in both forms, whose evidence has several
+  paragraphs, a link to an outside source, and a link to a page of the site
+  with a fragment, its words with emphasis and broken over a line; and the same
+  link to the site in a line not held. In the twin each leads to the page's
+  twin;
+- the station's section above whole in both forms, the place of the section at
+  each other kind of home in both, each standing line of section 2.5, and a
+  station with no page;
+- a term linked, and its backlink read in the term's own entry in the
+  glossary, since the foot of every page links the domains;
+- a broken `/library/` link in an insight failing the render.
+
+On `common::chords`' Wheel, a render without records and one with records that
+use no glossary term are compared file by file. Only the pages that show an
+insight differ, with the index, its script, and the list of assets.
+`sitemap.xml`, `feed.xml`, and the Statistics page are among the files compared
+as they are. `llms.txt` and the search page are compared exactly, once the two
+addresses are set aside in them, and those addresses are set aside in no other
+page. Share renders between these tests, since each takes seconds. `cargo test
+-p site --test render` still passes.
 
 #### Task 2.2: Set the section in the design
 

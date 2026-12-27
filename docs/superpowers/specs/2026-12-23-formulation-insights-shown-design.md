@@ -1,6 +1,6 @@
 # What a formulation finds out reaches the reader: design
 
-Date: 2026-12-23, revised 2026-12-24
+Date: 2026-12-23, revised 2026-12-24 and 2026-12-27
 
 Slug: `formulation-insights-shown`
 
@@ -87,7 +87,6 @@ the operator's correction.
 | No check looks for the numbers of stations, passes, and workings in a text. The second reader does | A detector in `site check` |
 | The home follows from `about` alone. A later insight that cannot be placed without the key brings it back | A key, `scope`, that moved a home outward, which no approved insight uses and every check and page would have carried |
 | The number of insights to a home is guidance in the routine | A bound that failed `site check` |
-| A text may link nothing by a relative path or a bare fragment, which the render's own check does not see. Every other link is that check's | A refusal of six kinds of link |
 | Nothing is written for the new Map before the Map moves | A second fixture, and code kept ready in the plan |
 | The insights kept so far come over in one or two patches, and a station with no capture gets none | A patch and a publish for each station |
 
@@ -108,6 +107,24 @@ stands twice on a page is refused by the render, for every page, where
 `site check` would have had to foresee each page's anchors; and a library
 citation needs no wiring, since the site no longer collects who cites a text,
 and the render refuses a broken link to one.
+
+### By the liaison, as the approver, on 2026-12-27
+
+1. **An insight's texts are plain prose, with emphasis and links and nothing
+   else,** in the one form [section 2.2](#the-form-of-its-texts) gives. The
+   reason: the evidence is at most 120 words of our own prose, so the page and
+   its twin need to agree only on the forms such prose uses. The loss accepted
+   with it: evidence set out casting by casting takes a sentence or a short
+   paragraph for each, and never a list. A real insight that cannot be told
+   plainly without a list is the reason to open this again.
+2. **A new insight may change the addresses of the search index's two files
+   where `llms.txt` and the search page name them,** and nothing else in
+   either. The files are named by their bytes
+   ([ADR 0021](../../adr/0021-a-page-names-its-assets-by-their-bytes-and-publishing-keeps-earlier-sets.md)),
+   and the index holds each page's text. The reason: the lists of pages are
+   held still so that no insight enters one, which this keeps, and an insight
+   left out of search would hide from a reader what this change is made to
+   show.
 
 ## 2. Design
 
@@ -151,7 +168,7 @@ borne_out = [{ by = "lantern", how = "making" }]
 | `raised` | The casting at whose formulation it was raised |
 | `on` | The day it entered the site, which orders the insights of a home |
 | `statement` | The conclusion, as one plain sentence of at most 160 characters |
-| `text` | The evidence, casting by casting, in Markdown with no heading, at most 120 words |
+| `text` | The evidence: one or more paragraphs of prose, at most 120 words in all |
 | `rests` | The castings the present words rest on |
 | `test` | What a later casting would have to show to go against it: one paragraph of at most 40 words |
 | `reworded_after` | Optional: the casting its words were last changed after |
@@ -178,10 +195,28 @@ against = { by = "lantern", how = "making" }
 what went against it. `against` is optional, since a correction of an entry
 can also take away what an insight rested on.
 
-A record holds no path and no number of a station, so nothing in it changes
-when stations and entries move to addresses without numbers (ADR 0034). It is
-a file of its own, and not a table under a station, since an insight about
-several stations has no one station to stand under.
+Its keys name stations and castings, and hold no path and no number, so none of
+them changes when a station or an entry moves to another address (ADR 0034). A
+text may link to a page by its path, and such a link is mended when the page
+moves, as any link of the site is. A record is a file of its own, and not a
+table under a station, since an insight about several stations has no one
+station to stand under.
+
+#### The form of its texts
+
+`text`, `test`, and the `text` of a `not_held` are prose in paragraphs, with
+emphasis and with links written as `[words](address)`. The evidence may have
+several paragraphs, and each of the other two has one.
+
+- **The address** is a page of the site or an outside source, and either may
+  have a fragment. A page of the site is given by its path from the root, which
+  ends in `/` before any fragment, as `/method/` or `/glossary/#a-term`. An
+  outside source is given by its whole `https` address.
+- **The words** of a link may hold emphasis and may break over a line.
+
+Everything else is refused: a heading, a list, a quotation, code, HTML, and a
+link in any other form, such as one by a reference, a bare address in angle
+brackets, or a path that does not start at the root.
 
 ### 2.3 A station's key
 
@@ -267,8 +302,8 @@ a station above another, or roots one in another (ADR 0013).
 
 - a key it does not know, a missing one, or one that does not belong to the
   record's standing;
-- a text over its length, a heading in one, a second paragraph in a `test` or
-  a `not_held`, and a link by a relative path or a bare fragment;
+- a text over its length, or not of [the form](#the-form-of-its-texts) section
+  2.2 gives, with a message that names what stands there and what may;
 - a station or a home that section 2.3 or 2.4 refuses;
 - a face that owns no published entry. A face's entry is published in the
   change that lists it, so no name reaches the site before its entry;
@@ -333,7 +368,9 @@ Nothing else of a working's folder.
    stands, ask whether the new casting bears it out, calls for new words, or
    goes against it.
 3. *Write* each reader's insight fresh, its evidence from the published
-   entries. The raw insight says where to look.
+   entries. The raw insight says where to look. One that cannot be told plainly
+   in the form of section 2.2 waits, and the liaison is told, since that is the
+   reason to open the form again.
 4. *Check* with `site check`, the glossary pass, and a render that no other
    device is served. Then `site crossing` lists each run of eight or more
    words that a record shares with a private file.
@@ -391,13 +428,17 @@ other stations.
 - **The home:** a made-up Wheel with two domains, a named pass, an apex, a
   station under no named group, and a station with no page; each home, and each
   refusal of sections 2.3 and 2.4.
-- **Each refusal of section 2.6**, one failing record each, in a table.
+- **Each refusal of section 2.6**, one failing record each, in a table, and
+  each form of Markdown that section 2.2 shuts out among them.
 - **The page:** each kind of home in HTML and in the twin, with each insight
   under its id, a glossary term linked and counted, and a broken library link
   refused.
-- **What does not move:** with records present, only the pages that show them
-  change. The sitemap, the feed, `llms.txt`, and Statistics stay as they were.
-
+- **What does not move:** with records present that use no glossary term, every
+  page that shows no insight stays byte for byte, and so do the sitemap, the
+  feed, and Statistics.
+  `llms.txt` and the search page are the same byte for byte once the addresses
+  of the search index's two files are set aside in them
+  ([section 1](#by-the-liaison-as-the-approver-on-2026-12-27)).
 - **The list of shared words:** a run of eight words is listed through a change
   of case, markup, and punctuation, and one of seven is not.
 
@@ -429,10 +470,13 @@ No test holds the words of a real insight.
 > private sources before it is published.
 >
 > *Consequences.* A station's page carries statements about the station as a
-> whole. A record survives a move of the Map, since it holds no path and no
+> whole. A record survives a move of the Map, since its keys hold no path and no
 > number, and an outside link to its old place lands on that page without its
 > fragment. The site gains a routine that follows each published entry and
 > each correction of one.
+
+**An amendment to that ADR**, dated 2026-12-27, gives the form of an insight's
+texts with its reason, as section 1 decides it.
 
 **An amendment to ADR 0013**, dated 2026-12-23 and set beside that of
 2026-12-05, which is kept whole. By the operator's decision of 15:18Z, an
@@ -442,11 +486,11 @@ of the face worn, and nothing is put back into an earlier entry. The reason
 given in 2026-12-05 stays as a rule of the insights: none ranks one face of a
 station above another, or makes one the root of the rest.
 
-**The documents.** `docs/site.md` gains a section on the record, its home, its
-standing, and its checks. Its sentence that no source says how one face of a
-station stands to another becomes: no source ranks one face of a station above
-another, or roots one in another, and an insight may say what each face holds
-beside its siblings. `docs/insights.md` is new. `docs/new-entry.md` names the
+**The documents.** `docs/site.md` gains a section on the record, the form of its
+texts, its home, its standing, and its checks. Its sentence that no source says
+how one face of a station stands to another becomes: no source ranks one face of
+a station above another, or roots one in another, and an insight may say what
+each face holds beside its siblings. `docs/insights.md` is new. `docs/new-entry.md` names the
 pass in its live notice and in its two routines of correction.
 
 ## 5. The parts, in order
