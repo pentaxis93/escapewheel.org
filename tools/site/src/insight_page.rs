@@ -199,12 +199,12 @@ fn in_full(
         out.html,
         "<h{level} id=\"{id}\">{}</h{level}>\n{}<p>{}</p>\n<p><strong>{word}</strong> {}</p>\n",
         escape(statement),
-        markdown::render_linked(text, links)?,
+        markdown::render_linked(&text, links)?,
         rests(&HTML)?,
         standing(&HTML)?,
     );
     // A test is one paragraph, which the label opens.
-    let tested = markdown::render_linked(test, links)?;
+    let tested = markdown::render_linked(&test, links)?;
     let tested = tested.strip_prefix("<p>").unwrap_or(&tested);
     let _ = write!(out.html, "<p>What would test it: {tested}");
     // A # that ends a heading would close it.
@@ -215,8 +215,8 @@ fn in_full(
         "#".repeat(level),
         rests(&MARKDOWN)?,
         standing(&MARKDOWN)?,
-        text = twin_text(text),
-        test = twin_text(test),
+        text = twin_text(&text),
+        test = twin_text(&test),
     );
     Ok(())
 }
@@ -245,13 +245,13 @@ fn did_not_hold(
     let _ = write!(
         out.html,
         "<li id=\"{id}\">{}<p>{}</p>\n</li>\n",
-        markdown::render_linked(text, links)?,
+        markdown::render_linked(&text, links)?,
         course(&HTML)?,
     );
     let _ = write!(
         out.md,
         "- <a id=\"{id}\"></a>{}\n\n  {}\n",
-        twin_text(text).replace('\n', "\n  "),
+        twin_text(&text).replace('\n', "\n  "),
         course(&MARKDOWN)?,
     );
     Ok(())

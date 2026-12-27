@@ -1237,6 +1237,47 @@ fn a_text_is_checked_as_it_is_told() {
 }
 
 #[test]
+fn a_text_ends_its_lines_alike_in_both_forms() {
+    let dir = wheel();
+    let root = dir.path();
+    // A carriage return ends a line in Markdown, alone or before a line feed.
+    write(
+        root,
+        "site/insights/one-line.toml",
+        &format!(
+            "about = [\"alder\"]\non = 2027-01-10\nstatement = \"A made-up statement.\"\n\
+             text = \"\\r\\rIts evidence.\"\n\
+             test = \"\\r\\rA face that differs.\"\n{AT_BRINE}"
+        ),
+    );
+    write(
+        root,
+        "site/insights/one-lost.toml",
+        "about = [\"alder\"]\nraised = \"ember\"\non = 2027-01-10\n\
+         [not_held]\ntext = \"\\r\\nIt was\\rproposed.\"\n",
+    );
+    let out = rendered(root);
+    let read = |name: &str| {
+        std::fs::read_to_string(out.path().join("wheel/stations/alder").join(name)).unwrap()
+    };
+
+    let html = read("index.html");
+    assert!(
+        html.contains("<p>What would test it: A face that differs.</p>"),
+        "{html}"
+    );
+    let md = read("index.md");
+    assert!(!md.contains('\r'), "{md:?}");
+    // The label and the test are one paragraph, as on the page.
+    assert!(
+        md.contains("\n\nWhat would test it: A face that differs.\n"),
+        "{md:?}"
+    );
+    // Every line of a line not held stays inside its item.
+    assert!(md.contains("</a>It was\n  proposed.\n"), "{md:?}");
+}
+
+#[test]
 fn a_broken_library_link_in_an_insight_fails_the_render() {
     let dir = wheel();
     let root = dir.path();
