@@ -2,7 +2,7 @@
    Wheel's structure, at the text's measure. The headings step down with the
    place the section stands in, and a statement arrived at by its link shows
    which it is. */
-.insights { max-width: calc(var(--measure-text) * 1ch); margin-top: var(--space-12); }
+.insights { max-width: calc(var(--measure-text) * 1ch); margin-top: var(--space-12); overflow-wrap: anywhere; }
 .pass > .insights { margin-top: var(--space-8); }
 .insights p { margin: 0 0 var(--space-4); text-wrap: pretty; }
 .insights :is(h2, h3, h4) { margin: 0 0 var(--space-3); scroll-margin-top: var(--space-6); text-wrap: balance; }

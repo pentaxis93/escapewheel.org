@@ -42,7 +42,8 @@
 // width; and the Wheel's pages are proven whole: the home page, the map, a
 // domain's page and an entry fit a phone's and a wide screen, in light and
 // dark, entries reach their stations, the Stations index follows the Wheel's
-// order, and the specimen shows the directory and the station's cell; and
+// order, and the specimen shows the directory and the station's cell, and
+// wraps a long word in its Insights section; and
 // the offer page with an open checkout, in that made-up Wheel, fits a phone's
 // and a wide screen, in light and dark, asks nothing of another origin, and
 // its checkout link, which sends no referrer, is reached by the keyboard and
@@ -2096,6 +2097,14 @@ window.ready = true;
     check(shown.single >= 1 && shown.chordFaces.length === 2 && shown.chordFaces.every(Boolean), `at ${width} px the specimen shows a made station and a chord, each face named under its dial (${shown.single} made, ${shown.chordFaces.length} in the chord)`);
     check(shown.unmade.length >= 1 && shown.unmade.every(t => /^№ \d+$/.test(t)), `at ${width} px the specimen shows a station with no face, numbered as the rest are (${shown.unmade.join(", ") || "none"})`);
     check(shown.sections >= 2 && shown.wide <= 0, `at ${width} px the specimen's directory and cell stand within the screen (${shown.sections} sections, ${shown.wide} px over)`);
+    // An insight's texts may hold a word wider than a phone's screen.
+    const long = await p.evaluate(() => {
+      const section = document.querySelector("section.insights");
+      for (const el of section.querySelectorAll("h3, p, li")) el.prepend("Pneumonoultramicroscopicsilicovolcanoconiosis ");
+      const root = document.documentElement;
+      return { section: section.scrollWidth - section.clientWidth, page: root.scrollWidth - root.clientWidth };
+    });
+    check(long.section <= 0 && long.page <= 0, `at ${width} px a long word wraps in the Insights section (${long.section} px over its section, ${long.page} px over the screen)`);
     await p.close();
   }
   specimen.close();
