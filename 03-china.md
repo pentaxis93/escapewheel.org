@@ -1,0 +1,25 @@
+# 3. China: Daoism, and the older rite of expulsion
+
+*The Zhuangzi, book IV, translated by James Legge, Sacred Books of the East XXXIX, Oxford, 1891, pages 208 to 210. Then the Books of the Later Han, translated by J. J. M. de Groot, The Religious System of China, volume VI, Leiden, 1910, pages 975 and 976. Then de Groot's own account of a priest cleansing a house in Amoy, pages 1261 and 1262; he writes as an outsider, and the mockery in his tone is his.*
+
+## Zhuangzi, the fasting of the mind
+
+[Yen Hui, a disciple, wants to go and correct a violent ruler. Confucius tells him to fast first.]
+
+Hui said, ‘My family is poor. For months together we have no spirituous drink, nor do we taste the proscribed food or any strong-smelling vegetables; can this be regarded as fasting?’ The reply was, ‘It is the fasting appropriate to sacrificing, but it is not the fasting of the mind.’ ‘I venture to ask what that fasting of the mind is,’ said Hui, and Kung-ni answered, ‘Maintain a perfect unity in every movement of your will. You will not wait for the hearing of your ears about it, but for the hearing of your mind. You will not wait even for the hearing of your mind, but for the hearing of the spirit. Let the hearing (of the ears) rest with the ears. Let the mind rest in the verification (of the rightness of what is in the will). But the spirit is free from all pre-occupation and so waits for (the appearance of) things. Where the (proper) course is, there is freedom from all pre-occupation; such freedom is the fasting of the mind.’ Hui said, ‘Before it was possible for me to employ (this method), there I was, the Hui that I am; now, that I can employ it, the Hui that I was has passed away. Can I be said to have obtained this freedom from pre-occupation?’ The Master replied, ‘Entirely. …
+
+‘Look at that aperture (left in the wall); the empty apartment is filled with light through it. Felicitous influences rest (in the mind thus emblemed), as in their proper resting place. Even when they do not so rest, we have what is called (the body) seated and (the mind) galloping abroad. The information that comes through the ears and eyes is comprehended internally, and the knowledge of the mind becomes something external: (when this is the case), the spiritual intelligences will come, and take up their dwelling with us, and how much more will other men do so! All things thus undergo a transforming influence.’
+
+## The yearly expulsion at the Han court
+
+One day before the sacrifice of the end of the year the great no is celebrated, called expulsion of epidemical disease. … When the waterclock of the night is at its highest level (towards sunset), the court officials assemble … Then the Commander of the Yellow Gate harangues the emperor in these terms: ‘The lads are ready; I beseech that the expulsion of contagious disease may be performed’. On this a chant is commenced at the inner Yellow Gate, with which the boys chime in. [It names twelve divinities and what each devours: tigers, mischief, adversity, dreams.] ‘These twelve divinities are herewith ordered to chase away evil and misfortune … If you do not get quickly away, the stragglers among you will become their food’.
+
+… They jump about screaming, making three tours round about the inner Palace buildings in front and behind, and with their torches they escort the pestilential disease out of the front gate. Outside this gate, swift horsemen take over the torches and leave the Palace through the Marshal’s Gate, on the outside of which they transfer them to horsemen of the fifth army-corps, who thereupon drive the spectres into the Loh river.
+
+## A priest cleanses a house
+
+He takes position before the domestic altar of the family which has engaged him. Tolling his handbell, he calls down the gods, in order that they may hover around him, and lend him a helping hand. Then he takes the magical whip, cleaving the air with it on all sides, and at the same time causes his terrifying horn to resound … water containing ashes of a mighty charm, which, mixed with his exorcising breath, the priest spurts into the air on all sides of the altar. …
+
+At this moment, a lad … vertically cleaves the air quite close to the brazier with a sword, while the priest exclaims … “down with the yellow spectres of the centre”. … and yet the priest further exclaims this mighty word, “I am invested with the authority of the Supreme Lao-kiün”. Then with great velocity they repeat the fire-work, the spells, and the sword-blow successively towards each side of the apartment, the blue spectres of the east, the red of the south, the white of the west, and the black of the north being thus mercilessly destroyed.
+
+The apartment with the altar being now thoroughly cleansed, the priest proceeds to purify in the same way the central part of the courtyard and its four sides. … This excursion finished, the remains of the fire, purer than any fire whatever because the divine priestly breath was so repeatedly blown into it with the spirits or the oil, are carefully placed in the furnace of the kitchen, because thence this fire is bound to radiate happiness
