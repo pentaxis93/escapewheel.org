@@ -1018,6 +1018,42 @@ fn the_specimen_shows_the_song_and_no_morphology() {
 }
 
 #[test]
+fn the_specimen_shows_the_insights_section() {
+    let s = site();
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let specimen = fs::read_to_string(out.join("design/index.html")).unwrap();
+    // A station's section, in the form a station's page takes: an insight
+    // that is held, one told elsewhere, and one that did not hold.
+    let at = specimen
+        .find("<section class=\"insights\">")
+        .unwrap_or_else(|| panic!("the specimen lacks the Insights section: {specimen}"));
+    let section = &specimen[at..];
+    let section = &section[..section.find("</section>").expect("the section ends")];
+    let fixed = |line: &str| format!("<p>{}</p>", line.replace('\'', "&#39;"));
+    assert_in_order(
+        section,
+        &[
+            "<h2>Insights</h2>",
+            &fixed(site::insight::LEAD),
+            "<h3 id=\"",
+            "<p>Rests on: <a href=\"",
+            "<p><strong>Held.</strong> Raised at the making of ",
+            "<p>What would test it: ",
+            &fixed(site::insight::BEYOND),
+            "<li><a href=\"",
+            "<h3>Raised and not held</h3>",
+            "<li id=\"",
+        ],
+    );
+    let css = fs::read_to_string(common::asset(&out, "assets/site.css")).unwrap();
+    assert!(
+        css.contains(".insights {"),
+        "the stylesheet does not set the section"
+    );
+}
+
+#[test]
 fn refuses_a_directory_it_did_not_make() {
     let s = site();
     let out = s.path().join("out");

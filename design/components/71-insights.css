@@ -1,0 +1,16 @@
+/* The insights of a page: what formulating the workings has shown of the
+   Wheel's structure, at the text's measure. The headings step down with the
+   place the section stands in, and a statement arrived at by its link shows
+   which it is. */
+.insights { max-width: calc(var(--measure-text) * 1ch); margin-top: var(--space-12); }
+.pass > .insights { margin-top: var(--space-8); }
+.insights p { margin: 0 0 var(--space-4); text-wrap: pretty; }
+.insights :is(h2, h3, h4) { margin: 0 0 var(--space-3); scroll-margin-top: var(--space-6); text-wrap: balance; }
+.insights h2 { font: var(--font-weight-bold) var(--type-part)/1.2 var(--font-text); }
+.insights h3 { font: var(--font-weight-bold) var(--type-lead)/1.3 var(--font-text); }
+.insights h4 { font: var(--font-weight-bold) var(--type-body)/1.4 var(--font-text); }
+.insights > :is(h3, h4):not(:first-child) { margin-top: var(--space-8); }
+.insights ul { margin: 0; padding-left: var(--space-6); }
+.insights li { margin-bottom: var(--space-3); scroll-margin-top: var(--space-6); }
+.insights li p { margin-bottom: var(--space-1); }
+.insights :is(h3, h4, li):target { color: var(--color-accent); }
