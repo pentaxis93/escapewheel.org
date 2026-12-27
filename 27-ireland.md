@@ -1,0 +1,9 @@
+# 27. Ireland: The Cattle-Raid of Cooley, the contortion of Cuchulain
+
+*[Written down from the eighth century on. Translated by Joseph Dunn, 1914, pages 48 to 49 and 190 to 191. In the first passage Cuchulain is a small boy, set upon by a hundred and fifty others at play. The second is before battle. The Badb is the war goddess in the form of a crow.]*
+
+Thereupon contortions took hold of him. Thou wouldst have weened it was a hammering wherewith each hair was hammered into his head, with such an uprising it rose. Thou wouldst have weened it was a spark of fire that was on every single hair there. He closed one of his eyes so that it was no wider than the eye of a needle. He opened the other wide so that it was as big as the mouth of a mead-cup. He stretched his mouth from his jaw-bones to his ears; he opened his mouth wide to his jaw so that his gullet was seen. The champion's light rose up from his crown.
+
+...
+
+There was heard the loud clap of his heart against his breast like the yelp of a howling bloodhound or like a lion going among bears. There were seen the torches of the Badb, and the rain clouds of poison, and the sparks of glowing-red fire, blazing and flashing in hazes and mists over his head with the seething of the truly-wild wrath that rose up above him. His hair bristled all over his head like branches of a redthorn thrust into a gap in a great hedge. Had a king's apple-tree laden with royal fruit been shaken around him, scarce an apple of them all would have passed over him to the ground, but rather would an apple have stayed stuck on each single hair there, for the twisting of the anger which met it as it rose from his hair above him. The Lon Laith ('Champion's Light') stood out of his forehead, so that it was as long and as thick as a warrior's whetstone.
