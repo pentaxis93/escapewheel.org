@@ -294,6 +294,17 @@ enum Shape {
 /// What a record's text may hold, as a message says it.
 const HELD: &str = "paragraphs of words, emphasis, and links written [words](address)";
 
+/// One of a record's Markdown texts as the check reads it and a section tells
+/// it: without the blank lines that open it and the space that ends it. Space
+/// is Markdown's alone, so a no-break space stays as prose, and the first
+/// line keeps its indentation, which can make code of it.
+pub(crate) fn as_read(text: &str) -> &str {
+    const SPACE: [char; 4] = [' ', '\t', '\r', '\n'];
+    let text = text.trim_end_matches(SPACE);
+    let opening = text.len() - text.trim_start_matches(SPACE).len();
+    &text[text[..opening].rfind('\n').map_or(0, |end| end + 1)..]
+}
+
 /// Holds one of a record's Markdown texts to its form, which the page and its
 /// twin tell alike: one to `limit` words in paragraphs, with emphasis and
 /// links, and nothing else.
@@ -309,7 +320,7 @@ fn prose(
     let problem = if words == 0 || words > limit {
         Some(format!("must have from 1 to {limit} words"))
     } else {
-        other_than_prose(text, shape, origin)
+        other_than_prose(as_read(text), shape, origin)
     };
     if let Some(problem) = problem {
         problems.push(format!("{at}: {problem}"));

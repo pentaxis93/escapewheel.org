@@ -361,6 +361,8 @@ fn a_record_that_breaks_a_rule_of_its_form_is_refused_for_it_alone() {
     // source.
     for (id, text) in [
         ("listed-text", r#""- Ember sets it.""#),
+        // The indentation of a first line is Markdown's, and makes code.
+        ("indented-text", r#""\n    Ember sets it.""#),
         (
             "titled-link",
             r#""[Alder](/wheel/stations/alder/ 'Alder') keeps it.""#,
@@ -1185,6 +1187,50 @@ fn an_address_that_holds_a_link_mark_leads_alike_in_both_forms() {
     let want = "[One](https://example.org/archive%5D(2026)) and \
                 [two](https://example.org/see%5D(/method/)).";
     assert!(md.contains(want), "{md}");
+}
+
+#[test]
+fn a_text_is_checked_as_it_is_told() {
+    let dir = wheel();
+    let root = dir.path();
+    // A no-break space is no space to Markdown, so what follows one opens no
+    // block. It is prose to the check, and must stay prose where it is told.
+    write(
+        root,
+        "site/insights/one-line.toml",
+        &format!(
+            "about = [\"alder\"]\non = 2027-01-10\nstatement = \"A made-up statement.\"\n\
+             text = \"\\n\\n\\u00a0# A line of evidence.\\n\"\n\
+             test = \"\\u00a0- A face that differs.\\n\"\n{AT_BRINE}"
+        ),
+    );
+    write(
+        root,
+        "site/insights/one-lost.toml",
+        "about = [\"alder\"]\nraised = \"ember\"\non = 2027-01-10\n\
+         [not_held]\ntext = \"\\u00a01. It was proposed.\"\n",
+    );
+    let out = rendered(root);
+    let read = |name: &str| {
+        std::fs::read_to_string(out.path().join("wheel/stations/alder").join(name)).unwrap()
+    };
+
+    let html = read("index.html");
+    for want in [
+        "<p>\u{a0}# A line of evidence.</p>",
+        "<p>What would test it: \u{a0}- A face that differs.</p>",
+        "<p>\u{a0}1. It was proposed.</p>",
+    ] {
+        assert!(html.contains(want), "{want}: {html}");
+    }
+    let md = read("index.md");
+    for want in [
+        "\n\n\u{a0}# A line of evidence.\n\n",
+        "What would test it: \u{a0}- A face that differs.\n",
+        "</a>\u{a0}1. It was proposed.\n",
+    ] {
+        assert!(md.contains(want), "{want}: {md}");
+    }
 }
 
 #[test]

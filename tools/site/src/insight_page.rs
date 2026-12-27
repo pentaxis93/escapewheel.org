@@ -7,7 +7,7 @@ use pulldown_cmark::{Event, Parser, Tag};
 
 use crate::destination::entry_path;
 use crate::html::escape;
-use crate::insight::{BEYOND, Casting, Home, How, Insight, LEAD, Record, Standing};
+use crate::insight::{BEYOND, Casting, Home, How, Insight, LEAD, Record, Standing, as_read};
 use crate::markdown::{self, Links};
 use crate::render::{md_text, section_anchor};
 use crate::source::{Entry, Face};
@@ -175,8 +175,8 @@ fn in_full(
 ) -> Result<(), String> {
     let Insight { id, record, .. } = insight;
     let statement = record.statement.as_deref().unwrap_or_default();
-    let text = record.text.as_deref().unwrap_or_default().trim();
-    let test = record.test.as_deref().unwrap_or_default().trim();
+    let text = as_read(record.text.as_deref().unwrap_or_default());
+    let test = as_read(record.test.as_deref().unwrap_or_default());
     let rests = |form: &Form| -> Result<String, String> {
         let castings = record.rests.iter().flatten();
         let names: Result<Vec<String>, String> = castings
@@ -241,7 +241,7 @@ fn did_not_hold(
         }
         Ok(line)
     };
-    let text = not_held.text.trim();
+    let text = as_read(&not_held.text);
     let _ = write!(
         out.html,
         "<li id=\"{id}\">{}<p>{}</p>\n</li>\n",
