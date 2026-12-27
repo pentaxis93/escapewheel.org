@@ -57,16 +57,18 @@ fn unled(text: &str) -> String {
 }
 
 /// A record's text as the twin carries it: as written, each of its links
-/// closed as before and every other `](` unled.
+/// closed as before and every other `](` unled. In an address the `]` of such
+/// a mark is written `%5D`, as the page's link writes it.
 fn twin_text(text: &str) -> String {
     let mut out = String::new();
     let mut from = 0;
     for (event, range) in Parser::new(text).into_offset_iter() {
         if let Event::Start(Tag::Link { dest_url, .. }) = event {
             // The check holds a link's source to `[words](address)`.
-            let close = range.end - dest_url.len() - "]()".len();
-            out.push_str(&unled(&text[from..close]));
-            out.push_str(&text[close..range.end]);
+            let address = range.end - dest_url.len() - ")".len();
+            out.push_str(&unled(&text[from..address - "](".len()]));
+            out.push_str("](");
+            out.push_str(&text[address..range.end].replace("](", "%5D("));
             from = range.end;
         }
     }

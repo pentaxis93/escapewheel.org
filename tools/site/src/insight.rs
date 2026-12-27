@@ -7,9 +7,10 @@ use std::path::Path;
 
 use pulldown_cmark::{Event, Options, Parser, Tag, TagEnd};
 use serde::Deserialize;
+use url::Url;
 
 use crate::source::{self, Entry, Face, Part};
-use crate::{check, destination};
+use crate::{check, destination, markdown};
 
 /// The line that follows the Insights heading where one stands there or is
 /// pointed to.
@@ -374,23 +375,15 @@ fn other_than_prose(text: &str, shape: Shape, origin: &str) -> Option<String> {
 fn is_address(to: &str, origin: &str) -> bool {
     if to.starts_with('/') {
         let path = to.split_once('#').map_or(to, |(path, _)| path);
-        // Two slashes open another host's address.
-        return !to.starts_with("//") && path.ends_with('/') && !to.contains("](");
+        return markdown::safe(to) && path.ends_with('/');
     }
-    let own = to
-        .split_at_checked(origin.len())
-        .is_some_and(|(head, rest)| {
-            head.eq_ignore_ascii_case(origin)
-                && (rest.is_empty() || rest.starts_with(['/', '?', '#', ':']))
-        });
-    !own && !to.contains("](") && to.strip_prefix("https://").is_some_and(has_host)
-}
-
-/// Whether what follows `https://` names a host.
-fn has_host(rest: &str) -> bool {
-    let authority = rest.split(['/', '?', '#']).next().unwrap_or_default();
-    let host = authority.rsplit('@').next().unwrap_or_default();
-    host.starts_with(|c: char| c.is_alphanumeric() || c == '[')
+    // `Url` passes over more slashes, and so takes `https:///a` for the host
+    // `a`.
+    let whole = to
+        .strip_prefix("https://")
+        .is_some_and(|rest| !rest.starts_with(['/', '\\']));
+    let own = Url::parse(origin).ok().map(|url| url.origin());
+    whole && Url::parse(to).is_ok_and(|url| Some(url.origin()) != own)
 }
 
 /// Where one station stands in the Map.

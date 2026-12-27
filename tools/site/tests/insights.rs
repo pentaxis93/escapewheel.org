@@ -378,9 +378,14 @@ fn a_record_that_breaks_a_rule_of_its_form_is_refused_for_it_alone() {
             r#""[The record](http://example.org/horizon) sets it.""#,
         ),
         ("hostless-address", r#""See [the record](https://#note).""#),
+        ("slashed-address", r#""See [the record](https:///record).""#),
         (
-            "bracketed-address",
-            r#""See [the method](/method/#](/method/)).""#,
+            "port-address",
+            r#""See [the record](https://example.org:wrong/record).""#,
+        ),
+        (
+            "backslashed-path",
+            r#""See [the record](/\\example.org/).""#,
         ),
     ] {
         standing(id, "text", Some(text));
@@ -1088,6 +1093,40 @@ fn a_mark_that_closes_no_link_reads_in_the_twin_as_on_the_page() {
     ] {
         assert!(md.contains(&want), "{want}: {md}");
     }
+}
+
+#[test]
+fn an_address_that_holds_a_link_mark_leads_alike_in_both_forms() {
+    let dir = wheel();
+    let root = dir.path();
+    // Each is one link's address, whatever it holds. The twin must not take
+    // the mark inside it for the start of another.
+    let text = "[One](https://example.org/archive](2026)) and \
+                [two](https://example.org/see](/method/)).";
+    stated(
+        root,
+        "one-line",
+        &["alder"],
+        "A made-up statement.",
+        text,
+        AT_BRINE,
+    );
+    let out = rendered(root);
+    let read = |name: &str| {
+        std::fs::read_to_string(out.path().join("wheel/stations/alder").join(name)).unwrap()
+    };
+
+    let html = read("index.html");
+    for to in [
+        "https://example.org/archive%5D(2026)",
+        "https://example.org/see%5D(/method/)",
+    ] {
+        assert!(html.contains(&format!("href=\"{to}\"")), "{to}: {html}");
+    }
+    let md = read("index.md");
+    let want = "[One](https://example.org/archive%5D(2026)) and \
+                [two](https://example.org/see%5D(/method/)).";
+    assert!(md.contains(want), "{md}");
 }
 
 #[test]

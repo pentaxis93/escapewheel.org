@@ -9,7 +9,7 @@ use pulldown_cmark::{CowStr, Event, LinkType, Options, Parser, Tag, TagEnd, html
 
 /// Whether a link's destination is one a section may hold: a web or mail
 /// address, or a path within the site.
-fn safe(url: &str) -> bool {
+pub(crate) fn safe(url: &str) -> bool {
     // A browser reads `//host` and `/\host` as another site, and a
     // backslash as a slash.
     let trimmed = url.trim_start();
