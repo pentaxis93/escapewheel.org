@@ -34,6 +34,20 @@ Three points of that decision bear on this record:
 An entry that answers a face has no sealing, and follows its two closes as
 before.
 
+The operator's own Claude project, the Escape Wheel project, writes a
+working's Field notes, shows the text in the thread where they spoke their
+notes, and takes their yes. It pushes the notes, the text, and the close by a
+branch of the workings' repository, which the liaison lands. No session of the
+city gains the reading of a wear's notes. This was the liaison's answer of 25
+December 2026, open to the operator's correction. Its reason: the notes, their
+words from the formulation, and the operator are all there. On 26 December
+2026 the operator retired the city's own session that had kept their notes
+during a wear. Their reason: the notes then have one home, the threads of that
+project, which already did the job, and there is one session less to look
+after. The change's plan is
+`docs/superpowers/plans/2026-12-25-notes-without-interview.md` at commit
+`3516b430`.
+
 ## Context
 
 On 17 December 2026 the operator made their sealing the trigger for a
