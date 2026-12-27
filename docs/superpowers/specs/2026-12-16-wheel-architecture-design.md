@@ -967,10 +967,11 @@ Read on December 23, 2026, at `69ed7fd1`:
   `at_station` by its domain and station anchor, and a shelf's `pass` by a
   set's `group`, leaving out the group named "The apex". It takes the station's
   slug and the pass's `name`, and leaves out the pass whose `apex` is true.
-  By the
-  [library's design](2026-12-22-source-library-design.md), whichever of the
-  two changes lands second edits the `pass` value of each shelf that exists
-  and adds the refusal of two shelves on one pass.
+  By the library's design
+  (`docs/superpowers/specs/2026-12-22-source-library-design.md`
+  at commit `08f6996b3f9d`), whichever of the two changes lands second edits
+  the `pass` value of each shelf that exists and adds the refusal of two
+  shelves on one pass.
 - **The kept faces' manifests.** Each `faces/<face>/manifest.toml` holds the
   station's number of its day in `[person].number`. No tool reads it to find
   a station or an entry. These kept records stay byte for byte, and

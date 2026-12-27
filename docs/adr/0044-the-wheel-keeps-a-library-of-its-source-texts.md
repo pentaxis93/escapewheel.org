@@ -20,10 +20,10 @@ found not to be: one transcription carried a typist's note inside its
 author's text at the cited passage, and one e-text carried an editor's
 insertions.
 
-The [design](../superpowers/specs/2026-12-22-source-library-design.md) gives
-the form in full. The reference for the files and the checks is
-[docs/site.md](../site.md#the-library), and the routine that fills a shelf is
-[docs/library.md](../library.md).
+The design (`docs/superpowers/specs/2026-12-22-source-library-design.md`
+at commit `08f6996b3f9d`) gives the form in full. The reference for the files
+and the checks is [docs/site.md](../site.md#the-library), and the routine
+that fills a shelf is [docs/library.md](../library.md).
 
 ## Decision
 
@@ -147,6 +147,6 @@ the reading text's hash, since the repository's history shows every change to
 it. No list of retired ids is kept, so that an address once published stays
 is a rule for whoever edits the text. A text that is not held has no record,
 and its shelf names its edition and places. The
-[design's](../superpowers/specs/2026-12-22-source-library-design.md) pages for
-each shelf and for a text not held, its list of passages, and its record of
-what cites a text are not built.
+design's (`docs/superpowers/specs/2026-12-22-source-library-design.md`
+at commit `08f6996b3f9d`) pages for each shelf and for a text not held, its
+list of passages, and its record of what cites a text are not built.

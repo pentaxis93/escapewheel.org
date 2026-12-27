@@ -361,8 +361,10 @@ Record the inventory and the invocation in the release evidence.
   `destination::citations()` finding every station's citations through
   `passes`. If the shelves are on main by then, edit each shelf's
   `pass` to the new pass names and refuse two shelves on one pass, as the
-  library's design asks of the change that lands second. If they are not,
-  add nothing for them.
+  library's design
+  (`docs/superpowers/specs/2026-12-22-source-library-design.md`
+  at commit `08f6996b3f9d`) asks of the change that lands second. If they
+  are not, add nothing for them.
 - [ ] Replace the five domain tables with the approved Apex and nine-pass
   Map and the Quarters' ordered schema. Populate every slug, displaying
   the names and tracks in the spec's order. Give repeat-name stations

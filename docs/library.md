@@ -40,13 +40,22 @@ passages expected.
    The finding covers the work, its translator, and any figure or other part
    made apart from them. Where a text that fails is central to the unit, the
    shelf names its edition and places, and none of its words are kept.
+   Austin Osman Spare's *Book of Pleasure* and *Anathema of Zos* stay cited
+   by locator, none of their words held, until a scan of each first printing
+   is found, whatever the date
+   (`docs/superpowers/specs/2026-12-22-source-library-design.md` at commit
+   `08f6996b3f9d`, under "The parts, in order").
 4. **Fetch, and record the bytes** as fetched: each file's address, the day,
    its SHA-256, and its size, before anything is decoded or converted.
 5. **Prepare the reading text** for the extent the unit rests on, give each
    division the address its work's own reference system gives it, and read it
    against the page images, or record what it could be read against. OCR is
    never kept as it comes: it is held only as far as it has been corrected
-   against the page images.
+   against the page images. Tabular matter inside a text stays as the
+   printing has it: as words in their order where it reads so, and as a
+   figure of the page where it does not. Nothing is drawn out of it into
+   rows and columns, since a source held whole overlays nothing on the
+   site's graph (the liaison, 2026-12-20).
 6. **Write the record,** and the shelf in `site/copy/library.md`, with a link
    to each text and to the passages the unit rests on.
 7. **Point the citations at the shelf,** where the shelf holds the edition
@@ -93,9 +102,10 @@ when the operator names the first table, which waits for them. No table is
 prepared, as a candidate or otherwise, until the operator names one, through
 the liaison.
 
-The
-[design](superpowers/specs/2026-12-22-source-library-design.md#the-gate) gives
-the steps the change that builds them follows. In short:
+The design,
+`docs/superpowers/specs/2026-12-22-source-library-design.md`
+at commit `08f6996b3f9d`, gives, under "The gate", the steps the change that
+builds them follows. In short:
 
 1. The candidate is prepared outside the repository, its license found by the
    rule above, its cells read against the page images, and its bindings to

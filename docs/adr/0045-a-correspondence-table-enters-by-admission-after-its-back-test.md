@@ -16,8 +16,9 @@ carries tabular matter in passing is a text and not a table.
 The general reference of the Wheel's library
 ([ADR 0044](0044-the-wheel-keeps-a-library-of-its-source-texts.md)) is where
 such tables stand. The
-[design](../superpowers/specs/2026-12-22-source-library-design.md#a-table-of-correspondences)
-gives the back test and the gate in full.
+design (`docs/superpowers/specs/2026-12-22-source-library-design.md`
+at commit `08f6996b3f9d`, under "A table of correspondences") gives the back
+test and the gate in full.
 
 ## Decision
 
