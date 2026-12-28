@@ -43,11 +43,13 @@ to read the private files.
    is `shown` with that record's id. Ask whether the new casting bears out each
    standing record, calls for new words, or goes against it.
 
-   - **Held** takes a casting formulated after the present words, as the private
-     record shows, whose published entry shows what the `test` asks about, and
-     which could have gone against the statement and did not. **Not held** takes
-     the same evidence, or a correction's re-reading. A `wear` is recorded only
-     at the operator's word, since what was observed is the operator's
+   - **Held** takes a casting formulated after the one in `reworded_after`, or
+     after `raised` where there is none, since the present words date from that
+     formulation whenever they were typed; the private record shows the order.
+     The casting's published entry shows what the `test` asks about, and the
+     casting could have gone against the statement and did not. **Not held**
+     takes the same evidence, or a correction's re-reading. A `wear` is recorded
+     only at the operator's word, since what was observed is the operator's
      ([ADR 0036](adr/0036-published-entries-are-revised-under-change-warrant.md)).
    - **Room**, as guidance: six standing insights on a station's page, four on
      each wider home, and three not held on any. A further one joins another
@@ -55,31 +57,41 @@ to read the private files.
      Nothing leaves for age but the oldest not held where a fourth comes, and an
      untested insight never makes room for a held one.
 
-3. **Write** each reader's insight fresh in `site/insights/`, its evidence from
-   the published entries; the raw insight says where to look. One that the
-   record's form cannot tell plainly waits, and the liaison is told, as the
-   reason to open the form again. Where no record changes, go to step 7.
+3. **Write** the records. Where no record changes, go to step 7. A record's
+   wording is private until the second reader has passed it, so work in your
+   own worktree, render only into scratch, and never run `site preview`, which
+   serves other devices and renders again on any change to `site/`. Before
+   writing a record, build the tool, since a build sends the tree to another
+   machine, and list the links the site has without the change:
 
-   A record's wording is private until the second reader has passed it. Work in
-   your own worktree, build the tool before writing a record
-   (`sh tools/build-tool.sh site`; a build sends the tree to another machine),
-   render only into scratch, and never run `site preview`, which serves other
-   devices and renders again on any change to `site/`.
+   ```sh
+   sh tools/build-tool.sh site
+   target/bin/site render --preview --out "$scratch/render"
+   target/bin/site links "$scratch/render" > "$scratch/before.txt"
+   ```
+
+   Then write each reader's insight fresh in `site/insights/`, its evidence from
+   the published entries; the raw insight says where to look. Link no glossary
+   term by hand, since the render links it. One that the record's form cannot
+   tell plainly waits, and the liaison is told, as the reason to open the form
+   again.
 
 4. **Check** the records, render them, and read each on its page:
 
    ```sh
    target/bin/site check
    target/bin/site render --preview --out "$scratch/render"
-   target/bin/site links "$scratch/render" > "$scratch/before.txt"
+   target/bin/site links "$scratch/render" > "$scratch/after.txt"
    ```
 
    Then run the [glossary pass](../craft/glossary/glossary-pass/SKILL.md) on the
    records' text, but not `tools/glossary-links.sh`, which renders into
-   `target/`. After the pass, and after any later change, run the three again
-   into `after.txt`, and read on every page each link that
-   `diff "$scratch/before.txt" "$scratch/after.txt"` shows made or unmade. Then
-   list what words each record written or changed shares with a private capture:
+   `target/`. After the pass, and after any later change, run the three again,
+   and read on every page each link that
+   `diff "$scratch/before.txt" "$scratch/after.txt"` shows made or unmade. Where
+   a record's word is linked to a term it does not mean, and the term's form is
+   right elsewhere, change the record's words. Then list what words each record
+   written or changed shares with a private capture:
 
    ```sh
    for record in site/insights/one-id.toml site/insights/another-id.toml; do
@@ -110,7 +122,8 @@ to read the private files.
       traditions attributed to their sources and crossings declared?
    7. Is its sentence already told by a [claim](site.md#claims) at the same
       destinations?
-   8. Was each casting in `borne_out` formulated after the present words?
+   8. Was each casting in `borne_out` formulated after the one in
+      `reworded_after`, or after `raised` where there is none?
 
 6. **Approve, patch, and publish.** A record reworded after its second reading
    goes through steps 4 and 5 again. The liaison approves the text in your
@@ -120,13 +133,15 @@ to read the private files.
 
 7. **Write the ledger** after the merge, or at once where there is no patch.
    Beside each capture read, `formulation-insights.carried` has a line for each
-   raw insight, by its place counted from the top: `shown` with the record's id,
-   `waits`, `craft`, `entry`, or `private`. A place never changes; a line does
-   when its insight no longer waits. In `research/`, which holds several
-   captures, a line begins with the capture's file name. A made-up one:
+   raw insight, by its place counted from the top of the file (a file may hold
+   two captures, and places run on through them): `shown` with the id of each
+   record that shows it, `waits`, `craft`, `entry`, or `private`. A place never
+   changes; a line does when its insight no longer waits. A working's line
+   begins with the place. In `research/`, which holds several captures, it
+   begins with the capture's file name. A made-up one of `research/`:
 
    ```text
-   horizon-lines.md 1 shown alder-birch-horizon
+   horizon-lines.md 1 shown alder-birch-horizon moth-kiln-horizon
    horizon-lines.md 2 waits
    ```
 
