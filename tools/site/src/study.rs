@@ -6,7 +6,7 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 
-use pulldown_cmark::{Event, Tag};
+use pulldown_cmark::{Event, HeadingLevel, Tag};
 use serde::Deserialize;
 use toml::value::Datetime;
 
@@ -49,7 +49,6 @@ pub struct Study {
 }
 
 impl Study {
-    /// Its page's address.
     #[must_use]
     pub fn path(&self) -> String {
         format!("{}{}/", LIST.0, self.name)
@@ -68,7 +67,6 @@ pub fn about<'a>(
         .filter(move |study| study.passes.iter().any(|(path, _)| *path == address))
 }
 
-/// A pass's address on its domain's page.
 fn address(part: &Part, pass: &Pass) -> String {
     format!("{}#{}", part_path(part), pass.anchor())
 }
@@ -76,8 +74,8 @@ fn address(part: &Part, pass: &Pass) -> String {
 /// Every study's file under `root`, by name, and the problem of each that
 /// cannot be read as one.
 #[must_use]
-pub fn load(root: &Path) -> (BTreeMap<String, Record>, Vec<String>) {
-    let mut records = BTreeMap::new();
+pub fn load(root: &Path) -> (Vec<(String, Record)>, Vec<String>) {
+    let mut records = Vec::new();
     let mut problems = Vec::new();
     let files = source::listing(&root.join("site/studies")).unwrap_or_else(|e| {
         problems.push(e);
@@ -98,21 +96,18 @@ pub fn load(root: &Path) -> (BTreeMap<String, Record>, Vec<String>) {
             .map_err(|e| e.to_string())
             .and_then(|text| toml::from_str(&text).map_err(|e| one_line(&e.to_string())));
         match record {
-            Ok(record) => {
-                records.insert(name.to_owned(), record);
-            }
+            Ok(record) => records.push((name.to_owned(), record)),
             Err(e) => problems.push(format!("{at}: {e}")),
         }
     }
     (records, problems)
 }
 
-/// The studies `load` read, the newest first. One that is not of its form, or
-/// that names no pass of the Wheel, is refused and left out. The problems
-/// `load` found come first.
+/// The studies `load` read, the newest first, and every problem in them. The
+/// problems `load` found come first.
 #[must_use]
 pub fn check(
-    loaded: (BTreeMap<String, Record>, Vec<String>),
+    loaded: (Vec<(String, Record)>, Vec<String>),
     parts: &[Part],
 ) -> (Vec<Study>, Vec<String>) {
     let (records, mut problems) = loaded;
@@ -128,7 +123,6 @@ pub fn check(
     let mut studies = Vec::new();
     for (name, record) in records {
         let at = format!("site/studies/{name}.toml");
-        let before = problems.len();
         if record.title.trim().is_empty() {
             problems.push(format!("{at}: title is blank"));
         }
@@ -152,25 +146,27 @@ pub fn check(
                 continue;
             }
         };
-        // A blank text opens with nothing, so it is refused here too.
         if !matches!(events.first(), Some(Event::Start(Tag::Paragraph))) {
             problems.push(format!("{at}: text must open with a paragraph"));
         }
-        if markdown::headings(&record.text)
-            .iter()
-            .any(|(level, _)| *level == 1)
-        {
+        if events.iter().any(|event| {
+            matches!(
+                event,
+                Event::Start(Tag::Heading {
+                    level: HeadingLevel::H1,
+                    ..
+                })
+            )
+        }) {
             problems.push(format!("{at}: text: its headings begin at level 2"));
         }
-        if problems.len() == before {
-            studies.push(Study {
-                name,
-                opening: markdown::first_paragraph(&record.text),
-                html: markdown::event_html(events),
-                passes: about,
-                record,
-            });
-        }
+        studies.push(Study {
+            name,
+            opening: markdown::first_paragraph(&record.text),
+            html: markdown::event_html(events),
+            passes: about,
+            record,
+        });
     }
     // The records come by name, which a stable sort keeps within a day.
     studies.sort_by_key(|study| Reverse(study.record.published));

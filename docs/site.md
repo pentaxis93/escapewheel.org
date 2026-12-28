@@ -2191,11 +2191,6 @@ not of this form, or that names no pass of the Wheel, and the voice's check
 reads its title and text. A link to a page or a passage that is not there
 fails the render.
 
-`/studies/` lists every study, the newest first. A study's page gives its
-days and its passes, and each pass links to its studies. The footer, search,
-Statistics, `llms.txt`, and the sitemap name the list and the studies. A site
-with no study shows none of this.
-
 ### Publishing a study
 
 What is committed is public, so a study's text enters the repository only

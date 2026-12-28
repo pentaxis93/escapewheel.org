@@ -4779,15 +4779,12 @@ fn instant(entry: &Entry, redirects: &Redirects) -> String {
 }
 
 /// The later of the publication and correction dates.
-fn later_day(published: &Datetime, corrected: Option<&Datetime>) -> String {
-    corrected
-        .map(day)
-        .into_iter()
-        .fold(day(published), String::max)
-}
-
 fn changed_day(entry: &Entry) -> String {
-    later_day(&entry.facts.published, entry.facts.corrected.as_ref())
+    let f = &entry.facts;
+    f.corrected
+        .iter()
+        .map(day)
+        .fold(day(&f.published), String::max)
 }
 
 fn updated(entry: &Entry, redirects: &Redirects) -> String {
@@ -6462,7 +6459,8 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         sitemap_pages.push((study::LIST.0.to_owned(), None));
     }
     sitemap_pages.extend(studies.iter().map(|study| {
-        let changed = later_day(&study.record.published, study.record.corrected.as_ref());
+        let record = &study.record;
+        let changed = day(record.corrected.as_ref().unwrap_or(&record.published));
         (study.path(), Some(changed))
     }));
     let sitemap_order: BTreeMap<_, _> = sitemap_pages

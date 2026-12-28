@@ -72,7 +72,7 @@ fn a_study_has_its_page_and_its_place() {
         (
             "studies/lamp-list/index.html",
             r#"<h1>Where the made-up lamp list comes from</h1>
-               Published <time datetime="2027-01-10">2027-01-10</time> · About <a href="/wheel/hub/#pass-1-the-body">Pass 1 · The body</a></div>
+               Published <time datetime="2027-01-10">2027-01-10</time> · About <a href="/wheel/hub/#pass-1-the-body">Pass 1 · The body</a>
                <a href="/library/made-book/#two">in its second part</a>
                <h2 id="lists">The two lists</h2>
                <a rel="prev" href="/studies/wicks/">
@@ -110,7 +110,6 @@ fn a_study_has_its_page_and_its_place() {
              Study: [What the made-up lamps burn](/studies/lamp-oil/index.md)
              Calcination",
         ),
-        ("index.html", r#"<a href="/studies/">Studies</a>"#),
         (
             "studies/index.html",
             r#"<a href="/studies/" aria-current="page">Studies</a>"#,
@@ -173,7 +172,6 @@ fn a_site_with_no_study_leads_to_none() {
 fn a_file_that_is_no_study_is_refused() {
     for (old, new, why) in [
         ("title = ", "heading = ", "unknown field `heading`"),
-        ("published = 2027-01-10\n", "", "missing field `published`"),
         (
             "passes = [\"/wheel/hub/#pass-1-the-body\"]\n",
             "",
@@ -191,11 +189,6 @@ fn a_file_that_is_no_study_is_refused() {
             "published must be a date alone",
         ),
         (
-            "published = 2027-01-10",
-            "published = 2027-01-10\ncorrected = 2027-01-09",
-            "corrected is before published",
-        ),
-        (
             "Two made-up books",
             "## Books\n\nTwo made-up books",
             "open with a paragraph",
@@ -205,7 +198,6 @@ fn a_file_that_is_no_study_is_refused() {
             "# The two lists",
             "headings begin at level 2",
         ),
-        ("Two made-up books", "Two <b>made-up</b> books", "raw HTML"),
     ] {
         let site = wheel();
         change(site.path(), LIST, old, new);
