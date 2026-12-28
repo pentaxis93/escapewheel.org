@@ -26,7 +26,7 @@
 .entry-head h1 { margin: var(--space-2) 0 var(--space-3); }
 /* What the working is: its line from its part's telling. */
 .standfirst { font: var(--type-lead)/1.4 var(--font-text); margin: 0 0 var(--space-6); text-wrap: pretty; }
-.entry .published, .entry-head .published { font: var(--type-note)/1.4 var(--font-data); color: var(--color-ink-quiet); }
+.entry .published, .entry-head .published, .library .published { font: var(--type-note)/1.4 var(--font-data); color: var(--color-ink-quiet); }
 /* A face with no station's note, after its standfirst: the body's size in the
    quiet ink of the day published, with no rule. */
 .entry-body .apart-note { font-size: var(--type-body); color: var(--color-ink-quiet); margin-top: var(--space-4); }

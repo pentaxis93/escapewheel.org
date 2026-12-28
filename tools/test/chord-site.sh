@@ -3,7 +3,8 @@
 # chords that tools/test/chord/ describes, for the browser tests: the
 # repository's site, design system and renderer, its Hub replaced by the
 # made-up one, its eight entries with their faces and prayers, a door, the
-# opening of the first Philosophy essay, and a made-up library.
+# opening of the first Philosophy essay, a made-up library, and made-up
+# studies in place of the repository's.
 # The Rust tests build the same Wheel with tests/common's chords().
 # Usage: sh tools/test/chord-site.sh <empty directory>
 set -eu
@@ -36,6 +37,8 @@ cp "$chord/apart.toml" "$into/site/wheel/apart.toml"
 rm -f "$into/site/wheel/0-hub.md"
 cp -R "$chord/library" "$into/library"
 cp "$chord/library.md" "$into/site/copy/library.md"
+rm -rf "$into/site/studies"
+cp -R "$chord/studies" "$into/site/studies"
 printf '* -text\n' > "$into/wheel/.gitattributes"
 : > "$into/wheel/manifest"
 cat > "$into/site/copy/door.md" <<'DOOR'

@@ -1648,7 +1648,8 @@ governs the links within pages and in the header and footer. The current
 header links to The Wheel, Glossary, Statistics, and Search. The footer maps
 the site from every page that has one, in five groups named by what a reader
 is after: Wheel (the Wheel, Stations, and the domains), Learn (Philosophy,
-The method, and Glossary), Use (Approaches and Installation), Explore
+The method, Glossary, and, where the site has them, the Library and
+[Studies](#studies)), Use (Approaches and Installation), Explore
 (Search, and Tags when the tags index is present), and Site (Colophon,
 Statistics, [The First Turn's page](#the-first-turns-page) where the site has
 it, and Source, which leads to the site's repository on WeForge). Under the map,
@@ -2151,6 +2152,91 @@ whose recorded source is in a text's `cited_as` stands a link to that text.
 A link to a text or a passage that is not there fails the render, as any
 broken link of the site does.
 
+## Studies
+
+The Wheel's own research is published as studies, beside the Library
+([ADR 0050](adr/0050-the-wheel-s-own-research-is-published-as-studies-beside-the-library.md)).
+`site/studies/<name>.toml` holds a study whole, and its name, of lowercase
+letters, digits, and hyphens, gives its address, `/studies/<name>/`. This one
+is made up:
+
+```toml
+title = "Where the lamp list comes from"
+passes = ["/wheel/hub/#pass-1-the-body"]
+published = 2027-01-10
+# corrected = 2027-02-01
+text = '''
+Four old books name the seven lamps, and no two in the same order. …
+
+## The four lists {#lists}
+
+…
+'''
+```
+
+| Key | What it holds |
+| --- | --- |
+| `title` | The study's name. |
+| `passes` | The address of each pass it is about, on its domain's page. Empty where it is about none. |
+| `published` | The day it went up. |
+| `corrected` | Optional: the day its words last changed, the key an entry has for the same. |
+| `text` | The study, in Markdown, as the operator approved it. Its first paragraph stands for it in the list and in a search result, so it opens with what it found. Its headings begin at level 2 and may give an address, as a library text's do. |
+
+The text takes what the site's Markdown takes: no raw HTML, no image, and no
+table. Who made the study, what it rests on, what could not be verified, and
+the decision it led to are said in the text, where each serves the argument.
+No term is linked for the writer, who links one where the study means it, and
+links each passage that the Library holds. `site check` refuses a file that is
+not of this form, or that names no pass of the Wheel, and the voice's check
+reads its title and text. A link to a page or a passage that is not there
+fails the render.
+
+`/studies/` lists every study, the newest first. A study's page gives its
+days and its passes, and each pass links to its studies. The footer, search,
+Statistics, `llms.txt`, and the sitemap name the list and the studies. A site
+with no study shows none of this.
+
+### Publishing a study
+
+What is committed is public, so a study's text enters the repository only
+after the operator has approved it.
+
+1. The writer puts the file in a local checkout, uncommitted, and reads the
+   page in [the preview](#the-preview) at a phone's width, coming to it from
+   the footer and from its pass.
+2. A second reader, who did not write it, checks it from the working tree
+   before any commit, as an import to the Library is checked:
+   - It says who made it, people and models, what it rests on, what could not
+     be verified, and the decision it led to where there is one.
+   - Each quotation, with its edition, translation, and place, is as its
+     source has it.
+   - A link to the Library stands only where the Library holds the edition and
+     translation cited, the rule a station's account follows
+     ([ADR 0044](adr/0044-the-wheel-keeps-a-library-of-its-source-texts.md)).
+     Of any other text the study names the edition and the place.
+   - A passage of a text that the Library may not hold is no longer than the
+     argument needs, stands as a quotation, names its author, work, and place,
+     and never stands in for the text itself. Where the reader doubts it, the
+     study gives the place and says in its own words what stands there.
+   - Nothing of the private workshop, its research, or a private field note is
+     in it.
+3. The operator approves the text. The liaison keeps the approval, and
+   compares the file with what the operator read before the first public
+   commit.
+4. One commit adds the file. Its message gives the day of the approval, which
+   points to the liaison's record and does not stand for it.
+5. Whoever carries the change merges it, [publishes](#publishing) from the
+   canonical `main`, and looks at the live page. The liaison tells the
+   operator that it is live.
+
+A change of a study's words goes the same way, and sets `corrected`. So does a
+change of the edition or passage that a citation leads to, since it changes
+what the reader is asked to trust. An address mended so that it leads to the
+same passage of the same source needs no approval and sets no day. The text is
+corrected where it stands
+([ADR 0014](adr/0014-the-site-keeps-nothing-that-is-no-longer-true.md)), and
+Git keeps what it said before.
+
 ## The voice
 
 The site's text is held to a voice reference, with a companion of model
@@ -2178,8 +2264,8 @@ copy, including the operator's welcome at the door
 tellings, its domains' text and groups, its layers, the faces set apart, the
 site's description and summary, the facets' notes in the program, the
 glossary's definitions, each lens's line, each claim of a term or a
-destination, each gap's candidate, and each entry's section files but its
-Morphology, which no page shows. Of an entry's song it reads the credit,
+destination, each gap's candidate, each study's title and text, and each
+entry's section files but its Morphology, which no page shows. Of an entry's song it reads the credit,
 the style, and the title. A title is the song's own words, so only the rules
 that name it hold there: clauses 1 to 3 give way in it, by the liaison's
 decision of 2026-12-23, which the reference records with its reason. A

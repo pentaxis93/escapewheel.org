@@ -19,6 +19,7 @@ use crate::source::{
     self, Answered, Apart, Claim, Entry, Face, Kind, Layers, Part, Pass, Prayer, Station, Term,
     Words,
 };
+use crate::study;
 use crate::voice;
 
 /// One text a page shows, as the voice's check reads it.
@@ -256,6 +257,11 @@ pub fn texts(root: &Path) -> Vec<Text> {
             }
         }
     }
+    for (name, record) in study::load(root).0 {
+        let at = format!("site/studies/{name}.toml");
+        add(format!("{at}: title"), &record.title, false, Elsewhere);
+        add(format!("{at}: text"), &record.text, true, Elsewhere);
+    }
     for (name, words) in [("LEAD", insight::LEAD), ("BEYOND", insight::BEYOND)] {
         let at = format!("tools/site/src/insight.rs: {name}");
         add(at, words, false, Elsewhere);
@@ -403,6 +409,8 @@ pub struct Checked {
     pub library: library::Library,
     /// The insights that have a home, by `on` and then by id.
     pub insights: Insights,
+    /// The studies, the newest first.
+    pub studies: Vec<study::Study>,
     pub(crate) welcome: Option<Welcome>,
     pub(crate) practice: Option<PracticeOffer>,
     pub(crate) first_turn: Option<FirstTurnOffer>,
@@ -606,18 +614,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
                 "{at}/entry.toml: line must describe the working in one plain line"
             ));
         }
-        if date(&f.published).is_none() {
-            problems.push(format!("{at}: published must be a date alone"));
-        }
-        if let Some(corrected) = &f.corrected {
-            match (date(corrected), date(&f.published)) {
-                (None, _) => problems.push(format!("{at}: corrected must be a date alone")),
-                (Some(c), Some(p)) if c < p => {
-                    problems.push(format!("{at}: corrected is before published"));
-                }
-                _ => {}
-            }
-        }
+        days(&at, &f.published, f.corrected.as_ref(), &mut problems);
         for (label, text) in entry.shown() {
             if let Err(e) = markdown::render(text) {
                 problems.push(format!("{at}: {label}: {e}"));
@@ -728,6 +725,8 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
     problems.extend(redirects.problems(&live(&parts, &ready)));
     let (insights, found) = insight::check(insight::load(root), &parts, &ready, &origin);
     problems.extend(found);
+    let (studies, found) = study::check(study::load(root), &parts);
+    problems.extend(found);
     let layers = match source::layers(root) {
         Ok(layers) => {
             problems.extend(layers.iter().flat_map(layered));
@@ -825,6 +824,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             redirects,
             library,
             insights,
+            studies,
             welcome,
             practice,
             first_turn,
@@ -836,8 +836,9 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
 }
 
 /// A face's name is its directory's and the entry's URL's, so it is
-/// lowercase letters, digits and hyphens alone.
-fn face_name(name: &str) -> bool {
+/// lowercase letters, digits and hyphens alone; a study's name is its file's
+/// and its URL's, and the same.
+pub(crate) fn face_name(name: &str) -> bool {
     !name.is_empty()
         && name
             .bytes()
@@ -848,13 +849,14 @@ fn face_name(name: &str) -> bool {
 /// directories and top-level files alike, which a hosted path may not begin
 /// with. The cards, named `card-<hash>.png`, are held by their prefix. A test
 /// holds it to every top-level name of a rendering.
-const WRITTEN_FIRST: [&str; 28] = [
+const WRITTEN_FIRST: [&str; 29] = [
     "entries",
     "faces",
     "wheel",
     "assets",
     "glossary",
     "library",
+    "studies",
     "colophon",
     "install",
     "approaches",
@@ -1515,6 +1517,29 @@ pub fn date(value: &toml::value::Datetime) -> Option<String> {
     match (value.date, value.time, value.offset) {
         (Some(d), None, None) => Some(format!("{:04}-{:02}-{:02}", d.year, d.month, d.day)),
         _ => None,
+    }
+}
+
+/// Refuses, at `at`, a day of publication or of correction that is no date
+/// alone, and a correction before the publication.
+pub(crate) fn days(
+    at: &str,
+    published: &toml::value::Datetime,
+    corrected: Option<&toml::value::Datetime>,
+    problems: &mut Vec<String>,
+) {
+    let published = date(published);
+    if published.is_none() {
+        problems.push(format!("{at}: published must be a date alone"));
+    }
+    if let Some(corrected) = corrected {
+        match (date(corrected), published) {
+            (None, _) => problems.push(format!("{at}: corrected must be a date alone")),
+            (Some(c), Some(p)) if c < p => {
+                problems.push(format!("{at}: corrected is before published"));
+            }
+            _ => {}
+        }
     }
 }
 

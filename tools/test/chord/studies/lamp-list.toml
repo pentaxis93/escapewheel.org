@@ -1,0 +1,22 @@
+# Made up for the tests: two books name the lamps of a made-up pass in two
+# orders, and the study cites a passage of the made-up library.
+title = "Where the made-up lamp list comes from"
+passes = ["/wheel/hub/#pass-1-the-body"]
+published = 2027-01-10
+text = '''
+Two made-up books name the seven lamps, and no two places agree on which
+comes first. *The Made Book* lights the sill lamp
+[in its second part](/library/made-book/#two).
+
+## The two lists {#lists}
+
+The first list runs from the door to the sill. The second runs from the sill
+to the door, and says of itself:
+
+> The lamp by the door is the last one lit, and the first to be put out,
+> and it is made up for the tests.
+
+## What could not be verified
+
+Whether either maker had seen the other's list.
+'''

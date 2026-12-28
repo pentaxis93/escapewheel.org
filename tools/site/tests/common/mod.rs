@@ -57,6 +57,9 @@ pub fn site_in(dir: &Path) {
     ] {
         copy(&repo.join(rel), &dir.join(rel));
     }
+    // The repository's studies are its own words, which no test holds; a
+    // test that wants studies supplies them.
+    let _ = fs::remove_dir_all(dir.join("site/studies"));
     // The repository's table of the tags' words names words its own tags
     // hold; a site with no entries has none.
     fs::remove_file(dir.join("site/tags.toml")).unwrap();
@@ -505,6 +508,15 @@ pub fn library(root: &Path) {
     let dir = repo().join("tools/test/chord");
     copy(&dir.join("library"), &root.join("library"));
     copy(&dir.join("library.md"), &root.join("site/copy/library.md"));
+}
+
+/// Three made-up studies, two about the pass of `chords` and one about none,
+/// which `tools/test/chord-site.sh` copies too.
+pub fn studies(root: &Path) {
+    copy(
+        &repo().join("tools/test/chord/studies"),
+        &root.join("site/studies"),
+    );
 }
 
 /// The repository's four Quarters, with their layers, beside the Hub that

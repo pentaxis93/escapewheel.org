@@ -289,7 +289,7 @@ A file is under the first of these that names it:
 3. **CC BY 4.0**, for the content, which is everything else: `entries/`,
    `faces/`, `wheel/`, `craft/`, `guides/`, `docs/`, the rest of `library/`,
    the site's copy
-   (`site/copy/`), its Wheel (`site/wheel/`), its glossary and tags (the
+   (`site/copy/`), its studies (`site/studies/`), its Wheel (`site/wheel/`), its glossary and tags (the
    rest of `site/`), the mark and the icons in `design/`, and every other
    document, this README among them.
 
@@ -331,6 +331,7 @@ this form serves: “Tincture” by pentaxis93, from
 | `entries/<face>/` | One published entry, with `entry.toml` and a Markdown file for each section; a song that answers a closed face takes its own name in place of the face's. `crafting.md` holds the Morphology, kept in the source alone. |
 | `faces/<face>/` | One of the 28 kept WFF version 4 faces: its unpacked tree, its manifest with the package's SHA-256, and any evidence. [docs/face-code.md](docs/face-code.md) explains how a face is copied off the watch, and [docs/sitting-steps.md](docs/sitting-steps.md) gives the steps of a sitting, the session in which the copy is made. |
 | `library/` | The Wheel's library of source texts: a directory for each text with its record, its words, and its figures. The shelves are `site/copy/library.md`. [docs/library.md](docs/library.md) gives the routine that fills a shelf, and [docs/site.md](docs/site.md#the-library) the files. |
+| `site/studies/` | The Wheel's own [studies](docs/site.md#studies), one file to each. |
 | `wheel/` | The Escape Wheel's 28 prayers and their manifest, in [Prayer Wheel](https://weforge.build/nodes/seed.weforge.build/rad:z3V6mdzcLjXgLXF8PJ9e7HXZFkLJw)'s format ([wheel/docs/README.md](wheel/docs/README.md)). |
 | `design/` | The design system's tokens, components, fonts, mark, icons, and specimen ([design/README.md](design/README.md)). |
 | `guides/` | The editable HTML source of [The First Turn's listener's guide](guides/the-first-turn.html). |
@@ -478,6 +479,7 @@ numbers.
 
 | ADR | Title | Date | Status |
 | --- | --- | --- | --- |
+| [0050](docs/adr/0050-the-wheel-s-own-research-is-published-as-studies-beside-the-library.md) | The Wheel's own research is published as studies, beside the Library | 2026-12-28 | Accepted |
 | [0049](docs/adr/0049-a-station-s-page-is-its-primer-and-a-harmonic-s-address-is-its-name.md) | A station's page is its primer, and a harmonic's address is its name | 2026-12-27 | Accepted |
 | [0048](docs/adr/0048-an-insight-of-the-wheel-s-workings-is-a-record-of-its-own-shown-where-its-stations-stand.md) | An insight of the Wheel's workings is a record of its own, shown where its stations stand | 2026-12-23; amended 2026-12-27 | Accepted, amended |
 | [0047](docs/adr/0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md) | A song may answer a closed face, as a working of its own | 2026-12-23 | Accepted |

@@ -24,6 +24,7 @@ pub mod render;
 pub mod served;
 pub mod song;
 pub mod source;
+pub mod study;
 pub mod voice;
 
 /// Problems found, one line each.

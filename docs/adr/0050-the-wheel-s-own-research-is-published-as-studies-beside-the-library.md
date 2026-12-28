@@ -1,0 +1,47 @@
+# 50. The Wheel's own research is published as studies, beside the Library
+
+Date: 2026-12-28
+
+## Status
+
+Accepted.
+
+## Context
+
+The project has begun research of its own. The Library holds the source texts
+of others
+([ADR 0044](0044-the-wheel-keeps-a-library-of-its-source-texts.md)), and an
+insight rests on the Wheel's castings
+([ADR 0048](0048-an-insight-of-the-wheel-s-workings-is-a-record-of-its-own-shown-where-its-stations-stand.md)).
+
+## Decision
+
+The operator decided on 2026-12-25 (06:35Z) that this research gets a public
+home on the site, beside the Library, since it had none.
+
+The brief of that day requires that a study show its date, who made it, its
+sources, what could not be verified, and the decision it led to where there is
+one; that a pass and its studies lead to each other; that a further study take
+words alone; and that no study be public before the operator has approved its
+text.
+
+The liaison answered, open to the operator's correction, that a study may set
+several old lists side by side (2026-12-25), which is no table under
+[ADR 0045](0045-a-correspondence-table-enters-by-admission-after-its-back-test.md),
+since it binds nothing in the site's graph; and that a study may quote a short
+passage of a text that the Library may not hold, with its author, work, and
+place (2026-12-28), since a sentence quoted as evidence keeps no text.
+
+By the design's choices, approved with its
+[specification](../superpowers/specs/2026-12-28-research-section-design.md), a
+study is one file under `site/studies/`: its text, its title, its days, and its
+passes. A second reader, and no program, checks that the text says what the
+brief requires. The text is approved before it is committed, since what is
+committed is public. A study is no part of the site's graph.
+
+## Consequences
+
+The program cannot tell whether a study states its limits or whether its text
+was approved, so both rest on the routine in
+[docs/site.md](../site.md#studies). Whether a station's account may cite a
+study was not needed and is not decided here. It is the operator's.

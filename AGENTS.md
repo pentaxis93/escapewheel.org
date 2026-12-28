@@ -55,7 +55,10 @@ cannot be taken back by a later change, so it is kept out from the start.
 - No page of a source that is not the work is committed, such as a scanner's
   page of thanks or a lending library's stamp, and no words of a text that
   its license keeps off a shelf, in a text, a figure, a test's fixture, or a
-  commit message ([docs/library.md](docs/library.md)).
+  commit message ([docs/library.md](docs/library.md)). The rule keeps a text
+  that the Library may not hold from entering the repository by another way.
+  A short passage quoted as evidence, no longer than its argument needs and
+  credited with its author, work, and place, is not such a text.
 - No credential, private host address or work-store identifier appears in a
   file, a commit message or a patch.
 - The craft, under `craft/`, is held to the same rule. A skill, the voice

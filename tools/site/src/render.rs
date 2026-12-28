@@ -7,6 +7,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
+use toml::value::Datetime;
 use unicase::UniCase;
 use unicode_normalization::UnicodeNormalization;
 use unicode_normalization::char::is_combining_mark;
@@ -31,6 +32,7 @@ use crate::source::{
     self, Apart, Entry, Essay, Face, Facet, Kind, Layers, Part, Pass, Settings, Song, Stance,
     Station, Term, Words, json_escape,
 };
+use crate::study::{self, Study};
 
 /// The file that marks a directory as one `site render` made.
 pub const MARK: &str = ".site-render";
@@ -849,14 +851,24 @@ fn search_index(records: &[Record]) -> String {
 /// found, and the results' place. The script searches the site's own index
 /// in the reader's browser. Where the entries carry tags, the page names
 /// their index.
-fn search_page(tags: bool) -> String {
+fn search_page(tags: bool, studies: bool) -> String {
+    // A study about no pass is reached from neither the Wheel nor the
+    // glossary.
+    let leads = if studies {
+        let (path, name) = study::LIST;
+        format!(
+            "<a href=\"/wheel/\">the Wheel</a>, <a href=\"/glossary/\">the glossary</a>, and <a href=\"{path}\">{name}</a>"
+        )
+    } else {
+        "<a href=\"/wheel/\">the Wheel</a> and <a href=\"/glossary/\">the glossary</a>".to_owned()
+    };
     let tags = if tags {
         format!("<p class=\"search-tags\"><a href=\"{TAGS}\">Tags</a></p>\n")
     } else {
         String::new()
     };
     format!(
-        "<article class=\"search\">\n<form class=\"search-form\" role=\"search\" action=\"{SEARCH}\" method=\"get\">\n<h1><label for=\"q\">Search</label></h1>\n<input id=\"q\" name=\"q\" type=\"search\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" enterkeyhint=\"search\">\n</form>\n<p class=\"search-status\" role=\"status\"></p>\n<ol class=\"search-results\"></ol>\n<noscript><p class=\"search-note\">Search runs by script. Without it, <a href=\"/wheel/\">the Wheel</a> and <a href=\"/glossary/\">the glossary</a> lead to every page.</p></noscript>\n{tags}</article>\n<script type=\"module\" src=\"/assets/search.js\"></script>\n"
+        "<article class=\"search\">\n<form class=\"search-form\" role=\"search\" action=\"{SEARCH}\" method=\"get\">\n<h1><label for=\"q\">Search</label></h1>\n<input id=\"q\" name=\"q\" type=\"search\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" enterkeyhint=\"search\">\n</form>\n<p class=\"search-status\" role=\"status\"></p>\n<ol class=\"search-results\"></ol>\n<noscript><p class=\"search-note\">Search runs by script. Without it, {leads} lead to every page.</p></noscript>\n{tags}</article>\n<script type=\"module\" src=\"/assets/search.js\"></script>\n"
     )
 }
 
@@ -1153,6 +1165,9 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
     }
     if frame.twins.contains(LIBRARY.0) {
         item(&mut foot, LIBRARY.0, LIBRARY.1);
+    }
+    if frame.twins.contains(study::LIST.0) {
+        item(&mut foot, study::LIST.0, study::LIST.1);
     }
     foot.push_str("</ul></section>");
     group(&mut foot, "use", "Use");
@@ -3254,6 +3269,15 @@ fn part_page(
         if let Some(shelf) = checked.library.shelf(&pass.name) {
             let _ = writeln!(out, "<p><a href=\"{}\">{SHELF}</a></p>", shelf.path());
         }
+        for study in study::about(&checked.studies, part, pass) {
+            let _ = writeln!(
+                out,
+                "<p>{}: <a href=\"{}\">{}</a></p>",
+                study::AT_PASS,
+                study.path(),
+                escape(&study.record.title)
+            );
+        }
         if let Some(tradition) = &pass.tradition {
             let _ = writeln!(
                 out,
@@ -3857,6 +3881,104 @@ fn entry_page(
     ))
 }
 
+/// The list of the studies, the newest first, and its Markdown twin.
+fn study_list(studies: &[Study]) -> (String, String) {
+    let name = study::LIST.1;
+    let mut html = format!(
+        "<article class=\"method library\">\n<h1>{name}</h1>\n<p>{}</p>\n",
+        study::DESCRIPTION
+    );
+    let mut md = twin::page(name, study::DESCRIPTION);
+    for study in studies {
+        let (path, title) = (study.path(), &study.record.title);
+        let _ = writeln!(
+            html,
+            "<h2 class=\"study\"><a href=\"{path}\">{}</a></h2>\n<p>{}</p>\n<div class=\"published\">{}</div>",
+            escape(title),
+            escape(&study.opening),
+            time(&study.record.published)
+        );
+        let _ = write!(
+            md,
+            "\n## {}\n\n{}\n\n{}\n",
+            station_md(title, &path),
+            study.opening,
+            day(&study.record.published)
+        );
+    }
+    html.push_str("</article>\n");
+    (html, md)
+}
+
+/// A study's line of facts: the day it was published, the day it was
+/// corrected where it has been, and the passes it is about. `time` sets a day,
+/// and `link` a pass's address and name.
+fn study_facts(
+    study: &Study,
+    time: fn(&Datetime) -> String,
+    link: impl Fn(&str, &str) -> String,
+) -> String {
+    let mut out = format!("Published {}", time(&study.record.published));
+    if let Some(corrected) = &study.record.corrected {
+        let _ = write!(out, " · Corrected {}", time(corrected));
+    }
+    let about: Vec<String> = study
+        .passes
+        .iter()
+        .map(|(path, name)| link(path, name))
+        .collect();
+    if !about.is_empty() {
+        let _ = write!(out, " · About {}", about.join(", "));
+    }
+    out
+}
+
+/// A study's page and its Markdown twin. The path leads to the studies before
+/// and after it in the list, and to the list.
+fn study_page(
+    study: &Study,
+    (before, after): (Option<&Study>, Option<&Study>),
+) -> (String, String) {
+    let (list, name) = study::LIST;
+    let title = &study.record.title;
+    let step = |study: &Study| Step {
+        href: study.path(),
+        name: escape(&study.record.title),
+    };
+    let html = format!(
+        "<article class=\"method library\">\n<h1>{}</h1>\n<div class=\"published\">{}</div>\n{}</article>\n{}",
+        escape(title),
+        study_facts(study, time, |path, name| format!(
+            "<a href=\"{path}\">{}</a>",
+            escape(name)
+        )),
+        study.html,
+        path_nav(
+            before.map(step),
+            Some(Step {
+                href: list.to_owned(),
+                name: name.to_owned(),
+            }),
+            after.map(step)
+        )
+    );
+    let link = |study: &Study| station_md(&study.record.title, &study.path());
+    let md = twin::page(
+        title,
+        &format!(
+            "{}\n\n{}\n{}",
+            study_facts(study, day, |path, name| station_md(name, path)),
+            study.record.text.trim_end(),
+            twin::path_line(
+                before.map(link),
+                Some(station_md(name, list)),
+                after.map(link),
+            )
+        ),
+    );
+    (html, md)
+}
+
 /// The Library's page, where each shelf answers the old bookmarks of its
 /// pass, as that pass's place on the Hub does.
 fn library_bookmarks(library: &library::Library, redirects: &Redirects) -> String {
@@ -3887,6 +4009,7 @@ mod twin {
     use crate::insight_page::Section;
     use crate::library::{Library, holds};
     use crate::package;
+    use crate::study::{self, Study};
 
     fn ensure_newline(text: &str) -> String {
         let mut out = text.trim_end().to_owned();
@@ -4118,6 +4241,10 @@ mod twin {
             let _ = write!(out, "\n{former}## {}\n", pass.name);
             if let Some(shelf) = library.shelf(&pass.name) {
                 let _ = write!(out, "\n[{SHELF}]({})\n", shelf.path());
+            }
+            for study in study::about(&checked.studies, part, pass) {
+                let link = station_md(&study.record.title, &study.path());
+                let _ = write!(out, "\n{}: {link}\n", study::AT_PASS);
             }
             if let Some(tradition) = &pass.tradition {
                 let _ = write!(out, "\n{tradition}\n");
@@ -4483,7 +4610,7 @@ mod twin {
         essays: &[super::Essay],
         destinations: &Destinations,
         (practice, first_turn): (bool, Option<&super::check::FirstTurnOffer>),
-        library: &Library,
+        (library, studies): (&Library, &[Study]),
     ) -> String {
         let origin = &settings.origin;
         let mut out = format!(
@@ -4568,6 +4695,21 @@ mod twin {
                 text.record.edition
             );
         }
+        if !studies.is_empty() {
+            let (path, name) = study::LIST;
+            let _ = writeln!(
+                out,
+                "\n## {name}\n\n- [{name}]({origin}{path}index.md): {}",
+                study::DESCRIPTION
+            );
+        }
+        for study in studies {
+            let link = station_md(
+                &study.record.title,
+                &format!("{origin}{}index.md", study.path()),
+            );
+            let _ = writeln!(out, "- {link}: {}", study.opening);
+        }
         let _ = write!(
             out,
             "\n## Optional\n\n- [Glossary]({origin}/glossary/index.md): the technical vocabulary, with its sources in the traditions\n- [Colophon]({origin}/colophon/index.md): how the faces are kept and drawn\n- [Installation]({origin}/install/index.md): how a face reaches a watch, and what each face reads\n- [Approaches]({origin}/approaches/index.md): each face's own address, the prayer wheel, and the route to a watch\n"
@@ -4637,12 +4779,15 @@ fn instant(entry: &Entry, redirects: &Redirects) -> String {
 }
 
 /// The later of the publication and correction dates.
-fn changed_day(entry: &Entry) -> String {
-    let f = &entry.facts;
-    f.corrected
-        .iter()
+fn later_day(published: &Datetime, corrected: Option<&Datetime>) -> String {
+    corrected
         .map(day)
-        .fold(day(&f.published), String::max)
+        .into_iter()
+        .fold(day(published), String::max)
+}
+
+fn changed_day(entry: &Entry) -> String {
+    later_day(&entry.facts.published, entry.facts.corrected.as_ref())
 }
 
 fn updated(entry: &Entry, redirects: &Redirects) -> String {
@@ -5217,6 +5362,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     }
 
     let library = &checked.library;
+    let studies = &checked.studies;
     let entries = &checked.entries;
     let parts = &checked.parts;
     let words = &checked.words;
@@ -5291,6 +5437,8 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         .chain((!stations.is_empty()).then(|| STATIONS.0.to_owned()))
         .chain((!library.copy.is_empty()).then(|| LIBRARY.0.to_owned()))
         .chain(library.texts.iter().map(library::Text::path))
+        .chain((!studies.is_empty()).then(|| study::LIST.0.to_owned()))
+        .chain(studies.iter().map(Study::path))
         .chain((!entries.is_empty()).then(|| THREAD.0.to_owned()))
         .chain(essays.iter().map(|e| e.path.clone()))
         .chain(
@@ -6158,6 +6306,38 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             Some(&twin::page(title, &copy)),
         )?;
     }
+    if !studies.is_empty() {
+        let (path, name) = study::LIST;
+        let (html, md) = study_list(studies);
+        emit(
+            &Page {
+                path,
+                title: &format!("{name} · escapewheel.org"),
+                description: study::DESCRIPTION,
+                card: home_card,
+                twin: true,
+                ..Page::default()
+            },
+            &html,
+            Some(&md),
+        )?;
+    }
+    for (i, study) in studies.iter().enumerate() {
+        let before = i.checked_sub(1).map(|i| &studies[i]);
+        let (html, md) = study_page(study, (before, studies.get(i + 1)));
+        emit(
+            &Page {
+                path: &study.path(),
+                title: &format!("{} · escapewheel.org", study.record.title),
+                description: &study.opening,
+                card: home_card,
+                twin: true,
+                ..Page::default()
+            },
+            &html,
+            Some(&md),
+        )?;
+    }
     // The glossary comes last, once every page has said which terms it uses.
     let mut terms: Vec<&Term> = checked.terms.iter().collect();
     terms.sort_by_key(|t| (alphabetical(&t.name), t.name.clone()));
@@ -6278,6 +6458,13 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         sitemap_pages.push((LIBRARY.0.to_owned(), None));
     }
     sitemap_pages.extend(library.texts.iter().map(|text| (text.path(), None)));
+    if !studies.is_empty() {
+        sitemap_pages.push((study::LIST.0.to_owned(), None));
+    }
+    sitemap_pages.extend(studies.iter().map(|study| {
+        let changed = later_day(&study.record.published, study.record.corrected.as_ref());
+        (study.path(), Some(changed))
+    }));
     let sitemap_order: BTreeMap<_, _> = sitemap_pages
         .iter()
         .enumerate()
@@ -6315,7 +6502,12 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         tags: Vec::new(),
     });
     write(out, "assets/search.json", search_index(&records).as_bytes()).map_err(one)?;
-    let search = page(&frame, &search_meta, &search_page(!tagged.is_empty())).map_err(one)?;
+    let search = page(
+        &frame,
+        &search_meta,
+        &search_page(!tagged.is_empty(), !studies.is_empty()),
+    )
+    .map_err(one)?;
     write(out, "search/index.html", search.as_bytes()).map_err(one)?;
 
     // A missing page leads back to the directory of the Wheel's zones.
@@ -6373,7 +6565,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             essays,
             destinations,
             (practice.is_some(), first_turn),
-            library,
+            (library, studies),
         )
         .as_bytes(),
     )

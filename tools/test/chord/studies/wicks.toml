@@ -1,0 +1,7 @@
+# Made up for the tests: a study about no pass.
+title = "Wicks"
+passes = []
+published = 2027-01-20
+text = '''
+No made-up book says where its wicks were cut.
+'''
