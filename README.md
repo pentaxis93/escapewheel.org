@@ -445,7 +445,9 @@ target/bin/site publish                # canonical main's rendering, to pages
 ```
 
 [docs/new-entry.md](docs/new-entry.md) gives the maintainer's route
-from the notice of a finished working to its entry on the site.
+from the notice of a finished working to its entry on the site, and
+[docs/insights.md](docs/insights.md) the pass that follows, which carries the
+insights of the Wheel's formulations to the site.
 `tools/take-entry.sh` and `tools/take-release.sh` need access to a private
 repository: its deploy key at `~/.ssh/id_ed25519_workings`, checked against
 the GitHub host keys in `/etc/github-mirrors/known_hosts`, or, until that

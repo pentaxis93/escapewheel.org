@@ -257,8 +257,9 @@ sources at hand.
    hyphen and all, with the plain form where an entry may write it so. The
    operator's guard applies: a word that is also common English takes only its
    technical phrase. The test is made on the site and not in the head. Search
-   `entries/`, `site/copy/` and `site/wheel/` for the bare word, read each
-   place it stands, and keep the bare form only where every use is the term.
+   `entries/`, `site/copy/`, `site/insights/`, and `site/wheel/` for the bare
+   word, read each place it stands, and keep the bare form only where every use
+   is the term.
    No form is a working's bare name, since the term would then take that
    name's links from the Wheel.
 

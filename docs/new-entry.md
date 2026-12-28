@@ -830,7 +830,8 @@ has a song, place it between the two
 live site does not serve. The entry is live when
 `https://escapewheel.org/entries/<face>/` serves it; mail the
 liaison with notification that it is live, giving its address and the glossary pass's report,
-naming any term still unread (step 7). A fix found afterward is a new
+naming any term still unread (step 7). For a casting, the notice also names
+[the insights pass](insights.md) as due. A fix found afterward is a new
 patch, merged and published the same way. Once the live notice is sent,
 remove the exact inward archive taken for the entry and its scratch copy.
 
@@ -954,9 +955,13 @@ A published entry is corrected by the rule that
   station or a pass. The page gives the numbers, which move with
   the Map.
 - **The entry alone is edited.** The change edits `entries/<face>/`,
-  and the Wheel's sources where the correction is of a station's faces,
-  and nothing in `sigil-workings`: a working's drafts are not the
-  published text, and are not brought level with it.
+  the Wheel's sources where the correction is of a station's faces, and
+  the insights that name its face. It edits nothing in
+  `sigil-workings`: a working's drafts are not the published text, and
+  are not brought level with it.
+- **The insights are read again.** Each record that names the face is
+  read again, and reworded or set aside in the same change
+  ([insights.md](insights.md#after-a-change-to-an-entry)).
 - **`corrected` is set** in the entry's `entry.toml` to the day the
   correction goes live, which moves its feed item's `<updated>`
   ([site.md](site.md#the-two-orders)). Where the change reaches `main` on a
@@ -1010,6 +1015,9 @@ follows as well.
 - **The glossary stays true.** A sentence of a definition that the pass
   makes untrue is reworded or removed, and a sealed term so changed is
   read again.
+- **The insights stay true.** Each record that names the face is read
+  again, as for a correction
+  ([insights.md](insights.md#after-a-change-to-an-entry)).
 - **`corrected` is set,** the links are listed, and nothing in
   `sigil-workings` is edited, as for a correction.
 - **A second reader reads it before it lands:** a reader other than the
