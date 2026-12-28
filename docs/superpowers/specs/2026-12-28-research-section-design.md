@@ -10,6 +10,8 @@ Status: derived in the city on 2026-12-28 from the feature's public brief and
 the Mayor's charge of that day, on Claude Opus 5.6 (`claude-opus-5-6`), with
 the operator not in the session. Reviewed the same day by a model of another
 family, and revised to [that review](#the-outside-review).
+Approved by the liaison on 2026-12-28 at
+`720f3abc767354c73740799e54dab25ee74b049f`.
 
 Sources: escapewheel.org at `7d2e5eac`, whose pages show insights. The design
 was first written against `ba879dff`. A claim these sources do not establish is
