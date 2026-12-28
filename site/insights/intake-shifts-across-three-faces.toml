@@ -1,0 +1,14 @@
+about = ["prana"]
+raised = "gossamer"
+on = 2026-12-28
+statement = "Across Prāṇa's first three faces, intake shifts from a vessel receiving, through a heart taking in, to contact between body and air."
+text = """
+Tide Basin's Synthesis gives intake the shape of a carved basin that a tide
+fills. Diastole's Synthesis sets aside the passive vessel waiting to be filled and
+the pump, and names the living heart taking in. Gossamer's Synthesis names the
+place where moving air meets the body, and the body meeting it in return.
+Tide Basin's Synthesis already names attention, so the shift is one of
+emphasis.
+"""
+rests = ["tide-basin", "diastole", "gossamer"]
+test = "A fourth face at Prāṇa would show whether the sequence continues. A reading that finds contact between body and air already central to Tide Basin would go against it."

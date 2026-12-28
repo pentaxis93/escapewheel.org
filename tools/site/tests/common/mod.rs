@@ -60,6 +60,9 @@ pub fn site_in(dir: &Path) {
     // The repository's studies are its own words, which no test holds; a
     // test that wants studies supplies them.
     let _ = fs::remove_dir_all(dir.join("site/studies"));
+    // The repository's insights name its own castings and stations; a test
+    // that wants insights writes them.
+    let _ = fs::remove_dir_all(dir.join("site/insights"));
     // The repository's table of the tags' words names words its own tags
     // hold; a site with no entries has none.
     fs::remove_file(dir.join("site/tags.toml")).unwrap();

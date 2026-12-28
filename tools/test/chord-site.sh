@@ -3,8 +3,8 @@
 # chords that tools/test/chord/ describes, for the browser tests: the
 # repository's site, design system and renderer, its Hub replaced by the
 # made-up one, its eight entries with their faces and prayers, a door, the
-# opening of the first Philosophy essay, a made-up library, and made-up
-# studies in place of the repository's.
+# opening of the first Philosophy essay, a made-up library, made-up
+# studies in place of the repository's, and none of its insights.
 # The Rust tests build the same Wheel with tests/common's chords().
 # Usage: sh tools/test/chord-site.sh <empty directory>
 set -eu
@@ -24,6 +24,7 @@ cp -R "$repo/vendor/wff_web/dist" "$into/vendor/wff_web/"
 # The made-up Wheel has its own tags and destinations, and no old address.
 rm -f "$into/site/tags.toml" "$into/site/concept-gaps.toml" \
   "$into/site/redirects.toml"
+rm -rf "$into/site/insights"
 awk '{
   print
   if ($0 == "name = \"Prāṇa\"") {

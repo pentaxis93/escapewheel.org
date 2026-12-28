@@ -1,0 +1,17 @@
+about = ["prana"]
+raised = "gossamer"
+on = 2026-12-28
+statement = "At Prāṇa, Diastole keeps intake within the vital sheath, between two faces that give intake a wider scope."
+text = """
+Sadānanda's [*Vedāntasāra*
+(§§85–89)](https://www.vedantahub.org/wp-content/texts/Vedantasara.pdf#page=30)
+gives the five vital airs, with the organs of action, to the
+vital sheath (*prāṇamaya-kośa*). Tide Basin, in its
+Synthesis, has a diffused attention that it calls a reach of the working's and
+not the vāyu's, and does not say which sheath that reach stands in. Diastole's
+Synthesis keeps its figure strictly within the vital sheath. Gossamer's
+Synthesis figures a passage from the vital sheath into the mental
+(*manomaya-kośa*) and calls it the Wheel's own.
+"""
+rests = ["tide-basin", "diastole", "gossamer"]
+test = "A reading that sets Tide Basin's diffused attention wholly within the vital sheath would go against it."

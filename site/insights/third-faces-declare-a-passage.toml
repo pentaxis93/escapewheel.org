@@ -1,0 +1,19 @@
+about = ["prana", "apana", "samana", "udana", "vyana"]
+raised = "gossamer"
+on = 2026-12-28
+statement = "Where a vāyu station has a third face, that face declares a passage from the vital sheath into the mental."
+text = """
+Sadānanda's [*Vedāntasāra*
+(§§85–89)](https://www.vedantahub.org/wp-content/texts/Vedantasara.pdf#page=30)
+gives the five vital airs, with the organs of action, to the vital sheath
+(*prāṇamaya-kośa*). Tryst, the third face at Samāna, takes the taking in of
+food and, in its Synthesis, gives it the figure of a lover, borrowed from E.J.
+Gold's *The Deathbed Perspective* (Talk of the Month No. 34, p. 12).
+Gossamer, the third face at Prāṇa, takes respiration and, in its Synthesis,
+figures it as a felt welcome. Each Synthesis says the step reaches into the
+mental sheath (*manomaya-kośa*), and calls it the working's or the Wheel's
+own.
+"""
+rests = ["tryst", "gossamer"]
+test = "A third face at Udāna or Vyāna whose entry stays within the vital sheath would go against it."
+borne_out = [{ by = "cradle", how = "making" }]

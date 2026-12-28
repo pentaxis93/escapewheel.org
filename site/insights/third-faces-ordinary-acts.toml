@@ -1,0 +1,13 @@
+about = ["prana", "apana", "samana", "udana", "vyana"]
+raised = "gossamer"
+on = 2026-12-28
+statement = "The third faces at the vāyu stations set their wishes in ordinary acts or conditions of the body."
+text = """
+Tryst's Formulation gives its wish the ordinary occasion of a meal.
+Gossamer's Function names the tenderness of contact in an ordinary breath.
+Cradle's Synthesis takes the earth's pull as going on in rest, in walking, in
+bracing, and in mid-leap. None makes an exceptional state part of its wish.
+"""
+rests = ["tryst", "gossamer", "cradle"]
+reworded_after = "cradle"
+test = "A third face at Udāna or Vyāna whose entry makes an exceptional state part of the wish itself would go against it."
