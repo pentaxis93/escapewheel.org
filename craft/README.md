@@ -59,7 +59,7 @@ gives the listening tests by which a recording is kept.
 ## A working
 
 On [the Wheel](https://escapewheel.org/wheel/), a *working* begins
-with a statement of intent, a wish in one line without a verb. The
+with a statement of intent: THIS MY WISH, and then the wish. The
 operator, pentaxis93, made the Wheel and decides for it. Each act
 of the working takes place in a *crafting circle*, a session in
 which the operator and the agents work together.

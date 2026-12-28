@@ -200,8 +200,8 @@ fn an_empty_site_renders() {
     for line in [
         "/index.md): the latest working and ways into the collection\n",
         "/wheel/index.md): a map of the Wheel's five domains, each leading to its page of stations and faces\n",
-        "/method/index.md): the rule, the two operations, Spare Direct, the letter wheel, and the two renderings\n",
-        "/philosophy/index.md): Chora, Zoe, and the Braid, the Wheel's five domains, and magic as technique\n",
+        "/method/index.md): the rule, finding the harmonics, the two operations, Spare Direct, the letter wheel, and the two renderings\n",
+        "/philosophy/index.md): Chora, Zoe, and the Braid, the Wheel's five domains, what stays when the forms change, and magic as technique\n",
         "/glossary/index.md): the technical vocabulary, with its sources in the traditions\n",
         "/colophon/index.md): how the faces are kept and drawn\n",
         "/install/index.md): how a face reaches a watch, and what each face reads\n",
@@ -8655,7 +8655,7 @@ fn the_method_has_two_anchored_methods_and_sourced_lineage() {
     }
     let llms = fs::read_to_string(out.join("llms.txt")).unwrap();
     assert!(llms.contains(
-        "the rule, the two operations, Spare Direct, the letter wheel, and the two renderings"
+        "the rule, finding the harmonics, the two operations, Spare Direct, the letter wheel, and the two renderings"
     ));
 }
 

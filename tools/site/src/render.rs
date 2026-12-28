@@ -4638,11 +4638,11 @@ mod twin {
         }
         let _ = writeln!(
             out,
-            "- [The method]({origin}/method/index.md): the rule, the two operations, Spare Direct, the letter wheel, and the two renderings"
+            "- [The method]({origin}/method/index.md): the rule, finding the harmonics, the two operations, Spare Direct, the letter wheel, and the two renderings"
         );
         let _ = writeln!(
             out,
-            "- [Philosophy]({origin}/philosophy/index.md): Chora, Zoe, and the Braid, the Wheel's five domains, and magic as technique"
+            "- [Philosophy]({origin}/philosophy/index.md): Chora, Zoe, and the Braid, the Wheel's five domains, what stays when the forms change, and magic as technique"
         );
         for essay in essays {
             let page = &destinations.pages[&DestinationId::Philosophy(essay.id.clone())];

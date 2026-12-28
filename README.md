@@ -3,8 +3,8 @@
 [escapewheel.org](https://escapewheel.org) is a horological grimoire, a
 book of magic written in the dials of Wear OS watches and in songs.
 
-A *working* begins with a wish, the name of a state in a single line
-without a verb. Its letters, reduced by a rule, give a mark, or *sigil*.
+A *working* begins with a wish, which names a single archetype.
+Its letters, reduced by a rule, give a mark, or *sigil*.
 The mark takes the form of a watch face and, in many workings, of a song
 as well. In [Interval](https://escapewheel.org/entries/interval/), the
 letters of *EACH NOTE DISTINCT* give the widths of nine bars across the

@@ -566,7 +566,7 @@ rung = 2
 [[term]]
 name = "Core payload"
 forms = ["core payload"]
-definition = "A statement of intent without its opening formula, THIS MY WISH: the words that name the state itself."
+definition = "A statement of intent without its opening formula, THIS MY WISH: the words of the wish itself."
 own = true
 
 [[term]]
