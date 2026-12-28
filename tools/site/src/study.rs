@@ -16,7 +16,7 @@ use crate::markdown;
 use crate::source::{self, Part, Pass, one_line};
 
 /// The list's address and name.
-pub const LIST: (&str, &str) = ("/studies/", "Studies");
+pub const LIST: (&str, &str) = ("/research/", "Research");
 
 /// The line over the list, which is also the list page's description.
 pub const DESCRIPTION: &str = "The Wheel's own research: what each study found, what it rests \

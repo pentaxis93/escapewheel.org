@@ -52,88 +52,88 @@ fn a_study_has_its_page_and_its_place() {
     let read = rendered(site.path());
     for (file, held) in [
         (
-            "studies/index.html",
-            r#"<h1>Studies</h1>
+            "research/index.html",
+            r#"<h1>Research</h1>
                The Wheel's own research
-               <a href="/studies/wicks/">Wicks</a>
+               <a href="/research/wicks/">Wicks</a>
                No made-up book says where its wicks were cut.
                2027-01-20
-               <a href="/studies/lamp-list/">
+               <a href="/research/lamp-list/">
                2027-01-10
-               <a href="/studies/lamp-oil/">
+               <a href="/research/lamp-oil/">
                2027-01-05"#,
         ),
         (
-            "studies/index.md",
-            "## [Wicks](/studies/wicks/index.md)
-             [Where the made-up lamp list comes from](/studies/lamp-list/index.md)
-             [What the made-up lamps burn](/studies/lamp-oil/index.md)",
+            "research/index.md",
+            "## [Wicks](/research/wicks/index.md)
+             [Where the made-up lamp list comes from](/research/lamp-list/index.md)
+             [What the made-up lamps burn](/research/lamp-oil/index.md)",
         ),
         (
-            "studies/lamp-list/index.html",
+            "research/lamp-list/index.html",
             r#"<h1>Where the made-up lamp list comes from</h1>
                Published <time datetime="2027-01-10">2027-01-10</time> · About <a href="/wheel/hub/#pass-1-the-body">Pass 1 · The body</a>
                <a href="/library/made-book/#two">in its second part</a>
                <h2 id="lists">The two lists</h2>
-               <a rel="prev" href="/studies/wicks/">
-               <a rel="up" href="/studies/">Studies</a>
-               <a rel="next" href="/studies/lamp-oil/">"#,
+               <a rel="prev" href="/research/wicks/">
+               <a rel="up" href="/research/">Research</a>
+               <a rel="next" href="/research/lamp-oil/">"#,
         ),
         (
-            "studies/lamp-list/index.md",
+            "research/lamp-list/index.md",
             "# Where the made-up lamp list comes from
              Published 2027-01-10 · About [Pass 1 · The body](/wheel/hub/index.md#pass-1-the-body)
              [in its second part](/library/made-book/index.md#two)
              ## The two lists {#lists}
-             ← [Wicks](/studies/wicks/index.md) · [Studies](/studies/index.md) · [What the made-up lamps burn](/studies/lamp-oil/index.md) →",
+             ← [Wicks](/research/wicks/index.md) · [Research](/research/index.md) · [What the made-up lamps burn](/research/lamp-oil/index.md) →",
         ),
         (
-            "studies/lamp-oil/index.html",
+            "research/lamp-oil/index.html",
             r#"Published <time datetime="2027-01-05">2027-01-05</time> · Corrected <time datetime="2027-02-01">2027-02-01</time>"#,
         ),
         (
-            "studies/lamp-oil/index.md",
+            "research/lamp-oil/index.md",
             "Published 2027-01-05 · Corrected 2027-02-01 · About [Pass 1",
         ),
         (
             "wheel/hub/index.html",
             r#"<section class="pass" id="pass-1-the-body">
                Its source texts</a></p>
-               <p>Study: <a href="/studies/lamp-list/">Where the made-up lamp list comes from</a></p>
-               <p>Study: <a href="/studies/lamp-oil/">What the made-up lamps burn</a></p>
+               <p>Study: <a href="/research/lamp-list/">Where the made-up lamp list comes from</a></p>
+               <p>Study: <a href="/research/lamp-oil/">What the made-up lamps burn</a></p>
                Calcination"#,
         ),
         (
             "wheel/hub/index.md",
             "## Pass 1 · The body
-             Study: [Where the made-up lamp list comes from](/studies/lamp-list/index.md)
-             Study: [What the made-up lamps burn](/studies/lamp-oil/index.md)
+             Study: [Where the made-up lamp list comes from](/research/lamp-list/index.md)
+             Study: [What the made-up lamps burn](/research/lamp-oil/index.md)
              Calcination",
         ),
         (
-            "studies/index.html",
-            r#"<a href="/studies/" aria-current="page">Studies</a>"#,
+            "research/index.html",
+            r#"<a href="/research/" aria-current="page">Research</a>"#,
         ),
         (
             "search/index.html",
-            r#"<a href="/studies/">Studies</a> lead to every page"#,
+            r#"<a href="/research/">Research</a> lead to every page"#,
         ),
         (
             "statistics/index.html",
-            "href=\"/studies/\"\nhref=\"/studies/lamp-list/\"",
+            "href=\"/research/\"\nhref=\"/research/lamp-list/\"",
         ),
         (
             "llms.txt",
-            "/studies/index.md
-             /studies/wicks/index.md
-             /studies/lamp-list/index.md
-             /studies/lamp-oil/index.md",
+            "/research/index.md
+             /research/wicks/index.md
+             /research/lamp-list/index.md
+             /research/lamp-oil/index.md",
         ),
         (
             "sitemap.xml",
-            "/studies/</loc></url>
-             /studies/lamp-list/</loc><lastmod>2027-01-10</lastmod>
-             /studies/lamp-oil/</loc><lastmod>2027-02-01</lastmod>",
+            "/research/</loc></url>
+             /research/lamp-list/</loc><lastmod>2027-01-10</lastmod>
+             /research/lamp-oil/</loc><lastmod>2027-02-01</lastmod>",
         ),
     ] {
         holds(file, &read(file), held);
@@ -141,8 +141,8 @@ fn a_study_has_its_page_and_its_place() {
     let out = site.path().join("out");
     let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
     for held in [
-        r#""path":"/studies/""#,
-        r#""path":"/studies/lamp-list/""#,
+        r#""path":"/research/""#,
+        r#""path":"/research/lamp-list/""#,
         "Whether either maker had seen",
     ] {
         assert!(index.contains(held), "the search index holds no {held}");
@@ -154,7 +154,7 @@ fn a_site_with_no_study_leads_to_none() {
     let site = common::site();
     common::chords(site.path());
     let read = rendered(site.path());
-    assert!(!site.path().join("out/studies").exists());
+    assert!(!site.path().join("out/research").exists());
     for file in [
         "index.html",
         "wheel/hub/index.html",
@@ -164,7 +164,7 @@ fn a_site_with_no_study_leads_to_none() {
         "llms.txt",
         "sitemap.xml",
     ] {
-        assert!(!read(file).contains("/studies/"), "{file}");
+        assert!(!read(file).contains("/research/"), "{file}");
     }
 }
 

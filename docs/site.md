@@ -1649,7 +1649,7 @@ header links to The Wheel, Glossary, Statistics, and Search. The footer maps
 the site from every page that has one, in five groups named by what a reader
 is after: Wheel (the Wheel, Stations, and the domains), Learn (Philosophy,
 The method, Glossary, and, where the site has them, the Library and
-[Studies](#studies)), Use (Approaches and Installation), Explore
+[Research](#research)), Use (Approaches and Installation), Explore
 (Search, and Tags when the tags index is present), and Site (Colophon,
 Statistics, [The First Turn's page](#the-first-turns-page) where the site has
 it, and Source, which leads to the site's repository on WeForge). Under the map,
@@ -2152,12 +2152,13 @@ whose recorded source is in a text's `cited_as` stands a link to that text.
 A link to a text or a passage that is not there fails the render, as any
 broken link of the site does.
 
-## Studies
+## Research
 
-The Wheel's own research is published as studies, beside the Library
+The Wheel's own research is published as studies at `/research/`, beside the
+Library
 ([ADR 0050](adr/0050-the-wheel-s-own-research-is-published-as-studies-beside-the-library.md)).
 `site/studies/<name>.toml` holds a study whole, and its name, of lowercase
-letters, digits, and hyphens, gives its address, `/studies/<name>/`. This one
+letters, digits, and hyphens, gives its address, `/research/<name>/`. This one
 is made up:
 
 ```toml

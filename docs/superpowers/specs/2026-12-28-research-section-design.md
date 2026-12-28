@@ -116,7 +116,11 @@ None. The section's name is with them ([For the operator](#for-the-operator)).
 
 1. A study is one file: its text, and beside it only what the site needs to
    list, date, and place it.
-2. The section is named **Studies**, at `/studies/`.
+2. The section is named **Studies**, at `/studies/`. *Superseded on 2026-12-28,
+   here and wherever this design gives the name or the address: the operator
+   named it **Research**, at `/research/`, since it now serves colleagues too,
+   with studies, results on the method, and open tests
+   ([ADR 0050](../../adr/0050-the-wheel-s-own-research-is-published-as-studies-beside-the-library.md)).*
 3. A study names its passes, and the pass's section links back.
 4. Studies stay out of the site's graph, and this change lets no station's
    account cite one.

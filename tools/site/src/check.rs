@@ -881,7 +881,7 @@ const WRITTEN_FIRST: [&str; 28] = [
 ];
 
 /// Whether the render writes `segment` at the top of its output: a directory
-/// or file of `WRITTEN_FIRST`, the studies' section, a card, the render's own
+/// or file of `WRITTEN_FIRST`, the research section, a card, the render's own
 /// mark, or its asset manifest.
 #[must_use]
 pub fn written_at_top(segment: &str) -> bool {

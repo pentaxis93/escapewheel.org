@@ -1392,16 +1392,16 @@ window.ready = true;
     await p.goto(`${site.origin}/`);
     const fits = [];
     for (const [link, address] of [
-      ['footer a[href="/studies/"]', "/studies/"],
-      ['main a[href="/studies/lamp-list/"]', "/studies/lamp-list/"],
+      ['footer a[href="/research/"]', "/research/"],
+      ['main a[href="/research/lamp-list/"]', "/research/lamp-list/"],
       ['main a[href="/wheel/hub/#pass-1-the-body"]', "/wheel/hub/#pass-1-the-body"],
-      ['#pass-1-the-body a[href="/studies/lamp-list/"]', "/studies/lamp-list/"],
+      ['#pass-1-the-body a[href="/research/lamp-list/"]', "/research/lamp-list/"],
     ]) {
       await p.click(link);
       await p.waitForURL(`**${address}`);
       fits.push(await sideways(p));
     }
-    check(fits.every(Boolean), `at 390 px a reader goes from the footer to the studies, to one, to its pass, and back, and each page fits (${fits})`);
+    check(fits.every(Boolean), `at 390 px a reader goes from the footer to Research, to a study, to its pass, and back, and each page fits (${fits})`);
     await p.close();
   }
   // A song, on the first entry of that Wheel, whose audio the host serves and

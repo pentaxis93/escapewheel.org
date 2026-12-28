@@ -4,7 +4,15 @@ Date: 2026-12-28
 
 ## Status
 
-Accepted.
+Accepted, amended 2026-12-28.
+
+Amended 2026-12-28 by the operator: the section is called **Research**, at
+`/research/`. This supersedes the specification's Studies, at `/studies/`,
+under which no study was published. The reason: the section now serves
+colleagues too, with studies, results on the method, and open tests. It is the
+one section for writing addressed to them, with no separate blog. What a single
+page is called is open again, since a result or an open test may not be a
+study. Until that is decided, a page is a study.
 
 ## Context
 
@@ -43,5 +51,5 @@ committed is public. A study is no part of the site's graph.
 
 The program cannot tell whether a study states its limits or whether its text
 was approved, so both rest on the routine in
-[docs/site.md](../site.md#studies). Whether a station's account may cite a
+[docs/site.md](../site.md#research). Whether a station's account may cite a
 study was not needed and is not decided here. It is the operator's.
