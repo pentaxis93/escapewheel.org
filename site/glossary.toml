@@ -522,7 +522,7 @@ own = true
 [[term]]
 name = "Clause"
 forms = ["Clauses", "clause", "clauses"]
-definition = "In the Wheel's [method](/method/), a part of a statement reduced on its own. Spare Direct divides the statement into clauses whose letters are counted separately, as Unison's THIS MY WISH, FIVE SHEATHS, and ONE BELL. The letter wheel always has two: THIS MY WISH and the whole wish after it, each reduced to an ordered sequence of positions. The word is the method's own for these verbless parts, rather than grammar's."
+definition = "In the Wheel's [method](/method/), a part of a statement reduced on its own. Spare Direct divides the statement into clauses whose letters are counted separately, as Unison's THIS MY WISH, FIVE SHEATHS, and ONE BELL. The letter wheel always has two: THIS MY WISH and the whole wish after it, each reduced to an ordered sequence of positions. The word is the method's own for these parts, rather than grammar's."
 own = true
 
 [[term]]
@@ -1649,7 +1649,7 @@ rung = 2
 [[term]]
 name = "Statement of intent"
 forms = ["statement of intent", "Statement of intent", "SOI"]
-definition = "A working's one line: THIS MY WISH, then the state, verbless. The dial encodes its letters."
+definition = "The words of a working: THIS MY WISH, then the wish. The dial encodes its letters."
 own = true
 
 [[term]]
@@ -2023,12 +2023,6 @@ lenses = ["throat"]
 text = "In the Aṣṭāṅga Hṛdaya, a text of Āyurveda, prāṇa has its place in the head and moves through the chest and the throat."
 
 [[term]]
-name = "Verbless"
-forms = ["verbless", "Verbless"]
-definition = "Without a verb. In these notes a statement of intent is verbless so that it names its state as already so, without process or duration."
-own = true
-
-[[term]]
 name = "Vessel"
 forms = ["the vessel", "The vessel", "ritual vessel"]
 definition = "In these notes, the field of attention into which a working is set: that which the Braid clears and charges, and in which the two meet and hold. The term is the Hub's own, whose name is the vessel and the engine. In alchemy, the Supplement to Ruland's *Lexicon of Alchemy* says that dissolving and coagulating, and the other terms for converting the elements, refer to one operation, which Nature, assisted by art, performs in one vessel, the Vase of the Philosophers, once the matter has been purified and sealed in the Hermetic Egg; it calls the Philosophical Vase the receptacle of all tinctures ([Ruland, *A Lexicon of Alchemy*, trans. Waite, Supplement, s.vv. Convert, Vase](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt))."
@@ -2135,7 +2129,7 @@ rung = 2
 [[term]]
 name = "Working"
 forms = ["working", "workings", "Working"]
-definition = "The whole act of one face at a station of the Wheel: a single archetype, formulated as a verbless statement of intent and transmuted into the geometry of a watch dial by [the method](/method/). It may have a song as well. A song cast later for a face already published is a working of its own, which takes over that face's statement. Once cast, a working carries a number on the Thread, as #7, that never changes."
+definition = "The whole act of one face at a station of the Wheel: a single archetype, formulated as a statement of intent and transmuted into the geometry of a watch dial by [the method](/method/). It may have a song as well. A song cast later for a face already published is a working of its own, which takes over that face's statement. Once cast, a working carries a number on the Thread, as #7, that never changes."
 own = true
 
 [[term]]

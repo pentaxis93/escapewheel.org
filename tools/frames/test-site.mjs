@@ -1758,7 +1758,7 @@ window.ready = true;
       check(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `at ${width} px the home page fits the screen`);
     }
     await p.goto(`${site.origin}/philosophy/`);
-    check(await p.locator(".essays > li").count() === 3, `at ${width} px Philosophy lists three top-level pages`);
+    check(await p.locator(".essays > li").count() === 4, `at ${width} px Philosophy lists four top-level pages`);
     check(await p.locator(".essays .essay-section[data-moved-fragment]").count() === 6, `at ${width} px Philosophy links all six concepts`);
     await p.locator("#the-five-domains").click();
     check(await p.locator(".philosophy .dial-figure").count() === 1, `at ${width} px the five domains have their dial`);

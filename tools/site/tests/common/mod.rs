@@ -76,6 +76,12 @@ pub fn site_in(dir: &Path) {
     let colophon = dir.join("site/copy/colophon.md");
     let text = fs::read_to_string(&colophon).unwrap();
     fs::write(colophon, text.replace("[library](/library/)", "library")).unwrap();
+    // The Method page links essays this fixture omits: they lead to a
+    // domain reserved for examples instead. The site's own would be checked.
+    let method = dir.join("site/copy/method.md");
+    let text = fs::read_to_string(&method).unwrap();
+    let text = text.replace("](/philosophy/", "](https://example.org/philosophy/");
+    fs::write(method, text).unwrap();
     // The starter kit invitation links to Calx, a face this fixture omits.
     let approaches = dir.join("site/copy/approaches.md");
     let text = fs::read_to_string(&approaches).unwrap();

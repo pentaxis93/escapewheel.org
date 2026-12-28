@@ -68,6 +68,9 @@ stance = "figures"
 own = true
 text = "A cough drop, too late to unwrap"
 
+[what-stays]
+line = "How mathematics can look for one archetype in many rites."
+
 [magic-as-technique]
 line = "What becomes of magic once its method is understood."
 

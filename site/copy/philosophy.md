@@ -160,6 +160,265 @@ the North.
 At the end of the phrase, four bows lift. There is room for
 another breath.
 
+# What stays when the forms change {#what-stays}
+
+A woman sings a lullaby to her sister's baby. Her voice is lower than her
+sister's, so she starts on a lower note, and every note after it comes out
+lower too. The baby hears the song it knows.
+
+In 1890 the Austrian philosopher Christian von Ehrenfels
+[asked what a melody is](https://plato.stanford.edu/entries/ehrenfels/),
+if it can be known again in another key. It could hardly be the sum of its
+notes. It had to be something more, a quality that belongs to the whole.
+
+A welcome can change its notes as well. One household meets a stranger
+with bread and salt. Another brings water for the feet. In a third, coffee
+is roasted, ground, and poured while the guest looks on. A visitor who
+knew only the bread and salt might sit through the whole business of the
+coffee, wondering when the welcome would begin.
+
+Is there a tune in it? If there is, it ought to be possible to find it
+without deciding beforehand how it goes.
+
+## Jobs and looks
+
+A raft and a bridge look nothing alike. Both bring someone across.
+
+What two things have in common may be hidden from the eye and plain in
+what they do. So the question to put to the bread and the coffee is what
+gets done. Does the host give something? Does the stranger cross a
+threshold? Is the stranger, at the end of it, a guest? Every welcome is
+asked the same questions. Either the account says yes, or it doesn't say.
+The answers make a table.
+
+There is a branch of mathematics for tables of this kind. Rudolf Wille,
+who worked in Darmstadt, set it out in 1982. His field was lattice theory,
+the study of certain kinds of order, and he called his paper an attempt to
+"[reinvigorate connections with our general culture](https://cs.uwaterloo.ca/~jhoey/teaching/cogsci600/papers/Anderson2.pdf)".
+He took up an old idea about ideas. The
+[Port-Royal *Logic*](https://archive.org/details/artofthinking00arnauoft/page/49)
+of 1662 had said that a general idea has two sides, the attributes it
+involves and the things it applies to. Wille gave the pair an exact form.
+Out of any table of things and their attributes come all of its concepts,
+and an order among them, and they come out in only one way. This is formal
+concept analysis.
+
+The Wheel uses it to look for an archetype. The witnesses are accounts
+from many lineages, each of which has given the archetype a form of its
+own. [The Method page](/method/#finding-the-harmonics) goes through the
+procedure with seven foods, one of them porridge.
+
+Somebody has to ask the questions and somebody has to answer them. After
+that the order is no longer a matter of opinion.
+
+## What a thing is
+
+There is a thought behind this that is older than Wille's paper, and it
+concerns what it means to say what something is.
+
+In 1872 the geometer Felix Klein
+[looked for one idea](https://arxiv.org/abs/0807.3161) that would hold the
+various geometries of his time together. He proposed to begin with the
+changes. A figure may be moved, turned, or enlarged. A geometry is the
+study of whatever stays the same through all the changes it allows. Slide
+a triangle across the table and its angles go with it. They belong to the
+triangle. Its distance from the coffee cup belonged only to the moment.
+
+The lullaby is known in the same way. Each singer changes the key, and
+what the changes leave alone is the tune. The word for it is *invariant*.
+
+The Wheel supposes that an archetype is known like this too. Bread, water,
+and coffee are the changes. The archetype is whatever they leave alone.
+This makes many lineages necessary, and makes their differences welcome.
+From one rite by itself nobody could say which part was the tune and which
+was the key.
+
+The sameness is a sameness of shape, and for that the word *topology*
+comes readily to mind. In the strict sense the word belongs to another
+branch, where the changes are stretching and bending. The mathematics used
+here is the mathematics of order.
+
+## The less it asks
+
+Suppose five jobs are done in the welcome with bread and salt. A few other
+welcomes do all five. At least as many do some four of them, since
+whatever does all five does those four as well.
+
+That is so obvious that it hardly seems to need a mathematician. It holds
+for every table there is. Take something away from what is asked, and the
+company can grow but never shrink. Where one shape lies inside another,
+the simpler of the two is the one that more peoples, or at least as many,
+have in common.
+
+The Wheel gives an archetype a station, and chooses the harmonics of that
+station from the forms in which it stands whole. They follow this line.
+The first is a rite with a great deal in it. At each step something is set
+down, and the company grows. At the last very little is left, and the work
+still gets done.
+
+Contemplatives have described a road like this one from the inside. About
+the year 500 a writer who called himself Dionysius the Areopagite compared
+it to the [carving of a statue](https://archive.org/details/dionysiusareopag00pseu/page/195),
+where the figure comes to light as the marble around it is taken away. He
+noticed what became of his sentences on the way.
+
+> the more that we soar upwards the more our language becomes restricted
+
+[Dionysius, *The Mystical Theology*, chapter III](https://archive.org/details/dionysiusareopag00pseu/page/198).
+
+He went on from there into silence. For Dionysius the silence was the
+arrival.
+
+The table has a silence of its own. When every last job has been taken
+away, the shape that remains asks for nothing at all, and everything in
+the world has it. The Wheel stops short of that. A welcome that asks for
+nothing may be a fine thing, but somebody still has to open the door.
+
+## Older company
+
+Mathematics has been sent on such errands before.
+
+In the 1270s Ramon Llull, of Majorca, began to work out
+[an *Art*](https://plato.stanford.edu/entries/llull/) founded on what
+Jews, Christians, and Muslims could all grant about God: goodness, wisdom,
+eternity, and the rest. He set the attributes on circles, and some of the
+circles could be turned, to bring each one round to the others. He hoped
+that whoever followed the combinations would come out a Christian.
+
+Llull had found something that three religions share, and he had also
+decided where it led. He knew the answer before he turned the circles.
+
+A grammar offers a happier case. Pāṇini's Sanskrit grammar opens with
+fourteen short lines that put the sounds of the language in a peculiar
+order. A [later commentary](https://en.wikipedia.org/wiki/Shiva_Sutras)
+says that Śiva sounded them on his drum. In 2004 the linguist Wiebke
+Petersen [examined that order](https://user.phil.hhu.de/~petersen/paper/petersen_jolli_proof.pdf)
+with the help of concept lattices. She proved that, for the use the
+grammar makes of it, it can't be done with fewer repeated sounds or fewer
+markers between them.
+
+It is a beautiful theorem, and it is about the order of the sounds. On the
+subject of the drum it has nothing to say.
+
+## Three doubts
+
+### They may have learned it from each other
+
+Edward Tylor once read a
+paper to the Anthropological Institute in London, comparing the marriage
+customs of between three and four hundred peoples. It was printed in 1889
+with the discussion that followed. Francis Galton wanted to know how far
+the peoples were independent of one another. Some might have had their
+customs
+"[from a common source](https://archive.org/details/in.ernet.dli.2015.529708),
+so that they were duplicate copies of the same original". Ten witnesses
+who heard it all from an eleventh are one witness.
+
+The Wheel leaves out one lineage at a time and looks to see whether the
+shape is still there. That catches a shape that rests on a single people.
+It doesn't catch two peoples who were neighbors. A count of lineages is no
+count of separate discoveries.
+
+### The likeness may be in the eye
+
+In the year of Wille's paper the
+historian of religions Jonathan Z. Smith published an essay called
+"[In Comparison a Magic Dwells](https://classics.osu.edu/sites/classics.osu.edu/files/Magic_Dwells.pdf)".
+A scholar is reminded of one thing by another. The feeling of likeness is
+the scholar's, and it goes into the book as a connection between the
+things. This, Smith wrote, "is not science but magic".
+
+A grimoire has less reason than most books to take offense. All the same,
+he has a point. The lattice is nobody's impression, but the questions were
+somebody's. Whoever thought to ask about the threshold had thresholds in
+mind. The table can't cure that. It does put the trick on the table, with
+the sleeves rolled up. Every yes shows the words it rests on. A reader who
+would have said no can change the answer and see what falls.
+
+Where there is no yes there is only a silence, and a silence may mean that
+nobody thought the thing worth writing down. As for who answers, in the
+Wheel's tables it has so far been language models. They have read a great
+deal and have never welcomed anybody. No human reader has checked their
+answers yet.
+
+### There may be nothing there
+
+Ludwig Wittgenstein
+[wondered what all games have in common](https://en.wikipedia.org/wiki/Family_resemblance),
+the ones with boards, with cards, with balls. His advice was to "look and
+see whether there is anything common to all". What he saw was a family. One
+member has the build, another the walk, and no feature belongs to
+everybody.
+
+The welcomes can't turn out quite like that, and it is no credit to them.
+They were gathered because in each of them a stranger becomes a guest, so
+they are bound to have that much in common. Llull would have recognized
+the arrangement. What the table can still find out is whether anything
+else always comes along, and whether the whole of it rests on one people.
+It can't find out that there is no such thing as a welcome.
+
+About the likenesses in between, Wittgenstein may well be right. In six
+tables that were made for one station, any two jobs turned up together
+hardly more often than if somebody had shuffled them. The way from the
+full rite down to the bare one leads through shapes that are there in the
+table. It was the Wheel that chose to go that way.
+
+There is a fairer trial, and it hasn't been made. Rites of every kind
+would be gathered with no archetype in mind. The questions would come from
+somebody who hadn't been told what was being looked for. Then one could
+see whether a welcome came out by itself.
+
+## The step after the last
+
+The calculation ends with a shape that recurs. It recurs in texts, as
+somebody read them. From there to an archetype, an innate state that all
+those forms were made to hold, there is one more step, and mathematics
+doesn't take it.
+
+The Wheel does. It takes what the changes leave alone for the archetype
+itself. In the Wheel's view there is
+[one mind](/philosophy/magic-as-technique/one-mind/), looking out from a
+great many places. If so, it would be no wonder that people who never met
+should know the same tune. The lattice doesn't prove this, and it gives
+the same answer to a reader who believes nothing of the kind.
+
+What the mathematics does for a conviction of this kind is give it ways to
+be wrong. A quotation can be missing from its page. A yes can be struck
+out, and a harmonic may go with it. A shape that seemed to belong to
+everyone can disappear when a single people leaves the room.
+
+## In another key
+
+The bread and salt and the coffee are old, and the welcome can be told
+again.
+
+In the [book of Genesis](https://www.gutenberg.org/ebooks/10) Abraham sits
+in the door of his tent in the heat of the day. He sees three men and runs
+to meet them. He has water fetched for their feet, and a calf dressed, and
+stands by under the tree while they eat. The chapter has already said who
+was coming: "And the LORD appeared unto him."
+
+Genesis had tents and calves to speak with. The Wheel has modern English,
+and all that has come into it since, down to the machines that learn. What
+it tells in that language is put to the same questions. Suppose it gives a
+yes wherever one of the old welcomes does, and nowhere else. Then a row
+can be added to the table, and nothing in the order has to move.
+
+The table leaves the rest open. What is told may have happened to nobody.
+It may be as small as a cup or as large as a sea, since no column asks
+about size. The Wheel suspects that nothing is lost there. Its hypothesis
+is that an archetype has no size at all. Whatever is looked at carefully
+opens until it fills the whole of sight, and is as full of detail as
+anything larger. A meal under a tree had room for the Lord.
+
+A table that never asked about size can't settle this. It can be tried, by
+telling one harmonic very small and very large, and seeing whether
+anything goes missing. A wish is a small thing to begin with, an archetype
+put into words.
+
+The baby's mother comes home. She takes up the lullaby in the middle of a
+line, at her own pitch, and the baby goes on falling asleep.
+
 # Magic as technique {#magic-as-technique}
 
 On January 19, 1968, *Science* published a

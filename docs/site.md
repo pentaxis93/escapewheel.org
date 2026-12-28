@@ -1765,7 +1765,10 @@ the plain spaces of the copy.
 describes the face and song as renderings of the same mark, then gives
 each method its own section. The stable headings and anchors
 are Spare Direct at `/method/#spare-direct` and The letter wheel at
-`/method/#the-letter-wheel`. The renderer gives the copy's level-2 and
+`/method/#the-letter-wheel`. Station pages are to link into Finding the
+harmonics, at `/method/#finding-the-harmonics` and at its headings from
+What a harmonic is on, so a change to one of those headings moves an
+address they hold. The renderer gives the copy's level-2 and
 level-3 headings the same anchors from their words as Philosophy's. Its
 Markdown twin keeps those headings. Copy may hold
 external `https` and `http` source links: the Markdown check permits these,

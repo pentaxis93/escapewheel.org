@@ -58,6 +58,10 @@ The Wheel is a sequence of watch faces.
 
 {{cards: station prana}}
 DOOR
+# The Method page links essays this fixture omits: they lead to a domain
+# reserved for examples instead. The site's own would be checked.
+sed 's|](/philosophy/|](https://example.org/philosophy/|g' \
+  "$repo/site/copy/method.md" > "$into/site/copy/method.md"
 # The starter kit invitation links to Calx, a face this fixture omits.
 awk 'BEGIN { RS = ""; ORS = "" }
      !/^\*\*As a listener\.\*\*/ { if (printed++) print "\n"; print $0 "\n" }' \

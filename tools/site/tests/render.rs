@@ -2974,6 +2974,7 @@ fn philosophy_and_wheel_destinations_have_their_own_pages() {
     let paths = [
         "chora-zoe-and-the-braid",
         "the-five-domains",
+        "what-stays",
         "magic-as-technique",
         "magic-as-technique/an-idea-met-again",
         "magic-as-technique/meeting-the-integers",
@@ -3008,7 +3009,7 @@ fn philosophy_and_wheel_destinations_have_their_own_pages() {
         if let Some(after) = paths.get(i + 1) {
             assert!(page.contains(&format!("rel=\"next\" href=\"/philosophy/{after}/\"")));
         }
-        if i > 2 {
+        if slug.contains('/') {
             assert!(opening.contains(&format!("id=\"{id}\" href=\"/{path}\"")));
             assert!(opening_md.contains(&format!("<a id=\"{id}\"></a>")));
             assert!(opening_md.contains(&format!("](/{path}index.md)")));
