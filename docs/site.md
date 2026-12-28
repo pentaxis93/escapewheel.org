@@ -627,8 +627,8 @@ operator's word.
 
 A station stands on its domain's page under its slug, its name in lower case
 without its diacritics, as `#sunnata`, and its page has the same slug in its
-address. Where two stations of the Wheel bear one name, the later carries an
-`anchor` of its own in the source: the Hub's sixth pass has a Viriya, at
+address. Where two stations of the Wheel bear one name, the later carries a
+`slug` of its own in the source: the Hub's sixth pass has a Viriya, at
 `viriya-bala`, as its third has, at `viriya`. `site check` refuses a slug
 that two stations share, on whatever pages they stand.
 
@@ -1192,8 +1192,11 @@ The drafting rules:
   can be set alone.
 - **The first substantive claim is the lead.** `takes`, `extends`, and
   `sets-aside` claims are substantive.
-- A claim names no other destination. No two claims of one destination have
-  the same stance and text, and no claim names a lens or a term twice.
+- A claim names no other destination. A claim and an
+  [insight](#the-insights) do not say one sentence twice: the second reader of
+  the insights pass compares each record with the claims at the same
+  destinations. No two claims of one destination have the same stance and text,
+  and no claim names a lens or a term twice.
 
 #### What is computed
 
@@ -1266,7 +1269,9 @@ a return goes after the faces of the station's earlier castings. The list
 is the one record of the order of a station's faces, and it follows their
 numbers in the Thread: `site check` refuses a list that does not. A face's
 published day need not follow its casting.
-No source says how one face of a station stands to another.
+No source ranks one face of a station above another, or roots one in
+another, and an [insight](#the-insights) may say what each face holds beside
+its siblings.
 
 A face belongs at a station when to wear it is to wear the station: it
 holds the station's one archetype. All the faces of a station pass that
@@ -1310,6 +1315,74 @@ face, and beside the tick of a station that holds a chord, a small mark
 of its own, which the key names while the figure holds one.
 [ADR 0008](adr/0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md)
 records the decision.
+
+### The insights
+
+An insight tells how faces, stations, or passes stand to each other, which no
+one working shows. Each is one record, `site/insights/<id>.toml`
+([ADR 0048](adr/0048-an-insight-of-the-wheel-s-workings-is-a-record-of-its-own-shown-where-its-stations-stand.md)),
+whose id, lowercase words of `a` to `z` joined by hyphens, is its anchor. This
+made-up one names stations by the slug that [An entry](#an-entry) gives:
+
+```toml
+about = ["alder", "birch"]  # the stations it is about, each by its slug
+raised = "brine"            # the casting whose formulation raised it, by its face's directory under faces/
+on = 2027-01-10             # the day it entered the site, with no time
+statement = "The faces of Alder and Birch keep one horizon line between them."
+text = "Ember and Brine set their horizons at one height, and neither says so."  # the evidence
+rests = ["ember", "brine"]  # the castings the present words rest on
+test = "A third face at either station that sets its horizon elsewhere would go against it."
+borne_out = [{ by = "lantern", how = "making" }]  # optional: castings that have borne these words out; how: making or wear
+# reworded_after = "moth"   # optional: the casting its words were last changed after
+
+# One that did not hold has only about, raised, on, and this table. Its text says what was
+# proposed and what went against it, the making too where one did. The render names the raising
+# casting, and for a wear adds a sentence linking the Field notes of the casting that went against it.
+# [not_held]
+# text = "A shared horizon line between Alder and Birch was proposed; Kiln sets its horizon elsewhere."
+# against = { by = "kiln", how = "making" }  # optional: the casting that went against it
+```
+
+New words take `reworded_after` and drop `borne_out`. The **standing** is never
+typed: `not_held` means it did not hold, a casting in `borne_out` that it is
+held, and otherwise it is untested. Its **home** follows from `about`:
+
+| `about` holds | Home, and where on its page |
+| --- | --- |
+| one station | the station's page, after Workings |
+| stations of one pass | the domain's page, after that pass's stations |
+| stations of several passes of one domain | the domain's page, before the passes and their index |
+| stations of several domains | `/wheel/`, last |
+
+A station's page also links each insight about it that stands and is told
+elsewhere. A home orders by `on`, then id, with those that did not hold last,
+under **Raised and not held**. `site check` refuses:
+
+- a file there not so named, an unknown, missing, or surplus key (an empty
+  `borne_out` is never surplus), and an `on` with a time;
+- a `statement` that is not one line of plain NFC text, 1 to 160 characters,
+  with no control character and no space at either end;
+- a `text`, `test`, or `not_held.text` with no words or over 120, 40, or 60
+  (runs between white space in the source, so a lone mark counts), a second
+  paragraph in either of the last two, and in any of the three, anything but
+  paragraphs, emphasis, and `[words](address)` links, the words holding a letter
+  or a digit, the address a path from the site's root ending in `/` before any
+  fragment, with no query, or another site's `https` address;
+- a break of [the voice](#the-voice) in those four fields, or in the tool's
+  fixed lines under the Insights heading and over a station's pointers;
+- an `about` or `rests` that is empty or names one twice, a slug no station
+  has, and a single station with no page;
+- a casting that is no published entry's face, and a `wear` of a face whose
+  entry has no Field notes;
+- in `borne_out`, a casting named twice, also in `rests`, `raised`, or
+  `reworded_after`, or cast, by the order of a station's `faces`, before the
+  `raised` or `reworded_after` casting at the same station.
+
+The render refuses a broken link or fragment within the site (outside the paths
+where the host serves audio and counts), a repeated `id` on a page, and an
+offer's checkout off that offer's page and twin. It tries no outside address. The
+glossary links and counts terms in `text`, `test`, and `not_held.text` as in
+any page text, and none in a statement.
 
 ### A face with no station
 
@@ -1454,7 +1527,7 @@ beyond that check.
   entry's prose states none
   ([ADR 0036](adr/0036-published-entries-are-revised-under-change-warrant.md)).
 - A station whose name changes changes its slug, and so its page's address.
-  Give it its former slug as its `anchor` to keep the address.
+  Give it its former slug as its `slug` to keep the address.
 - A domain added or taken away changes what the Philosophy page's copy
   says, `site/copy/philosophy.md`, which names the five domains and the
   four Quarters in words.
