@@ -2162,7 +2162,7 @@ is made up:
 
 ```toml
 title = "Where the lamp list comes from"
-passes = ["/wheel/hub/#pass-1-the-body"]
+passes = ["/wheel/hub/#pass-1-the-vayus"]
 published = 2027-01-10
 # corrected = 2027-02-01
 text = '''
@@ -2186,7 +2186,8 @@ The text takes what the site's Markdown takes: no raw HTML, no image, and no
 table. Who made the study, what it rests on, what could not be verified, and
 the decision it led to are said in the text, where each serves the argument.
 No term is linked for the writer, who links one where the study means it, and
-links each passage that the Library holds. `site check` refuses a file that is
+links each passage that the Library holds. A link to the site begins with
+`/`, which the render holds to a page that is there. `site check` refuses a file that is
 not of this form, or that names no pass of the Wheel, and the voice's check
 reads its title and text. A link to a page or a passage that is not there
 fails the render.

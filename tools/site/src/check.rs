@@ -849,14 +849,13 @@ pub(crate) fn face_name(name: &str) -> bool {
 /// directories and top-level files alike, which a hosted path may not begin
 /// with. The cards, named `card-<hash>.png`, are held by their prefix. A test
 /// holds it to every top-level name of a rendering.
-const WRITTEN_FIRST: [&str; 29] = [
+const WRITTEN_FIRST: [&str; 28] = [
     "entries",
     "faces",
     "wheel",
     "assets",
     "glossary",
     "library",
-    "studies",
     "colophon",
     "install",
     "approaches",
@@ -882,11 +881,12 @@ const WRITTEN_FIRST: [&str; 29] = [
 ];
 
 /// Whether the render writes `segment` at the top of its output: a directory
-/// or file of `WRITTEN_FIRST`, a card, the render's own mark, or its asset
-/// manifest.
+/// or file of `WRITTEN_FIRST`, the studies' section, a card, the render's own
+/// mark, or its asset manifest.
 #[must_use]
 pub fn written_at_top(segment: &str) -> bool {
     WRITTEN_FIRST.contains(&segment)
+        || segment == study::LIST.0.trim_matches('/')
         || segment.starts_with("card-")
         || segment == crate::render::MARK
         || segment == crate::assets::MANIFEST
