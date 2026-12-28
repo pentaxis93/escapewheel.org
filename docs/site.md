@@ -2071,6 +2071,13 @@ its own exits, given beside each of its two modes.
   page's path; the section, which is the last `id` before the link; the words
   linked; and the address they lead to. It exits 1 for a rendering it cannot
   read and for a page that is not in it.
+- `target/bin/site crossing <record> <private file>...` serves the insights
+  and not the glossary. It prints each run of eight or more words that the
+  record's file shares with a private file, after that file's path, comparing
+  the words of each file's text, code, and HTML without case or punctuation.
+  It advises a reader and decides nothing, so it exits 0 whether or not it
+  lists a run, and 2 where it cannot read a file. It writes no file. What it
+  prints holds a private file's words and stays on the host.
 - `sh tools/glossary-links.sh list [<page>]` renders the working tree as the
   preview does and prints its term links, or those of one page. It exits 0
   when it has listed, and 2 when it cannot run: a render refused, or a page

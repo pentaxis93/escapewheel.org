@@ -11,6 +11,10 @@
 //!                                  the site as the preview renders it, with no
 //!                                  cards
 //! site links <rendering> [<page>]  the term links of a rendering, by page
+//! site crossing <record> <private file>...
+//!                                  each run of eight or more words that a
+//!                                  record shares with a private file; what
+//!                                  it prints stays on the host
 //! site preview [--port <n>] [--audio <dir>]
 //!                                  the working tree with the specimen, served
 //!                                  on the tailnet and loopback, and a draft's
@@ -32,9 +36,9 @@ use std::process::ExitCode;
 use site::publish::{Options, publish};
 use site::radicle::Rad;
 use site::render::{Chromium, Mode, NoCards, render};
-use site::{check, destination, glossary, links, preview, song, source};
+use site::{check, destination, glossary, insight, links, preview, song, source};
 
-const USAGE: &str = "usage: site check | site seal <name> | site sources [<lineage>] | site lenses [<id>] | site render [--preview] --out <dir> | site links <rendering> [<page>] | site preview [--port <n>] [--audio <dir>] | site publish | site song <file> | site song --served <entry>";
+const USAGE: &str = "usage: site check | site seal <name> | site sources [<lineage>] | site lenses [<id>] | site render [--preview] --out <dir> | site links <rendering> [<page>] | site crossing <record> <private file>... (what it prints stays on this host) | site preview [--port <n>] [--audio <dir>] | site publish | site song <file> | site song --served <entry>";
 
 fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
     let root = Path::new(".");
@@ -130,6 +134,10 @@ fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
             let page = args.get(2).map(String::as_str);
             links::list(Path::new(rendering), page)
                 .map_err(|why| (1, vec![format!("site links: {why}")]))
+        }
+        ["crossing", record, private @ ..] if !private.is_empty() => {
+            insight::crossing(Path::new(record), private)
+                .map_err(|why| (2, vec![format!("site crossing: {why}")]))
         }
         ["preview", rest @ ..] => {
             let (port, audio) = match rest {

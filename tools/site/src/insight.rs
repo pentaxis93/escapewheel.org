@@ -7,6 +7,8 @@ use std::path::Path;
 
 use pulldown_cmark::{Event, Options, Parser, Tag, TagEnd};
 use serde::Deserialize;
+use unicode_normalization::UnicodeNormalization;
+use unicode_normalization::char::is_combining_mark;
 use url::Url;
 
 use crate::source::{self, Entry, Face, Part};
@@ -522,6 +524,71 @@ fn is_id(id: &str) -> bool {
         .all(|word| !word.is_empty() && word.bytes().all(|b| b.is_ascii_lowercase()))
 }
 
+/// The fewest words in a row that `crossing` lists.
+const RUN: usize = 8;
+
+/// Each run of `RUN` or more words that the file at `record` shares with one
+/// of `private`, after that file's path. A run listed stands whole in both
+/// files. It advises the reader of a record before it is published, and what
+/// it gives holds a private file's words.
+pub fn crossing(record: &Path, private: &[impl AsRef<Path>]) -> Result<Vec<String>, String> {
+    let read = |path: &Path| {
+        fs::read_to_string(path)
+            .map(|text| words(&text))
+            .map_err(|e| format!("{}: {e}", path.display()))
+    };
+    let own = read(record)?;
+    let mut listed = Vec::new();
+    for path in private {
+        let path = path.as_ref();
+        let theirs = read(path)?;
+        let mut end = 0;
+        for at in 0..own.len() {
+            // The longest match from here, listed where it passes the last one.
+            let matched = |from| {
+                let pairs = own[at..].iter().zip(&theirs[from..]);
+                pairs.take_while(|(mine, other)| mine == other).count()
+            };
+            let length = (0..theirs.len()).map(matched).max().unwrap_or(0);
+            if length >= RUN && at + length > end {
+                end = at + length;
+                listed.push(format!("{}: {}", path.display(), own[at..end].join(" ")));
+            }
+        }
+    }
+    Ok(listed)
+}
+
+/// The words of a file's text, code, and HTML, in lower case and without
+/// punctuation.
+fn words(text: &str) -> Vec<String> {
+    let mut plain = String::new();
+    for event in Parser::new_ext(text, Options::empty()) {
+        match event {
+            Event::Text(part) | Event::Code(part) | Event::Html(part) | Event::InlineHtml(part) => {
+                plain.push_str(&part)
+            }
+            // These open and close within a word.
+            Event::Start(Tag::Emphasis | Tag::Strong | Tag::Link { .. })
+            | Event::End(TagEnd::Emphasis | TagEnd::Strong | TagEnd::Link) => {}
+            _ => plain.push(' '),
+        }
+    }
+    // So that a word matches however its apostrophe is written.
+    plain
+        .chars()
+        .filter(|&c| !matches!(c, '\'' | '‘' | '’'))
+        .collect::<String>()
+        .split(|c: char| !c.is_alphanumeric() && !is_combining_mark(c))
+        // A mark before the first letter belongs to whatever the split took.
+        .map(|word| word.trim_start_matches(is_combining_mark))
+        .filter(|word| !word.is_empty())
+        // And however its accents are encoded, which is settled in lower case:
+        // not every letter with a composed small form has a composed capital.
+        .map(|word| word.to_lowercase().nfc().collect())
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -641,6 +708,79 @@ mod tests {
             "low_horizon.toml",
         ];
         refused(&names.map(|name| (name, sound.clone())));
+    }
+
+    /// What `crossing` lists of a record against one private file, each made
+    /// of the text given, and that file's path.
+    fn crossed(record: &str, private: &str) -> (Vec<String>, String) {
+        let root = tempfile::tempdir().unwrap();
+        let from = root.path().join("record.toml");
+        let to = root.path().join("private.md");
+        fs::write(&from, record).unwrap();
+        fs::write(&to, private).unwrap();
+        let listed = crossing(&from, std::slice::from_ref(&to)).unwrap();
+        (listed, to.display().to_string())
+    }
+
+    /// Eight made-up words.
+    const SHARED: &str = "the amber heron waits beside a quiet river";
+
+    #[test]
+    fn a_run_of_eight_shared_words_is_listed_with_its_file() {
+        // Another case, emphasis, and a link.
+        let record = "text = \"The *amber* [heron waits](/method/), beside a QUIET river.\"\n";
+        let (listed, path) = crossed(record, SHARED);
+        assert_eq!(listed, [format!("{path}: {SHARED}")]);
+    }
+
+    #[test]
+    fn a_run_of_seven_shared_words_is_not_listed() {
+        let record = "text = \"Amber heron waits beside a quiet river at dusk.\"\n";
+        let (listed, _) = crossed(record, SHARED);
+        assert_eq!(listed, Vec::<String>::new());
+    }
+
+    #[test]
+    fn a_combining_mark_stays_in_its_word_and_makes_none_of_its_own() {
+        // q with an acute has no composed form. U+0345 is a mark that counts
+        // as a letter. A sign's selector is a mark that is no part of the word
+        // set against it.
+        assert_eq!(
+            words("xq\u{301}r \u{345} \u{26a0}\u{fe0f}quiet"),
+            ["xq\u{301}r", "quiet"]
+        );
+    }
+
+    #[test]
+    fn a_word_matches_however_its_case_and_accent_are_encoded() {
+        // The small j with a caron has a composed form, and the capital none.
+        let composed = "the \u{1f0}ota heron waits beside a quiet river";
+        let (listed, path) = crossed(&composed.replace('\u{1f0}', "J\u{30c}"), composed);
+        assert_eq!(listed, [format!("{path}: {composed}")]);
+    }
+
+    #[test]
+    fn overlapping_runs_are_one_only_where_both_files_have_them_as_one() {
+        let first = "amber birds cross quiet rivers below silver mountain";
+        let second = "birds cross quiet rivers below silver mountain peaks";
+        let record = format!("{first} peaks");
+        let (listed, path) = crossed(&record, &record);
+        assert_eq!(listed, [format!("{path}: {record}")]);
+        let (listed, path) = crossed(&record, &format!("{second}. {first}."));
+        assert_eq!(
+            listed,
+            [format!("{path}: {first}"), format!("{path}: {second}")]
+        );
+    }
+
+    #[test]
+    fn a_file_that_cannot_be_read_is_named() {
+        let root = tempfile::tempdir().unwrap();
+        let record = root.path().join("record.toml");
+        fs::write(&record, SHARED).unwrap();
+        let absent = root.path().join("absent.md");
+        let why = crossing(&record, std::slice::from_ref(&absent)).unwrap_err();
+        assert!(why.starts_with(&format!("{}: ", absent.display())), "{why}");
     }
 
     #[test]
