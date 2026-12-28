@@ -480,9 +480,13 @@ copied ones that a reader can miss. It advises that reader and decides
 nothing, so it succeeds whether or not it lists a run, and fails only where it
 cannot read a file.
 
-Compare words alone, in lower case, with punctuation, markup, and the targets
-of links left out, and the record's file whole, with no reading of its keys.
-Runs that overlap are printed as one. About 40 lines do it.
+Read each file with the Markdown parser the tool already has, the record's file
+whole, with no reading of its keys. Compare the words of the text, code, and
+HTML it gives, as it gives them, in lower case and without punctuation. A
+link's words count, and only what the parser reports apart from them as its
+destination or title does not. HTML is not read further. Runs that overlap are
+printed as one where both files have them as one. About 40 lines do it, tests
+apart, with no new dependency.
 
 The output holds a private file's words. The command writes no file, and its
 help says that what it prints stays on the host.
