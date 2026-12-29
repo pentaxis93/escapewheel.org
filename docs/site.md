@@ -1321,8 +1321,9 @@ records the decision.
 An insight tells how faces, stations, or passes stand to each other, which no
 one working shows. Each is one record, `site/insights/<id>.toml`
 ([ADR 0048](adr/0048-an-insight-of-the-wheel-s-workings-is-a-record-of-its-own-shown-where-its-stations-stand.md)),
-whose id, lowercase words of `a` to `z` joined by hyphens, is its anchor. This
-made-up one names stations by the slug that [An entry](#an-entry) gives:
+whose id, lowercase words of `a` to `z` joined by hyphens, is its anchor. The id
+has no digit, since a number of the Map can move. This made-up one names
+stations by the slug that [An entry](#an-entry) gives:
 
 ```toml
 about = ["alder", "birch"]  # the stations it is about, each by its slug
@@ -1354,9 +1355,11 @@ held, and otherwise it is untested. Its **home** follows from `about`:
 | stations of several passes of one domain | the domain's page, before the passes and their index |
 | stations of several domains | `/wheel/`, last |
 
-A station's page also links each insight about it that stands and is told
-elsewhere. A home orders by `on`, then id, with those that did not hold last,
-under **Raised and not held**. `site check` refuses:
+An insight about a whole pass or domain names every station of it in `about`,
+so that each station's page points to it. A station's page also links each
+insight about it that stands and is told elsewhere. A home orders by `on`, then
+id, with those that did not hold last, under **Raised and not held**.
+`site check` refuses:
 
 - a file there not so named, an unknown, missing, or surplus key (an empty
   `borne_out` is never surplus), and an `on` with a time;

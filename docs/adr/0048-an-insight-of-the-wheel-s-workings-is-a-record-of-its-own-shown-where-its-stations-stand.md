@@ -37,6 +37,51 @@ that casting's entry, and what it concludes is the Wheel's own, marked by its
 standing and its test. A second reader reads it beside the private sources
 before it is published.
 
+The design was made smaller on 2026-12-24, since what a reader of a station or
+a pass never meets costs more to build and keep than to go without. The liaison
+accepted these, each open to the operator's correction:
+
+- A record holds its present state, and no list of dated events from which the
+  standing would be worked out.
+- The number of insights to a home is guidance in the insights pass, and
+  `site check` does not fail on it.
+- No check looks for the Map's numbers in a text. The second reader does.
+
+A home, too, follows from the stations an insight is about and from nothing
+else. A key that moved a home outward was left out the same day, since no
+approved insight used it and every check and page would have carried it. A
+later insight that cannot be placed without such a key is the reason to open
+this again.
+
+On 2026-12-23 the operator approved the wording of the first insights with one
+sentence cut, which told a conclusion's possible second explanation: it only
+restates what every disciplined scientist already understands. So no insight's
+text carries general caution.
+
+The liaison, approving the design on 2026-12-23, answered these questions of
+the operator's, each open to their correction:
+
+- A pass's insights are met in the pass's section on its domain's page. A page
+  for each pass would give them room to grow, at the cost of a new family of
+  pages.
+- A hand records that a casting's making bore an insight out or went against
+  it, and a second reader checks it. A wear is recorded only at the operator's
+  word. So a making can reach the site before the operator has seen it; asking
+  their word for each would make every pass wait on their time.
+- After the first wording, which the operator approved and which sets the form,
+  a second reader and the liaison read an insight's text before it is
+  published. The operator's approval of every insight's wording was the other
+  choice.
+- No voice that took part is named, since the page would then say who said a
+  thing, which writing the text fresh is there to avoid.
+- An insight that did not hold stays on its home as one sentence, since a
+  reader cannot otherwise see that it was tried.
+
+The design (`docs/superpowers/specs/2026-12-23-formulation-insights-shown-design.md`
+at commit `d28b90a2be73`) and the plan
+(`docs/superpowers/plans/2026-12-23-formulation-insights-shown.md` at the same
+commit) give the reasoning in full.
+
 ## Consequences
 
 A station's page carries statements about the station as a whole. A record

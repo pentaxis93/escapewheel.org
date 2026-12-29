@@ -356,9 +356,9 @@ fn a_record_that_breaks_a_rule_of_its_form_is_refused_for_it_alone() {
         "text",
         Some(r#""[Ember](mailto:a@example.org) sets it.""#),
     );
-    // Section 2.2's form: what a text may hold is on a short list, a link is
-    // written one way, and its address is a page of the site or an outside
-    // source.
+    // The form of a record's texts: what one may hold is on a short list, a
+    // link is written one way, and its address is a page of the site or an
+    // outside source.
     for (id, text) in [
         ("listed-text", r#""- Ember sets it.""#),
         // The indentation of a first line is Markdown's, and makes code.
@@ -1329,7 +1329,9 @@ fn files(dir: &Path) -> BTreeMap<String, Vec<u8>> {
 /// place of the one it had: in the paths, the assets and their list, the
 /// search page, and `llms.txt`, and nowhere else. The index holds each
 /// page's text, and it and the script that reads it are named by their
-/// bytes, so a change to any page's text renames them (ADR 0021).
+/// bytes, so a change to any page's text renames them (ADR 0021). An insight
+/// is let into the index at that cost, since one left out of search would hide
+/// from a reader what its page is there to show.
 fn readdressed(
     before: BTreeMap<String, Vec<u8>>,
     after: &BTreeMap<String, Vec<u8>>,

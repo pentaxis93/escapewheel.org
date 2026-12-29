@@ -91,8 +91,9 @@ to read the private files.
    and read on every page each link that
    `diff "$scratch/before.txt" "$scratch/after.txt"` shows made or unmade. Where
    a record's word is linked to a term it does not mean, and the term's form is
-   right elsewhere, change the record's words. Then list what words each record
-   written or changed shares with a private capture:
+   right elsewhere, change the record's words. Published words cannot be called
+   back, and a reader can miss copied ones that a machine surely finds, so list
+   what words each record written or changed shares with a private capture:
 
    ```sh
    for record in site/insights/one-id.toml site/insights/another-id.toml; do

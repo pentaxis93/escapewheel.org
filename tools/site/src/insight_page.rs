@@ -184,6 +184,9 @@ fn in_full(
             .collect();
         Ok(format!("Rests on: {}.", list(&names?)))
     };
+    // The line names each casting, and makes no grade of their count. Untested
+    // speaks of what is recorded: the site cannot know that nothing made since
+    // bears on the insight.
     let standing = |form: &Form| -> Result<String, String> {
         let mut line = raised(entries, record, form)?;
         if record.standing() == Standing::Held {

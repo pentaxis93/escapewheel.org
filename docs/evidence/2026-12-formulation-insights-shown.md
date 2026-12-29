@@ -63,7 +63,8 @@ The build's own files are not committed with this evidence.
 - Finalize verification log: `final-verify.log`
 - Spec and plan, read at the head (the paths in `requirements.md` are gone):
   `docs/superpowers/specs/2026-12-23-formulation-insights-shown-design.md`,
-  `docs/superpowers/plans/2026-12-23-formulation-insights-shown.md`
+  `docs/superpowers/plans/2026-12-23-formulation-insights-shown.md`, both as
+  they stand at commit `1cd02cf3adf0`
 
 ## Remaining Risks
 

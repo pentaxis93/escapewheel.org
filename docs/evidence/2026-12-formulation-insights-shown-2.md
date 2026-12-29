@@ -78,6 +78,7 @@ All are in the build's artifact directory, outside this repository.
 - The head is on no branch. Publish needs a local branch at it before pushing.
 - The merged-tree result holds for `main` at `ba879dff`. Check again if `main`
   moves before the merge.
-- Strong emphasis is accepted as a kind of emphasis. The spec (section 2.2)
-  says "emphasis" and does not name it.
+- Strong emphasis is accepted as a kind of emphasis. The spec
+  (`docs/superpowers/specs/2026-12-23-formulation-insights-shown-design.md` at
+  commit `d28b90a2be73`, section 2.2) says "emphasis" and does not name it.
 - No real insight record has been rendered; every case is a made-up fixture.
