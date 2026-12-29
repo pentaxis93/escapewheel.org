@@ -140,9 +140,9 @@ to read the private files.
    changes; a line does when its insight no longer waits. A working's line
    begins with the place. In `research/`, which holds several captures, it
    begins with the capture's file name. A research file that is not a capture
-   has no heading for each insight: where it has sections headed
-   `## Observations`, a place counts each item in them and nothing else, and
-   otherwise each second-level heading. A made-up one
+   has no heading for each insight: where it has second-level headings that
+   begin with "Observations", a place counts each item under them and nothing
+   else, and otherwise each second-level heading. A made-up one
    of `research/`:
 
    ```text
