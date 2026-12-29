@@ -28,8 +28,8 @@ to read the private files.
 
    Where the key fails, clone over HTTPS with the `gh` sign-in, as that script
    does. Read the captures of every working at the casting's station (folders
-   named by its slug, alone or with a casting's number); in `research/`, each
-   raw insight with no ledger line (step 7); any capture with a line that waits;
+   named by its slug, alone or with a casting's number); in every file of
+   `research/`, capture or not, each raw insight with no ledger line (step 7); any capture with a line that waits;
    every standing record in `site/insights/`; and the published entries;
    nothing else of a working's folder. A
    [capture](../craft/skills/circle-closing/SKILL.md#formulation-insights) has a
@@ -140,8 +140,9 @@ to read the private files.
    changes; a line does when its insight no longer waits. A working's line
    begins with the place. In `research/`, which holds several captures, it
    begins with the capture's file name. A research file that is not a capture
-   has no heading for each insight: its places count the items where it lists
-   its observations, and otherwise its second-level headings. A made-up one
+   has no heading for each insight: where it has sections headed
+   `## Observations`, a place counts each item in them and nothing else, and
+   otherwise each second-level heading. A made-up one
    of `research/`:
 
    ```text
