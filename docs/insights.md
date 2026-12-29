@@ -38,7 +38,8 @@ to read the private files.
 
 2. **Sort** each: a reader's; waiting, for a casting to be published or for room
    at its home; for the craft, a note to the liaison; held by its entry, being
-   about its working alone; or private. One that a record already shows, as
+   about its working alone, or a comparison that an entry already draws; or
+   private. One that a record already shows, as
    after a pass that merged and wrote no ledger, gets no second record: its line
    is `shown` with that record's id. Ask whether the new casting bears out each
    standing record, calls for new words, or goes against it.
@@ -138,7 +139,10 @@ to read the private files.
    record that shows it, `waits`, `craft`, `entry`, or `private`. A place never
    changes; a line does when its insight no longer waits. A working's line
    begins with the place. In `research/`, which holds several captures, it
-   begins with the capture's file name. A made-up one of `research/`:
+   begins with the capture's file name. A research file that is not a capture
+   has no heading for each insight: its places count the items where it lists
+   its observations, and otherwise its second-level headings. A made-up one
+   of `research/`:
 
    ```text
    horizon-lines.md 1 shown alder-birch-horizon moth-kiln-horizon
@@ -150,7 +154,8 @@ to read the private files.
 
    ```sh
    unset GIT_SSH_COMMAND # as in step 1
-   git -C "$scratch/private" pull --ff-only
+   # the sparse clone has no submodules to recurse into
+   git -C "$scratch/private" pull --ff-only --no-recurse-submodules
    # write the ledger lines
    git -C "$scratch/private" add '*/formulation-insights.carried' &&
        git -C "$scratch/private" commit -m 'Record what the insights pass did' &&
