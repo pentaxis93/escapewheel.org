@@ -1,0 +1,15 @@
+about = ["prana", "apana", "samana", "udana", "vyana"]
+raised = "gossamer"
+on = 2026-12-29
+statement = "At the vāyu stations, each first face gives its wind a figure from apparatus or physics: a basin, a sluice, a furnace, rising air, a circuit."
+text = """
+Tide Basin's Synthesis has a tide filling a carved basin. Nadir's Formulation
+matches its two qualifiers to a sluice, and its Synthesis names a laminar
+descent. Athanor's Formulation names a furnace, and its Synthesis a hearth.
+Thermal's Synthesis has a column of warm air that rises by density difference
+alone. Perfusion's Formulation binds every channel and tissue into one
+phase-aligned circuit, and its Synthesis gives the physics of it as coherence
+of flow.
+"""
+rests = ["tide-basin", "nadir", "athanor", "thermal", "perfusion"]
+test = "A reading of Formulation and Synthesis that finds no figure from apparatus or physics for what a first face names would go against it."
