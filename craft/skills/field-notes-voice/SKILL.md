@@ -147,8 +147,8 @@ text speaks from within the site, as part of the entry.
 reasoning to each, so that the reader arrives with the writer. Each piece of
 evidence gets the room to be seen: a picture from the song is a sentence of
 its own. The interest is in the finding, and exactness carries it. Stop when it
-has been shown. Outside a quotation the text keeps to "I" and the third
-person, and ends its sentences with a period or a question mark.
+has been shown. Outside a quotation the text ends its sentences with a
+period or a question mark.
 
 ## 4. What the public text keeps to
 

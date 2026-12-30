@@ -60,33 +60,22 @@ operator's, of 23 December 2026.
 ## The general clauses
 
 These hold on every surface, with the door's exceptions to clauses 1 and
-3 given below, and a song's title's to clauses 1 to 3, given with an
-entry's Song. All thirteen are the operator's decision of
+3 given below, and a song's title's to clauses 1 and 3, given with an
+entry's Song. The clauses are the operator's decision of
 3 December 2026; where a clause rests on an earlier decision as well, its
 reason names it.
 
 ### 1. The text reports
 
 Every sentence is a declarative report of what is, told about its
-subject, with the reader as its audience alone. *Checked in part: the pronoun.*
+subject.
 
-- Reason: an observer reports what is, and each reader's course is their
-  own.
+- Reason: an observer reports what is.
 - Passes: Approaches, "On a watch": "Installation gives the route to a
   watch of one's own".
-- Fails, made up: "Install the face on your watch."
+- Fails, made up: "Install the face on a watch."
 
-### 2. The work is the subject
-
-The subject of a sentence is the Wheel, a working, a face, or a
-tradition, and any first person the text holds is singular. *Checked.*
-
-- Reason: the stance stands one step back from the work, and a maker's
-  "we" stands inside it.
-- Passes: the Philosophy page: "The Wheel claims no place in either chain".
-- Fails, made up: "We keep each face as its code."
-
-### 3. First person only where the observer witnesses
+### 3. First-person singular only where the observer witnesses
 
 "I" stands in the Field notes, for what the observer made of a thing, felt,
 or missed, and in a Reflection as a witness. A choice of form, in the face or the
@@ -220,12 +209,11 @@ the text keeps the reader's pace, reports what is and what has been, and
 closes each sentence in a level voice. Warmth comes from what is shown. *Checked in part: the exclamation
 mark.*
 
-- Reason: promotion speaks to a reader and claims an effect, which
-  clauses 1 and 4 already settle, and a name or a link larger than its
-  thought promotes as praise does, by the decision clause B gives; a
-  face shown live carries its own warmth.
+- Reason: promotion claims an effect, which clause 4 already settles, and
+  a name or a link larger than its thought promotes as praise does, by the
+  decision clause B gives; a face shown live carries its own warmth.
 - Passes: the colophon: "No image stands in for a face."
-- Fails, made up: "The most beautiful watch faces ever made. Get yours
+- Fails, made up: "The most beautiful watch faces ever made. Get one
   today!"
 
 ### 13. Cadence varies by surface, and the stance does not
@@ -236,7 +224,7 @@ mark.*
   opened until the operator's welcome took its place on 6 December 2026,
   beside the colophon's "Each face is kept in this site's
   repository as Watch Face Format code.": two cadences, one stance.
-- Fails, made up: "Three ancient ideas. One escape wheel. Yours."
+- Fails, made up: "Three ancient ideas. One escape wheel. One wrist. One life."
 
 The site's register stands beside these clauses: the exact term, glossed
 and linked, in American English with the serial comma. It is recorded in
@@ -280,7 +268,7 @@ Its glossary terms stand as plain words, unlinked.
   their thinking carried, not their words held fixed. This supersedes
   the hold of 6 December 2026 that placed it outside the reference.
 - Passes: the welcome, at the door: "Come in."
-- Fails, made up, at the door: "We welcome you!"
+- Fails, made up, at the door: "Welcome!"
 
 ### The pages of copy: expository
 
@@ -307,9 +295,9 @@ place: how the song was made is the Morphology's to tell, and what was
 observed of it is the Field notes'. The title and the credit are the site's
 own words and are held to this reference as every other text of the site
 is: each stays with what the song is, as clause 4 holds of a face and its
-wearer. For the person clauses, 1 to 3, the paragraph on the title below
+wearer. For clauses 1 and 3, the paragraph on the title below
 supersedes this of the title. The lyrics are the song's words or its wordless vocalise alone, as
-written for singing, with any direction for the singing kept in the call. They are verse and not the site's prose: an "I" or a "you" in them is the song's, as the "MY" of a working's
+written for singing, with any direction for the singing kept in the call. They are verse and not the site's prose: an "I" in them is the song's, as the "MY" of a working's
 statement is the working's.
 
 A song cast later for a closed face is a working of its own, which answers
@@ -321,14 +309,14 @@ intent, and the Field notes follow, and the entry holds no other section.
 Every text of it is held to this reference as above.
 
 A song's title is the song's own words, spoken by the song's voice, as its
-lyrics are, and clauses 1, 2, and 3 give way in it. Every other clause
+lyrics are, and clauses 1 and 3 give way in it. Every other clause
 holds on it, clause 12 among them. The credit, and whatever the site says
 about a title, are the site's prose and stay under every clause. This is
 the liaison's decision of 2026-12-23, which the operator may correct.
-Reason: clause 3 keeps the first person for the observer because the
+Reason: clause 3 keeps the first person singular for the observer because the
 observer's own experience belongs only where it is the record, and a title
-in the first person is spoken by the song, so that nobody reads it as the
-observer's. The operator's decision of 5 December 2026, that the song is
+in the first person singular is spoken by the song, so that nobody reads it
+as the observer's. The operator's decision of 5 December 2026, that the song is
 held as the face is, asks that a choice of form be told with the form as
 its subject, which concerns what the site says about a song and not the
 song's name. Renaming a kept song to satisfy a rule whose reason does not
@@ -638,12 +626,8 @@ after it, so that a possessive is no quotation. One limit follows: inside
 a single quotation a plural possessive closes it, so a quotation that
 holds one is set in double marks.
 
-It refuses four things:
+It refuses two things:
 
-- a second-person pronoun or its contraction, outside the door and a
-  song's title (clause 1);
-- a first-person plural pronoun or its contraction, outside a song's title
-  (clause 2);
 - a first-person singular pronoun or its contraction, outside the door, a
   song's title, and an entry's Field notes and Reflections (clause 3);
 - an exclamation mark, anywhere (clause 12).
@@ -659,8 +643,6 @@ quotation. A word is refused by the first rule, in this order, that holds
 at its place and names it.
 
 ```rules
-1  | witness elsewhere      | you your yours yourself yourselves
-2  | door witness elsewhere | we us our ours ourselves let's
 3  | elsewhere              | I me my mine myself
 12 | door witness elsewhere title | !
 ```
@@ -671,7 +653,7 @@ commas, as a reduction lists them and as a name is spelled out; a capital
 beside its letter-wheel position, as I 8; a Roman numeral in a citation
 and after "Quarter"; and "(i)".
 
-Clauses 1, 3, and 12 are checked in part. An instruction with no pronoun,
+Clauses 3 and 12 are checked in part. An instruction,
 a maker's "I" in a Reflection, a superlative, a name or a link larger
 than its thought, and every clause not listed
 here are held by the examples and by a reader. The check does not judge
@@ -688,23 +670,6 @@ rules, with its cases.
 
 ```cases
 pass              | Installation gives the route to a watch of one's own.
-refuse 1          | Installation gives the route to your own watch.
-refuse 1          | You're shown the face at once.
-refuse 1          | The dial is for YOU alone.
-pass              | The tradition says of its wheels: "you turn the wheel, and it blesses you."
-pass              | The gloss reads “you yourself are seated” in its source.
-pass              | Its chapter 40 says 'being (*you*) is born of *wu*' of the term.
-pass              | Here the Hub takes it as 'the cauldron's space that holds the current'.
-refuse 1          | The faces' code is your code, and the entries' text.
-refuse 1          | The gloss reads 'the faces' code is yours' in its source.
-pass              | The gloss reads "the faces' code is yours" in its source.
-refuse 1          | The glosses read 'the gods' and your 'wheels' there.
-pass              | [The first entry](https://example.org/your-own/) opens the Wheel.
-pass              | The field is named `your_name` in the face's code.
-pass              | > You are the wheel.
-refuse 2          | We keep each face as its code.
-refuse 2          | The faces are our record.
-refuse 2          | Let's turn to the dial.
 pass              | A working names one state in a single verbless line: *THIS MY WISH*, then the state.
 pass              | Statement of intent: THIS MY WISH A BANISHING DEEP AND TRUE.
 pass              | Its clauses are THIS MY WISH, FIVE SHEATHS, and ONE BELL.
@@ -731,15 +696,10 @@ pass              | The transform is defined in §1.14(i) of its source.
 refuse 12         | The face is live!
 refuse 12         | !
 pass              | The source's own line reads "Behold!" and no more.
-refuse 2 witness  | We watched the second hand turn.
-refuse 1 witness  | You would have seen the glow.
 refuse 12 witness | The glow came back!
-pass door         | You are welcome here.
 pass door         | I read it the other way around.
-refuse 2 door     | We keep each face as its code.
 refuse 12 door    | The face is live!
 pass title        | The Tide at My Door
-pass title        | You and We
 refuse 12 title   | Over the Top!
 refuse 3          | A waltz for my reed organ.
 ```

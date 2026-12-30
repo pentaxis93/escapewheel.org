@@ -1867,9 +1867,10 @@ site's description and summary, the facets' notes in the program, the
 glossary's definitions, each lens's line, each claim of a term or a
 destination, each gap's candidate, each study's title and text, and each
 entry's section files but its Morphology, which no page shows. Of an entry's song it reads the credit,
-the style, and the title. A title is the song's own words, so only the rules
-that name it hold there: clauses 1 to 3 give way in it, by the liaison's
-decision of 2026-12-23, which the reference records with its reason. A
+the style, and the title. A title is the song's own words, so only the
+check's rules that name that place hold there. Clauses 1 and 3 of the
+reference give way in it, by the liaison's decision of 2026-12-23, which
+the reference records with its reason. A
 glossary source's `cite` and `at` are the source's own words and are not
 read by this check.
 
