@@ -185,3 +185,17 @@ h1.label { margin-top: var(--space-12); }
   .latest h2 { margin-top: var(--space-2); }
   .latest p { margin-block: var(--space-1); }
 }
+
+/* The archive menu adds a row above the welcome on phones. */
+@media (max-width: 720px) {
+  body:has(.archive-menu) .latest .well { --dial-size: min(76vw, clamp(2rem, 100svh - 40rem, var(--geometry-dial))); }
+}
+/* On the shortest phones keep the face legible beside the latest text. */
+@media (max-width: 380px) {
+  body:has(.archive-menu) .door { margin-top: 0; gap: 0; }
+  body:has(.archive-menu) .latest { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; text-align: left; column-gap: var(--space-3); }
+  body:has(.archive-menu) .latest .well { --dial-size: 6rem; }
+  body:has(.archive-menu) .latest .face-link { grid-column: 1; grid-row: 1 / 4; }
+  body:has(.archive-menu) .latest :is(h2, p) { grid-column: 2; }
+  body:has(.archive-menu) .latest audio { grid-column: 1 / -1; }
+}

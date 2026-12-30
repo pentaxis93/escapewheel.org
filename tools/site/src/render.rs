@@ -5709,6 +5709,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 );
                 let _ = write!(md, " · {}", station_md(heading, &path));
             }
+            html.push_str("</div>");
             if let Some(song) = &entry.facts.song {
                 has_audio = true;
                 let _ = write!(
@@ -5723,13 +5724,13 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                     station_md(&song.title, &song_path(settings, song))
                 );
             }
-            html.push_str("</div></li>\n");
+            html.push_str("</li>\n");
             md.push('\n');
         }
         html.push_str("</ol></nav>\n");
         let _ = writeln!(
             html,
-            "<p><a href=\"{}\">{}</a></p></article>",
+            "<nav><p><a href=\"{}\">{}</a></p></nav></article>",
             THREAD.0, THREAD.1
         );
         let _ = writeln!(md, "\n[{}]({}index.md)", THREAD.1, THREAD.0);

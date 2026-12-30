@@ -9439,6 +9439,7 @@ test = \"A face that differs would go against it.\"
 fn first_sequence_pages_follow_the_checked_introduction() {
     let s = site();
     let root = s.path();
+    common::glossary(root, common::TWO_TERMS);
     common::apart(
         root,
         "heading = \"Everyday carry\"\n[[face]]\nface = \"filler-10\"\ncast_at = \"banishing\"\nline = \"A made-up line.\"\ntext = \"Filler 10 was cast for Banishing.\"\nnote = \"Cast for Banishing.\"\n[[face]]\nface = \"filler-27\"\ncast_at = \"banishing\"\nline = \"A made-up line.\"\ntext = \"Filler 27 was cast for Banishing.\"\nnote = \"Cast for Banishing.\"\n",
@@ -9468,10 +9469,22 @@ fn first_sequence_pages_follow_the_checked_introduction() {
             .contains("/wheel/first-sequence/")
     );
 
+    let inactive_home = fs::read_to_string(inactive.join("index.html")).unwrap();
+    let inactive_menu = inactive_home
+        .split("<nav aria-label=\"Site\">")
+        .nth(1)
+        .unwrap()
+        .split("</nav>")
+        .next()
+        .unwrap();
+    assert_eq!(inactive_menu.matches("<a ").count(), 4);
+    assert!(!inactive_home.contains("archive-menu"));
+    assert!(inactive_home.contains("href=\"/feed.xml\""));
+
     common::write(
         root,
         "site/copy/first-sequence.md",
-        "A made-up introduction to an earlier sequence.\n",
+        "A made-up introduction to an earlier sequence at the zero point.\n",
     );
     let active = root.join("active-archive");
     rendered(root, &active, true);
@@ -9486,10 +9499,64 @@ fn first_sequence_pages_follow_the_checked_introduction() {
         2
     );
     assert!(!html.contains("href=\"/wheel/\" aria-current"));
+    let menu = html
+        .split("<nav class=\"archive-menu\"")
+        .nth(1)
+        .unwrap()
+        .split("</nav>")
+        .next()
+        .unwrap();
+    assert!(
+        menu.find("href=\"/wheel/\"").unwrap()
+            < menu.find("href=\"/wheel/first-sequence/\"").unwrap()
+    );
+    assert_eq!(menu.matches("<a ").count(), 5);
+    let footer = html
+        .split("<nav class=\"foot-path\"")
+        .nth(1)
+        .unwrap()
+        .split("</nav>")
+        .next()
+        .unwrap();
+    assert!(
+        footer.find("href=\"/wheel/thread/\"").unwrap()
+            < footer.find("href=\"/wheel/first-sequence/\"").unwrap()
+    );
+    assert!(html.contains("href=\"/feed.xml\""));
+    let wheel_html = fs::read_to_string(active.join("wheel/index.html")).unwrap();
+    let wheel_md = fs::read_to_string(active.join("wheel/index.md")).unwrap();
+    assert!(wheel_html.contains("href=\"/wheel/first-sequence/\""));
+    assert!(wheel_md.contains("/wheel/first-sequence/index.md"));
     let twin = fs::read_to_string(active.join("wheel/first-sequence/index.md")).unwrap();
     assert!(twin.contains("/entries/filler-1/index.md"));
     assert!(twin.contains("A made-up song](/audio/"));
     assert!(twin.contains("[Full screen](/faces/panthera/)"));
+    let mut previous_html = 0;
+    let mut previous_md = 0;
+    for number in 1..=30 {
+        let slug = if number == 30 {
+            "panthera".to_owned()
+        } else {
+            format!("filler-{number}")
+        };
+        let html_at = html.find(&format!("href=\"/entries/{slug}/\"")).unwrap();
+        let md_at = twin.find(&format!("/entries/{slug}/index.md")).unwrap();
+        assert!(
+            html_at > previous_html && md_at > previous_md,
+            "entry {number} is out of order"
+        );
+        previous_html = html_at;
+        previous_md = md_at;
+    }
+    assert_eq!(html.matches("<audio ").count(), 2);
+    assert_eq!(twin.matches("A made-up song](/audio/").count(), 2);
+    assert!(html.contains("data-face=\"/faces/panthera/\""));
+    assert!(twin.contains("[The Wheel](/wheel/index.md)"));
+    assert!(twin.contains("[The Thread](/wheel/thread/index.md)"));
+    assert!(!html.contains("A quiet moment."));
+    let glossary = fs::read_to_string(active.join("glossary/index.html")).unwrap();
+    assert!(glossary.contains("href=\"/wheel/first-sequence/\""));
+
     assert_eq!(
         html.matches("href=\"/wheel/#everyday-carry\"").count(),
         2,
@@ -9519,6 +9586,10 @@ fn first_sequence_pages_follow_the_checked_introduction() {
         .unwrap();
     assert!(record.to_string().contains("A made-up introduction"));
     assert!(!record.to_string().contains("Filler 1"));
+    assert_eq!(
+        record["text"].as_str().unwrap(),
+        "A made-up introduction to an earlier sequence at the zero point."
+    );
     assert!(
         fs::read_to_string(active.join("statistics/index.html"))
             .unwrap()
@@ -9540,7 +9611,7 @@ fn first_sequence_pages_follow_the_checked_introduction() {
             fs::read_to_string(&path).unwrap_or_else(|error| panic!("{}: {error}", path.display()));
         assert!(page.contains("The first sequence"), "{page}");
         assert!(
-            page.contains("A made-up introduction to an earlier sequence."),
+            page.contains("A made-up introduction to an earlier sequence at the zero point."),
             "{page}"
         );
     }
@@ -9552,7 +9623,13 @@ fn first_sequence_pages_follow_the_checked_introduction() {
     let changed = root.join("changed-archive");
     rendered(root, &changed, true);
     let changed_html = fs::read_to_string(changed.join("wheel/first-sequence/index.html")).unwrap();
-    assert!(changed_html.contains("content=\"A different made-up introduction.\""));
+    assert!(
+        changed_html
+            .contains("<meta name=\"description\" content=\"A different made-up introduction.\"")
+    );
+    assert!(changed_html.contains(
+        "<meta property=\"og:description\" content=\"A different made-up introduction.\""
+    ));
     assert!(
         fs::read_to_string(changed.join("llms.txt"))
             .unwrap()
