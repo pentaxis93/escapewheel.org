@@ -11,4 +11,4 @@ bracing, and in mid-leap. None makes an exceptional state part of its wish.
 rests = ["tryst", "gossamer", "cradle"]
 reworded_after = "cradle"
 test = "A third face at Udāna or Vyāna whose entry makes an exceptional state part of the wish itself would go against it."
-borne_out = [{ by = "tact", how = "making" }]
+borne_out = [{ by = "tact", how = "making" }, { by = "ormer", how = "making" }]
