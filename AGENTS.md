@@ -18,7 +18,7 @@ sessions make up the city. The Mayor is its coordinating session, and
 the liaison speaks for the operator in the city. A rig is a repository the city works in, with its checkout
 on Babbie. A hand is a session the city starts for one piece of work.
 
-Run `bin/check` from the repository root. The
+Checks: `bin/check` from the repository root. The
 [README's checks](README.md#the-repository-checks) give the prerequisites.
 
 Delivery: Radicle patches to `main` of `rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6`, by
