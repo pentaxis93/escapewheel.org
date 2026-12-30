@@ -34,6 +34,9 @@ they land. The build owns the machinery, tests, and lasting records. The
 archive's publisher owns the introduction and the editorial edits, together
 in one later patch. Using the introduction as the sole switch keeps release
 state in the same commit as the page it releases (library record, 1 and 2).
+Review the two patches for their separate effects: the first must leave the
+served site as it was, and the second must clear the stations and open the
+archive together.
 
 At the planning base `4f8cdbb3`, #27 and #30 are missing, the section for
 faces apart is still “Station not yet known,” and the optional offer tests
@@ -290,14 +293,20 @@ presentation and the two walks.
 This task makes the code ready to merge while unrelated publications continue.
 The archive publisher will need a reproducible procedure and evidence of the
 exact content that went up. Update `docs/site.md` around The Thread, stations,
-order, and publishing, annotate the scope of the earlier insight rule in
-`docs/adr/0048-an-insight-of-the-wheel-s-workings-is-a-record-of-its-own-shown-where-its-stations-stand.md`,
-and record the new architecture as the next free ADR with its README index
-entry. Date and attribute the operator's December 30 decisions with their
-recorded reasons, and distinguish the implementation choices in the plan.
-State how `main` serves the ordinary Wheel until the later content patch
-and how to compare the live cutover. The readership copy that describes the
-released thirty belongs to the archive's publication patch.
+order, and publishing, and `docs/new-entry.md` around station registration,
+numbering, and publication. Record the new architecture as the next free ADR
+with its README index entry. Add dated amendments and links beside the
+affected rules in ADRs 0008 and 0013 (chords and station membership), 0019 and
+0027 (the welcome and navigation), 0034 (dial, Thread, and walks), 0048
+(insight placement), and 0049 (the two primers). Attribute the operator's
+December 30 decisions with their recorded reasons, and distinguish the
+implementation choices. Keep ADRs 0014, 0021, 0036, and 0047 in force for
+the existing truth, asset, correction, and answer identity rules. State how
+`main` serves the ordinary Wheel until the later content patch and how to
+compare the live cutover. Record that #31's editor brings back the last
+sentence of the archive introduction for approval before it becomes stale.
+The README's readership copy describing the released thirty belongs to the
+publication patch.
 
 - Reconcile against the current canonical `main`. Review Research's live or
   pending integration at the menu, feed, search, `llms.txt`, and emitter
@@ -311,7 +320,9 @@ released thirty belongs to the archive's publication patch.
 - In `tools/frames/test-site.mjs`, distinguish genuinely archive-dependent
   expectations from the established ordinary Wheel checks. Keep chord,
   three-face phone layout, both themes, the 360-pixel cases, and the optional
-  offer example. Let the archive-aware production checks run automatically
+  offer example. Check the header row count, domain-link selection, the
+  Hub triple, the station list versus ledger, and each working's link back
+  to its historical station or place apart. Let the archive-aware tests run
   when the archive is present. Exercise the active render sections with the
   existing small fixtures and test-local range cases. Keep an ordinary copy
   of each fixture and exercise the real incomplete-source refusal. Use
