@@ -73,6 +73,11 @@ pub fn site_in(dir: &Path) {
     // The repository's door is the operator's welcome, which a made-up site
     // sets as each test needs. A site with no door's copy has no door.
     let _ = fs::remove_file(dir.join("site/copy/door.md"));
+    // A test that wants an offer supplies its own copy and settings.
+    let _ = fs::remove_file(dir.join("site/copy/first-turn.md"));
+    let settings = dir.join("site/site.toml");
+    let text = fs::read_to_string(&settings).unwrap();
+    fs::write(settings, without_first_turn(&text)).unwrap();
     // The repository's shelves are its own library's; a test that wants a
     // library supplies one, and the colophon's way to it goes with it.
     let _ = fs::remove_file(dir.join("site/copy/library.md"));
@@ -619,13 +624,27 @@ pub const FIRST_TURN_CHECKOUT: &str = "https://checkout.example.org/first-turn";
 #[allow(dead_code)]
 pub const FIRST_TURN_COPY: &str = "The invented kit is made up.\n\n[Buy the invented kit](/first-turn/checkout)\n\nThe invented songs stay free.\n";
 
+fn without_first_turn(settings: &str) -> String {
+    let mut in_offer = false;
+    settings
+        .split_inclusive('\n')
+        .filter(|line| {
+            let line = line.trim_start();
+            if line.starts_with('[') {
+                in_offer = line.starts_with("[first_turn]");
+            }
+            !in_offer
+        })
+        .collect()
+}
+
 /// Writes the settings of a made-up offer page over any already written:
 /// `lines` are the table's own, one key to a line.
 #[allow(dead_code)]
 pub fn first_turn_settings(root: &Path, lines: &str) {
     let path = root.join("site/site.toml");
     let settings = fs::read_to_string(&path).unwrap();
-    let base = settings.split("\n[first_turn]\n").next().unwrap();
+    let base = without_first_turn(&settings);
     fs::write(&path, format!("{base}\n[first_turn]\n{lines}")).unwrap();
 }
 

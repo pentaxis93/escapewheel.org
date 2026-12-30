@@ -1,4 +1,5 @@
 /target/
+/.pnpm-store/
 node_modules/
 # A session's own folders, never committed.
 /.claude/

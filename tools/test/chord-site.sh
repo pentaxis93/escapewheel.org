@@ -69,6 +69,8 @@ awk 'BEGIN { RS = ""; ORS = "" }
   "$repo/site/copy/approaches.md" > "$into/site/copy/approaches.md"
 # An offer page with an open checkout, for the browser tests: made-up words,
 # and a checkout on a domain reserved for examples.
+awk '/^[[:space:]]*\[/ { offer = /^[[:space:]]*\[first_turn\]/ } !offer' \
+  "$repo/site/site.toml" > "$into/site/site.toml"
 cat >> "$into/site/site.toml" <<'SETTINGS'
 
 [first_turn]
