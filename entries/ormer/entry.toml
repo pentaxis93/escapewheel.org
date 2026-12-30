@@ -1,0 +1,54 @@
+thread = 30
+name = "Ormer"
+line = "Every side of the body awake to what reaches it."
+face = "ormer"
+published = 2026-12-30
+tags = ["condition:bracing", "condition:disembodiment", "condition:fragmentation", "condition:constriction", "state:receptivity", "state:coherence", "state:presence", "state:intimacy", "lineage:yoga", "lineage:spare", "element:air", "element:water", "body:nervous-system", "body:fascia", "body:musculoskeletal"]
+
+[[claim]]
+stance = "extends"
+own = true
+terms = ["Vyāna Vāyu"]
+text = "Listening is taken past the ear to the whole body, where air, vibration, weight, and contact register in back, flanks, ribs, and limbs at once, with the reach of vyāna, the breath that moves all over the body."
+
+[[claim]]
+stance = "takes"
+terms = ["Nāḍī"]
+text = "The vessels spread crosswise and lengthwise through the body, the nāḍīs, are vehicles of sensation that keep watch over the movements of the air, says the yogic Śiva Saṃhitā."
+
+[[claim]]
+stance = "takes"
+terms = ["Vyāna Vāyu"]
+text = "The ear and the moon are paired with one breath, vyāna, in the Chāndogya Upaniṣad, which names that breath the southern gate of the heart."
+
+[claim.source]
+cite = "Chāndogya Upaniṣad, trans. F. Max Müller (The Sacred Books of the East, vol. 1, 1879)"
+at = "3.13.2"
+
+[[claim]]
+stance = "extends"
+own = true
+terms = ["Pañca-kośa"]
+text = "The step from vital breath to listening crosses from the vital sheath, the prāṇamaya-kośa, into the mental sheath, the manomaya-kośa, and stays within the living body."
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Hands of mother-of-pearl that encircle the moon"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Ripples drawing toward the center from every side"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "A train felt through bare heels"
+
+[song]
+title = "You Hum Too"
+style = "Soft folk-pop"
+credit = "A soft folk-pop song for low male voice, plucked strings, and percussion."
+sha256 = "be7efe9efdb709e57f5d2504e04ad952642d35d7cf2b83f1d54ba067b3074d9d"
+bytes = 4216032

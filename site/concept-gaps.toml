@@ -17,3 +17,13 @@ candidate = "Water in the Daodejing (chapters 8 and 78), which settles in low pl
 kind = "concept"
 path = "/wheel/south/"
 candidate = "The Golden Dawn's account of the elements by the winds, which the four Quarters and the essay on the domains all cite, as a term they could share"
+
+[[gap]]
+kind = "lens"
+path = "/entries/ormer/"
+candidate = "Reception from every side of the body at once, with no front"
+
+[[gap]]
+kind = "concept"
+path = "/entries/ormer/"
+candidate = "Ting jin, the listening skill of the Chinese internal martial arts, in which touch and the whole frame do the listening"
