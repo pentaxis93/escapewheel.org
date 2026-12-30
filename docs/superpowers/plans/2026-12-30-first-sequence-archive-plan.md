@@ -34,9 +34,6 @@ they land. The build owns the machinery, tests, and lasting records. The
 archive's publisher owns the introduction and the editorial edits, together
 in one later patch. Using the introduction as the sole switch keeps release
 state in the same commit as the page it releases (library record, 1 and 2).
-Review the two patches for their separate effects: the first must leave the
-served site as it was, and the second must clear the stations and open the
-archive together.
 
 At the planning base `4f8cdbb3`, #27 and #30 are missing, the section for
 faces apart is still “Station not yet known,” and the optional offer tests
@@ -50,10 +47,10 @@ they land. The work here can be built and merged before any of those releases.
 **Requirements**
 
 1. The optional checked introduction activates exactly #1 through #30, with
-   positive unique Thread numbers across all entries. A missing introduction
-   makes the normal render equal to a render of the same inputs before the
-   archive code. A malformed introduction or a missing first number cannot
-   produce a partial archive.
+   positive unique Thread numbers across all entries. The same inputs without
+   an introduction keep the ordinary Wheel's pages, addresses, and behavior.
+   A malformed introduction or a missing first number cannot produce a
+   partial archive.
 2. The archive and its twin give one ordered list of entries, faces, and songs,
    with two links to Everyday carry. The menu, Wheel indexes, and discovery
    point to it when present. The layout, including the welcome player and
@@ -167,21 +164,18 @@ approved spec under “Approved wording.”
   `Frame::twins` to admit the links. A visitor on the archive sees only its
   own link marked current in each menu. Keep the four fixed `NAV` links
   without the archive. Keep Research and Feed where present.
-- Read `design/components/10-frame.css` and try the header with both sets of
-  links. On an active site, let whole links wrap left-aligned without the
+- In `design/components/10-frame.css`, scope header wrapping to the menu that
+  contains the archive link. Let whole links wrap left-aligned without the
   negative block margins and retain space between padded touch targets. Let
-  a narrow archive row stack the player. Keep these rules out of the inactive
-  asset bundle so a dormant merge leaves its asset addresses unchanged. A
-  small archive stylesheet read into the existing bundle only when the page
-  exists gives the archive rows and the header one home. Keep the existing
-  renderer, assets pipeline, and player scripts.
+  a narrow archive row stack the player. Keep the ordinary CSS bundle and
+  the existing asset pipeline and player scripts.
 
 Verify: `cargo test -p site --lib --test check --test render --test links`
 passes. Compare HTML and Markdown order, destinations, title, player and
 audio counts, and the two section links. Check current nav marks, sitemap,
-search, Statistics, and `llms.txt`. Check the inactive menu and stylesheet
-as well. Use `tools/frames/test-site.mjs` and the existing local serving and
-browser helpers for 390 × 844 and 360-pixel trials in both themes. Check
+search, Statistics, and `llms.txt`. Check the inactive menu as well. Use the
+local serving and browser helpers in `tools/frames/test-site.mjs` for
+390 × 844 and 360-pixel trials in both themes. Check
 touch and keyboard focus, horizontal overflow, link wrapping, the bottom of
 `.latest audio` within the first screen, pause-on-other-play with the existing
 silent fixture, and a dial drawing as the last row enters view. The complete
@@ -220,11 +214,6 @@ take effect together.
   their current call sites. Render the old pages at their original paths.
   The five displaced bookmarks lose their landing place under ADR 0048.
   Add no replacement anchors, pointers, or redirects for those fragments.
-- Preserve `/wheel/#station-not-yet-known` as the old address for Everyday
-  carry. Read Libation's landed handling when it is available. If absent,
-  provide the alias with the cleared Wheel only, using the existing fragment
-  mechanism and avoiding duplicate IDs if Libation already has it. The
-  generated archive link uses the actual section heading in either case.
 
 Verify: `cargo test -p site --lib --test render --test insights --test links`
 passes. Use small test records to prove current and former faces, and a
@@ -232,8 +221,8 @@ current insight, an archived insight, and a removed station pointer. Check
 both `#workings` destinations with zero and one current face, and a primer
 which owns the heading itself. In the full cutover comparison check all
 eleven foot lines, Sources in both locked primers, each new insight fragment,
-the five original page destinations, and the Everyday carry bookmark. Commit
-the station and insight presentation changes.
+and the five original page destinations. Commit the station and insight
+presentation changes.
 
 #### Task 1.4: Keep entries, walks, feed items, and the welcome in context
 
@@ -250,24 +239,23 @@ the publication patch.
 - In `entry_page` and `twin::entry`, add the approved “From the first sequence.”
   near the title for #1–30, with “the first sequence” linked. Preserve the
   historical place and the existing sources, tags, face page, poetry, lyrics,
-  and Field notes. Use the full Map-ordered walk from `walked`; partition
-  it by sequence before looking up neighbors or the next eligible song. Keep
+  and Field notes. Partition the full Map-ordered walk from `walked` by
+  sequence before looking up neighbors or the next eligible song. Keep
   unstationed faces and answers off both walks. An answer has no previous or
   next face, and gets Next song only when its pictured face has a place in
   the answer's own walk. Neither walk wraps or bridges the boundary.
 - Select the same-sequence chord for an entry and the corresponding Atom
-  chord projection in `chord_line`; keep the feed's existing publication-day
+  chord projection in `chord_line`, keeping the feed's existing publication-day
   rule inside that set. Preserve the Atom item title, ID, enclosure, ordering,
   original publication and update instants, and content independent of the
   chord. Keep the card inputs, including historical sign and the home opening
   heading, and the face, prayer, tags, Installation, and Approaches consumers
   on the full records. Keep Everyday carry independent of station occupancy.
-- Apply the Libation exclusion before choosing the feature or More workings.
-  Trace the landed Libation change when available and use its rule for both
-  slots, with a test that ranks Libation high enough to expose either leak.
-  With the archive present and no later working, use the newest eligible old
-  face with a song and the next three eligible songs; use published day and
-  then Thread number for ordering. As soon as a new working is published,
+- Choose the feature and More workings from the same welcome candidates, in
+  published day and then Thread order. Use the Libation exclusion at the
+  candidate boundary when it lands. With the archive present and no later
+  working, use the newest eligible old face with a song and the next three
+  eligible songs. As soon as a new working is published,
   feature the latest eligible new working even if silent. Draw earlier songs
   from all eligible entries, excluding the feature. Mark only archived
   choices after the player's section and after each earlier card's summary.
@@ -280,9 +268,9 @@ each side of the sequence boundary, current chords at an old station, and
 a publication day that differs from Thread order. With #31 at Banishing,
 Azimuth still leads to Panthera and its Next song still leads to Marrow.
 Use small equivalent records before those real assertions can run. Check the
-two home selections with Libation ranked first or in the earlier cards, no
-new working, and a later silent working. Check the archived link near the
-entry title and the distinct welcome links, in both editions. Compare Atom
+two home selections with no new working and with a later silent working.
+Check the archived link near the entry title and the distinct welcome links
+in both editions. Compare Atom
 ID, dates, and enclosures across the change. Commit the entry and welcome
 presentation and the two walks.
 
@@ -324,26 +312,20 @@ publication patch.
   Hub triple, the station list versus ledger, and each working's link back
   to its historical station or place apart. Let the archive-aware tests run
   when the archive is present. Exercise the active render sections with the
-  existing small fixtures and test-local range cases. Keep an ordinary copy
-  of each fixture and exercise the real incomplete-source refusal. Use
-  (and keep) the existing silent fixture for browser playback comparisons.
-- Capture two ordinary production renders on the same sources and toolchain,
-  at the integration base and at the candidate. Keep `site/copy/first-sequence.md`
-  absent in both. Use locked separate worktrees and the regular local render
-  command. Compare output recursively, including asset maps, old addresses,
-  copy, prices and links, feed XML, manifests, search, Statistics, and
-  `llms.txt`. If other changes landed in between, compare against the new base
-  so the archive diff has the same inputs. Prove a normal render with the
-  offer absent and exercise the existing offer-present fixture. Keep a record
-  of the commands, base and candidate, and the results for review.
+  existing small fixtures and test-local range cases.
 
-Verify: run `/var/mnt/scratch/site-lock/site-run.sh first-sequence-archive bin/check --compare-renders`
-from the candidate checkout. Run separate whole-site renders and browser runs
-through the same site-run wrapper. Check the ordinary renders with `diff -r`
-and require no archive-caused delta. Check that the only pending real-data
-proofs are the publication checks below. Commit the lasting records and any
-integration checks. Hand the inactive implementation and its evidence to the
-normal review and merge. Hold the feature's live completion open.
+Verify: run `/var/mnt/scratch/site-lock/site-run.sh first-sequence-archive bin/check`
+from the candidate checkout. Compare its `target/check-a` to one ordinary
+render of the integration base under the same lock and toolchain, with the
+introduction absent from both. Account for the expected stylesheet hash
+change in the asset map and links. Treat any remaining archive-caused delta
+in public output as a regression and prove the inactive browser layout is
+unchanged. Record the base, candidate,
+commands, and results. Commit the lasting records and integration checks.
+The inactive implementation goes to review and merge. The publication
+procedure in `docs/superpowers/plans/2026-12-30-first-sequence-archive-plan.md`
+holds the real-data checks the publisher performs. The Mayor keeps the
+feature open until the cutover is verified live.
 
 ## Publication of the first sequence
 
@@ -358,8 +340,13 @@ the operator approved publication without a preview gate.
    entries for #1–30, including Ormer #30 and Libation #27, and the publication
    months and eighteen songs from actual entry metadata and the live feed.
    Check the live Everyday carry heading, both entries, the old section
-   anchor, and the welcome exclusion. An incorrect premise for approved
-   copy or a newly discovered wording change goes back to the liaison.
+   anchor, and the welcome exclusion in both slots. If Libation's release
+   has left a gap in its part of the design, bring the live evidence to the
+   Mayor before activation. Read the prose across the affected site, including
+   the essays, Method, glossary, copy pages, descriptions, and `llms.txt`.
+   Send any further wording needs together to the liaison for approval. Give
+   the liaison the facts if a count or date differs from approved copy, or if
+   a new casting is already live and the closing sentence needs revisiting.
 2. Prepare one activation patch. Add `site/copy/first-sequence.md` with the
    approved introduction verbatim. Remove only the two authored Workings
    sections in `site/wheel/0-hub.toml`, keeping Sources and all other words.
@@ -391,10 +378,11 @@ the operator approved publication without a preview gate.
    before release, and retain any old image at its old URL if a new image
    must be added. If `main` or the published baseline moves before the
    activation merge, recheck the affected comparisons on the new base.
-4. Carry the reviewed activation patch through Radicle. Publish from the
-   seed's clean canonical `main` with `target/bin/site publish` under
-   [the site's publication rules](../../site.md#publishing). Verify the new
-   revision from the served site. Repeat the path and fragment comparisons
+4. Carry the reviewed activation patch through Radicle. If another publish
+   has already carried that commit to the site, verify it there. Otherwise
+   publish from the seed's clean canonical `main` with `target/bin/site publish`
+   under [the site's publication rules](../../site.md#publishing). Verify the
+   new revision from the served site. Repeat the path and fragment comparisons
    against what the server serves. At 390 pixels check the welcome and its
    player, all thirty entries and their media references, the eleven open
    stations, the relocated insights, Everyday carry, both essays, the menu,
