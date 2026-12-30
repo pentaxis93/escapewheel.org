@@ -2797,6 +2797,15 @@ fn current_entries(entries: &[Kept], end: Option<u32>) -> Vec<Kept> {
         .collect()
 }
 
+/// The label for a working with no station.
+fn apart_heading(apart: Option<&Apart>, active: bool) -> &str {
+    match apart.and_then(|a| a.heading.as_deref()) {
+        Some("Station not yet known") if !active => "station not yet known",
+        Some(heading) => heading,
+        None => "station not yet known",
+    }
+}
+
 /// The last cast of these workings.
 fn latest(entries: &[Kept]) -> Option<&Entry> {
     entries
@@ -2941,18 +2950,7 @@ fn figure(
             String::new()
         } else {
             place(parts, entry.pictured()).map_or_else(
-                || {
-                    format!(
-                        " ({})",
-                        escape(if active {
-                            apart
-                                .and_then(|a| a.heading.as_deref())
-                                .unwrap_or("station not yet known")
-                        } else {
-                            "station not yet known"
-                        })
-                    )
-                },
+                || format!(" ({})", escape(apart_heading(apart, active))),
                 |place| {
                     format!(
                         ", at {} (in {})",
@@ -3481,7 +3479,7 @@ fn station_page(
         html.push_str("</ul></section>\n");
     }
     let home = Home::Station(place.station.slug());
-    let told = insight_page::section(&home, &checked.insights, entries, links)?;
+    let told = insight_page::section(&home, &checked.insights, &checked.entries, links)?;
     html.push_str(&told.html);
     told.after(&mut md);
     let before = stations.range(..seq).next_back();
@@ -4077,18 +4075,7 @@ mod twin {
                 String::new()
             } else {
                 place(parts, entry.pictured()).map_or_else(
-                    || {
-                        format!(
-                            " ({})",
-                            if active {
-                                apart
-                                    .and_then(|a| a.heading.as_deref())
-                                    .unwrap_or("station not yet known")
-                            } else {
-                                "station not yet known"
-                            }
-                        )
-                    },
+                    || format!(" ({})", super::apart_heading(apart, active)),
                     |place| {
                         format!(
                             ", at № {} **{}** (in {})",
@@ -6863,6 +6850,16 @@ mod tests {
         let current = current_entries(&before, Some(2));
         assert!(!figure(&parts, &current, &before, Some(&apart), true).contains("Latest working:"));
         assert!(!zones(&parts, &current, &before).contains("class=\"standing\""));
+        let empty_twin = twin::wheel_page(
+            &parts,
+            &before,
+            Some(&apart),
+            false,
+            &crate::insight_page::Section::default(),
+            &current,
+            true,
+        );
+        assert!(!empty_twin.contains("Latest working:"), "{empty_twin}");
         let new = kept(4, "panthera", 36, "4");
         let mut answer = kept(5, "old-answer", 36, "4");
         answer.0.facts = toml::from_str("thread = 5\nname = \"Old answer\"\nanswers = \"salt-and-void\"\nline = \"A quiet moment.\"\npublished = 2026-11-26\n").unwrap();
@@ -6872,7 +6869,50 @@ mod tests {
         let dial = figure(&parts, &current, &all, Some(&apart), true);
         assert!(dial.contains("#5 Old answer</a></span>"), "{dial}");
         assert!(!dial.contains("#5 Old answer</a>, at"), "{dial}");
+        let twin = twin::wheel_page(
+            &parts,
+            &all,
+            Some(&apart),
+            false,
+            &crate::insight_page::Section::default(),
+            &current,
+            true,
+        );
+        let line = twin
+            .lines()
+            .find(|line| line.starts_with("Latest working:"))
+            .unwrap();
+        assert!(line.contains("#5 Old answer"), "{line}");
+        assert!(!line.contains(", at") && !line.contains(" ("), "{line}");
         assert!(zones(&parts, &current, &all).contains("Latest working at a station"));
+    }
+
+    #[test]
+    fn ordinary_wheel_uses_renamed_apart_heading() {
+        let parts = [Part {
+            stem: "0-hub".into(),
+            number: 0,
+            slug: "hub".into(),
+            telling: String::new(),
+            facts: toml::from_str(include_str!("../../test/chord/0-hub.toml")).unwrap(),
+        }];
+        let mut apart: Apart = toml::from_str(include_str!("../../test/chord/apart.toml")).unwrap();
+        apart.heading = Some("Everyday carry".into());
+        let mut unstationed = kept(4, "athanor", 36, "4");
+        unstationed.0.apart = Some(apart.faces[0].clone());
+        let all = [kept(3, "panthera", 36, "4"), unstationed];
+        let html = figure(&parts, &all, &all, Some(&apart), false);
+        assert!(html.contains("(Everyday carry)"), "{html}");
+        let twin = twin::wheel_page(
+            &parts,
+            &all,
+            Some(&apart),
+            false,
+            &crate::insight_page::Section::default(),
+            &all,
+            false,
+        );
+        assert!(twin.contains("(Everyday carry)"), "{twin}");
     }
 
     #[test]

@@ -9360,17 +9360,52 @@ fn first_sequence_renders_only_current_faces_at_historical_stations() {
         "site/copy/first-sequence.md",
         "An earlier sequence.\n",
     );
+    common::write(
+        root,
+        "site/insights/old-insight.toml",
+        "about = [\"banishing\"]
+raised = \"salt-and-void\"
+on = 2027-01-10
+statement = \"A made-up statement.\"
+text = \"Its evidence.\"
+rests = [\"salt-and-void\"]
+test = \"A face that differs would go against it.\"
+",
+    );
     let before = root.join("before");
     rendered(root, &before, true);
     let wheel = fs::read_to_string(before.join("wheel/index.html")).unwrap();
     assert!(!wheel_figure(&wheel).contains("Latest working:"));
+    assert!(!wheel_figure(&wheel).contains("<line class=\"hand\""));
+    assert!(!wheel_figure(&wheel).contains("A station with a face"));
+    assert!(!wheel_figure(&wheel).contains("A station holding a chord"));
+    assert!(
+        !fs::read_to_string(before.join("wheel/index.md"))
+            .unwrap()
+            .contains("Latest working:")
+    );
+    assert!(!wheel.contains("<p class=\"standing\""));
+    assert!(
+        !fs::read_to_string(before.join("404.html"))
+            .unwrap()
+            .contains("<p class=\"standing\"")
+    );
     let old_hub = fs::read_to_string(before.join("wheel/hub/index.html")).unwrap();
     assert!(!old_hub.contains("face-name\" href=\"/entries/salt-and-void/"));
     let old_page = fs::read_to_string(before.join("entries/salt-and-void/index.html")).unwrap();
     assert!(entry_head(&old_page).contains("Banishing"));
 
     common::unkept_entry(root, 0, "new-one", "New One");
+    common::published(root, "new-one", "2026-12-02");
+    let one = root.join("one");
+    rendered(root, &one, true);
+    let one_hub = fs::read_to_string(one.join("wheel/hub/index.html")).unwrap();
+    assert!(
+        one_hub.contains("class=\"turn made\" id=\"banishing\""),
+        "{one_hub}"
+    );
     common::unkept_entry(root, 0, "new-two", "New Two");
+    common::published(root, "new-two", "2026-12-01");
     let out = root.join("after");
     rendered(root, &out, true);
     let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
@@ -9391,7 +9426,11 @@ fn first_sequence_renders_only_current_faces_at_historical_stations() {
     assert!(wheel_figure(&essay).contains("#32 New Two"));
     let station = fs::read_to_string(out.join("wheel/stations/banishing/index.html")).unwrap();
     assert!(station.contains("New One") && station.contains("New Two"));
-    assert!(!station.contains("Salt &amp; Void"));
+    assert!(station.contains("A made-up statement."));
+    assert!(station.contains("/entries/salt-and-void/"));
+    let station_twin = fs::read_to_string(out.join("wheel/stations/banishing/index.md")).unwrap();
+    assert!(station_twin.contains("New One") && station_twin.contains("New Two"));
+    assert!(station_twin.contains("A made-up statement."));
     let old_page = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
     assert!(entry_head(&old_page).contains("Banishing"));
 }
