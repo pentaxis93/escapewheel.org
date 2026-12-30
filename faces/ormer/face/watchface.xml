@@ -1,0 +1,238 @@
+<WatchFace clipShape="CIRCLE" cornerRadiusX="0.0" cornerRadiusY="0.0" height="480" width="480">
+   <Metadata key="ORIGIN" value="PUJIE"/>
+   <Metadata key="VERSION" value="8.0.14f"/>
+   <Metadata key="VERSION_CODE" value="3898"/>
+   <Scene>
+      <Group alpha="0" height="458" name="Rim Marks" pivotX="0.5" pivotY="0.5" width="458" x="11" y="11">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="20" name="Rim Marks - 0" width="16" x="221" y="2">
+            <Image resource="1a31baa1d293439586f917279aed0466_d"/>
+         </PartImage>
+         <PartImage height="16" name="Rim Marks - 1" width="14" x="112" y="31">
+            <Image resource="a58869dac24b4bb2b44613efd47c4c01_d"/>
+         </PartImage>
+         <PartImage height="16" name="Rim Marks - 2" width="13" x="332" y="31">
+            <Image resource="1675060752ba4f44a238c73bc73961a4_d"/>
+         </PartImage>
+         <PartImage height="14" name="Rim Marks - 3" width="16" x="31" y="112">
+            <Image resource="f0b1c742e55d4cb8bf6060d7890891c0_d"/>
+         </PartImage>
+         <PartImage height="14" name="Rim Marks - 4" width="16" x="411" y="112">
+            <Image resource="cf22fa8112b148bbae3959add2524b3c_d"/>
+         </PartImage>
+         <PartImage height="15" name="Rim Marks - 5" width="21" x="1" y="221">
+            <Image resource="6461bf4c4bb64e0e9b3c2e8a3c5873f4_d"/>
+         </PartImage>
+         <PartImage height="15" name="Rim Marks - 6" width="20" x="436" y="221">
+            <Image resource="3fb43e838fce41e8a1258cbe85fa505a_d"/>
+         </PartImage>
+         <PartImage height="13" name="Rim Marks - 7" width="16" x="31" y="332">
+            <Image resource="8f0bc7b9fb5b45b2a3a011aba16306fd_d"/>
+         </PartImage>
+         <PartImage height="13" name="Rim Marks - 8" width="16" x="411" y="332">
+            <Image resource="93bf8417016a428bb054d60d27019067_d"/>
+         </PartImage>
+         <PartImage height="16" name="Rim Marks - 9" width="14" x="112" y="411">
+            <Image resource="79471a56e3574209bed463f7633faac2_d"/>
+         </PartImage>
+         <PartImage height="16" name="Rim Marks - 10" width="13" x="332" y="411">
+            <Image resource="f78da3426ae6413caae839f9d357a178_d"/>
+         </PartImage>
+         <PartImage height="20" name="Rim Marks - 11" width="16" x="221" y="436">
+            <Image resource="f537a8b9401a45f3a645dfa4a907b0f4_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="304" name="Hour Crescent" pivotX="0.5" pivotY="0.5" width="304" x="88" y="88">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="301" name="Hour Crescent - 0" width="301" x="2" y="2">
+            <Image resource="420f134aec6e498e85949c5c09b826c4_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="418" name="Minute Crescent" pivotX="0.5" pivotY="0.5" width="418" x="31" y="31">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="414" name="Minute Crescent - 0" width="414" x="2" y="2">
+            <Image resource="a6b7e3a3c4c446fc992eae84d15cf7b8_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="92" name="Moon" pivotX="0.5" pivotY="0.5" width="92" x="194" y="194">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <Group height="92" name="Moon Dark Disc" pivotX="0.5" pivotY="0.5" width="92" x="0" y="0">
+            <PartDraw alpha="255" height="92" width="92" x="0" y="0">
+               <Ellipse height="92.0" width="92.0" x="0.0" y="0.0">
+                  <Fill color="#FF000000"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+         <Group height="46" name="Moon Lit Half" pivotX="0.5" pivotY="0.5" width="46" x="23" y="23">
+            <PartDraw alpha="255" height="46" width="46" x="0" y="0">
+               <Arc height="46.0" width="46.0" centerX="23.0" centerY="23.0" endAngle="540.0" startAngle="360.0">
+                  <Transform target="endAngle" value="((true ? (clamp(((180.0) + (((((((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53) &lt; 0.5) ? 270.0 : 90.0))))), ((((true ? 360.0 : -360.0) + (true ? 2.0 : -2.0)) * 0) + ((((((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53) &lt; 0.5) ? 270.0 : 90.0)))), (((((true ? 360.0 : -360.0) + (true ? 2.0 : -2.0)) * 0) + ((((((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53) &lt; 0.5) ? 270.0 : 90.0)))) + (true ? 360.0 : -360.0)))) : ((((true ? 360.0 : -360.0) + (true ? 2.0 : -2.0)) * 0) + ((((((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53) &lt; 0.5) ? 270.0 : 90.0))))) + 90)"/>
+                  <Transform target="startAngle" value="((true ? ((((true ? 360.0 : -360.0) + (true ? 2.0 : -2.0)) * 0) + ((((((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53) &lt; 0.5) ? 270.0 : 90.0)))) : (clamp(((180.0) + (((((((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53) &lt; 0.5) ? 270.0 : 90.0))))), (((((true ? 360.0 : -360.0) + (true ? 2.0 : -2.0)) * 0) + ((((((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53) &lt; 0.5) ? 270.0 : 90.0)))) + (true ? 360.0 : -360.0)), ((((true ? 360.0 : -360.0) + (true ? 2.0 : -2.0)) * 0) + ((((((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53) &lt; 0.5) ? 270.0 : 90.0))))))) + 90)"/>
+                  <Stroke cap="BUTT" color="#FF4A5A5D" thickness="45.300003"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="92" name="Moon Terminator - automation" pivotX="0.5" pivotY="0.5" width="92" x="0" y="0">
+            <Group height="92" name="Moon Terminator" pivotX="0.5" pivotY="0.5" width="92" x="0" y="0">
+               <PartDraw alpha="255" height="92" width="92" x="0" y="0">
+                  <Ellipse height="92.0" width="92.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-46.0) * (clamp(0.005, abs(cos((6.283185307179586 * ((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53)))), 1000000000000000000.0)) + 46.0"/>
+                     <Transform target="width" value="((46.0) * (clamp(0.005, abs(cos((6.283185307179586 * ((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53)))), 1000000000000000000.0)) + 46.0) - ((-46.0) * (clamp(0.005, abs(cos((6.283185307179586 * ((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53)))), 1000000000000000000.0)) + 46.0)"/>
+                     <Fill color="#FF000000">
+                        <Transform target="color" value="((((((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53) &gt; 0.25) &amp;&amp; (((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53) &lt; 0.75))) ? colorRgb(74.0,90.0,93.0) : colorRgb(0.0,0.0,0.0))"/>
+                     </Fill>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="92" name="Moon Edge" pivotX="0.5" pivotY="0.5" width="92" x="0" y="0">
+            <PartDraw alpha="255" height="92" width="92" x="0" y="0">
+               <Ellipse height="92.0" width="92.0" x="0.0" y="0.0">
+                  <Stroke cap="BUTT" color="#FF4A6266" thickness="1.8000001"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="484" name="Shell Ground" pivotX="0.5" pivotY="0.5" width="484" x="-2" y="-2">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="480" name="Shell Ground - 0" width="481" x="2" y="2">
+            <Image resource="d1f33c6686c245278abc71ba77e679fe_d"/>
+         </PartImage>
+      </Group>
+      <Group height="476" name="Arriving Rings" pivotX="0.5" pivotY="0.5" width="476" x="2" y="2">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="476" name="Air Rim" pivotX="0.5" pivotY="0.5" width="476" x="0" y="0">
+            <PartDraw alpha="255" height="476" width="476" x="0" y="0">
+               <Ellipse height="476.0" width="476.0" x="0.0" y="0.0">
+                  <Stroke cap="BUTT" color="#FF987E8B" thickness="6.0">
+                     <Transform target="color" value="colorRgb(round((70.0 + (136.0 * ([WEATHER.IS_AVAILABLE] ? clamp(1.0, -1000000000000000000.0, clamp(0.0, ((([WEATHER.TEMPERATURE] - [WEATHER.DAY_TEMPERATURE_LOW])) / clamp(1.0, ([WEATHER.DAY_TEMPERATURE_HIGH] - [WEATHER.DAY_TEMPERATURE_LOW]), 1000000000000000000.0)), 1000000000000000000.0)) : 0.5)))),round((104.0 + (36.0 * ([WEATHER.IS_AVAILABLE] ? clamp(1.0, -1000000000000000000.0, clamp(0.0, ((([WEATHER.TEMPERATURE] - [WEATHER.DAY_TEMPERATURE_LOW])) / clamp(1.0, ([WEATHER.DAY_TEMPERATURE_HIGH] - [WEATHER.DAY_TEMPERATURE_LOW]), 1000000000000000000.0)), 1000000000000000000.0)) : 0.5)))),round((170.0 - (52.0 * ([WEATHER.IS_AVAILABLE] ? clamp(1.0, -1000000000000000000.0, clamp(0.0, ((([WEATHER.TEMPERATURE] - [WEATHER.DAY_TEMPERATURE_LOW])) / clamp(1.0, ([WEATHER.DAY_TEMPERATURE_HIGH] - [WEATHER.DAY_TEMPERATURE_LOW]), 1000000000000000000.0)), 1000000000000000000.0)) : 0.5)))))"/>
+                  </Stroke>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+         <Group height="456" name="Arriving Ring 1 - automation" pivotX="0.5" pivotY="0.5" width="456" x="10" y="10">
+            <Group height="456" name="Arriving Ring 1" pivotX="0.5" pivotY="0.5" width="456" x="0" y="0">
+               <PartDraw alpha="139" height="456" width="456" x="0" y="0">
+                  <Transform target="alpha" value="((0.55 * sin((3.141592653589793 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.0)) % 1.0)))))) * 255"/>
+                  <Ellipse height="456.0" width="456.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-228.0) * ((1.0 - (0.78 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.0)) % 1.0))))) + 228.0"/>
+                     <Transform target="width" value="((228.0) * ((1.0 - (0.78 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.0)) % 1.0))))) + 228.0) - ((-228.0) * ((1.0 - (0.78 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.0)) % 1.0))))) + 228.0)"/>
+                     <Transform target="y" value="(-228.0) * ((1.0 - (0.78 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.0)) % 1.0))))) + 228.0"/>
+                     <Transform target="height" value="((228.0) * ((1.0 - (0.78 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.0)) % 1.0))))) + 228.0) - ((-228.0) * ((1.0 - (0.78 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.0)) % 1.0))))) + 228.0)"/>
+                     <Stroke cap="BUTT" color="#FFBFE3DE" thickness="2.1"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="456" name="Arriving Ring 4 - automation" pivotX="0.5" pivotY="0.5" width="456" x="10" y="10">
+            <Group height="456" name="Arriving Ring 4" pivotX="0.5" pivotY="0.5" width="456" x="0" y="0">
+               <PartDraw alpha="108" height="456" width="456" x="0" y="0">
+                  <Transform target="alpha" value="((0.55 * sin((3.141592653589793 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.75)) % 1.0)))))) * 255"/>
+                  <Ellipse height="456.0" width="456.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-228.0) * ((1.0 - (0.78 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.75)) % 1.0))))) + 228.0"/>
+                     <Transform target="width" value="((228.0) * ((1.0 - (0.78 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.75)) % 1.0))))) + 228.0) - ((-228.0) * ((1.0 - (0.78 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.75)) % 1.0))))) + 228.0)"/>
+                     <Transform target="y" value="(-228.0) * ((1.0 - (0.78 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.75)) % 1.0))))) + 228.0"/>
+                     <Transform target="height" value="((228.0) * ((1.0 - (0.78 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.75)) % 1.0))))) + 228.0) - ((-228.0) * ((1.0 - (0.78 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.75)) % 1.0))))) + 228.0)"/>
+                     <Stroke cap="BUTT" color="#FFBFE3DE" thickness="2.1"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="456" name="Arriving Ring 3 - automation" pivotX="0.5" pivotY="0.5" width="456" x="10" y="10">
+            <Group height="456" name="Arriving Ring 3" pivotX="0.5" pivotY="0.5" width="456" x="0" y="0">
+               <PartDraw alpha="13" height="456" width="456" x="0" y="0">
+                  <Transform target="alpha" value="((0.55 * sin((3.141592653589793 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.5)) % 1.0)))))) * 255"/>
+                  <Ellipse height="456.0" width="456.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-228.0) * ((1.0 - (0.78 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.5)) % 1.0))))) + 228.0"/>
+                     <Transform target="width" value="((228.0) * ((1.0 - (0.78 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.5)) % 1.0))))) + 228.0) - ((-228.0) * ((1.0 - (0.78 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.5)) % 1.0))))) + 228.0)"/>
+                     <Transform target="y" value="(-228.0) * ((1.0 - (0.78 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.5)) % 1.0))))) + 228.0"/>
+                     <Transform target="height" value="((228.0) * ((1.0 - (0.78 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.5)) % 1.0))))) + 228.0) - ((-228.0) * ((1.0 - (0.78 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.5)) % 1.0))))) + 228.0)"/>
+                     <Stroke cap="BUTT" color="#FFBFE3DE" thickness="2.1"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="456" name="Arriving Ring 2 - automation" pivotX="0.5" pivotY="0.5" width="456" x="10" y="10">
+            <Group height="456" name="Arriving Ring 2" pivotX="0.5" pivotY="0.5" width="456" x="0" y="0">
+               <PartDraw alpha="89" height="456" width="456" x="0" y="0">
+                  <Transform target="alpha" value="((0.55 * sin((3.141592653589793 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.25)) % 1.0)))))) * 255"/>
+                  <Ellipse height="456.0" width="456.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-228.0) * ((1.0 - (0.78 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.25)) % 1.0))))) + 228.0"/>
+                     <Transform target="width" value="((228.0) * ((1.0 - (0.78 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.25)) % 1.0))))) + 228.0) - ((-228.0) * ((1.0 - (0.78 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.25)) % 1.0))))) + 228.0)"/>
+                     <Transform target="y" value="(-228.0) * ((1.0 - (0.78 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.25)) % 1.0))))) + 228.0"/>
+                     <Transform target="height" value="((228.0) * ((1.0 - (0.78 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.25)) % 1.0))))) + 228.0) - ((-228.0) * ((1.0 - (0.78 * ((((((([SECOND] + ([MILLISECOND] / 1000.0))) / 60.0) + 0.25)) % 1.0))))) + 228.0)"/>
+                     <Stroke cap="BUTT" color="#FFBFE3DE" thickness="2.1"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="458" name="Rim Marks" pivotX="0.5" pivotY="0.5" width="458" x="11" y="11">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="454" name="Rim Marks - 0" width="455" x="1" y="2">
+            <Image resource="57c68dd969fd45db9478128f599753da_d"/>
+         </PartImage>
+      </Group>
+      <Group height="314" name="Hour Crescent" pivotX="0.5" pivotY="0.49044585" width="314" x="83" y="86">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="315" name="Hour Crescent - 0" width="315" x="0" y="0">
+            <Image resource="451600021b8044248fc33abcc10ed975_d"/>
+         </PartImage>
+      </Group>
+      <Group height="428" name="Minute Crescent" pivotX="0.5" pivotY="0.49299064" width="428" x="26" y="29">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="427" name="Minute Crescent - 0" width="427" x="0" y="0">
+            <Image resource="0da60d86f35b495d906d85af2a6e3ae0_d"/>
+         </PartImage>
+      </Group>
+      <Group height="92" name="Moon" pivotX="0.5" pivotY="0.5" width="92" x="194" y="194">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="92" name="Moon Dark Disc" pivotX="0.5" pivotY="0.5" width="92" x="0" y="0">
+            <PartDraw alpha="255" height="92" width="92" x="0" y="0">
+               <Ellipse height="92.0" width="92.0" x="0.0" y="0.0">
+                  <Fill color="#FF17333D"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+         <Group height="46" name="Moon Lit Half" pivotX="0.5" pivotY="0.5" width="46" x="23" y="23">
+            <PartDraw alpha="255" height="46" width="46" x="0" y="0">
+               <Arc height="46.0" width="46.0" centerX="23.0" centerY="23.0" endAngle="540.0" startAngle="360.0">
+                  <Transform target="endAngle" value="((true ? (clamp(((180.0) + (((((((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53) &lt; 0.5) ? 270.0 : 90.0))))), ((((true ? 360.0 : -360.0) + (true ? 2.0 : -2.0)) * 0) + ((((((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53) &lt; 0.5) ? 270.0 : 90.0)))), (((((true ? 360.0 : -360.0) + (true ? 2.0 : -2.0)) * 0) + ((((((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53) &lt; 0.5) ? 270.0 : 90.0)))) + (true ? 360.0 : -360.0)))) : ((((true ? 360.0 : -360.0) + (true ? 2.0 : -2.0)) * 0) + ((((((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53) &lt; 0.5) ? 270.0 : 90.0))))) + 90)"/>
+                  <Transform target="startAngle" value="((true ? ((((true ? 360.0 : -360.0) + (true ? 2.0 : -2.0)) * 0) + ((((((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53) &lt; 0.5) ? 270.0 : 90.0)))) : (clamp(((180.0) + (((((((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53) &lt; 0.5) ? 270.0 : 90.0))))), (((((true ? 360.0 : -360.0) + (true ? 2.0 : -2.0)) * 0) + ((((((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53) &lt; 0.5) ? 270.0 : 90.0)))) + (true ? 360.0 : -360.0)), ((((true ? 360.0 : -360.0) + (true ? 2.0 : -2.0)) * 0) + ((((((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53) &lt; 0.5) ? 270.0 : 90.0))))))) + 90)"/>
+                  <Stroke cap="BUTT" color="#FFB9C8C6" thickness="45.300003"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="92" name="Moon Terminator - automation" pivotX="0.5" pivotY="0.5" width="92" x="0" y="0">
+            <Group height="92" name="Moon Terminator" pivotX="0.5" pivotY="0.5" width="92" x="0" y="0">
+               <PartDraw alpha="255" height="92" width="92" x="0" y="0">
+                  <Ellipse height="92.0" width="92.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-46.0) * (clamp(0.005, abs(cos((6.283185307179586 * ((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53)))), 1000000000000000000.0)) + 46.0"/>
+                     <Transform target="width" value="((46.0) * (clamp(0.005, abs(cos((6.283185307179586 * ((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53)))), 1000000000000000000.0)) + 46.0) - ((-46.0) * (clamp(0.005, abs(cos((6.283185307179586 * ((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53)))), 1000000000000000000.0)) + 46.0)"/>
+                     <Fill color="#FF17333D">
+                        <Transform target="color" value="((((((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53) &gt; 0.25) &amp;&amp; (((((round([MOON_PHASE_POSITION])) % 29.53)) / 29.53) &lt; 0.75))) ? colorRgb(185.0,200.0,198.0) : colorRgb(23.0,51.0,61.0))"/>
+                     </Fill>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="92" name="Moon Edge" pivotX="0.5" pivotY="0.5" width="92" x="0" y="0">
+            <PartDraw alpha="255" height="92" width="92" x="0" y="0">
+               <Ellipse height="92.0" width="92.0" x="0.0" y="0.0">
+                  <Stroke cap="BUTT" color="#FF7FA3A8" thickness="3.0"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="90" name="Moon Sheen" width="90" x="195" y="195">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="91" name="Moon Sheen - 0" width="91" x="0" y="0">
+            <Image resource="9e714c4496f743388b46407b687a0a7b_d"/>
+         </PartImage>
+      </Group>
+   </Scene>
+</WatchFace>
