@@ -1,61 +1,14 @@
 use crate::ports::Framer;
 use serde_json::Value;
 use std::{
-    ffi::OsString,
     fs,
     path::{Path, PathBuf},
     process::{Command, Output},
 };
 
-/// ffmpeg's arguments for one frame, in order.
-pub fn arguments(cover: &Path, master: &Path, out: &Path, fill: &str) -> Vec<OsString> {
-    let mut args: Vec<OsString> = ["-nostdin", "-y", "-loop", "1", "-framerate", "24", "-i"]
-        .into_iter()
-        .map(Into::into)
-        .collect();
-    args.push(cover.as_os_str().into());
-    args.push("-i".into());
-    args.push(master.as_os_str().into());
-    args.extend(["-map", "0:v:0", "-map", "1:a:0", "-vf"].map(Into::into));
-    args.push(
-        format!(
-            "scale=1920:1080:force_original_aspect_ratio=decrease,\
-         pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color={fill},setsar=1,format=yuv420p"
-        )
-        .into(),
-    );
-    args.extend(
-        [
-            "-c:v",
-            "libx264",
-            "-tune",
-            "stillimage",
-            "-pix_fmt",
-            "yuv420p",
-            "-c:a",
-            "aac",
-            "-profile:a",
-            "aac_low",
-            "-b:a",
-            "384k",
-            "-ar",
-            "48000",
-            "-ac",
-            "2",
-            "-movflags",
-            "+faststart",
-            "-shortest",
-        ]
-        .map(Into::into),
-    );
-    args.push(out.as_os_str().into());
-    args
-}
-
 pub struct Ffmpeg {
     pub ffmpeg: PathBuf,
     pub ffprobe: PathBuf,
-    pub fill: String,
 }
 
 impl Framer for Ffmpeg {
@@ -85,12 +38,16 @@ impl Framer for Ffmpeg {
             let size = (dimension("width")?, dimension("height")?);
             let master_info = probe(&self.ffprobe, master, &["-show_entries", "format=duration"])?;
             let duration = duration_text(&master_info["format"]["duration"])?;
-            let mut args = arguments(cover, master, &partial, &self.fill);
-            // A looped image can outlast the audio despite -shortest. Bound
-            // the output by the master's measured duration as well.
-            let position = args.len() - 1;
-            args.splice(position..position, [OsString::from("-t"), duration.into()]);
-            run(Command::new(&self.ffmpeg).args(args))?;
+            // A looped cover can outlast -shortest. Bound the video by the master too.
+            run(Command::new(&self.ffmpeg)
+                .args(["-nostdin", "-y", "-loop", "1", "-framerate", "24", "-i"])
+                .arg(cover).arg("-i").arg(master)
+                .args(["-map", "0:v:0", "-map", "1:a:0", "-vf",
+                    "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1,format=yuv420p",
+                    "-c:v", "libx264", "-tune", "stillimage", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-profile:a", "aac_low", "-b:a", "384k", "-ar", "48000",
+                    "-ac", "2", "-movflags", "+faststart", "-shortest", "-t", duration])
+                .arg(&partial))?;
             fs::rename(&partial, out)
                 .map_err(|error| format!("could not keep the framed video: {error}"))?;
             Ok(size)
@@ -162,7 +119,6 @@ pub fn prove(ffmpeg: &Path, ffprobe: &Path, scratch: &Path) -> Result<Vec<String
     let framer = Ffmpeg {
         ffmpeg: ffmpeg.into(),
         ffprobe: ffprobe.into(),
-        fill: "black".into(),
     };
     let mut lines = Vec::new();
     for (name, width, height, left, top, right, bottom) in [

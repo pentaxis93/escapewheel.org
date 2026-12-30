@@ -8,23 +8,22 @@ pub struct Live {
     /// Where the entry's Markdown twin is served today.
     pub twin: String,
     pub mp3: String,
-    pub place: usize,
 }
 
-/// The live songs, oldest first; place counts every feed item from the oldest.
+/// The live songs, oldest first.
 pub fn songs(feed: &str, origin: &str) -> Result<Vec<Live>, String> {
     let doc = roxmltree::Document::parse(feed).map_err(|_| "The feed is not valid XML.")?;
     let root = doc.root_element();
     if !root.has_tag_name((ATOM, "feed")) {
         return Err("The feed is not an Atom feed.".into());
     }
-    let entries: Vec<_> = root
-        .children()
-        .filter(|node| node.has_tag_name((ATOM, "entry")))
-        .collect();
     let mut songs = Vec::new();
     let prefix = format!("{}/", origin.trim_end_matches('/'));
-    for (place, item) in entries.into_iter().rev().enumerate() {
+    for item in root
+        .children()
+        .rev()
+        .filter(|node| node.has_tag_name((ATOM, "entry")))
+    {
         let Some(id) = item
             .children()
             .find(|node| node.has_tag_name((ATOM, "id")))
@@ -52,7 +51,6 @@ pub fn songs(feed: &str, origin: &str) -> Result<Vec<Live>, String> {
             entry: id.into(),
             twin: twin(item, &prefix)?,
             mp3: hash.into(),
-            place,
         });
     }
     Ok(songs)

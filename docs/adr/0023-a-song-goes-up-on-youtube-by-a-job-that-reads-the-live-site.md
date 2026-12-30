@@ -4,7 +4,18 @@ Date: 2026-12-05; further decisions on 2026-12-06
 
 ## Status
 
-Accepted, amended 2026-12-16 and 2026-12-25.
+Accepted, amended 2026-12-16, 2026-12-25, and 2026-12-30.
+
+Amended 2026-12-30. An upload with a lost answer is checked on the
+channel once before it goes to the liaison. A pending entry preserves
+the identity it had before sending and is checked even when the live
+entry changes. This supersedes the earlier design's saved upload
+sessions, automatic resume, and new attempt after a missing match.
+Reason: the operator needs one video per approved song, and a second
+public upload cannot be fully taken back. The job reads its earlier
+ledger and carries its settled and pending entries forward. It checks
+the kept cover and master by digest before framing. Delivery and
+rollback are in the [song release guide](../song-release.md).
 
 Amended 2026-12-25. The job reads the workings with their repository's
 deploy key, and with the account's GitHub sign-in until that key is added at
@@ -122,8 +133,8 @@ recovery are described in [docs/song-release.md](../song-release.md).
   `sigil-workings: workings/<working>/release/youtube.json`; that private
   repository's text is not copied into the site's public sources.
 - A lost ledger can be rebuilt from the channel's descriptions, whose
-  closing lines identify the entries. Attempt history and sent-mail
-  history are local state and are not recovered from the channel.
+  closing lines identify the entries. Pending uploads and sent notices
+  are local state. Keep the ledger when changing the job.
 - The site needs no YouTube grant, response, embed, link, or availability.
   A corrected entry does not automatically rewrite a video's description.
 - A song that fails a check waits while later songs continue. Songs can

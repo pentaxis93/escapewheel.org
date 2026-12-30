@@ -59,7 +59,8 @@ impl Setup {
     }
 
     fn token(&self, refresh: bool, scopes: &str) {
-        let mut value = json!({"access_token":"ya29.MADE-UP-ACCESS", "scope":scopes});
+        let mut value =
+            json!({"access_token":"ya29.MADE-UP-ACCESS", "token_type":"Bearer", "scope":scopes});
         if refresh {
             value["refresh_token"] = json!("1//MADE-UP-REFRESH");
         }
@@ -260,7 +261,11 @@ fn a_state_that_is_not_ours_is_refused_and_nothing_is_written() {
 fn an_error_at_the_redirect_is_shown_and_nothing_is_written() {
     let setup = Setup::new();
     let done = flow(&setup.places, "yes\n", Redirect::Error);
-    assert!(done.result.unwrap_err().contains("access_denied"));
+    assert!(
+        done.result
+            .unwrap_err()
+            .contains("Authorization was denied")
+    );
     assert!(!setup.places.grant_file().exists());
     assert!(setup.server.requests().is_empty());
     setup.server.finish();
@@ -409,8 +414,7 @@ fn the_client_is_read_from_googles_file_and_two_files_are_refused() {
     .unwrap();
     let (result, echo, _) = before_listener(&setup.places, 0, &mut std::io::Cursor::new(b""));
     let error = result.unwrap_err();
-    assert!(error.contains("client_secret_made-up.json"));
-    assert!(error.contains("client_secret_other.json"));
+    assert!(error.contains("More than one client file"));
     assert!(echo.is_empty());
     assert_eq!(
         fs::read(setup.places.config.join("client_secret_made-up.json")).unwrap(),
@@ -459,11 +463,11 @@ fn a_port_that_is_taken_is_said() {
 #[test]
 fn authorize_runs_with_no_settings_file() {
     let setup = Setup::new();
-    assert!(!setup.places.settings_file().exists());
+    assert!(!setup.places.config.join("config.toml").exists());
     setup.token(true, SCOPES);
     setup.channel(false);
     assert!(flow(&setup.places, "yes\n", Redirect::Code).result.is_ok());
-    assert!(!setup.places.settings_file().exists());
+    assert!(!setup.places.config.join("config.toml").exists());
     setup.server.finish();
 }
 
@@ -621,8 +625,7 @@ fn remote_channel_text_cannot_echo_credentials_to_the_terminal() {
 fn a_missing_or_empty_scope_names_both_permissions_left_unticked() {
     for scope in [None, Some("")] {
         let setup = Setup::new();
-        let mut token =
-            json!({"access_token":"ya29.MADE-UP-ACCESS", "refresh_token":"1//MADE-UP-REFRESH"});
+        let mut token = json!({"access_token":"ya29.MADE-UP-ACCESS", "token_type":"Bearer", "refresh_token":"1//MADE-UP-REFRESH"});
         if let Some(scope) = scope {
             token["scope"] = json!(scope);
         }

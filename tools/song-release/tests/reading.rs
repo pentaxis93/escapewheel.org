@@ -8,14 +8,7 @@ fn the_feeds_order_reversed_is_publications_order_whatever_the_dates_say() {
     let songs = feed::songs(FEED, ORIGIN).unwrap();
     let actual: Vec<_> = songs
         .iter()
-        .map(|song| {
-            (
-                song.entry.as_str(),
-                song.twin.as_str(),
-                song.mp3.as_str(),
-                song.place,
-            )
-        })
+        .map(|song| (song.entry.as_str(), song.twin.as_str(), song.mp3.as_str()))
         .collect();
     assert_eq!(
         actual,
@@ -24,13 +17,11 @@ fn the_feeds_order_reversed_is_publications_order_whatever_the_dates_say() {
                 "https://songs.example/entries/2-old-song/",
                 "https://songs.example/entries/2-old-song/index.md",
                 "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-                1,
             ),
             (
                 "https://songs.example/entries/4-new-song/",
                 "https://songs.example/entries/4-new-song/index.md",
                 "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                3,
             ),
         ]
     );
@@ -46,7 +37,6 @@ fn an_item_without_audio_is_no_song() {
 fn an_item_whose_id_is_not_under_the_origin_is_no_song() {
     let songs = feed::songs(FEED, "https://elsewhere.example").unwrap();
     assert_eq!(songs.len(), 1);
-    assert_eq!(songs[0].place, 0);
     assert_eq!(songs[0].mp3, "c".repeat(64));
 }
 

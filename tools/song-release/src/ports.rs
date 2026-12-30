@@ -15,8 +15,7 @@ pub trait Channel {
     fn renew(&mut self) -> Result<(), Google>;
     fn uploads(&mut self) -> Result<Vec<Video>, Google>;
     fn open(&mut self, package: &str, size: u64) -> Result<String, Google>;
-    fn send(&mut self, session: &str, video: &Path, from: u64, size: u64) -> Result<Video, Google>;
-    fn ask(&mut self, session: &str, size: u64) -> Result<Asked, Google>;
+    fn send(&mut self, session: &str, video: &Path, size: u64) -> Result<Video, Google>;
 }
 /// The frame, by ffmpeg: the cover's width and height, as it was read.
 pub trait Framer {
@@ -24,7 +23,14 @@ pub trait Framer {
 }
 /// The city's mail.
 pub trait Mail {
-    fn send(&self, to: &str, notify: bool, subject: &str, body: &str) -> Result<(), String>;
+    fn send(
+        &self,
+        to: &str,
+        notify: bool,
+        key: &str,
+        subject: &str,
+        body: &str,
+    ) -> Result<(), String>;
 }
 
 pub struct Passing(pub String);
@@ -34,18 +40,12 @@ pub struct Video {
     pub description: String,
     pub privacy: Option<String>,
 }
-/// Holds(n): the session holds the video's first n bytes.
-pub enum Asked {
-    Whole(Video),
-    Holds(u64),
-    Gone,
-}
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Google {
-    Refused(String),
+    Refused,
     Quota,
     UploadLimit,
-    Rejected(String),
-    Forbidden(String),
-    Unanswered(String),
-    Unreachable(String),
+    Rejected,
+    Unanswered,
+    Unreachable,
 }

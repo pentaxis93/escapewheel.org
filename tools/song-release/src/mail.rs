@@ -7,11 +7,19 @@ pub struct MailCommand {
     pub from: String,
 }
 impl Mail for MailCommand {
-    fn send(&self, to: &str, notify: bool, subject: &str, body: &str) -> Result<(), String> {
+    fn send(
+        &self,
+        to: &str,
+        notify: bool,
+        key: &str,
+        subject: &str,
+        body: &str,
+    ) -> Result<(), String> {
         let mut command = Command::new(&self.program);
         command.env("GC_CITY", &self.city).args([
             "mail", "send", "--from", &self.from, to, "-s", subject, "-m", body,
         ]);
+        command.arg("--dedup").arg(format!("song-release {key}"));
         if notify {
             command.arg("--notify");
         }

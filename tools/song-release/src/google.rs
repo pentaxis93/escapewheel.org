@@ -1,10 +1,9 @@
-use crate::ports::{Asked, Channel, Google, Video};
+use crate::ports::{Channel, Google, Video};
 use crate::settings::Places;
 use crate::time::Moment;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::fs::File;
-use std::io::{Read, Seek, SeekFrom};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 use ureq::http::{Response, Uri};
@@ -30,19 +29,16 @@ pub struct GrantChannel {
 
 impl Grant {
     pub fn read(path: &Path) -> Result<Self, Google> {
-        let bytes = std::fs::read(path).map_err(|_| Google::Refused("no readable grant".into()))?;
-        serde_json::from_slice(&bytes).map_err(|_| Google::Refused("invalid grant file".into()))
+        let bytes = std::fs::read(path).map_err(|_| Google::Refused)?;
+        serde_json::from_slice(&bytes).map_err(|_| Google::Refused)
     }
 
     pub fn write(&self, path: &Path) -> Result<(), Google> {
         if let Some(parent) = path.parent().filter(|p| !p.as_os_str().is_empty()) {
-            crate::ledger::state_folder(parent)
-                .map_err(|_| Google::Refused("cannot keep the grant".into()))?;
+            crate::ledger::state_folder(parent).map_err(|_| Google::Refused)?;
         }
-        let bytes = serde_json::to_vec_pretty(self)
-            .map_err(|_| Google::Refused("cannot encode the grant".into()))?;
-        crate::ledger::write_whole(path, &bytes)
-            .map_err(|_| Google::Refused("cannot keep the grant".into()))
+        let bytes = serde_json::to_vec_pretty(self).map_err(|_| Google::Refused)?;
+        crate::ledger::write_whole(path, &bytes).map_err(|_| Google::Refused)
     }
 }
 
@@ -57,8 +53,6 @@ pub struct Api {
     grant_path: PathBuf,
     grant: Grant,
     access: Option<String>,
-    // A later refusal may echo an older token after the active one is cleared.
-    redactions: Vec<String>,
 }
 
 impl Api {
@@ -75,15 +69,11 @@ impl Api {
             grant_path: grant.into(),
             grant: Grant::read(grant)?,
             access: None,
-            redactions: Vec::new(),
         })
     }
 
     fn ready(&self) -> Result<(), Google> {
-        self.access
-            .as_ref()
-            .map(|_| ())
-            .ok_or_else(|| Google::Refused("the run did not renew".into()))
+        self.access.as_ref().map(|_| ()).ok_or(Google::Refused)
     }
 
     fn session(&self, address: &str) -> Result<(), Google> {
@@ -97,7 +87,7 @@ impl Api {
                 .eq_ignore_ascii_case(origin.host().unwrap())
             || port(&candidate) != port(origin)
         {
-            return Err(Google::Rejected("upload session has another origin".into()));
+            return Err(Google::Rejected);
         }
         Ok(())
     }
@@ -108,10 +98,7 @@ impl Api {
         mut send: impl FnMut(&ureq::Agent, &str) -> Result<Response<ureq::Body>, Google>,
     ) -> Result<Response<ureq::Body>, Google> {
         for _ in 0..2 {
-            let token = self
-                .access
-                .as_deref()
-                .ok_or_else(|| Google::Refused("the run did not renew".into()))?;
+            let token = self.access.as_deref().ok_or(Google::Refused)?;
             let answer = send(&self.agent, token)?;
             if answer.status().as_u16() != 401 {
                 return Ok(answer);
@@ -119,7 +106,7 @@ impl Api {
             drop(answer);
             self.access = None;
             if *renewed {
-                return Err(Google::Refused("401 after renewal".into()));
+                return Err(Google::Refused);
             }
             *renewed = true;
             self.renew()?;
@@ -127,53 +114,19 @@ impl Api {
         unreachable!()
     }
 
-    fn reason(&self, value: &Value, pointer: &str) -> String {
-        let Some(name) = value.pointer(pointer).and_then(Value::as_str) else {
-            return "unspecified".into();
-        };
-        let mut credentials = vec![
-            self.grant.client_id.as_str(),
-            self.grant.client_secret.as_str(),
-            self.grant.refresh_token.as_str(),
-            self.access.as_deref().unwrap_or(""),
-        ];
-        credentials.extend(self.redactions.iter().map(String::as_str));
-        reason(name, &credentials)
-    }
-
-    fn failure(&self, answer: &mut Response<ureq::Body>, sending: bool) -> Google {
+    fn failure(answer: &mut Response<ureq::Body>) -> Google {
         let status = answer.status().as_u16();
-        if matches!(status, 408 | 429 | 500..=599) || (sending && matches!(status, 404 | 410)) {
-            return Google::Unanswered(format!("HTTP {status}"));
+        let body = json(answer).unwrap_or(Value::Null);
+        let reason = body
+            .pointer("/error/errors/0/reason")
+            .and_then(Value::as_str);
+        match (status, reason) {
+            (401, _) | (403, Some("insufficientPermissions")) => Google::Refused,
+            (403, Some("quotaExceeded")) => Google::Quota,
+            (400 | 403, Some("uploadLimitExceeded")) => Google::UploadLimit,
+            (400..=499, _) if !matches!(status, 408 | 429) => Google::Rejected,
+            _ => Google::Unanswered,
         }
-        let value = json(answer).unwrap_or(Value::Null);
-        let reason = self.reason(&value, "/error/errors/0/reason");
-        match (status, reason.as_str()) {
-            (403, "insufficientPermissions") => Google::Refused(reason),
-            (403, "quotaExceeded") => Google::Quota,
-            (400 | 403, "uploadLimitExceeded") => Google::UploadLimit,
-            (403, _) => Google::Forbidden(reason),
-            (400..=499, _) => Google::Rejected(reason),
-            _ => Google::Unanswered(format!("unexpected HTTP {status}")),
-        }
-    }
-}
-
-pub(crate) fn reason(value: &str, secrets: &[&str]) -> String {
-    // Google's reasons are short identifiers, never prose. In particular,
-    // reject URLs, headers, raw JSON, and echoes of any kept credential.
-    if value.is_empty()
-        || value.len() > 64
-        || !value
-            .bytes()
-            .all(|b| b.is_ascii_alphanumeric() || b == b'_')
-        || secrets
-            .iter()
-            .any(|secret| !secret.is_empty() && value.contains(secret))
-    {
-        "unspecified".into()
-    } else {
-        value.into()
     }
 }
 
@@ -187,21 +140,18 @@ pub(crate) fn agent() -> ureq::Agent {
         .timeout_connect(Some(Duration::from_secs(30)))
         .timeout_per_read(Some(Duration::from_secs(120)))
         .timeout_per_write(Some(Duration::from_secs(120)))
-        .timeout_global(None)
-        .timeout_per_call(None)
         .build()
         .into()
 }
 
 pub(crate) fn endpoint(address: &str) -> Result<Uri, Google> {
-    let bad = || Google::Rejected("invalid HTTP endpoint".into());
-    let uri: Uri = address.parse().map_err(|_| bad())?;
+    let uri: Uri = address.parse().map_err(|_| Google::Rejected)?;
     if uri.authority().is_none_or(|a| a.as_str().contains('@'))
         || uri.host().is_none_or(str::is_empty)
         || !(uri.scheme_str() == Some("https")
             || (uri.scheme_str() == Some("http") && uri.host() == Some("127.0.0.1")))
     {
-        return Err(bad());
+        return Err(Google::Rejected);
     }
     Ok(uri)
 }
@@ -216,15 +166,15 @@ fn port(uri: &Uri) -> u16 {
 }
 
 fn no_answer(_: ureq::Error) -> Google {
-    Google::Unanswered("Google did not answer".into())
+    Google::Unanswered
 }
 
-fn json(answer: &mut Response<ureq::Body>) -> Result<Value, Google> {
+pub(crate) fn json(answer: &mut Response<ureq::Body>) -> Result<Value, Google> {
     let text = answer
         .body_mut()
         .read_to_string()
-        .map_err(|_| Google::Unanswered("unreadable Google answer".into()))?;
-    serde_json::from_str(&text).map_err(|_| Google::Unanswered("invalid Google answer".into()))
+        .map_err(|_| Google::Unanswered)?;
+    serde_json::from_str(&text).map_err(|_| Google::Unanswered)
 }
 
 fn video(value: &Value, listing: bool) -> Result<Video, Google> {
@@ -233,14 +183,25 @@ fn video(value: &Value, listing: bool) -> Result<Video, Google> {
             .pointer(pointer)
             .and_then(Value::as_str)
             .map(str::to_string)
-            .ok_or_else(|| Google::Unanswered("incomplete video answer".into()))
+            .ok_or(Google::Unanswered)
     };
     Ok(Video {
-        id: field(if listing {
-            "/snippet/resourceId/videoId"
-        } else {
-            "/id"
-        })?,
+        id: {
+            let id = field(if listing {
+                "/snippet/resourceId/videoId"
+            } else {
+                "/id"
+            })?;
+            if id.is_empty()
+                || id.len() > 64
+                || !id
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_'))
+            {
+                return Err(Google::Unanswered);
+            }
+            id
+        },
         title: field("/snippet/title")?,
         description: field("/snippet/description")?,
         privacy: value
@@ -262,33 +223,31 @@ impl Channel for Api {
                 ("refresh_token", self.grant.refresh_token.as_str()),
                 ("grant_type", "refresh_token"),
             ])
-            .map_err(|_| Google::Unreachable("token endpoint did not answer".into()))?;
+            .map_err(|_| Google::Unreachable)?;
         let status = answer.status().as_u16();
         if status != 200 {
-            if matches!(status, 429 | 500..=599) || !(400..=499).contains(&status) {
-                return Err(Google::Unreachable(format!("token endpoint HTTP {status}")));
-            }
-            let value = json(&mut answer).unwrap_or(Value::Null);
-            return Err(Google::Refused(self.reason(&value, "/error")));
+            return Err(
+                if (400..=499).contains(&status) && !matches!(status, 408 | 429) {
+                    Google::Refused
+                } else {
+                    Google::Unreachable
+                },
+            );
         }
         #[derive(Deserialize)]
         struct Renewed {
             access_token: String,
             refresh_token: Option<String>,
         }
-        let value =
-            json(&mut answer).map_err(|_| Google::Unreachable("unreadable token answer".into()))?;
-        let renewed: Renewed = serde_json::from_value(value)
-            .map_err(|_| Google::Unreachable("invalid token answer".into()))?;
+        let value = json(&mut answer).map_err(|_| Google::Unreachable)?;
+        let renewed: Renewed = serde_json::from_value(value).map_err(|_| Google::Unreachable)?;
         if renewed.access_token.is_empty() || renewed.refresh_token.as_deref() == Some("") {
-            return Err(Google::Unreachable("incomplete token answer".into()));
+            return Err(Google::Unreachable);
         }
         if let Some(refresh) = renewed.refresh_token {
-            self.redactions.push(self.grant.refresh_token.clone());
             self.grant.refresh_token = refresh;
             self.grant.write(&self.grant_path)?;
         }
-        self.redactions.push(renewed.access_token.clone());
         self.access = Some(renewed.access_token);
         Ok(())
     }
@@ -314,20 +273,13 @@ impl Channel for Api {
                 request.call().map_err(no_answer)
             })?;
             if answer.status().as_u16() != 200 {
-                let failure = self.failure(&mut answer, false);
-                if page.is_none()
-                    && answer.status().as_u16() == 404
-                    && matches!(&failure, Google::Rejected(r) if r == "playlistNotFound")
-                {
-                    return Ok(Vec::new());
-                }
-                return Err(failure);
+                return Err(Self::failure(&mut answer));
             }
             let value = json(&mut answer)?;
             let items = value
                 .get("items")
                 .and_then(Value::as_array)
-                .ok_or_else(|| Google::Unanswered("incomplete listing answer".into()))?;
+                .ok_or(Google::Unanswered)?;
             for item in items {
                 videos.push(video(item, true)?);
             }
@@ -340,12 +292,15 @@ impl Channel for Api {
                 return Ok(videos);
             };
             if !seen.insert(next.clone()) {
-                return Err(Google::Unanswered("repeated listing page".into()));
+                return Err(Google::Unanswered);
             }
         }
     }
 
     fn open(&mut self, package: &str, size: u64) -> Result<String, Google> {
+        if size == 0 {
+            return Err(Google::Rejected);
+        }
         let address = self.upload.clone();
         let mut answer = self.call(&mut false, |agent, token| {
             agent
@@ -360,113 +315,50 @@ impl Channel for Api {
                 .map_err(no_answer)
         })?;
         if answer.status().as_u16() != 200 {
-            return Err(self.failure(&mut answer, false));
+            return Err(Self::failure(&mut answer));
         }
         let session = answer
             .headers()
             .get("Location")
             .and_then(|v| v.to_str().ok())
-            .ok_or_else(|| Google::Unanswered("no upload session in answer".into()))?
+            .ok_or(Google::Unanswered)?
             .to_string();
         self.session(&session)?;
         Ok(session)
     }
 
-    fn send(
-        &mut self,
-        session: &str,
-        video_path: &Path,
-        from: u64,
-        size: u64,
-    ) -> Result<Video, Google> {
+    fn send(&mut self, session: &str, video_path: &Path, size: u64) -> Result<Video, Google> {
         self.session(session)?;
-        if from >= size {
-            return Err(Google::Rejected(
-                "upload offset is at or past the end".into(),
-            ));
+        let file = File::open(video_path).map_err(|_| Google::Rejected)?;
+        if size == 0 || !file.metadata().is_ok_and(|metadata| metadata.len() == size) {
+            return Err(Google::Rejected);
         }
-        let mut answer = self.call(&mut false, |agent, token| {
-            let mut file = File::open(video_path)
-                .map_err(|_| Google::Rejected("cannot read the video".into()))?;
-            if file
-                .metadata()
-                .map_err(|_| Google::Rejected("cannot read the video size".into()))?
-                .len()
-                != size
-            {
-                return Err(Google::Rejected("video size changed".into()));
-            }
-            file.seek(SeekFrom::Start(from))
-                .map_err(|_| Google::Rejected("cannot seek the video".into()))?;
-            let mut request = agent
-                .put(session)
-                .header("Authorization", format!("Bearer {token}"))
-                .header("Content-Type", "video/mp4")
-                .header("Content-Length", (size - from).to_string());
-            if from > 0 {
-                request =
-                    request.header("Content-Range", format!("bytes {from}-{}/{size}", size - 1));
-            }
-            let mut remaining = file.take(size - from);
-            request
-                .send(ureq::SendBody::from_reader(&mut remaining))
-                .map_err(no_answer)
-        })?;
+        // Once media may have been accepted, the next request is a listing.
+        let token = self.access.as_deref().unwrap();
+        let mut answer = self
+            .agent
+            .put(session)
+            .header("Authorization", format!("Bearer {token}"))
+            .header("Content-Type", "video/mp4")
+            .header("Content-Length", size.to_string())
+            .send(file)
+            .map_err(no_answer)?;
         if !matches!(answer.status().as_u16(), 200 | 201) {
-            return Err(self.failure(&mut answer, true));
+            return Err(Self::failure(&mut answer));
         }
         video(&json(&mut answer)?, false)
-    }
-
-    fn ask(&mut self, session: &str, size: u64) -> Result<Asked, Google> {
-        self.session(session)?;
-        let mut answer = self.call(&mut false, |agent, token| {
-            agent
-                .put(session)
-                .header("Authorization", format!("Bearer {token}"))
-                .header("Content-Range", format!("bytes */{size}"))
-                .send_empty()
-                .map_err(no_answer)
-        })?;
-        match answer.status().as_u16() {
-            200 | 201 => Ok(Asked::Whole(video(&json(&mut answer)?, false)?)),
-            404 | 410 => Ok(Asked::Gone),
-            308 => {
-                let Some(range) = answer.headers().get("Range") else {
-                    return Ok(Asked::Holds(0));
-                };
-                let held = range
-                    .to_str()
-                    .ok()
-                    .and_then(|v| v.strip_prefix("bytes=0-"))
-                    .and_then(|v| v.parse::<u64>().ok())
-                    .and_then(|last| last.checked_add(1))
-                    .ok_or_else(|| Google::Unanswered("invalid upload range".into()))?;
-                Ok(Asked::Holds(held))
-            }
-            _ => Err(self.failure(&mut answer, false)),
-        }
     }
 }
 
 impl std::fmt::Display for Google {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            Self::Refused(reason) => write!(f, "grant refused: {reason}"),
-            Self::Quota => f.write_str("YouTube quota exceeded"),
-            Self::UploadLimit => f.write_str("YouTube upload limit exceeded"),
-            Self::Rejected(reason) => write!(f, "request rejected: {reason}"),
-            Self::Forbidden(reason) => write!(f, "channel forbidden: {reason}"),
-            Self::Unanswered(reason) => write!(f, "Google unanswered: {reason}"),
-            Self::Unreachable(reason) => write!(f, "grant endpoint unreachable: {reason}"),
-        }
+        f.write_str(match self {
+            Self::Refused => "YouTube refused the grant",
+            Self::Quota => "YouTube's quota is exhausted",
+            Self::UploadLimit => "The channel reached its upload limit",
+            Self::Rejected => "YouTube rejected the request",
+            Self::Unanswered => "YouTube did not give a usable answer",
+            Self::Unreachable => "The grant endpoint could not be reached",
+        })
     }
 }
-
-impl std::fmt::Debug for Google {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        std::fmt::Display::fmt(self, f)
-    }
-}
-
-impl std::error::Error for Google {}

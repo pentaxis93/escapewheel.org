@@ -138,7 +138,12 @@ fn an_idle_cli_run_does_not_read_the_grant_or_call_the_take_tool() {
         "{}",
         String::from_utf8_lossy(&output.stderr)
     );
-    assert!(String::from_utf8_lossy(&output.stdout).contains("Read the live feed."));
+    assert_eq!(server.requests().len(), 1);
+    assert!(
+        output.stdout.is_empty(),
+        "{}",
+        String::from_utf8_lossy(&output.stdout)
+    );
     assert!(!config.join("grant.json").exists());
     server.finish();
 }

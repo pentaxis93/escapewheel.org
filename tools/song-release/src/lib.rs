@@ -1,5 +1,4 @@
 pub mod authorize;
-pub mod decide;
 pub mod entry;
 pub mod feed;
 pub mod frame;

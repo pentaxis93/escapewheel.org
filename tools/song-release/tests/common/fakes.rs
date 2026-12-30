@@ -1,41 +1,28 @@
 use sha2::{Digest, Sha256};
 use song_release::{
-    ledger::{Ledger, Outcome, State},
+    ledger::{Ledger, State},
     ports::*,
+    run::{self, Ended, Outside},
     settings::{Places, Settings},
     time::Moment,
 };
 use std::{
     cell::{Cell, RefCell},
-    collections::BTreeMap,
+    collections::{BTreeMap, BTreeSet},
     fs,
     path::{Path, PathBuf},
 };
 
-pub const NOW: Moment = Moment(1_800_000_000);
-pub const SESSION: &str = "https://example.test/session/MADE-UP-SESSION";
-pub const SECRET: &str = "MADE-UP-SECRET-NOT-FOR-OUTPUT";
-pub const HIDDEN: &str = "MADE-UP-NOT-DUE-WORKING";
 pub const ORIGIN: &str = "https://example.test/";
+pub const SECRET: &str = "MADE-UP-PRIVATE-TOKEN";
+pub const SESSION: &str = "https://example.test/upload?session=MADE-UP-SESSION";
+const NOW: Moment = Moment(1_800_000_000);
+
 pub fn address(n: usize) -> String {
-    format!("{ORIGIN}entries/{n}-song/")
+    format!("{ORIGIN}entries/song-{n}/")
 }
-pub fn hash(n: usize) -> String {
-    format!("{n:064x}")
-}
-fn digest(bytes: &[u8]) -> String {
-    Sha256::digest(bytes)
-        .iter()
-        .map(|b| format!("{b:02x}"))
-        .collect()
-}
-pub fn cover_hash(n: usize) -> String {
-    digest(&[b'j', b'p', n as u8])
-}
-pub fn master_hash(n: usize) -> String {
-    digest(&[b'w', b'a', b'v', n as u8])
-}
-pub fn video(n: usize, privacy: Option<&str>) -> Video {
+
+pub fn video(n: usize, privacy: &str) -> Video {
     Video {
         id: format!("madeup-{n}"),
         title: format!("Song {n}"),
@@ -43,243 +30,171 @@ pub fn video(n: usize, privacy: Option<&str>) -> Video {
             "How this song was made, and the working it belongs to: {}",
             address(n)
         ),
-        privacy: privacy.map(str::to_owned),
+        privacy: Some(privacy.into()),
     }
 }
+
+fn hash(bytes: &[u8]) -> String {
+    Sha256::digest(bytes)
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect()
+}
+
 #[derive(Default)]
 pub struct FakeSite {
     pub feed: String,
     pub twins: BTreeMap<String, String>,
-    pub fail: Cell<bool>,
 }
 impl Site for FakeSite {
     fn feed(&self) -> Result<String, Passing> {
-        if self.fail.get() {
-            Err(Passing("The site is unavailable.".into()))
-        } else {
-            Ok(self.feed.clone())
-        }
+        Ok(self.feed.clone())
     }
     fn twin(&self, address: &str) -> Result<String, Passing> {
         self.twins
             .get(address)
             .cloned()
-            .ok_or(Passing("The twin is unavailable.".into()))
+            .ok_or(Passing(SECRET.into()))
     }
 }
+
+#[derive(Default)]
 pub struct FakeTake {
-    pub ledger: PathBuf,
-    pub entries: Vec<String>,
-    pub files: BTreeMap<PathBuf, Vec<u8>>,
-    pub fail: bool,
+    pub files: BTreeMap<PathBuf, String>,
 }
 impl Take for FakeTake {
     fn take(&self, into: &Path) -> Result<(), Passing> {
-        if self.fail {
-            return Err(Passing("The take failed.".into()));
-        }
-        let ledger = Ledger::read(&self.ledger).unwrap();
-        for entry in &self.entries {
-            assert!(
-                ledger.songs.contains_key(entry),
-                "live place not durable before take: {entry}"
-            );
-        }
-        for (name, bytes) in &self.files {
-            let path = into.join(name);
+        for (path, text) in &self.files {
+            let path = into.join(path);
             fs::create_dir_all(path.parent().unwrap()).unwrap();
-            fs::write(path, bytes).unwrap();
+            fs::write(path, text).unwrap();
         }
         Ok(())
     }
 }
-#[derive(Default)]
-pub struct Kill {
-    pub at: Cell<Option<usize>>,
-    pub after: Cell<bool>,
-    pub calls: Cell<usize>,
-}
-impl Kill {
-    pub fn hit(&self) {
-        let n = self.calls.get() + 1;
-        self.calls.set(n);
-        if !self.after.get() && self.at.get() == Some(n) {
-            panic!("made-up process kill");
-        }
-    }
-    pub fn finished(&self) {
-        if self.after.get() && self.at.get() == Some(self.calls.get()) {
-            panic!("made-up process kill");
-        }
-    }
-}
-#[derive(Default)]
-pub struct FakeMail {
-    pub kill: Kill,
-    pub sent: RefCell<Vec<(String, bool, String, String)>>,
-    pub refuse: Cell<bool>,
-}
-impl Mail for FakeMail {
-    fn send(&self, to: &str, notify: bool, subject: &str, body: &str) -> Result<(), String> {
-        self.kill.hit();
-        if self.refuse.get() {
-            return Err("The mail could not be sent.".into());
-        }
-        self.sent
-            .borrow_mut()
-            .push((to.into(), notify, subject.into(), body.into()));
-        Ok(())
-    }
-}
-pub struct FakeFramer {
-    pub kill: Kill,
-    pub fail: RefCell<Vec<String>>,
-    pub bytes: usize,
-}
-impl Framer for FakeFramer {
-    fn frame(&self, cover: &Path, _master: &Path, out: &Path) -> Result<(u32, u32), String> {
-        self.kill.hit();
-        if self
-            .fail
-            .borrow()
-            .iter()
-            .any(|name| cover.to_string_lossy().contains(name))
-        {
-            return Err("The frame failed.".into());
-        }
-        fs::write(out, vec![42; self.bytes]).unwrap();
-        self.kill.finished();
-        Ok((320, 240))
-    }
-}
+
 pub struct FakeChannel {
-    pub kill: Kill,
-    pub sessions: BTreeMap<String, String>,
-    pub sent_from: Vec<u64>,
+    ledger: PathBuf,
     pub videos: Vec<Video>,
-    pub answer: Option<Asked>,
-    pub renewals: usize,
-    pub privacy: Option<String>,
-    pub calls: BTreeMap<&'static str, usize>,
-    pub failures: BTreeMap<(&'static str, usize), Google>,
-    pub ledger: PathBuf,
-    pub opened: Vec<String>,
-    pub expected_video: Option<PathBuf>,
-}
-impl FakeChannel {
-    fn call(&mut self, method: &'static str) -> Result<(), Google> {
-        self.kill.hit();
-        let count = self.calls.entry(method).or_default();
-        *count += 1;
-        match self.failures.remove(&(method, *count)) {
-            Some(error) => Err(error),
-            None => Ok(()),
-        }
-    }
+    pub opened: Vec<serde_json::Value>,
+    pub lists: usize,
+    pub sends: usize,
+    pub fail_listing: bool,
+    pub lose_reply: bool,
+    pub die_after_accepting: bool,
+    pub has_no_channel_match: bool,
 }
 impl Channel for FakeChannel {
     fn renew(&mut self) -> Result<(), Google> {
-        self.call("renew")?;
-        self.renewals += 1;
-        self.kill.finished();
         Ok(())
     }
     fn uploads(&mut self) -> Result<Vec<Video>, Google> {
-        self.call("uploads")?;
-        self.kill.finished();
+        self.lists += 1;
+        if self.fail_listing {
+            return Err(Google::Unanswered);
+        }
         Ok(self
             .videos
             .iter()
-            .map(|v| Video {
-                id: v.id.clone(),
-                title: v.title.clone(),
-                description: v.description.clone(),
-                privacy: v.privacy.clone(),
+            .map(|video| Video {
+                id: video.id.clone(),
+                title: video.title.clone(),
+                description: video.description.clone(),
+                privacy: video.privacy.clone(),
             })
             .collect())
     }
+
     fn open(&mut self, package: &str, size: u64) -> Result<String, Google> {
-        self.call("open")?;
-        let parsed: serde_json::Value = serde_json::from_str(package).unwrap();
-        let title = parsed["snippet"]["title"].as_str().unwrap();
-        let ledger = Ledger::read(&self.ledger).unwrap();
-        let song = ledger
-            .songs
-            .values()
-            .find(|song| song.title.as_deref() == Some(title))
-            .unwrap();
-        assert_eq!(song.state, Some(State::InDoubt));
-        assert_eq!(song.attempts.last().unwrap().outcome, Outcome::Open);
         assert!(size > 0);
-        if let Some(path) = &self.expected_video {
-            assert!(path.exists());
-        }
-        self.opened.push(package.into());
-        let session = format!("{SESSION}/{}", self.opened.len());
-        self.sessions.insert(session.clone(), package.into());
-        self.kill.finished();
-        Ok(session)
+        self.opened.push(serde_json::from_str(package).unwrap());
+        Ok(SESSION.into())
     }
-    fn send(&mut self, session: &str, path: &Path, from: u64, size: u64) -> Result<Video, Google> {
-        self.call("send")?;
-        assert!(from < size);
-        self.sent_from.push(from);
-        assert_eq!(fs::metadata(path).unwrap().len(), size);
-        let ledger = Ledger::read(&self.ledger).unwrap();
-        assert!(ledger.songs.values().any(|s| {
-            s.attempts.last().is_some_and(|a| {
-                a.session.as_deref() == Some(session)
-                    && a.size == Some(size)
-                    && a.outcome == Outcome::Open
-            })
-        }));
-        let parsed: serde_json::Value =
-            serde_json::from_str(self.sessions.get(session).unwrap()).unwrap();
-        let v = Video {
-            id: format!("uploaded-{}", self.videos.len()),
-            title: parsed["snippet"]["title"].as_str().unwrap().into(),
-            description: parsed["snippet"]["description"].as_str().unwrap().into(),
-            privacy: self.privacy.clone(),
+
+    fn send(&mut self, session: &str, path: &Path, size: u64) -> Result<Video, Google> {
+        assert_eq!(session, SESSION);
+        assert_eq!(fs::read(path).unwrap().len() as u64, size);
+        self.sends += 1;
+        let payload = self.opened.last().unwrap();
+        let title = payload["snippet"]["title"].as_str().unwrap();
+        let description = payload["snippet"]["description"].as_str().unwrap();
+        let entry = description
+            .lines()
+            .last()
+            .unwrap()
+            .strip_prefix("The working this song belongs to: ")
+            .unwrap();
+        let state = Ledger::read(&self.ledger).unwrap();
+        assert_eq!(state.songs[entry].state, State::Pending);
+        assert_eq!(state.songs[entry].title.as_deref(), Some(title));
+        assert!(!fs::read_to_string(&self.ledger).unwrap().contains(SESSION));
+        let video = || Video {
+            id: format!("madeup-upload-{}", self.sends),
+            title: title.into(),
+            description: description.into(),
+            privacy: Some("public".into()),
         };
-        self.videos.push(Video {
-            id: v.id.clone(),
-            title: v.title.clone(),
-            description: v.description.clone(),
-            privacy: v.privacy.clone(),
-        });
-        self.kill.finished();
-        Ok(v)
-    }
-    fn ask(&mut self, session: &str, _size: u64) -> Result<Asked, Google> {
-        self.call("ask")?;
-        if let Some(answer) = self.answer.take() {
-            self.kill.finished();
-            return Ok(answer);
+        if !self.has_no_channel_match {
+            self.videos.push(video());
         }
-        if let Some(package) = self.sessions.get(session) {
-            let parsed: serde_json::Value = serde_json::from_str(package).unwrap();
-            if let Some(v) = self
-                .videos
-                .iter()
-                .find(|v| v.description == parsed["snippet"]["description"].as_str().unwrap())
-            {
-                self.kill.finished();
-                return Ok(Asked::Whole(Video {
-                    id: v.id.clone(),
-                    title: v.title.clone(),
-                    description: v.description.clone(),
-                    privacy: v.privacy.clone(),
-                }));
-            }
-            self.kill.finished();
-            return Ok(Asked::Holds(0));
+        assert!(
+            !self.die_after_accepting,
+            "interrupted after accepting the media"
+        );
+        if self.lose_reply {
+            return Err(Google::Unanswered);
         }
-        self.kill.finished();
-        Ok(Asked::Gone)
+        Ok(video())
     }
 }
+
+#[derive(Default)]
+pub struct FakeFramer {
+    pub inputs: RefCell<Vec<(Vec<u8>, Vec<u8>)>>,
+    pub fail: Cell<bool>,
+}
+impl Framer for FakeFramer {
+    fn frame(&self, cover: &Path, master: &Path, out: &Path) -> Result<(u32, u32), String> {
+        if self.fail.get() {
+            return Err(SECRET.into());
+        }
+        let cover = fs::read(cover).unwrap();
+        let master = fs::read(master).unwrap();
+        fs::write(out, [&cover[..], &master[..]].concat()).unwrap();
+        self.inputs.borrow_mut().push((cover, master));
+        Ok((100, 100))
+    }
+}
+
+#[derive(Default)]
+pub struct FakeMail {
+    pub sent: RefCell<Vec<(String, bool, String, String)>>,
+    keys: RefCell<BTreeSet<String>>,
+    pub fail: Cell<bool>,
+}
+impl Mail for FakeMail {
+    fn send(
+        &self,
+        to: &str,
+        notify: bool,
+        key: &str,
+        subject: &str,
+        body: &str,
+    ) -> Result<(), String> {
+        if self.fail.get() {
+            return Err(SECRET.into());
+        }
+        if self.keys.borrow_mut().insert(key.into()) {
+            self.sent
+                .borrow_mut()
+                .push((to.into(), notify, subject.into(), body.into()));
+        }
+        Ok(())
+    }
+}
+
 pub struct Rig {
-    pub home: tempfile::TempDir,
+    _home: tempfile::TempDir,
     pub settings: Settings,
     pub site: FakeSite,
     pub take: FakeTake,
@@ -293,86 +208,71 @@ impl Rig {
         let home = tempfile::tempdir().unwrap();
         let mut places = Places::read(home.path()).unwrap();
         places.origin = ORIGIN.into();
-        places.store = home.path().join("store");
-        fs::create_dir_all(&places.store).unwrap();
-        let settings = Settings {
-            places,
-            fill: "black".into(),
-            liaison: "made-up-liaison".into(),
-            mayor: "made-up-mayor".into(),
-            city: home.path().join("city").to_string_lossy().into(),
-            from: "song-release".into(),
-        };
-        let channel = FakeChannel {
-            kill: Kill::default(),
-            sessions: BTreeMap::new(),
-            sent_from: vec![],
-            videos: vec![],
-            answer: None,
-            renewals: 0,
-            privacy: Some("public".into()),
-            calls: BTreeMap::new(),
-            failures: BTreeMap::new(),
-            ledger: settings.places.ledger(),
-            opened: vec![],
-            expected_video: None,
-        };
-        let take_ledger = settings.places.ledger();
+        let store = places.store.clone();
+        let ledger = places.ledger();
+        fs::create_dir_all(&store).unwrap();
         let mut rig = Self {
-            home,
-            settings,
+            _home: home,
+            settings: Settings {
+                places,
+                liaison: "made-up-liaison".into(),
+                mayor: "made-up-mayor".into(),
+                city: "made-up-city".into(),
+                from: "made-up-sender".into(),
+            },
             site: FakeSite::default(),
-            take: FakeTake {
-                ledger: take_ledger,
-                entries: (1..=count).map(address).collect(),
-                files: BTreeMap::new(),
-                fail: false,
+            take: FakeTake::default(),
+            channel: FakeChannel {
+                ledger,
+                videos: vec![],
+                opened: vec![],
+                lists: 0,
+                sends: 0,
+                fail_listing: false,
+                lose_reply: false,
+                die_after_accepting: false,
+                has_no_channel_match: false,
             },
-            channel,
-            framer: FakeFramer {
-                kill: Kill::default(),
-                fail: RefCell::new(vec![]),
-                bytes: 64,
-            },
+            framer: FakeFramer::default(),
             mail: FakeMail::default(),
             lines: vec![],
         };
-        let mut items = vec![];
+
+        let mut items = Vec::new();
         for n in 1..=count {
-            items.push(format!("<entry><id>{0}</id><link rel=\"alternate\" type=\"text/markdown\" href=\"{0}index.md\"/><link rel=\"enclosure\" type=\"audio/mpeg\" href=\"{ORIGIN}songs/{1}.mp3\"/></entry>",address(n),hash(n)));
-            let twin = format!(
-                "## Song\n\nSong {n}\n\n[The audio, as MP3](song.mp3)\n\n## Lyrics\n\nMade-up lyrics {n}.\n"
-            );
-            rig.site
-                .twins
-                .insert(format!("{}index.md", address(n)), twin);
-            let song = song_release::entry::Song {
-                title: format!("Song {n}"),
-                credit: None,
-                lyrics: Some(format!("Made-up lyrics {n}.")),
-            };
-            let package = serde_json::json!({"snippet":{"title":song.title,"description":song_release::package::description(&song,&address(n)),"tags":["music","made up","song"],"categoryId":"10","defaultLanguage":"en","defaultAudioLanguage":"en"},"status":{"privacyStatus":"public","selfDeclaredMadeForKids":false,"containsSyntheticMedia":true,"license":"youtube","embeddable":true}});
+            let address = address(n);
+            let mp3 = hash(format!("synthetic audio {n}").as_bytes());
+            let cover = format!("synthetic cover {n}");
+            let master = format!("synthetic master {n}");
+            let cover_hash = hash(cover.as_bytes());
+            let master_hash = hash(master.as_bytes());
+            fs::write(store.join(format!("{cover_hash}.jpeg")), &cover).unwrap();
+            fs::write(store.join(format!("{master_hash}.wav")), &master).unwrap();
             rig.take.files.insert(
-                PathBuf::from(format!("workings/{n}/release/youtube.json")),
-                serde_json::to_vec_pretty(&package).unwrap(),
+                format!("workings/{n}/working.toml").into(),
+                format!("[song]\nsha256 = '{mp3}'\n[song.master]\nsha256 = '{master_hash}'\nbytes = {}\n[song.cover]\nsha256 = '{cover_hash}'\nbytes = {}\n", master.len(), cover.len()),
             );
-            rig.take.files.insert(PathBuf::from(format!("workings/{n}/working.toml")),format!("[song]\nsha256 = \"{}\"\n[song.master]\nsha256 = \"{}\"\nbytes = 4\n[song.cover]\nsha256 = \"{}\"\nbytes = 3\n",hash(n),master_hash(n),cover_hash(n)).into_bytes());
-            fs::write(
-                rig.settings
-                    .places
-                    .store
-                    .join(format!("{}.jpeg", cover_hash(n))),
-                [b'j', b'p', n as u8],
-            )
-            .unwrap();
-            fs::write(
-                rig.settings
-                    .places
-                    .store
-                    .join(format!("{}.wav", master_hash(n))),
-                [b'w', b'a', b'v', n as u8],
-            )
-            .unwrap();
+            let title = format!("Song {n}");
+            let lyrics = format!("Made-up lyrics {n}.");
+            rig.site.twins.insert(
+                format!("{address}index.md"),
+                format!(
+                    "## Song\n\n{title}\n\n[The audio, as MP3](song.mp3)\n\n## Lyrics\n\n{lyrics}\n"
+                ),
+            );
+            let description = format!(
+                "{lyrics}\n\nHow this song was made, and the working it belongs to: {address}"
+            );
+            rig.take.files.insert(
+                format!("workings/{n}/release/youtube.json").into(),
+                serde_json::json!({
+                    "snippet": {"title":title,"description":description,"tags":["music","made up","song"],
+                        "categoryId":"10","defaultLanguage":"en","defaultAudioLanguage":"en"},
+                    "status":{"privacyStatus":"public","selfDeclaredMadeForKids":false,
+                        "containsSyntheticMedia":true,"license":"youtube","embeddable":true}
+                }).to_string(),
+            );
+            items.push(format!("<entry><id>{address}</id><link rel=\"alternate\" type=\"text/markdown\" href=\"{address}index.md\"/><link rel=\"enclosure\" type=\"audio/mpeg\" href=\"{ORIGIN}songs/{mp3}.mp3\"/></entry>"));
         }
         items.reverse();
         rig.site.feed = format!(
@@ -381,35 +281,37 @@ impl Rig {
         );
         rig
     }
+    pub fn run(&mut self) -> Ended {
+        let mut outside = Outside {
+            site: &mut self.site,
+            take: &mut self.take,
+            channel: &mut self.channel,
+            framer: &mut self.framer,
+            mail: &mut self.mail,
+            lines: &mut self.lines,
+        };
+        run::run(&mut outside, &self.settings, NOW)
+    }
     pub fn ledger(&self) -> Ledger {
         Ledger::read(&self.settings.places.ledger()).unwrap()
     }
-    pub fn save(&self, ledger: &Ledger) {
-        song_release::ledger::state_folder(&self.settings.places.state).unwrap();
-        ledger.write(&self.settings.places.ledger()).unwrap();
-    }
-    pub fn package(&mut self, n: usize, edit: impl FnOnce(&mut serde_json::Value)) {
-        let path = PathBuf::from(format!("workings/{n}/release/youtube.json"));
-        let mut value = serde_json::from_slice(self.take.files.get(&path).unwrap()).unwrap();
-        edit(&mut value);
-        self.take
-            .files
-            .insert(path, serde_json::to_vec(&value).unwrap());
+    pub fn legacy(&self, value: serde_json::Value) {
+        ledger_dir(&self.settings.places);
+        fs::write(self.settings.places.ledger(), value.to_string()).unwrap();
     }
     pub fn inspect_privacy(&self) {
-        let mut text = String::from_utf8_lossy(&self.lines).into_owned();
-        text.push_str(&format!("{:?}", self.mail.sent.borrow()));
-        if self.settings.places.ledger().exists() {
-            text.push_str(&fs::read_to_string(self.settings.places.ledger()).unwrap());
-        }
-        for secret in [SECRET, HIDDEN] {
-            assert!(!text.contains(secret), "leaked {secret}");
-        }
-        let public = format!(
-            "{}{:?}",
+        let combined = format!(
+            "{} {:?} {}",
             String::from_utf8_lossy(&self.lines),
-            self.mail.sent.borrow()
+            self.mail.sent.borrow(),
+            fs::read_to_string(self.settings.places.ledger()).unwrap()
         );
-        assert!(!public.contains("MADE-UP-SESSION"));
+        for hidden in [SECRET, SESSION, "MADE-UP-SESSION"] {
+            assert!(!combined.contains(hidden), "a private value escaped");
+        }
     }
+}
+
+pub fn ledger_dir(places: &Places) {
+    song_release::ledger::state_folder(&places.state).unwrap();
 }
