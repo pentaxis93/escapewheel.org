@@ -497,8 +497,8 @@ const WHEEL: (&str, &str) = ("/wheel/", "The Wheel");
 const STATIONS: (&str, &str) = (STATION_INDEX, "Stations");
 const STATIONS_DESCRIPTION: &str = "The Wheel's stations in sequence.";
 
-/// The workings in the order they were cast.
 const FIRST_SEQUENCE: (&str, &str) = ("/wheel/first-sequence/", "The first sequence");
+/// The workings in the order they were cast.
 const THREAD: (&str, &str) = ("/wheel/thread/", "The Thread");
 const THREAD_DESCRIPTION: &str = "Every published working of the Wheel in casting order.";
 
@@ -3334,6 +3334,90 @@ fn part_page(
     Ok((out, md))
 }
 
+fn first_sequence_page(
+    copy: &str,
+    introduction: &str,
+    entries: &[Kept],
+    apart: Option<&Apart>,
+    settings: &Settings,
+) -> (String, String, String) {
+    let description = text_of(introduction, &[]);
+    let mut html = format!(
+        "<article class=\"part-page\">\n<header class=\"part-head\"><a class=\"up\" href=\"{}\">{}</a><h1>{}</h1></header>\n<div class=\"telling\">{introduction}</div>\n<nav aria-label=\"{}\"><ol class=\"archive-list\">\n",
+        WHEEL.0, WHEEL.1, FIRST_SEQUENCE.1, FIRST_SEQUENCE.1
+    );
+    let mut md = twin::page(
+        FIRST_SEQUENCE.1,
+        &format!("[{}]({}index.md)\n\n{copy}", WHEEL.1, WHEEL.0),
+    );
+    md.push('\n');
+    let mut selected: Vec<_> = entries
+        .iter()
+        .filter(|(entry, _)| {
+            entry.facts.thread > 0
+                && !crate::check::current_thread(
+                    entry.facts.thread,
+                    Some(crate::check::FIRST_SEQUENCE_END),
+                )
+        })
+        .collect();
+    selected.sort_by_key(|(entry, _)| entry.facts.thread);
+    let mut has_audio = false;
+    for (entry, face) in selected {
+        let dial = entry.dial(face.as_ref());
+        let _ = write!(
+            html,
+            "<li class=\"archive-row\">{}<div>{}",
+            small_linked(dial, entry),
+            entry_linked(entry)
+        );
+        let _ = write!(md, "- {}", entry_linked_md(entry));
+        if let Some(face) = dial {
+            let _ = write!(md, " · [Full screen](/faces/{}/)", face.name);
+        }
+        if entry.apart.is_some()
+            && let Some(heading) = apart.and_then(|a| a.heading.as_deref())
+        {
+            let path = format!("{}#{}", WHEEL.0, source::anchor(heading));
+            let _ = write!(
+                html,
+                " · <a href=\"{}\">{}</a>",
+                escape(&path),
+                escape(heading)
+            );
+            let _ = write!(md, " · {}", station_md(heading, &path));
+        }
+        html.push_str("</div>");
+        if let Some(song) = &entry.facts.song {
+            has_audio = true;
+            let _ = write!(
+                html,
+                "<div class=\"archive-song\"><span>{}</span>{}</div>",
+                escape(&song.title),
+                home_song(settings, song)
+            );
+            let _ = write!(
+                md,
+                " · {}",
+                station_md(&song.title, &song_path(settings, song))
+            );
+        }
+        html.push_str("</li>\n");
+        md.push('\n');
+    }
+    html.push_str("</ol></nav>\n");
+    let _ = writeln!(
+        html,
+        "<nav><p><a href=\"{}\">{}</a></p></nav></article>",
+        THREAD.0, THREAD.1
+    );
+    let _ = writeln!(md, "\n[{}]({}index.md)", THREAD.1, THREAD.0);
+    if has_audio {
+        html.push_str("<script type=\"module\" src=\"/assets/songs.js\"></script>\n");
+    }
+    (description, html, md)
+}
+
 fn station_index(stations: &StationPages<'_>) -> (String, String) {
     let (wheel, parent) = WHEEL;
     let title = STATIONS.1;
@@ -5022,6 +5106,7 @@ fn sitemap_pages(
     entries: &[(Entry, Option<Face>)],
     essays: &[Essay],
     stations: &StationPages<'_>,
+    active: bool,
 ) -> Vec<(String, Option<String>)> {
     let mut pages = Vec::new();
     let mut url = |path: &str, changed| pages.push((path.to_owned(), changed));
@@ -5032,6 +5117,9 @@ fn sitemap_pages(
     }
     if !entries.is_empty() {
         url(THREAD.0, None);
+    }
+    if active {
+        url(FIRST_SEQUENCE.0, None);
     }
     for part in parts {
         url(&part_path(part), None);
@@ -5659,84 +5747,16 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         name: WHEEL.1.to_owned(),
         terms: links.taken(),
     });
+    let mut first_sequence_description = None;
     if let Some(copy) = &checked.first_sequence {
         let introduction = markdown::render_linked(copy, &links).map_err(one)?;
-        let description = text_of(&introduction, &[]);
-        let mut html = format!(
-            "<article class=\"first-sequence\">\n<a class=\"up\" href=\"{}\">{}</a>\n<h1>{}</h1>\n{introduction}<nav aria-label=\"{}\"><ol class=\"archive-list\">\n",
-            WHEEL.0, WHEEL.1, FIRST_SEQUENCE.1, FIRST_SEQUENCE.1
+        let (description, html, md) = first_sequence_page(
+            copy,
+            &introduction,
+            entries,
+            checked.apart.as_ref(),
+            settings,
         );
-        let mut md = twin::page(
-            FIRST_SEQUENCE.1,
-            &format!("[{}]({}index.md)\n\n{copy}", WHEEL.1, WHEEL.0),
-        );
-        let mut selected: Vec<_> = entries
-            .iter()
-            .filter(|(entry, _)| {
-                entry.facts.thread > 0
-                    && !crate::check::current_thread(
-                        entry.facts.thread,
-                        Some(crate::check::FIRST_SEQUENCE_END),
-                    )
-            })
-            .collect();
-        selected.sort_by_key(|(entry, _)| entry.facts.thread);
-        let mut has_audio = false;
-        for (entry, face) in selected {
-            let dial = entry.dial(face.as_ref());
-            let _ = write!(
-                html,
-                "<li class=\"archive-row\">{}<div>{}",
-                small_linked(dial, entry),
-                entry_linked(entry)
-            );
-            let _ = write!(md, "\n- {}", entry_linked_md(entry));
-            if let Some(face) = dial {
-                let _ = write!(md, " · [Full screen](/faces/{}/)", face.name);
-            }
-            if let Some(apart) = checked
-                .apart
-                .as_ref()
-                .filter(|apart| apart.faces.iter().any(|face| face.face == entry.pictured()))
-                && let Some(heading) = apart.heading.as_deref()
-            {
-                let path = format!("{}#{}", WHEEL.0, source::anchor(heading));
-                let _ = write!(
-                    html,
-                    " · <a href=\"{}\">{}</a>",
-                    escape(&path),
-                    escape(heading)
-                );
-                let _ = write!(md, " · {}", station_md(heading, &path));
-            }
-            html.push_str("</div>");
-            if let Some(song) = &entry.facts.song {
-                has_audio = true;
-                let _ = write!(
-                    html,
-                    "<div class=\"archive-song\"><span>{}</span>{}</div>",
-                    escape(&song.title),
-                    home_song(settings, song)
-                );
-                let _ = write!(
-                    md,
-                    " · {}",
-                    station_md(&song.title, &song_path(settings, song))
-                );
-            }
-            html.push_str("</li>\n");
-            md.push('\n');
-        }
-        html.push_str("</ol></nav>\n");
-        let _ = writeln!(
-            html,
-            "<nav><p><a href=\"{}\">{}</a></p></nav></article>",
-            THREAD.0, THREAD.1
-        );
-        let _ = writeln!(md, "\n[{}]({}index.md)", THREAD.1, THREAD.0);
-        if has_audio {
-            html.push_str("<script type=\"module\" src=\"/assets/songs.js\"></script>\n");
-        }
         emit(
             &Page {
                 path: FIRST_SEQUENCE.0,
@@ -5749,6 +5769,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             &html,
             Some(&md),
         )?;
+        first_sequence_description = Some(description);
         uses.push(Use {
             path: FIRST_SEQUENCE.0.to_owned(),
             name: FIRST_SEQUENCE.1.to_owned(),
@@ -6535,10 +6556,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     let mut statistics_rows = statistics_rows.into_inner();
     statistics_rows.push(StatisticsRow::from(&statistics_meta));
     statistics_rows.push(StatisticsRow::from(&search_meta));
-    let mut sitemap_pages = sitemap_pages(parts, entries, essays, &stations);
-    if active {
-        sitemap_pages.insert(2, (FIRST_SEQUENCE.0.to_owned(), None));
-    }
+    let mut sitemap_pages = sitemap_pages(parts, entries, essays, &stations, active);
     if first_turn.is_some() {
         sitemap_pages.push((FIRST_TURN.to_owned(), None));
     }
@@ -6650,16 +6668,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             entries,
             essays,
             destinations,
-            (
-                first_turn,
-                checked
-                    .first_sequence
-                    .as_ref()
-                    .map(|copy| markdown::render(copy).map(|html| text_of(&html, &[])))
-                    .transpose()
-                    .map_err(one)?
-                    .as_deref(),
-            ),
+            (first_turn, first_sequence_description.as_deref()),
             (library, studies),
         )
         .as_bytes(),

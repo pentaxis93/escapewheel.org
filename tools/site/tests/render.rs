@@ -9489,10 +9489,14 @@ fn first_sequence_pages_follow_the_checked_introduction() {
     let active = root.join("active-archive");
     rendered(root, &active, true);
     let html = fs::read_to_string(active.join("wheel/first-sequence/index.html")).unwrap();
+    assert!(html.contains("<article class=\"part-page\">"));
+    assert!(html.contains("<header class=\"part-head\">"));
+    assert!(html.contains("<div class=\"telling\">"));
     assert!(html.contains("<ol"), "archive needs its ordered list");
     assert!(html.contains("/entries/filler-1/"));
     assert!(html.contains("preload=\"none\""));
     assert!(html.contains("A made-up song"));
+    assert!(html.contains("<script type=\"module\" src=\"/assets/songs-"));
     assert_eq!(
         html.matches("href=\"/wheel/first-sequence/\" aria-current=\"page\"")
             .count(),
