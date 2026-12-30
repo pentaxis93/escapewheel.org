@@ -386,9 +386,6 @@ Clear the due name once the face is kept, if it still names this face.
 Keep the assigned inward archive through live verification in step 9.
 The hand can take it again if the work is interrupted.
 
-Add the face to the table of kept faces in [face-code.md](face-code.md),
-and its font to that page's open edges.
-
 ## 5. Write the entry
 
 On a branch named for the change, take the following files from the
@@ -406,37 +403,16 @@ names is on the Map and that its line gives the working's ground. For a
 face with no station, take the operator's `apart.toml` record described
 below.
 
-An entry made under the letter wheel names `Engine: Spare Direct, letter
-wheel, single-sigil and archetypal, with <its launch>.` Its Symbolic
-Reduction gives the statement and the mark: two clauses, THIS MY WISH and
-the entire wish, each with its kept letters and their positions. It adds
-no separate clause counts, core payload, full unique set, or consonant and
-vowel counts. The Parametric encoding under each Transmutation states its
-rule, reading and carrier, including the origin, forward direction, scale,
-and form of the formula. Each rule takes every wish position in order and
-carries the formula whole, in a stated part, or by its count; its statement
-must suffice to work the values again from the mark and find
-them in the rendering. A song's item names any departure of the recording
-from the rule as stated. The rule and a wordless vocalise are given as
-made; other facts of sound remain the recording's.
+The [craft's entry standard](../craft/skills/archetypal-invocation/references/site_entry_standard.md)
+and [rule for a rendering](../craft/skills/archetypal-invocation/SKILL.md#a-renderings-rule)
+govern the Morphology. Check the kept letters, their order, and positions
+against the statement and Method page, then work each stated rule again.
+Earlier entries keep their reduction and Engine wording. When a later
+song needs a mark outside the face's recorded reduction, check both clauses
+in the song's Parametric encoding and keep the face's record as received.
 
-The operator named the engine on December 7, 2026 at 04:52Z to distinguish
-the new transformation. Its wording remains open to correction. Earlier
-entries keep their reduction and Engine wording. When a later song's rule needs a mark an earlier
-Symbolic Reduction lacks, the song's Parametric encoding gives both
-clauses, letters and positions, before its rule, without changing the
-face's record.
-
-An entry writes no link on its Engine name, and the site draws none, since
-no surface shows the Morphology
-([docs/site.md](site.md#the-method-page-and-the-engine-link)); nothing
-checks the name or the arithmetic. Read the kept letters, their order, and the positions
-against the statement and the Method page, then work each stated rule
-again. The glossary pass reads the new method's terms as well as the old.
-
-Where a file is not in that form, put it in the form the other entries keep,
-and report it under section 10. A file the draft does not hold has no file
-here.
+If a copied section needs a format correction, use the site's form and
+report it in step 10. Copy only the sections the draft supplies.
 
 Where a working's folder supplies a song, it joins the entry by the format
 in [docs/site.md](site.md#a-song). The entry's `entry.toml` takes the
@@ -566,8 +542,15 @@ grep -c '^\[' entries/<face>/song.md
   gives, and the `sha256` and `bytes` it prints are the table's own. A
   difference is not mended here: the entry waits, and the liaison hears
   which differs.
-- The duration is read without an error and is above zero. The entry's
-  patch gives it in its description, in seconds as `ffprobe` prints it.
+- The duration is read without an error and is above zero. Give it in the
+  patch description. On a host without `ffprobe` on PATH, run it through
+  the pinned media tools.
+
+  ```sh
+  pin=$(cat tools/song-release/ffmpeg-pin)
+  nix shell "github:NixOS/nixpkgs/$pin#ffmpeg-headless" --command \
+    ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$song"
+  ```
 - The lyric holds no tag, which is a line that begins with a square
   bracket, as `[Verse]`: a direction for the singing and no word of it. The
   last command prints 0 (it also exits 1, as `grep` does with no match).
@@ -692,20 +675,13 @@ target/bin/site check
 bin/check
 ```
 
-The render serves each face's fonts cut to the strings its texts can set
-(see [docs/site.md](site.md#what-a-face-is-served-as)). Where it cannot
-know every string a text in a font the face carries can show, it stops and
-names the text: a data source whose values it does not know, such as
-`[STEP_COUNT]`, or one the face's sample data sets; a parameter whose
-expression it does not read, or whose values are not whole numbers or
-strings (it reads numbers, strings, data sources, arithmetic, comparisons,
-choices, and `numberFormat` in a pattern of digits); a template format
-other than `%s` and `%d`, or a pattern wff_web reads as an expression or a
-string's name; a text in a time, a clock or a complication; a face with a
-`Localization`. For a data source, teach the render its values in `values`
-in `tools/site/src/served.rs`, as wff_web gives them; for anything else,
-the module's head says what it holds. Then run the checks again; the face
-is not published with a font that might lack a letter.
+Use `bin/check --compare-renders` for a change that affects rendering.
+
+When the [served-font check](site.md#what-a-face-is-served-as) stops, it
+names the text whose strings the render could not determine. For a known
+data source, add its values to `values` in `tools/site/src/served.rs` as
+wff_web gives them. The module lists the expressions and templates it
+understands. Resolve the refusal and rerun the checks before publishing.
 
 The check also proves that [the Installation page](site.md#the-installation-page)
 can state the new face truly: what its package declares, as `unpack`

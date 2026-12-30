@@ -24,52 +24,9 @@ wff_web keep their own licenses.
 
 ## The craft and the style atlas
 
-The [style atlas](craft/skills/pujie-sigils/references/style_atlas.md)
-describes 47 traditions of clocks and watches, each with a recipe for
-building a face in [Pujie Watch Faces](https://pujie.io), the watch-face
-design app.
-
-In the Italian night clock of the seventeenth century, № 18 in the
-atlas, an oil lamp lights the hour numeral from behind. The numeral
-travels across a painted sky, marking the minutes as it goes. The
-recipe cuts a semicircular opening in the painted plate, sets the
-minute marks along its rim, and gives the numeral half a turn in an
-hour.
-
-The eight parts of the atlas run from time told by shadow, water,
-fire, and sand to the digital watch. Five choices can be made
-independently of one another in a design, from the tradition that
-gives the dial its forms to the way it carries a mark. A regulator's
-separate dials for hours, minutes, and seconds, for instance, can take
-the surface of porcelain, lacquer, or blued steel. Five standards of
-craft and twelve ways of working in Watch Face Format, the watch's own
-language for drawing a face, follow the recipes.
-
-The atlas borrows the forms and ornament of a tradition. It leaves
-sacred scripts and texts in their sacred use, and deities, sacred
-figures, and named sacred diagrams with their traditions.
-
-The atlas stands on its own. A designer or an agent can read and adapt
-it for a face with or without a sigil. Building from its recipes takes
-Pujie's app. An agent building a face also needs Pujie's Model Context
-Protocol (MCP) connection, through which it operates the app, a phone
-with AI assistants enabled in Pujie, and a Wear OS watch.
-
-### The sound atlas
-
-The [sound atlas](craft/skills/suno-sigils/references/sound_atlas.md)
-does the same work for the singing voice. It describes 40 musical
-grammars in six families, grouped by the place of the voice in the
-music. In a work song the leader varies the call and the crew returns
-a refrain. In a round the same tune enters again in another voice
-while the first is still singing.
-
-The atlas stands on its own as a reference for making a song. Each
-recipe for [Suno](https://suno.com), the app that generates the music, is a
-hypothesis.
-The atlas marks places where the sound may depart from it. Generating
-a song takes a Suno account, and the advanced controls in the recipes
-need a plan that grants them.
+The craft's [style and sound atlases](craft/README.md) give watchmaking
+traditions and musical grammars, with recipes for Pujie Watch Faces
+and Suno. Designers can use either atlas on its own.
 
 ### The agent skills
 

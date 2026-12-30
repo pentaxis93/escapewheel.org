@@ -1113,10 +1113,11 @@ TESTS=${*:-"whole_sitting interrupted_before_the_name \
 	unattended_an_unreachable_listing_is_no_lapsed_pairing unattended_a_stranger_at_the_old_address \
 	unattended_a_drop_is_no_lapsed_pairing"}
 for t in $TESTS; do
+	T=
 	TEST=$t
 	echo "test_$TEST"
 	"test_$TEST"
-	teardown
+	[ -z "$T" ] || teardown
 done
 
 if [ "$FAILED" -ne 0 ]; then

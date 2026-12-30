@@ -163,9 +163,8 @@ Where a clause limits the change, say which in one line.
 ## The re-pass
 
 A published working's public Field notes, written again by the present rule.
-Later notes are kept with the working, and the published text changes only when
-the operator asks: by "field notes" for a published working they name, or by
-naming the re-pass.
+Keep later notes with the working. Take up this act when the operator
+asks for "field notes" of a published working or names the re-pass.
 
 - **Read** as [Write](#write) says. A working older than the circle kept no
   note of its wear: its source is its `private-field-notes.md`, read as the

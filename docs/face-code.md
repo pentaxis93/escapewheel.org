@@ -84,57 +84,19 @@ is one already kept under another name: two faces are one when their XML is
 the same once each image's name is replaced by its content, so a re-send is
 known as the face it re-sends.
 
-Each face is one casting, and the table gives its number on the Thread
-([ADR 0034](adr/0034-the-map-and-the-thread-are-separate.md)). A face kept
-since the Map and the Thread were parted records that number in its manifest,
-as `thread` under `[person]`. The manifests of the faces kept before then stay
-as they were written. Each records there, as `number`, the number its station
-had on the Map of that time. Unison, which has no station, has the number of
-the station it was cast at. No station is to be looked up by it now:
-
-| Thread | Face | `number` | Copy |
-|---|---|---|---|
-| #1 | `faces/salt-and-void/`, with its evidence | 0 | re-send |
-| #2 | `faces/panthera/` | 1 | original |
-| #3 | `faces/datum-zero/` | 2 | re-send |
-| #4 | `faces/tide-basin/` | 3 | re-send |
-| #5 | `faces/meniscus/` | 4 | original |
-| #6 | `faces/nadir/` | 5 | original |
-| #7 | `faces/cupel/` | 6 | original |
-| #8 | `faces/athanor/` | 7 | original |
-| #9 | `faces/thermal/` | 8 | original |
-| #10 | `faces/unison/` | 9 | original |
-| #11 | `faces/diaphane/` | 10 | original |
-| #12 | `faces/perfusion/` | 9 | original |
-| #13 | `faces/isobar/` | 0 | original |
-| #14 | `faces/marrow/` | 1 | original |
-| #15 | `faces/calx/` | 2 | original |
-| #16 | `faces/diastole/` | 3 | original |
-| #17 | `faces/lamina/` | 4 | original |
-| #18 | `faces/efflux/` | 5 | original |
-| #19 | `faces/interval/` | 6 | original |
-| #20 | `faces/tincture/` | 7 | original |
-| #21 | `faces/tryst/` | 7 | original |
-| #22 | `faces/camber/` | 8 | original |
-| #23 | `faces/sinew/` | 9 | original |
-| #24 | `faces/azimuth/` | 0 | original |
-| #25 | `faces/quick/` | 1 | original |
-| #26 | `faces/gossamer/` | 3 | original |
-| #28 | `faces/cradle/` | 5 | original |
-| #29 | `faces/tact/` | 8 | original |
+An entry's `thread` gives its face's casting number. The manifest's
+`[person]` records `thread` for a new face. Earlier manifests retain
+`number`, the station number when the face was kept. Use the current
+Map for station numbers.
+[ADR 0034](adr/0034-the-map-and-the-thread-are-separate.md)
 
 The manifest's `copy` field names the kind of copy. Pujie builds a face's
 package from the face's design each time it sends the face to a watch. An
 original is the package the watch already held, and a re-send is one Pujie
 built anew for the copy.
 
-Ten faces read data from the watch. Panthera reads its battery, heart
-rate, and steps, drawn as three arcs. Marrow, Quick, Diastole, Tryst, and Gossamer read
-heart rate alone. On Gossamer, it sets the opacity of the blush where
-the two dials meet. Lamina and Camber read steps alone. Camber varies the
-opacity of a halo around the balance jewel with the step count. Sinew's two
-subdials read heart rate and steps. Tincture reads its battery alone,
-which sets the size and opacity of a disc at its core. Panthera's manifest
+The [Installation page](site.md#the-installation-page) takes each face's
+data sources from its kept XML. Panthera's manifest
 gives the browser its sample values, read once from the watch's drawing of
 Panthera: battery 94%, heart rate 116, and 1,650 steps of a 10,000 goal.
 The face draws only the steps' share of the goal, so the goal itself is a
@@ -193,25 +155,8 @@ sitting.
   build also gives the face's images new names: a re-send of Panthera
   matches the original in every image and every element, and differs only
   in those names.
-- **Each face that draws text carries its font.** Datum Zero carries Roboto,
-  Meniscus carries Montserrat, Nadir carries DM Mono, Cupel carries
-  Cormorant Garamond, Athanor carries Cinzel, Thermal and Azimuth carry Jost,
-  Unison carries DM Serif Display and Albert Sans, Diaphane carries
-  Manrope, Isobar carries IBM Plex Sans, Diastole carries Fraunces
-  and Spectral, Lamina carries Outfit, Tryst carries Bodoni Moda for
-  its upper date readout, and Camber carries Barlow Semi Condensed Bold
-  for its hour numeral. Quick carries Sora Bold for the current hour. Gossamer carries
-  Cormorant Infant SemiBold for the day and date. Cradle carries Fraunces
-  for its time and date.
-  Efflux, Interval, and Tincture carry their numerals as images in both
-  modes. Sinew carries its gauge labels as images. The gap check finds
-  no font that a kept face names without carrying it. Babbie has no
-  system fonts installed, so a face that named one would draw no text there.
-- **The licenses are clear.** Roboto is under the Apache License 2.0, and
-  Montserrat, DM Mono, Cormorant Garamond, Cinzel, Jost, DM Serif Display,
-  Albert Sans, Manrope, IBM Plex Sans, Fraunces, Spectral, Outfit,
-  Bodoni Moda, Barlow Semi Condensed Bold, Sora Bold, and
-  Cormorant Infant SemiBold are under the
-  SIL Open Font License 1.1, which allows them to be published with the
-  face. Pujie's terms leave users all rights to what they make, so a face
-  the operator made in Pujie's app is their own and clear to publish.
+- **Each face that draws text carries its font.** `face-check gap` reports
+  a named font missing from the package. Babbie has no system fonts.
+  Use the manifest's font license record and the license files carried
+  with the face. The [repository license](../README.md#a-faces-license)
+  gives the terms for faces made in Pujie.

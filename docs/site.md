@@ -174,15 +174,9 @@ pass.
 Below it, `.station-id` sets `№ <n> · <Station>`, with the station's name linking to
 its station page, or to its domain ledger anchor where it has no account,
 and `.working-id` sets the working's `#<k>`. The face's name alone is the
-`h1`. The layout is the operator's decision of 2026-12-08,
-recorded in
-[ADR 0018](adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md).
-It supersedes the separate number line and the station's name at the end
-of the breadcrumb, kept here as history. Reason: the earlier layout made
-the number read as the face's rather than the station's. The link to the
-station page
-follows the navigation decision of 2026-12-15 in
-[ADR 0027](adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md).
+`h1`. The head and its links follow
+[ADR 0018](adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md)
+and [ADR 0027](adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md).
 The twin opens with `# <Face>`, gives the working's `#<k>` on a line of its
 own, and gives the station in its place line, linked to the station twin
 where it has one. A face with
@@ -207,16 +201,10 @@ An entry holds:
   text. The operator chose it on December 14, 2026, so a card can
   introduce the working even to someone who has never heard its song.
 
-  `corrected` is set when a published entry's text or tags are corrected,
-  or when the entry is passed again against the voice, to the day the
-  change goes live, by
-  [Correcting a published entry](new-entry.md#correcting-a-published-entry)
-  or
-  [Correcting a published entry](new-entry.md#correcting-a-published-entry);
-  An entry with no substantive correction omits it. No page shows it. The feed reads it
-  for the item's `<updated>`, and the sitemap for the entry's `<lastmod>`
-  ([The two orders](#the-two-orders)). `site check` refuses one that is not
-  a day alone or is earlier than `published`.
+  Set `corrected` for a substantive
+  [correction](new-entry.md#correcting-a-published-entry). The feed uses it
+  as the item's `<updated>`, and the sitemap as the entry's `<lastmod>`.
+  `site check` requires a date on or after `published`.
 
   A tag is a facet and a value, `facet:value`. The facets are five:
   `condition` (what the face meets), `state` (what it cultivates), `lineage`
@@ -322,16 +310,8 @@ titles, full-screen page titles and headings, feed titles, and `llms.txt`,
 in HTML and text. Where a page already names the station, as a tag's row, a
 domain's ledger, or a station's page does, the station keeps its `№ <n>` and
 each face stands beside its own `#<k>`. In the Thread, `#<k> <Face>` leads.
-Prose names a working by its name alone. This is the operator's decision of
-2026-12-16
-([ADR 0034](adr/0034-the-map-and-the-thread-are-separate.md)). It supersedes
-the name `№ <n> <Station> · <Face>` and a face with no station named alone,
-the operator's decision of 2026-12-08, recorded in
-[ADR 0008](adr/0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md),
-which itself superseded `№ <n> <Face>`; its reason, that the number must not
-read as the face's when it is the station's, holds, and is why the two
-numbers have two signs. The station's layout, one cell for every station on
-a domain's page, is described below.
+Prose names a working by its name alone. The numbered forms follow
+[ADR 0034](adr/0034-the-map-and-the-thread-are-separate.md).
 
 A station's number is written nowhere: it is the station's place in the
 files of `site/wheel/`, read in their order, each file's passes and each
@@ -392,8 +372,8 @@ height less the line's (`min(100vw, 100dvh - var(--line))`, where `--line`
 is the line's height), and the lesser of its width and its whole height in
 full-screen (`min(100vw, 100dvh)`), with no
 bezel, no minute track, no header, no footer, and no frame. Under the dial
-stands one quiet line in the site's mono: `№ <n> <Station> · <Face>`, or
-the face's name alone where it has no station, as a link to its entry and
+stands one quiet line in the site's mono: `№ <n> <Station> · #<k> <Face>`,
+or `#<k> <Face>` where it has no station, as a link to its entry and
 the page's one `<h1>`; the control of its two forms;
 and a Full screen key, which `site/alone.js` shows only where the browser
 has full-screen, and which asks the browser for it. In full-screen the line
@@ -405,10 +385,7 @@ where the browser cannot hold the screen, nothing is said and nothing else
 changes. A tablet left standing would otherwise go dark in a minute.
 
 The page holds no text of its own, so its head points to where the text is.
-Its title is `№ <n> <Station> · <Face> · escapewheel.org`, or
-`<Face> · escapewheel.org` for a face with no station, by the numbering
-decision of 2026-12-08 above. This supersedes the line and title's earlier
-`№ <n> <Face>` form, kept here as history. Its description is
+Its title appends `· escapewheel.org` to that numbered name. Its description is
 `<Name>, alone and live, drawn from its code.`; it names its entry as
 canonical and the entry's Markdown twin as its text alternate; its `og:*`
 and `twitter:card` are the entry's, its share card the entry's card; and
@@ -643,8 +620,6 @@ A pass is shown as a ledger: one list of its stations in the Map's order,
 the apex as any other. Until the operator's decision of 2026-12-25 a ledger
 had a column to each of three tracks
 ([ADR 0035](adr/0035-passes-follow-their-traditions-native-sequence-across-three-tracks.md#amendment-of-2026-12-26)).
-The dial's form is in the design,
-[The dial](superpowers/specs/2026-11-25-sigil-library-design.md#the-dial).
 
 ### Station pages and card data
 
@@ -932,17 +907,9 @@ anchor. The cell's head holds the station's number, whether or not it holds
 a face, and its name; then the station's line,
 and under it each face, in casting order, as its dial linked for a pointer
 over the face's own `#<k>` and name, which is the link a keyboard meets. A station with no face
-yet is named in quiet ink. No station is marked as the next: "Coming soon",
-which the first station after the last with a face carried, is removed by the
-operator's decision of 2026-12-16
-([ADR 0034](adr/0034-the-map-and-the-thread-are-separate.md)), since the
-Map is no frontier. On the entry of each face of a chord, the chord stands as
-the chord, at the head of the entry's facts, where the page's own face is
-the one face that is no link. (The chord stood under the face's data until
-the decision of 2026-12-05, which sets it first among the facts, so that
-the two lists after it share one label column.) A station with one face is
-shown as before chords
-existed. The dial draws one tick for a station, made once it holds a
+yet is named in quiet ink. An entry at a station with a chord shows
+the chord first among its facts. The page's own face has no link there.
+The dial draws one tick for a station, made once it holds a
 face, and beside the tick of a station that holds a chord, a small mark
 of its own, which the key names while the figure holds one.
 [ADR 0008](adr/0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md)
@@ -1048,12 +1015,9 @@ note = "Cast on 29 November 2026 for Vyāna (then № 9). … Its station in the
 - `cast_at` is the slug of the station it was cast for. It is a record, and
   no page reads it as the face's place.
 - `line` stands where a station's line would: as the entry's standfirst and
-  the description a shared link shows. Its earlier place in the head is
-  superseded by the entry placement of 2026-12-06 recorded above.
+  the description a shared link shows.
 - `text` is the face's sentence in that section.
 - `note` is the dated note after the standfirst, before the prose sections.
-  Its earlier place directly under the head is superseded by the same
-  decision of 2026-12-06.
 
 The heading and the three texts are copy, in Markdown, and the operator's to
 change. `text` and `note` take the Markdown and the links a pass's own text
@@ -1320,16 +1284,8 @@ The page gives no steps for putting a package on a watch by hand.
 
 ## The Approaches page
 
-`/approaches/` gathers the ways to have a face of the Wheel: on any screen,
-as a prayer wheel, and on a watch. The welcome's third way in, "Open a
-face full-screen", leads to it. It was the page the door's line of links
-led to, beside the first entry and the method: "The first entry · The
-method · Approaches". Approaches joined that line by the operator's
-decision of 03:31Z on 2 December 2026, which the site's design of
-25 November records beside the door's first line; the method joined it
-with the door's text of 3 December 2026 (14:26Z), so the routes include the
-page that explains a working. The operator's welcome of 6 December 2026
-took the line's place.
+`/approaches/` gathers the ways to have a face of the Wheel on a screen,
+as a prayer wheel, and on a watch.
 
 The page has two parts. Its copy is `site/copy/approaches.md`, the
 operator's to change: the faces' own addresses, the prayer wheel, and the
@@ -1455,15 +1411,6 @@ of the live checkout.
 
 ## The method page and the Engine link
 
-The operator's decision of 2026-12-16 takes the Morphology, which holds
-the Engine item, off every surface
-([The Morphology stays in the source](#the-morphology-stays-in-the-source)).
-The Method page keeps its sections and anchors. The Engine's link, the
-check of its name against the Method page, `tools/site/src/method.rs`, and
-the glossary's Engine and Morphology terms go with the section; the page
-no longer says that an entry records its reduction, its Engine or its
-rule. What follows records the link as it stood.
-
 The page's rows of letters and numbers turn under themselves where they
 are wider than the text. The page holds each letter to its number, and the
 dot after it, by no-break spaces, so that no pair is split; the twin keeps
@@ -1483,44 +1430,10 @@ external `https` and `http` source links: the Markdown check permits these,
 `mailto`, and site links, while refusing unsafe schemes, raw HTML, and
 images. The lineage is sourced on this page, with its quotations linked.
 
-The operator decided on 2026-12-07 at 04:52Z that entries under the mark
-name `Spare Direct, letter wheel`, with the wording proposed for them and
-open to their later correction. Earlier entries keep `Spare Direct`.
-Reason: the engine distinguishes the transformations. Their intent is that
-each method has its own section and the Engine item leads to it.
 [ADR 0022](adr/0022-each-method-has-a-section-and-an-entrys-engine-links-to-it.md)
-records this published form.
-
-In the Morphology's top-level `Engine:` item, the site links the method's
-plain name, matching `Spare Direct, letter wheel` before `Spare Direct`.
-The latter also covers the earliest entry's `Spare Direct on a verbless
-archetype`. Only the method's name takes the link; the draft's words,
-punctuation, qualifiers, and launch stay as written. `tools/site/src/method.rs`
-is the single mapping used by the render and check. An Engine item whose
-name is unknown, already linked, or not plain text is refused, as is one
-whose method has no corresponding level-2 heading on the Method page.
-An absent Engine item remains outside this check; no new arithmetic check
-of either Symbolic Reduction is imposed.
-
-The generated method link takes precedence over glossary linking at that
-name alone. It is an ordinary link, not a glossary use: it neither nests
-another link nor consumes the glossary's first use. A later prose use can
-therefore link once to the short glossary definition. The Engine label,
-launch, and surrounding terms follow the usual glossary rule. The twin
-carries the generated Markdown link and rewrites its destination to
-`/method/index.md#…`; the feed takes the same linked HTML and makes the
-address absolute. Search continues to read the entry's source text.
-
-Under the letter wheel, Symbolic Reduction gives the statement, then the
-two clauses with their kept letters and positions. It gives no core
-payload, full unique set, or consonant and vowel counts. Each
-Transmutation's Parametric encoding states its own rule, reading and
-carrier, enough to work again from the mark, including the origin,
-direction, scale, and treatment of the formula. Each takes every wish
-position in order and carries the formula whole, in a stated part, or by
-its count. A song's rule is given as made and names any departure of the
-recording. Other facts of sound still rest on the recording. Earlier
-entries keep their counts and their prose.
+records the Engine's former link.
+[ADR 0031](adr/0031-an-entry-s-morphology-stays-in-its-source-and-no-surface-shows-it.md)
+moves the entry's Morphology to the source alone.
 
 ## The glossary
 
@@ -1535,22 +1448,10 @@ term in the glossary.
 
 `site/glossary.toml` is the one home of every term the glossary defines, and
 the one record of every source its definitions rest on. The render links the
-first use of a term's form on each page to the term's definition, and no
-later use on that page; each definition in the glossary links the terms it
-uses on its own, at the first use of each within it. This is the operator's
-decision of 2026-12-01, by their account of the cross-linking discipline,
-and it supersedes the rule of the first use in each section. A page has no
-fold, so it counts no region apart: a term links at its first use on the
-page. The operator's decision of 2026-12-01, that a fold links its terms as a
-definition does, within it and counting for no first use outside it, and
-the extension of it to a closed disclosure and its folds of 2026-12-02, are
-superseded by the decision of 2026-12-03 that nothing on the site is folded
-([An entry](#an-entry) gives the page). A definition of a
-lineage or a discipline links on to its sources. A reader of an entry is so
-two steps from the passage that sets a term out: the exact term, glossed and
-linked, and then its source. This section is the reference that governs the
-file, and [the glossary pass](#the-glossary-pass) is the procedure that
-writes to it.
+first use of a term's form on a page. On the glossary page, each
+definition links its first uses independently. A definition of a lineage
+or discipline links to its sources. [The glossary pass](#the-glossary-pass)
+gives the procedure for editing this file.
 
 The [glossary ignore](../site/glossary.ignore) lists lineages whose terms read
 bare. Each entry is one exact `lineage` key. Surrounding whitespace, blank
@@ -2062,8 +1963,7 @@ can take from the data sources it reads, shapes it with HarfBuzz's rules whole, 
 letter at a time, and keeps those glyphs' outlines, every glyph keeping
 its number and metrics; then it shapes every string again in the font as
 served and stops unless each comes out the same. A text whose strings it
-cannot know stops it too ([new-entry.md](new-entry.md#8-check-look-and-patch)
-lists them). `tools/site/src/served.rs` holds the rules, and the face
+cannot know stops the render. `tools/site/src/served.rs` holds the rules, and the face
 module's test draws every served face beside its kept one, pixel for
 pixel. For the seven faces the home page held, when the map stood on it,
 this serves 1.8 MB where 2.9 MB is kept.
@@ -2166,9 +2066,3 @@ node tools/frames/icons.mjs
 ```
 
 `bin/check` fails while the images kept are not what that draws.
-
-## The first publication
-
-The deployment plan in the repository's history at `fe313b54bcf9`,
-`docs/superpowers/plans/2026-11-25-sigil-library.md`, records the first
-public deployment and its checks.
