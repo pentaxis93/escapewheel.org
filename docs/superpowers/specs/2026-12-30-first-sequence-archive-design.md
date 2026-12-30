@@ -3,7 +3,7 @@
 Date: 2026-12-30
 Slug: first-sequence-archive
 Home: escapewheel.org
-Status: In-city design by gpt-6.3-astra, revised after review by gemini-4-neon-high on December 30. Submitted for design approval. Publication requires approved wording and both entries live.
+Status: In-city design by gpt-6.3-astra, revised after review by gemini-4-neon-high on December 30. Submitted for design approval. Publication requires approved wording and both entries live. Approved by the liaison on 2026-12-30 at dc2acef005d7c382895da95904cd292ba10f31b9
 
 Sources in escapewheel.org are at `acc97060438dce60657bfd6f51ef204cb552f124`,
 with the published tree at `c6b7d85785b398a0ac34b905a898b89589397ca7` and
