@@ -678,9 +678,9 @@ bin/check
 Use `bin/check --compare-renders` for a change that affects rendering.
 
 When the [served-font check](site.md#what-a-face-is-served-as) stops, it
-names the text whose strings the render could not determine. For a known
-data source, add its values to `values` in `tools/site/src/served.rs` as
-wff_web gives them. The module lists the expressions and templates it
+names the text whose strings the render could not determine. For a date
+or time source with a known range, add its values to `known` in
+`tools/site/src/served.rs` as wff_web gives them. The module lists the expressions and templates it
 understands. Resolve the refusal and rerun the checks before publishing.
 
 The check also proves that [the Installation page](site.md#the-installation-page)

@@ -156,7 +156,8 @@ sitting.
   matches the original in every image and every element, and differs only
   in those names.
 - **Each face that draws text carries its font.** `face-check gap` reports
-  a named font missing from the package. Babbie has no system fonts.
-  Use the manifest's font license record and the license files carried
-  with the face. The [repository license](../README.md#a-faces-license)
-  gives the terms for faces made in Pujie.
+  missing non-system fonts. Test any text that names a system font in
+  the browser, since Babbie relies on the face's carried fonts.
+  The manifest's `licence_fonts` and `licence_pujie` record the intake
+  checks. The [repository's licenses](../README.md#license) give the font
+  license texts and the terms on which the Wheel publishes its faces.
