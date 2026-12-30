@@ -612,16 +612,8 @@ pub fn resolve(
     // A station lists its own faces alone: a working that answers is none.
     let by_face: BTreeMap<_, _> = entries
         .iter()
-        .filter_map(|(entry, face)| {
-            Some((
-                entry.face()?,
-                (
-                    entry.slug.as_str(),
-                    face.is_some(),
-                    crate::check::current_thread(entry.facts.thread, current_end),
-                ),
-            ))
-        })
+        .filter(|(entry, _)| crate::check::current_thread(entry.facts.thread, current_end))
+        .filter_map(|(entry, face)| Some((entry.face()?, (entry.slug.as_str(), face.is_some()))))
         .collect();
     let mut resolved = Resolved::default();
     let mut memberships = BTreeMap::new();
@@ -699,7 +691,7 @@ pub fn resolve(
 
 fn project_domain(
     part: &Part,
-    by_face: &BTreeMap<&str, (&str, bool, bool)>,
+    by_face: &BTreeMap<&str, (&str, bool)>,
     seqs: &BTreeMap<String, u32>,
     checks: &Checks<'_>,
     memberships: &mut BTreeMap<String, String>,
@@ -732,7 +724,7 @@ fn project_domain(
             let mut faces = Vec::new();
             for face in &station.faces {
                 memberships.insert(face.clone(), slug.clone());
-                if let Some(&(entry, kept, true)) = by_face.get(face.as_str()) {
+                if let Some(&(entry, kept)) = by_face.get(face.as_str()) {
                     faces.push(DestinationId::Working(entry.to_owned()));
                     published_face_count += usize::from(kept);
                 }
