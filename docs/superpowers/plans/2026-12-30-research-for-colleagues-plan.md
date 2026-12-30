@@ -4,7 +4,8 @@ Date: 2026-12-30
 
 Slug: `research-for-colleagues`
 
-Status: reviewed, pending approval.
+Status: approved by the Mayor on 2026-12-30 at
+`0a8cd6ea97a74733ebc2967b85a63fcca7db9210`.
 
 **Spec:** `docs/superpowers/specs/2026-12-30-research-for-colleagues-design.md`
 
