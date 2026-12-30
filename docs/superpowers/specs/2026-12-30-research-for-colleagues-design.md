@@ -561,8 +561,8 @@ Need: whether a site with two bodies of work for two audiences should carry them
 in one web feed or two, a trade-off that decides where Research is followed. The
 library was read. The record holds the one passage cited, that feeds can be
 combined. The judgment between one feed and two is the design's. The record also
-gives the terms searched for the other questions, on which the library held
-nothing adequate. Record:
+gives the terms searched for the design's other questions, by which nothing that
+bears on them was found. Record:
 `pentaxis93-library: citations/escapewheel.org/2026-12-30-research-for-colleagues-design.md`.
 It lists no correction to the catalogue.
 
