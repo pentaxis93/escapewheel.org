@@ -4521,9 +4521,10 @@ fn approaches_takes_a_new_entry_unasked_and_heads_a_chords_face_as_installation_
 }
 
 #[test]
-fn approaches_offers_the_free_song_and_one_kit_checkout() {
+fn approaches_offers_the_free_song_and_a_route_to_the_kit() {
+    let root = common::repo();
     let out = tempfile::tempdir().unwrap();
-    rendered(&common::repo(), out.path(), false);
+    rendered(&root, out.path(), false);
 
     let read = |path| fs::read_to_string(out.path().join(path)).unwrap();
     let page = read("approaches/index.html");
@@ -4531,20 +4532,41 @@ fn approaches_offers_the_free_song_and_one_kit_checkout() {
     assert!(page.contains("<a href=\"/entries/calx/#song\">White in the Kiln</a>"));
     assert!(twin.contains("[White in the Kiln](/entries/calx/index.md#song)"));
 
-    let checkout = twin
-        .split_once("[The First Turn](")
-        .and_then(|(_, rest)| rest.split_once(')'))
-        .map(|(href, _)| href)
-        .expect("The First Turn's checkout link in the Markdown twin");
-    let (host, path) = checkout
-        .strip_prefix("https://")
-        .and_then(|url| url.split_once('/'))
-        .expect("a public HTTPS checkout link");
-    assert!(matches!(host, "buy.polar.sh" | "polar.sh"));
-    assert!(!path.is_empty() && !path.starts_with("dashboard/"));
-    assert!(!path.contains(['?', '#']));
-    let link = format!("<a href=\"{checkout}\">The First Turn</a>");
-    assert_eq!(page.matches(&link).count(), 1);
+    let offer = site::source::settings(&root).unwrap().first_turn;
+    let destination = if let Some(offer) = &offer {
+        assert!(twin.contains("[The First Turn](/first-turn/index.md)"));
+        if let Some(checkout) = &offer.checkout {
+            let checkout = url::Url::parse(checkout).unwrap();
+            let href = format!("href=\"{}\"", site::html::escape(checkout.as_str()));
+            assert_eq!(read("first-turn/index.html").matches(&href).count(), 1);
+            let links = site::markdown::links(&read("first-turn/index.md"));
+            assert_eq!(
+                links
+                    .iter()
+                    .filter(|link| *link == checkout.as_str())
+                    .count(),
+                1
+            );
+        }
+        "/first-turn/"
+    } else {
+        let checkout = twin
+            .split_once("[The First Turn](")
+            .and_then(|(_, rest)| rest.split_once(')'))
+            .map(|(href, _)| href)
+            .expect("The First Turn's checkout link in the Markdown twin");
+        let (host, path) = checkout
+            .strip_prefix("https://")
+            .and_then(|url| url.split_once('/'))
+            .expect("a public HTTPS checkout link");
+        assert!(matches!(host, "buy.polar.sh" | "polar.sh"));
+        assert!(!path.is_empty() && !path.starts_with("dashboard/"));
+        assert!(!path.contains(['?', '#']));
+        checkout
+    };
+    let link = format!("<a href=\"{destination}\">The First Turn</a>");
+    let (main, _) = page.split_once("</main>").unwrap();
+    assert_eq!(main.matches(&link).count(), 1);
     assert!(page.find("</blockquote>").unwrap() < page.find(&link).unwrap());
     let invitation = page
         .split_once("<strong>As a listener.</strong>")
@@ -4559,7 +4581,10 @@ fn approaches_offers_the_free_song_and_one_kit_checkout() {
     let self_host =
         "https://weforge.build/nodes/seed.weforge.build/rad:z3V6mdzcLjXgLXF8PJ9e7HXZFkLJw";
     for approach in [&page, &twin] {
-        assert_eq!(approach.matches("polar.sh/").count(), 1);
+        assert_eq!(
+            approach.matches("polar.sh/").count(),
+            usize::from(offer.is_none())
+        );
         assert!(approach.contains("$0.93 USD once"));
         assert!(approach.contains("plus any applicable tax"));
         assert!(approach.contains("Each song is free to hear on its entry."));
