@@ -24,75 +24,16 @@ wff_web keep their own licenses.
 
 ## The craft and the style atlas
 
-The [style atlas](craft/skills/pujie-sigils/references/style_atlas.md)
-describes 47 traditions of clocks and watches, each with a recipe for
-building a face in [Pujie Watch Faces](https://pujie.io), the watch-face
-design app.
-
-In the Italian night clock of the seventeenth century, № 18 in the
-atlas, an oil lamp lights the hour numeral from behind. The numeral
-travels across a painted sky, marking the minutes as it goes. The
-recipe cuts a semicircular opening in the painted plate, sets the
-minute marks along its rim, and gives the numeral half a turn in an
-hour.
-
-The eight parts of the atlas run from time told by shadow, water,
-fire, and sand to the digital watch. Five choices can be made
-independently of one another in a design, from the tradition that
-gives the dial its forms to the way it carries a mark. A regulator's
-separate dials for hours, minutes, and seconds, for instance, can take
-the surface of porcelain, lacquer, or blued steel. Five standards of
-craft and twelve ways of working in Watch Face Format, the watch's own
-language for drawing a face, follow the recipes.
-
-The atlas borrows the forms and ornament of a tradition. It leaves
-sacred scripts and texts in their sacred use, and deities, sacred
-figures, and named sacred diagrams with their traditions.
-
-The atlas stands on its own. A designer or an agent can read and adapt
-it for a face with or without a sigil. Building from its recipes takes
-Pujie's app. An agent building a face also needs Pujie's Model Context
-Protocol (MCP) connection, through which it operates the app, a phone
-with AI assistants enabled in Pujie, and a Wear OS watch.
-
-### The sound atlas
-
-The [sound atlas](craft/skills/suno-sigils/references/sound_atlas.md)
-does the same work for the singing voice. It describes 40 musical
-grammars in six families, grouped by the place of the voice in the
-music. In a work song the leader varies the call and the crew returns
-a refrain. In a round the same tune enters again in another voice
-while the first is still singing.
-
-The atlas stands on its own as a reference for making a song. Each
-recipe for [Suno](https://suno.com), the app that generates the music, is a
-hypothesis.
-The atlas marks places where the sound may depart from it. Generating
-a song takes a Suno account, and the advanced controls in the recipes
-need a plan that grants them.
+The craft's [style and sound atlases](craft/README.md) give watchmaking
+traditions and musical grammars, with recipes for Pujie Watch Faces
+and Suno. Designers can use either atlas on its own.
 
 ### The agent skills
 
 The *crafting circle* is the session in which the maker and the agents
-work together. Four of its nine [Agent Skills](https://agentskills.io)
-hold the making of a working.
-
-- [Archetypal Correspondences](craft/skills/archetypal-correspondences/SKILL.md)
-  formulates the wish.
-- [Archetypal Invocation](craft/skills/archetypal-invocation/SKILL.md)
-  reduces the statement to its mark, gives it to the two agents that
-  render it, and places the working on the Wheel.
-- [Pujie Sigils](craft/skills/pujie-sigils/SKILL.md) builds the face in
-  Pujie's app and checks it through Pujie's renders; the operator sends it
-  to the watch from there. Its last section records what the hardware,
-  the connection to the phone, and Watch Face Format allow, down to
-  which shapes can change as the watch runs.
-- [Suno Sigils](craft/skills/suno-sigils/SKILL.md) makes the song and
-  gives the listening tests by which a recording is kept.
-
-The [five other skills](craft/README.md) open and close a circle, keep
-observations made while a face is worn, and write the Field notes. The [map of the circle](craft/docs/workflows.md)
-gives the skills that take part in each act.
+work together. The [craft's skills](craft/README.md#the-skills) formulate
+the wish, build the face and song, and keep the record of the working.
+The [workflow map](craft/docs/workflows.md) shows when each skill acts.
 
 The skills were written for a circle in Antigravity, in the private
 repository `sigil-workings`. They read private working folders and
@@ -420,18 +361,26 @@ previewing the site, and publishing it.
 
 ### The repository checks
 
-The full check runs from the public checkout. It needs the pinned
-Rust toolchain, Node 24 with Corepack and pnpm, the Chromium builds
-of the Playwright version pinned in `tools/frames/`, Python 3,
-`ffmpeg`, `ffprobe`, and PostgreSQL. The runners can take the browsers,
-the media tools, and the database tools from Nix at the pin in
-`tools/song-release/ffmpeg-pin`. [AGENTS.md](AGENTS.md) gives the
-prerequisites and, for a host without Nix, the browser installation
-command.
+Run these commands from the repository root.
 
 ```sh
-bin/check                              # repository checks and the loopback browser fixture
-sh tools/test/course-db.sh              # isolated PostgreSQL transaction checks
+bin/check                        # repository checks and the loopback browser fixture
+bin/check --compare-renders      # also compare repeat site and chord renders
+sh tools/test/course-db.sh        # isolated PostgreSQL transaction checks
+```
+
+The check needs the Rust toolchain from `rust-toolchain.toml`, Node 24
+with Corepack, Python 3, Chromium, `ffmpeg` and `ffprobe`, and PostgreSQL.
+With Nix, the runners use the Chromium builds at the pin in
+`tools/song-release/ffmpeg-pin` and can use the media tools and PostgreSQL
+from there. The pin's `playwright-driver` must match the version in
+`tools/frames/`. Without Nix, put the media tools and PostgreSQL's
+`initdb` and `pg_ctl` on PATH and install Playwright's browsers once.
+
+```sh
+cd tools/frames
+corepack pnpm install --frozen-lockfile
+corepack pnpm exec playwright install chromium chromium-headless-shell
 ```
 
 ### Publishing and the maintainer's services
@@ -510,7 +459,7 @@ numbers.
 | [0024](docs/adr/0024-the-craft-s-rules-are-kept-privately.md) | The craft's rules are kept privately | 2026-12-08 | Superseded |
 | [0023](docs/adr/0023-a-song-goes-up-on-youtube-by-a-job-that-reads-the-live-site.md) | A song goes up on YouTube by a job that reads the live site | 2026-12-05, 2026-12-06, 2026-12-16, 2026-12-25 | Accepted, amended |
 | [0022](docs/adr/0022-each-method-has-a-section-and-an-entrys-engine-links-to-it.md) | Each method has a section, and an entry's Engine links to it | 2026-12-07 | Superseded in part |
-| [0021](docs/adr/0021-a-page-names-its-assets-by-their-bytes-and-publishing-keeps-earlier-sets.md) | A page names its assets by their bytes, and publishing keeps earlier sets | 2026-12-06 | Accepted |
+| [0021](docs/adr/0021-a-page-names-its-assets-by-their-bytes-and-publishing-keeps-earlier-sets.md) | A page names its assets by their bytes, and publishing keeps earlier sets | 2026-12-06 | Accepted, amended |
 | [0020](docs/adr/0020-the-footer-maps-every-page-and-repeats-the-header.md) | The footer maps every page and repeats the header | 2026-12-06 | Superseded |
 | [0019](docs/adr/0019-the-home-page-is-the-operator-s-welcome-and-the-wheel-and-its-ideas-have-pages-of-their-own.md) | The home page opens with a playable working, and the Wheel and its ideas have pages of their own, including the Philosophy essays | 2026-12-06; amended 2026-12-07, 2026-12-08, 2026-12-13, 2026-12-14, and 2026-12-15, and 2026-12-16 | Accepted, amended |
 | [0018](docs/adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md) | An entry leads with its art, and its text opens with the lyrics | 2026-12-05; amended 2026-12-06, 2026-12-07, 2026-12-08, 2026-12-12, 2026-12-15, and 2026-12-16 | Accepted, amended |

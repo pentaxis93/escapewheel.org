@@ -30,72 +30,19 @@ its entry's routine does instead.
 
 ## What holds for every entry
 
-- **The wear first.** An entry goes up only after its working's 24-hour
-  wear has closed. The sealing closes it, a second step adding nothing
-  (the operator's decision of 25 December 2026).
-- **The sealing is the word.** An entry goes up once its face is kept
-  from the operator's sealing and its entry is finished: the Field Notes
-  are closed, `entry/` holds its sections, and no placeholder is anywhere
-  in it. An unfinished account waits, and the liaison, the session that
-  speaks for the operator in the city, hears what it lacks.
-- **The Field Notes close can be “none.”** An entry may go up without
-  Field Notes, since no one can force observations to appear (the
-  operator's decisions of 5 and 6 December 2026), and it goes up once and
-  complete (17 December). A text goes up only on their yes to it, and
-  `none` lets the entry go up without the section.
-  [The craft's `field-notes`](../craft/skills/field-notes/SKILL.md#the-record)
-  gives the record's table and who writes each close.
-- **The history is public.** What is committed stays in the repository's
-  history, so a private detail cannot be revised away after publishing.
-  The Field notes come only from `entry/field-notes.md`, and the
-  personal-data check runs on every face.
-- **The code settles form.** Every fact of form in the entry (a color, a
-  count, a cadence, a font, a position, what the always-on look keeps) is
-  checked against the face's kept code before the entry is published.
-- **Only `entry/` is read.** An entry's text comes from the files in the
-  working's `entry/`, and its tags from its `working.toml`. The Field
-  Notes close is in `field-notes.closed`. Everything else in the folder
-  is private: its notes and its private field notes
-  hold people and places that do not go public. The session never has
-  them, and nothing of them is copied into an entry. This is the
-  operator's constraint. The keepers' store of songs, a directory on Babbie
-  outside every repository, is read the same way: it holds each song's
-  master and the MP3 made from it, and the routine reads the MP3 named by
-  the hash `working.toml` gives and nothing else there
-  ([The song's audio](#the-songs-audio)).
-- **The voice is the site's.** Every section is written and read against
-  the voice reference ([craft/voice/voice.md](../craft/voice/voice.md)).
-  Its companion
-  ([craft/voice/voice-passages.md](../craft/voice/voice-passages.md)) shows
-  the voice at the length of a section. `site check` holds the part of it
-  a machine can, reading it from the tree it checks; the rest is held by a
-  reading of the draft against the reference
-  ([ADR 0025](adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md)).
-- **Every term is defined.** Every term of art the entry uses is defined
-  in the glossary by the glossary pass, or reported (step 7).
-- **The site's English.** American spelling and the serial comma, as the
-  rest of the site; the tags by the vocabulary's ranges
-  ([site.md](site.md#an-entry)). The voice reference gives the register.
-- **`sigil-workings` stays private.** Public text (this repository's
-  pages, a commit, a patch, a bead, a mail) names the repository and a
-  file's name or path, and nothing of what a file holds.
-- **Nothing no longer true stays.** The site keeps no note or line that is
-  no longer true, even one that was true when it was written. This is the
-  operator's decision of 2 December 2026. Their reason: it confuses, and
-  it serves no purpose to propagate something that was never correct. The
-  operator set a limit the same day: a correction removed or reworded a
-  claim about the Wheel's structure alone, and was made only at their word.
-  Their decision of 16 December 2026 supersedes that limit
-  ([ADR 0036](adr/0036-published-entries-are-revised-under-change-warrant.md)),
-  since a word for each entry held up routine alignment and could leave a
-  published claim stale when the Map moved. An approved change now carries
-  its stated warrant to revise an entry's published sections, and what was
-  observed in a wear keeps its guard.
-  [Correcting a published entry](#correcting-a-published-entry) gives the
-  routine. A published entry is also changed by a re-pass of voice, which
-  [Passing a published entry again against the voice](#passing-a-published-entry-again-against-the-voice)
-  gives. Whoever corrects an entry keeps this
-  rule, since `site check` cannot tell whether a text is true.
+- Finish the 24-hour wear and close the public Field Notes before
+  publication. The [intake](#2-read-the-workings-folder) checks the close
+  against the exact text. A new sealing closes the wear by the operator's
+  decision of December 25, 2026, since a second step added nothing.
+- Take only the working's [sparse intake](#2-read-the-workings-folder)
+  and its [named MP3](#the-songs-audio). The repository's
+  [public-history rules](../AGENTS.md#everything-committed-is-public)
+  apply from the first commit.
+- Check every fact of form against the [kept code](#6-check-every-fact-of-form-against-the-code).
+  Take the prose through the [voice reading](#5-write-the-entry) and
+  the terms through the [glossary pass](#7-the-glossary-pass).
+- Keep published text true through
+  [change-warranted corrections](#correcting-a-published-entry).
 
 ## 1. The sealing starts the hand
 
@@ -172,9 +119,6 @@ file fails its shape, as a file of `summary`, `concepts`, and `images`
 does, use the fallback in step 5 and report it in step 10. A fault in a
 string's text goes to step 5 for repair in place.
 
-The entry waits while the Field Notes have no close, with a draft beside
-it or none, or while a song's audio is missing
-([The song's audio](#the-songs-audio)). Tell the liaison what is due.
 Run the Field Notes check against the sparse copy, from this repository:
 
 ```sh
@@ -182,11 +126,13 @@ sh tools/check-field-notes-close.sh "$scratch/draft/$w" || exit 1
 ```
 
 The check compares the close to the Git blob ID of the public Field
-Notes, or verifies a close of `none` with no public section. A changed
-draft needs the operator's close on its current text. The operator may
-still be revising the draft. Take it again into a new empty directory
-before merging and publishing, repeat the checks, and keep the intake
-record for the exact copy going live.
+Notes, or verifies a close of `none` with no public section. The
+operator's [Field Notes close](../craft/skills/field-notes/SKILL.md#the-record)
+can be `none` because observations cannot be forced (their decisions of
+December 5 and 6, 2026). An entry goes up once and complete, by their
+December 17 decision. If the close is absent or out of date, the entry
+waits and the liaison hears what it lacks. Step 9 takes a fresh intake
+before merge.
 
 ## 3. The face's code: the sealing
 
@@ -440,82 +386,40 @@ Clear the due name once the face is kept, if it still names this face.
 Keep the assigned inward archive through live verification in step 9.
 The hand can take it again if the work is interrupted.
 
-Add the face to the table of kept faces in [face-code.md](face-code.md),
-and its font to that page's open edges.
-
 ## 5. Write the entry
 
 On a branch named for the change, take the following files from the
 working's `entry/` into `entries/<face>/`.
 
-| The draft's file | The entry's file |
-|---|---|
-| none | For a face with a station, check that the station its `working.toml` names is on the Map in `site/wheel/`, and that the station's `line` is the working's own ground. For a face with no station, use the operator's `apart.toml` record described below. |
-| `entry/placement.toml` | `line` goes to the top-level keys of `entry.toml`, and each `[[claim]]` to a table of it. Each `[[candidate]]` goes to step 7. |
-| `entry/function.md` | `function.md` |
-| `entry/synthesis.md` | `synthesis.md` |
-| `entry/formulation.md` | `formulation.md` |
-| `entry/crafting.md` | `crafting.md` |
-| `entry/reflections.md` | `reflections.md` |
-| `entry/field-notes.md`, where the draft has it | `field-notes.md` |
-| `entry/song.md`, where `working.toml` has `[song]` and the draft supplies a lyric, including a wordless vocalise | `song.md` |
-| `entry/song-crafting.md`, where `working.toml` has `[song]` | none: joined into `crafting.md`, as below |
+Copy the Markdown sections defined in
+[the entry schema](site.md#an-entry) under the same filenames. Copy
+`song.md` where `[song]` and the lyric are supplied. Join
+`song-crafting.md` into `crafting.md` as below, and carry the line and
+claims from `entry/placement.toml` into `entry.toml`. Take placement
+candidates to step 7.
 
-The draft is written in this site's own form, so the copy converts
-nothing: the Formulation opens with the statement of intent as a block
-quote (`> …`), and `crafting.md` is the name's line as a paragraph, then a
-list whose groups are named "Symbolic Reduction" and "Horological
-Transmutation" and, where the draft has a song, "Sonic Transmutation". No
-surface shows it, since the operator's decision of 2026-12-16: the file is
-the record of the making, which the craft reads back from this repository.
+For a face with a station, check that the station its `working.toml`
+names is on the Map and that its line gives the working's ground. For a
+face with no station, take the operator's `apart.toml` record described
+below.
 
-An entry made under the letter wheel names `Engine: Spare Direct, letter
-wheel, single-sigil and archetypal, with <its launch>.` Its Symbolic
-Reduction gives the statement and the mark: two clauses, THIS MY WISH and
-the entire wish, each with its kept letters and their positions. It adds
-no separate clause counts, core payload, full unique set, or consonant and
-vowel counts. The Parametric encoding under each Transmutation states its
-rule, reading and carrier, including the origin, forward direction, scale,
-and form of the formula. Each rule takes every wish position in order and
-carries the formula whole, in a stated part, or by its count; its statement
-must suffice to work the values again from the mark and find
-them in the rendering. A song's item names any departure of the recording
-from the rule as stated. The rule and a wordless vocalise are given as
-made; other facts of sound remain the recording's.
+The [craft's entry standard](../craft/skills/archetypal-invocation/references/site_entry_standard.md)
+and [rule for a rendering](../craft/skills/archetypal-invocation/SKILL.md#a-renderings-rule)
+govern the Morphology. Check the kept letters, their order, and positions
+against the statement and Method page, then work each stated rule again.
+Earlier entries keep their reduction and Engine wording. When a later
+song needs a mark outside the face's recorded reduction, check both clauses
+in the song's Parametric encoding and keep the face's record as received.
 
-The operator's decisions of 2026-12-07 at 04:52Z set the engine name and
-the wordless song's vocalise. Reason for the name: to distinguish the new
-transformation, with each method's section linked from Engine; the wording
-was proposed for the operator and remains open to correction. Reason for
-the lyric: wordless songs remain and carry the whole wish, whose rule
-rests on vowel lines that listening cannot establish. A page of vowels is
-the accepted cost. The lyric rule supersedes the earlier requirement to
-omit `song.md` for a wordless song. Earlier entries keep their reduction
-and Engine wording. When a later song's rule needs a mark an earlier
-Symbolic Reduction lacks, the song's Parametric encoding gives both
-clauses, letters and positions, before its rule, without changing the
-face's record.
-
-An entry writes no link on its Engine name, and the site draws none, since
-no surface shows the Morphology
-([docs/site.md](site.md#the-method-page-and-the-engine-link)); nothing
-checks the name or the arithmetic. Read the kept letters, their order, and the positions
-against the statement and the Method page, then work each stated rule
-again. The glossary pass reads the new method's terms as well as the old.
-
-Where a file is not in that form, put it in the form the other entries keep,
-and report it under section 10. A file the draft does not hold has no file
-here.
+If a copied section needs a format correction, use the site's form and
+report it in step 10. Copy only the sections the draft supplies.
 
 Where a working's folder supplies a song, it joins the entry by the format
 in [docs/site.md](site.md#a-song). The entry's `entry.toml` takes the
 `title`, `credit`, `sha256`, and `bytes` of `working.toml`'s `[song]`, in
 that order, after `tags`, and none of its `[song.master]`, `[song.cover]`,
 or `[song.youtube]`, since the site serves the MP3 and keeps the master,
-cover, and YouTube package out of its sources; the entry's `song.md` is
-the folder's `entry/song.md`, where there is one. A wordless song made
-under the mark supplies its vocalise as sent, line by line and stanza by
-stanza. Earlier wordless songs may have no lyric file.
+cover, and YouTube package out of its sources.
 The song's making is the Morphology's Sonic Transmutation, and is joined
 into `crafting.md` by the entry's routine and not by the draft, since the
 face's and the song's makings are written apart and the face's may be
@@ -630,7 +534,7 @@ Prove the file against the table, and read what it shows:
 
 ```sh
 target/bin/site song "$song"
-"$(node tools/frames/ffmpeg-path.mjs)" -hide_banner -i "$song" 2>&1 | grep Duration
+ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$song"
 grep -c '^\[' entries/<face>/song.md
 ```
 
@@ -638,8 +542,15 @@ grep -c '^\[' entries/<face>/song.md
   gives, and the `sha256` and `bytes` it prints are the table's own. A
   difference is not mended here: the entry waits, and the liaison hears
   which differs.
-- The duration is read without an error and is above zero. The entry's
-  patch gives it in its description, as `ffmpeg` prints it (`hh:mm:ss.cc`).
+- The duration is read without an error and is above zero. Give it in the
+  patch description. On a host without `ffprobe` on PATH, run it through
+  the pinned media tools.
+
+  ```sh
+  pin=$(cat tools/song-release/ffmpeg-pin)
+  nix shell "github:NixOS/nixpkgs/$pin#ffmpeg-headless" --command \
+    ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$song"
+  ```
 - The lyric holds no tag, which is a line that begins with a square
   bracket, as `[Verse]`: a direction for the singing and no word of it. The
   last command prints 0 (it also exits 1, as `grep` does with no match).
@@ -764,36 +675,23 @@ target/bin/site check
 bin/check
 ```
 
-The render serves each face's fonts cut to the strings its texts can set
-(see [docs/site.md](site.md#what-a-face-is-served-as)). Where it cannot
-know every string a text in a font the face carries can show, it stops and
-names the text: a data source whose values it does not know, such as
-`[STEP_COUNT]`, or one the face's sample data sets; a parameter whose
-expression it does not read, or whose values are not whole numbers or
-strings (it reads numbers, strings, data sources, arithmetic, comparisons,
-choices, and `numberFormat` in a pattern of digits); a template format
-other than `%s` and `%d`, or a pattern wff_web reads as an expression or a
-string's name; a text in a time, a clock or a complication; a face with a
-`Localization`. For a data source, teach the render its values in `values`
-in `tools/site/src/served.rs`, as wff_web gives them; for anything else,
-the module's head says what it holds. Then run the checks again; the face
-is not published with a font that might lack a letter.
+Use `bin/check --compare-renders` for a change that affects rendering.
+
+When the [served-font check](site.md#what-a-face-is-served-as) stops, it
+names the text whose strings the render could not determine. For a date
+or time source with a known range, add its values to `known` in
+`tools/site/src/served.rs` as wff_web gives them. The module lists the expressions and templates it
+understands. Resolve the refusal and rerun the checks before publishing.
 
 The check also proves that [the Installation page](site.md#the-installation-page)
 can state the new face truly: what its package declares, as `unpack`
 recorded it in the face's manifest, and what its code reads. Where it refuses the face, that section says what each refusal asks.
 The page lists the face from the entry alone, with no step of its own.
 
-Read the site's prose once more against the voice reference (`craft/voice/voice.md`),
-clause by clause, with its companion (`craft/voice/voice-passages.md`)
-beside it. Check the routine's form as well: the Formulation opens with
-the statement of intent as a block quote, since the entry's head sets that
-quote and rests on it. A draft whose Formulation opens otherwise is reported
-among [the gaps](#10-the-gaps), and the entry is not held back for it: the
-head has no statement, as the site renders it, and no words of the draft are
-made into one. Shoot the review pack ([site.md](site.md#the-preview))
-and read the entry's stills, wide and narrow, light and dark, with its
-tags' pages. For a face with a station, read its station's turn on its
+In the preview, check that Formulation's opening block quote supplies the
+Statement of intent. If the draft opens otherwise, report the gap in step
+10 and leave the page without a statement. Read the entry wide and narrow,
+in light and dark, with its tags' pages. For a face with a station, read its station's turn on its
 domain's page. For a face with no station, read its record in the Wheel's
 section for those faces and follow the entry's head link back there
 ([site.md](site.md#a-face-with-no-station)). Where its station holds a
@@ -937,14 +835,12 @@ Steps 1, 3, 4, and 6 do not apply. The others run as they are, except:
 
 ## Correcting a published entry
 
-A published entry is corrected by the rule that
-[nothing no longer true stays](#what-holds-for-every-entry), under
+The site keeps published entries true under
 [ADR 0036](adr/0036-published-entries-are-revised-under-change-warrant.md).
 
 - **An approved change carries the warrant.** The change says why it revises
-  the entry, and its warrant covers the published sections that reason
-  reaches, and `site/wheel/apart.toml` where it applies. No session corrects
-  an entry on its own judgment.
+  the entry. Its warrant covers the published sections it reaches,
+  including changes for voice, and `site/wheel/apart.toml` where it applies.
 - **An observation of a wear is guarded.** What the operator saw, felt, or
   did in a wear changes only to match the raw record, or at the operator's
   word. A session's new reading cannot change what was observed.
@@ -984,44 +880,5 @@ A published entry is corrected by the rule that
   keeps its `<id>` and `<published>`, and only the items meant to take the day
   have a new `<updated>`. Any other difference in those fields stops the
   publication: tell the liaison what differs.
-
-Then check, patch, merge, and publish as steps 8 and 9 give them.
-
-## Passing a published entry again against the voice
-
-A published entry may be read again against the voice reference
-(`craft/voice/voice.md`) and brought within it. This is a
-re-pass of voice, the operator's decision of 5 December 2026, recorded in
-[ADR 0014](adr/0014-the-site-keeps-nothing-that-is-no-longer-true.md). Since
-16 December 2026 it is no longer an exception to the rule for a correction,
-but one change under the same warrant (ADR 0036), and it is held to what
-follows as well.
-
-- **It runs under a design the operator approved,** which names the
-  entries it covers and gives its reason. No session passes an entry
-  again on its own judgment, and a design is not called on again, or for
-  other entries.
-- **It cuts, recasts, or fixes a fact.** A sentence the reference refuses
-  is removed, or rewritten without the failure where it carries the
-  working's own content. In the Field notes a sentence is reworded only
-  where the observation it reports stays the same. A fact of form is
-  brought to the face's code, and a citation to its source; no fact of a
-  wear is touched.
-- **It supplies nothing.** No occasion, baseline, feeling, doubt,
-  reading, or event of a wear enters that the published entry does not
-  hold. An addition to a published note is no part of a re-pass, and
-  enters only at the operator's word naming the text.
-- **A section that empties is left out,** and its file removed.
-- **The glossary stays true.** A sentence of a definition that the pass
-  makes untrue is reworded or removed, and a sealed term so changed is
-  read again.
-- **The insights stay true.** Each record that names the face is read
-  again, as for a correction
-  ([insights.md](insights.md#after-a-change-to-an-entry)).
-- **`corrected` is set,** the links are listed, and nothing in
-  `sigil-workings` is edited, as for a correction.
-- **A second reader reads it before it lands:** a reader other than the
-  session that passed it, the published text beside the new, for
-  anything added and for any observation changed.
 
 Then check, patch, merge, and publish as steps 8 and 9 give them.

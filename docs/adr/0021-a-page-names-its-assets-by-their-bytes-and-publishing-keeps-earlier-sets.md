@@ -4,7 +4,7 @@ Date: 2026-12-06
 
 ## Status
 
-Accepted.
+Accepted, amended 2026-12-30.
 
 ## Context
 
@@ -56,3 +56,12 @@ and fonts it was rendered with, regardless of which copy the host caches.
 Keeping each superseded set for a day lets cached pages finish their
 lives, while separate current sets make pruning possible without allowing
 a carried file to renew itself. No server configuration is needed.
+
+
+## The local proof
+
+Amended 2026-12-30. The proof driver serves the proof page and its imports directly from the
+checkout on a new loopback port per run. It shares the static server used by
+the browser tests. The proof never goes through the site's publication cache,
+so rewriting and hashing its two scripts only duplicated the publishing
+machinery. Its pixel comparisons still exercise the same renderer bytes.

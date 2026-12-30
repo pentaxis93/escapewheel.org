@@ -16,49 +16,13 @@ This page also gives the proof of that drawing against the watch, on face
 
 ## The route
 
-A sealing copies a face's code off the watch, and copies code only. The
-operator runs `seal`, their own command, on Oreb, the maintainer's side
-computer that reaches the watch. The command runs the sitting script's
-unattended form. The script and its files keep the act's older word,
-sitting. The script only reads from the watch. It sends it no input and
-leaves nothing on it. It copies the face that is on the watch, so a face
-is sealed while it is there. `seal` calls Babbie, the maintainer's main
-computer, and a session on Babbie holds no key to Oreb. The commands
-and the undo for each step are in
-[sitting-steps.md](sitting-steps.md).
-
-| Step | What happens | Who |
-|---|---|---|
-| 1 | adb is installed, Wireless debugging is turned on at the watch, and the side computer is paired with the watch once | the operator's hand |
-| 2 | `seal` asks Babbie which face is due; the script finds the watch, identifies it, and lists its Watch Face Push packages | `seal` and the script |
-| 3 | the script copies the face on the watch, only when exactly one package is listed, checks it, and names it with the due name | the script |
-| 5 | the script disconnects from the watch | the script |
-| 6 | `seal` sends the archive to Babbie and checks that it arrived whole | `seal` |
-| 7 | debugging and the tools are undone, at the operator's choice | the operator's hand |
-
-Step 4, which copies further faces at one sitting, belongs to the script's
-interactive form, which asks for each answer; a sealing copies one face,
-and several faces are sealed by one run of `seal` each.
-
-Wireless debugging cannot be turned on from afar, so step 1 needs a hand at
-the watch. That is what any fully automatic copy would have to overcome. The
-watch's address moves often: its port whenever Wireless debugging restarts,
-and its address on the network from day to day. The script keeps the address
-that last connected, and the watch's serial number, as hints. When the
-address fails, the script finds the watch as adb finds a paired device, by
-the Wireless debugging services adb's mDNS lists, wherever the watch has
-moved, and takes only the device whose serial is the watch's. Where the
-watch's own service is listed and refuses the connection, its pairing with
-the side computer has lapsed, and the script says to pair again. While the
-search finds nothing, the script tells the operator to turn Wireless
-debugging on if it is off, and looks again for about three quarters of a
-minute, restarting adb's server before each look: a server started before
-the side computer's network was up never lists a service, and one that has
-missed the watch asks the network again only after minutes. Only after that
-does it ask for the address. It keeps the address and serial once the watch
-has listed its faces, and finds the watch the same way when it drops its
-connection mid-sealing. The script takes every face it copies to be a Wheel
-working, under the name it is given.
+The operator's [sealing steps](sitting-steps.md) take the Watch Face Push
+package from the watch and deliver it to Babbie. The
+[entry hand](new-entry.md#3-the-faces-code-the-sealing) prepares the seal
+and verifies the archive on receipt. The sitting script reads the watch
+and takes its current package. It uses mDNS and the watch's serial number
+to find the same watch when its wireless debugging address moves or the
+connection drops.
 
 On Babbie, nothing of a sitting is kept until it is clear of personal
 data. A check reads the log, the package's signing certificates, and every
@@ -120,57 +84,19 @@ is one already kept under another name: two faces are one when their XML is
 the same once each image's name is replaced by its content, so a re-send is
 known as the face it re-sends.
 
-Each face is one casting, and the table gives its number on the Thread
-([ADR 0034](adr/0034-the-map-and-the-thread-are-separate.md)). A face kept
-since the Map and the Thread were parted records that number in its manifest,
-as `thread` under `[person]`. The manifests of the faces kept before then stay
-as they were written. Each records there, as `number`, the number its station
-had on the Map of that time. Unison, which has no station, has the number of
-the station it was cast at. No station is to be looked up by it now:
-
-| Thread | Face | `number` | Copy |
-|---|---|---|---|
-| #1 | `faces/salt-and-void/`, with its evidence | 0 | re-send |
-| #2 | `faces/panthera/` | 1 | original |
-| #3 | `faces/datum-zero/` | 2 | re-send |
-| #4 | `faces/tide-basin/` | 3 | re-send |
-| #5 | `faces/meniscus/` | 4 | original |
-| #6 | `faces/nadir/` | 5 | original |
-| #7 | `faces/cupel/` | 6 | original |
-| #8 | `faces/athanor/` | 7 | original |
-| #9 | `faces/thermal/` | 8 | original |
-| #10 | `faces/unison/` | 9 | original |
-| #11 | `faces/diaphane/` | 10 | original |
-| #12 | `faces/perfusion/` | 9 | original |
-| #13 | `faces/isobar/` | 0 | original |
-| #14 | `faces/marrow/` | 1 | original |
-| #15 | `faces/calx/` | 2 | original |
-| #16 | `faces/diastole/` | 3 | original |
-| #17 | `faces/lamina/` | 4 | original |
-| #18 | `faces/efflux/` | 5 | original |
-| #19 | `faces/interval/` | 6 | original |
-| #20 | `faces/tincture/` | 7 | original |
-| #21 | `faces/tryst/` | 7 | original |
-| #22 | `faces/camber/` | 8 | original |
-| #23 | `faces/sinew/` | 9 | original |
-| #24 | `faces/azimuth/` | 0 | original |
-| #25 | `faces/quick/` | 1 | original |
-| #26 | `faces/gossamer/` | 3 | original |
-| #28 | `faces/cradle/` | 5 | original |
-| #29 | `faces/tact/` | 8 | original |
+An entry's `thread` gives its face's casting number. The manifest's
+`[person]` records `thread` for a new face. Earlier manifests retain
+`number`, the station number when the face was kept. Use the current
+Map for station numbers.
+[ADR 0034](adr/0034-the-map-and-the-thread-are-separate.md)
 
 The manifest's `copy` field names the kind of copy. Pujie builds a face's
 package from the face's design each time it sends the face to a watch. An
 original is the package the watch already held, and a re-send is one Pujie
 built anew for the copy.
 
-Ten faces read data from the watch. Panthera reads its battery, heart
-rate, and steps, drawn as three arcs. Marrow, Quick, Diastole, Tryst, and Gossamer read
-heart rate alone. On Gossamer, it sets the opacity of the blush where
-the two dials meet. Lamina and Camber read steps alone. Camber varies the
-opacity of a halo around the balance jewel with the step count. Sinew's two
-subdials read heart rate and steps. Tincture reads its battery alone,
-which sets the size and opacity of a disc at its core. Panthera's manifest
+The [Installation page](site.md#the-installation-page) takes each face's
+data sources from its kept XML. Panthera's manifest
 gives the browser its sample values, read once from the watch's drawing of
 Panthera: battery 94%, heart rate 116, and 1,650 steps of a 10,000 goal.
 The face draws only the steps' share of the goal, so the goal itself is a
@@ -206,50 +132,12 @@ the moon.
 
 ## Salt & Void
 
-The watch's captures, the browser's frames, the measures and a side-by-side
-clip stay with the sitting, outside the repository;
-[`faces/salt-and-void/evidence/`](../faces/salt-and-void/evidence/) holds the
-named differences and the verdict. The captures are two interactive stills and a dense run of 47 stills, about a second
-apart, taken through a move into always-on and back. There is no recording.
-`face-measure` draws the browser's frame at each still's fitted instant and
-compares the two, in CIELAB, with a tolerance of ΔE 5.
-
-- **The watch:** a Pixel Watch 5, build CP3A.260905.002 (Android 17), with a
-  426 × 426 screen. The copy is a re-send.
-- **M1, still difference:** the share of the round screen beyond ΔE 5.
-  - Awake: 0.5% to 0.7%, median 0.6%, over eleven stills.
-  - Awake under Wear OS's screenshot badge: 2.7% (eleven stills).
-  - Always-on: 0.2% to 3.0%, median 2.4%, over 27 stills.
-- **M2, geometry:**
-  - Awake, every fitted instant lies inside its still's bracket, a median
-    75 ms before its midpoint, with a mean ΔE of 0.36 to 0.39 left after the
-    fit.
-  - Always-on, 25 of the 27 stills fit at their bracket's edge. The
-    always-on look has no second hand, so its instant is fixed only to the
-    minute.
-- **M3, timing:** the face has no Animation, and its motion follows the
-  clock alone. With no recording, start latency and drift are not
-  measured.
-- **M4, color:** the cyan `#7df9ff` reads flat on four of its elements, at
-  ΔE 0.00 to 0.69 between browser and watch. The face's other palette points
-  never read flat, since glow and antialiasing blend them.
-- **M5, always-on:** M1 and M2 as above. Most of the difference is the
-  minute hand: the watch redraws always-on once a minute, while the browser
-  draws the exact instant.
-- **M6, transition:** the moves into and out of always-on are quicker than
-  the stills can time. The move out of always-on is complete within a
-  second. No still catches the move into always-on, since the watch dims
-  first on its own timeout. The browser keeps wff_web's own transition.
-- **Accepted differences:** every difference in
-  [differences.md](../faces/salt-and-void/evidence/differences.md),
-  including the always-on minute hand. The screenshot badge, the bottom pill
-  and the watch's own dimming belong to the capture, not the face.
-- **The operator's verdict:** Salt & Void's drawing
-  matches the watch, as it is. A face's identity is its code; when the code
-  is the same, small differences in how it is drawn do not matter, and a
-  drawing must be good on every surface without being identical across them.
-  The verdict is in
-  [verdict.md](../faces/salt-and-void/evidence/verdict.md).
+Salt & Void is the comparison with the watch.
+[Differences](../faces/salt-and-void/evidence/differences.md) gives the
+comparisons and their limits, and the
+[verdict](../faces/salt-and-void/evidence/verdict.md) gives the operator's
+judgment of the drawing. The captures and browser frames stay with the
+sitting.
 
 ## Open edges
 
@@ -267,25 +155,9 @@ compares the two, in CIELAB, with a tolerance of ΔE 5.
   build also gives the face's images new names: a re-send of Panthera
   matches the original in every image and every element, and differs only
   in those names.
-- **Each face that draws text carries its font.** Datum Zero carries Roboto,
-  Meniscus carries Montserrat, Nadir carries DM Mono, Cupel carries
-  Cormorant Garamond, Athanor carries Cinzel, Thermal and Azimuth carry Jost,
-  Unison carries DM Serif Display and Albert Sans, Diaphane carries
-  Manrope, Isobar carries IBM Plex Sans, Diastole carries Fraunces
-  and Spectral, Lamina carries Outfit, Tryst carries Bodoni Moda for
-  its upper date readout, and Camber carries Barlow Semi Condensed Bold
-  for its hour numeral. Quick carries Sora Bold for the current hour. Gossamer carries
-  Cormorant Infant SemiBold for the day and date. Cradle carries Fraunces
-  for its time and date.
-  Efflux, Interval, and Tincture carry their numerals as images in both
-  modes. Sinew carries its gauge labels as images. The gap check finds
-  no font that a kept face names without carrying it. Babbie has no
-  system fonts installed, so a face that named one would draw no text there.
-- **The licenses are clear.** Roboto is under the Apache License 2.0, and
-  Montserrat, DM Mono, Cormorant Garamond, Cinzel, Jost, DM Serif Display,
-  Albert Sans, Manrope, IBM Plex Sans, Fraunces, Spectral, Outfit,
-  Bodoni Moda, Barlow Semi Condensed Bold, Sora Bold, and
-  Cormorant Infant SemiBold are under the
-  SIL Open Font License 1.1, which allows them to be published with the
-  face. Pujie's terms leave users all rights to what they make, so a face
-  the operator made in Pujie's app is their own and clear to publish.
+- **Each face that draws text carries its font.** `face-check gap` reports
+  missing non-system fonts. Test any text that names a system font in
+  the browser, since Babbie relies on the face's carried fonts.
+  The manifest's `licence_fonts` and `licence_pujie` record the intake
+  checks. The [repository's licenses](../README.md#license) give the font
+  license texts and the terms on which the Wheel publishes its faces.

@@ -516,14 +516,10 @@ return, take up step 8.
      ```
 
 8. **Gather again** after every lift and on a late return. Check the
-   face against the mark again after a lift. Read the placement again
-   against what changed, by `references/placement.md`. Follow step 7 for
-   what has changed. Bring `working.toml` true, keeping the stage of a wear
-   already begun. Write the package again whenever the face's name,
-   the song's title, its credit, its lyrics, YouTube's tags, or the
-   language has changed. Read again what changed, send a song this
-   gathering brings to readiness as in step 7, deliver what is ready,
-   commit, and push.
+   face against the mark again after a lift. Bring the placement true by
+   `references/placement.md`, and gather the changes by step 7. Preserve a
+   wear's stage. Regather the package when the face's name, song's title,
+   credit, lyrics, tags, or language changes.
 
 **A return to place.** For a working that answers, follow **The answering
 gathering**, below. For every other, a request to make or repair a placement that
@@ -591,17 +587,15 @@ ready.
   the song waits as the record leaves it, and the next cast is the
   operator's word. The closing names the song on the
   `Waits:` line.
-- **The keeper's audio could not be fetched or kept.** The song stands, and
-  its notes say that its audio is not yet kept. `[song]` is written once
-  the audio is kept, and the closing names what waits.
-- **The cover could not be kept.** The song stands. `[song.cover]` is
-  written once the cover is kept, and the closing names what waits.
+- **Audio or cover waits.** Gather what the renderer kept by step 7.
+  Name the missing part at closing. `suno-sigils` takes up the recorded
+  keeper when asked to finish keeping it.
 - **The face's build fails after the song is cast.** The song stands and is
   gathered. When the build is begun again, the act finds the song cast and
   starts the face's renderer alone.
 
-A song is cast once by any of these roads. A new cast is the operator's
-word alone.
+Only the operator can call a new cast. The renderer takes retries of
+the current cast from `suno-sigils` and its saved plan.
 
 ## An answering build
 
@@ -731,8 +725,6 @@ Send a song this return brings to readiness as in step 7. Once the
 face stands, deliver what is
 ready, with any placement completed or amended on the return, as in
 step 7. Commit and push.
-A new cast is started only at the operator's word.
-
 Where the working's draft is retired, read the published entry with the
 `read_escapewheel` tool, from the `entry` address in `working.toml` with
 `index.md` appended: the title under `## Song`, the credit under the title,

@@ -64,84 +64,15 @@ The door carries the links written into its copy. The home card and
 the home page's search record take the title from the heading, or from
 the first paragraph if the welcome opens without a heading.
 
-Superseded on 7 December 2026: the welcome is the operator's own text,
-used as written, by their decision of 6 December 2026 (16:40Z): it is their
-own words for the first thing a visitor reads, revised until settled, and
-a word of it changes only to fit the site's form, such as a link's address. It addresses its
-reader, so it stood outside the voice reference, and `site check` did not
-read it for the voice.
+`site check` checks the door's opening level-1 heading, its link to
+`/wheel/`, and its voice. With no heading the title is the site's name.
+With no door copy the page gives the site's name and a link to the Wheel.
+The Markdown twin links to other pages' twins and preserves their anchors.
 
-The operator's decision of 7 December 2026 (00:26Z) supersedes that hold.
-The welcome is reviewed, held to the voice reference, read by its check,
-and open to improvement. It is the door: it speaks to its visitor, and
-there the maker speaks for themselves. A change to what it says goes to the
-operator, since it speaks as them; its wording is improved like any text.
-Reason: the earlier hold kept a false line, insulting to readers, on the
-page after their objection; their thinking is to be carried, not their
-words held fixed. The earlier record's reason, that these were their own
-words, was not given by the operator.
-
-Superseded as to the text on 7 December 2026 (03:21Z): the text that
-stands is still the operator's revision of 6 December 2026
-(21:10Z), now held as above. The three ways in keep their links, laid on
-the words that name them. Its paragraph on Clarke is three paragraphs of
-their later decision (21:26Z), which say that magic was always a psychological
-technique, with nothing to believe in and no power claimed, before
-"technical manual" leads to the Philosophy page again. Reason (theirs):
-the welcome had to make that turn of its idea plain before it points the
-reader there. The link lands on the section where the page takes the
-thought up.
-
-The operator's decision of 7 December 2026 (03:21Z) sets a new text in
-that one's place. It says first what the Escape Wheel is, and then gives
-its reasons in order, each paragraph answering the question the one
-before it leaves: the guard the mind keeps against the ideas most worth
-living by, the sideways approach by which an idea gets past that guard,
-and magic as an ordinary technique, where Clarke's law is quoted and read
-in reverse before "technical manual" leads to the Philosophy page. It then
-names the Wheel's layout, with a link to the Wheel's page, and closes on
-the three ways in, which keep their links and their words. The operator
-approved a draft together with a list of its weak points, and the text
-that stands is that draft with those points corrected in one pass,
-published without a further look of theirs. Reason (theirs): the draft
-was good, and good together with that list, so what remained was the
-correction.
-
-By a second decision of the same time, the welcome names no source for
-the defense mechanism of the human biological machine, and speaks of it
-as the maker's own understanding. Reason (theirs): naming the source is
-not necessary there. The decision settles this text only. It is no rule
-against naming a source, the voice reference does not change for it, and
-it answers a reading of that reference against the sentence, at the place
-where the maker speaks for themselves.
-
-On 13 December 2026 (16:29Z), the draft previewed on 12 December was
-chosen for publication as seen. It led with a link to the waltz on
-Calx and listed seven songs from Isobar to Interval, with three ways
-into the collection at the end. It supersedes the welcome of 7 December
-(03:21Z), including the choice of how to describe the guard in that text.
-The review rule of 7 December (00:26Z) stands. The
-[render test](../tools/site/tests/render.rs) checks the song order against
-the full site's Atom feed.
-
-`site check` holds the door to one level-1 heading, the one that opens it,
-and to a link to `/wheel/`. A door that opens on no heading of its own is
-set under the site's name, and a site with no door's copy has a home page
-of its name and a link to the Wheel's page. The home page's Markdown twin
-keeps the door's words and points links to other pages at their Markdown
-twins, preserving section anchors.
-
-That the door leads to the Wheel's page, where the faces are browsed, is
-the operator's decision of 6 December 2026 (17:14Z): "Explore the grimoire"
-promises browsing, and the map is where the faces are browsed. It
-supersedes the rule that the door's copy links the first entry, the
-operator's decision of 1 December 2026. The welcome takes the place of the
-door's three paragraphs and its line of three routes, "The first entry ·
-The method · Approaches", the operator's decision of 3 December 2026
-(13:44Z), that the door shows the live face, says what the Wheel is, and
-gives the routes in. The live face stays. It also takes the place of the
-text that stood beneath the door, Chora, Zoe, and the Braid and the five
-domains, which is now the Philosophy page's.
+The welcome speaks for the maker. The operator decides changes to what it
+says, and the wording follows the site's voice review. The successive
+choices for the welcome, the map, and Philosophy are in
+[ADR 0019](adr/0019-the-home-page-is-the-operator-s-welcome-and-the-wheel-and-its-ideas-have-pages-of-their-own.md).
 
 ## The Wheel's page
 
@@ -157,15 +88,8 @@ zone that holds it, one line, "Latest working", that links the working cast
 last, its station, and its pass; then, while its sources still list them,
 its anchor seeds. Where the working cast last has no station, the line opens
 "Latest working at a station" and names the last that has one, and the dial's
-key names the working itself. The page sets no pass, station, or face of any
-zone: each is on its domain's page. The home pageeach is on its domain's page. The home page
-held the map under its door until the operator's decision of 6 December
-2026 (17:14Z) gave it a page of its own: it deserves one, and the welcome's
-link then has a clean place to point to. The operator's decision of
-8 December 2026 narrowed that page to the map of the domains, and moved the
-passes and stations to the pages of their domains, since the page as it
-stood was far too complicated
-([ADR 0019](adr/0019-the-home-page-is-the-operator-s-welcome-and-the-wheel-and-its-ideas-have-pages-of-their-own.md)).
+key names the working itself. Each domain's page holds its passes, stations, and faces. The map and
+its directory follow [ADR 0019](adr/0019-the-home-page-is-the-operator-s-welcome-and-the-wheel-and-its-ideas-have-pages-of-their-own.md).
 It stands at the head of the domains' pages, `/wheel/<name>/`, and the
 Stations index and the Thread. The header marks The Wheel as current on the
 Wheel's pages, including the entry of each face with a station. The footer
@@ -181,11 +105,8 @@ number left out is a working still being worn.
 
 ## The Philosophy page
 
-On December 13, 2026, the operator chose an index and separate essays
-because the long page was difficult to read through. This supersedes the
-single page described below. The [design](superpowers/specs/2026-12-13-philosophy-pages-design.md)
-and [ADR 0019](adr/0019-the-home-page-is-the-operator-s-welcome-and-the-wheel-and-its-ideas-have-pages-of-their-own.md)
-record the change.
+The index and essay pages follow
+[ADR 0019](adr/0019-the-home-page-is-the-operator-s-welcome-and-the-wheel-and-its-ideas-have-pages-of-their-own.md).
 
 `site/copy/philosophy.md` holds the pages in reading order. Text before
 the first level-1 title appears above the index at `/philosophy/`. A page
@@ -204,67 +125,17 @@ term links on its first use in each essay and the glossary links back
 to that essay. The first essay keeps its opening figure. The five
 domains share the dial and key on `/wheel/`, followed by the eight lines.
 
-On December 14, 2026, the operator combined the reading of Clarke and
-the account of one mind with Magic as technique to keep the argument
-together. Later that day they divided it into concept pages so each
-idea can have its own card. The
-[bookmark design](superpowers/specs/2026-12-14-philosophy-bookmarks-design.md)
-records the earlier choice and its successor. Magic as technique keeps
-its opening at `/philosophy/magic-as-technique/`, the address the welcome
-uses in both editions. Its six former sections follow in order. The
-opening and the index give each concept a visible link at its former
-fragment. In a browser with scripting enabled, a moved fragment on
-either page leads straight to its concept. The Markdown twins give
-the corresponding links at those anchors.
+Magic as technique opens at `/philosophy/magic-as-technique/`, with its
+six concepts as child pages. Links on the essay and index send old
+fragments to the corresponding concepts. With scripting, a browser
+follows the fragment directly. The Markdown twins give links there.
 
 The former Clarke, Engineering, and One mind pages redirect to the
 opening, the sigil example, and the concept of one mind. Their
 Markdown twins give the same links. The former addresses stay out of
-search, the sitemap, and `llms.txt`.
-
-### The single page before December 13, 2026
-
-`/philosophy/` sets `site/copy/philosophy.md` under its title, Philosophy.
-Its copy opens on the essay that opened the home page until 6 December
-2026: three paragraphs, each beginning with an idea's name in bold: Chora,
-Zoe, and the Braid. They and the paragraph after them, on what comes of
-them, stand as one figure. `site check` holds this shape: the ideas are the
-first three paragraphs, a paragraph follows them, and no later paragraph
-opens in bold. A copy with no paragraph opening in bold is set plainly,
-with no figure. The essay, up to the copy's first heading, is set in the
-lead's type, as the home page set it. The rest, the discussion of magic as
-technique, is set as a page of copy is, and its terms are linked at their
-first use on the page.
-
-The operator decided on 6 December 2026 (16:40Z) that the essay moves here
-unchanged, since that is exactly what belongs here, and that the page also
-holds a detailed discussion of magic, since the welcome's "technical
-manual" then sent the reader here for the argument. The essay's closing
-paragraph, on the architecture that "stands below" and the feed that
-follows it, did not move: nothing stands below it here, and every page's
-foot links the feed. The page is reached from the welcome, from a row in
-the colophon's list, and from the sitemap, `llms.txt`, and search; it is
-not in the navigation.
-
-Each heading after the essay has an id made of its words, in lower case,
-with each run of other characters made one hyphen, so that a link can land
-on its section. The welcome's "practical magic" leads to
-`#magic-as-technique`. That section takes up the reading of Clarke's
-law from the welcome of 6 December 2026, with
-the maker's account of magic as a psychological technology that gives no
-power, the operator's decision of 6 December 2026 (21:26Z). Reason
-(theirs): the welcome names a mechanism, and the page as approved said the
-practice rests on none; set as the maker's account, the two pages agree,
-and the link lands where its thought goes on. The site still claims no
-effect for any face.
-
-A paragraph whose lines end in a backslash, CommonMark's hard break, is
-set as a block of lines. Each line starts at the block's left edge; a line
-too long for the measure turns under itself, indented. The essay's five
-domains are set this way, in eight lines. The
-[design system](../design/README.md#a-block-of-lines) gives the markup and
-the component that sets it. The page's Markdown twin carries its copy as
-written, with the backslashes kept.
+search, the sitemap, and `llms.txt`. The
+[bookmark design](superpowers/specs/2026-12-14-philosophy-bookmarks-design.md)
+records the changes.
 
 ## An entry
 
@@ -303,15 +174,9 @@ pass.
 Below it, `.station-id` sets `№ <n> · <Station>`, with the station's name linking to
 its station page, or to its domain ledger anchor where it has no account,
 and `.working-id` sets the working's `#<k>`. The face's name alone is the
-`h1`. The layout is the operator's decision of 2026-12-08,
-recorded in
-[ADR 0018](adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md).
-It supersedes the separate number line and the station's name at the end
-of the breadcrumb, kept here as history. Reason: the earlier layout made
-the number read as the face's rather than the station's. The link to the
-station page
-follows the navigation decision of 2026-12-15 in
-[ADR 0027](adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md).
+`h1`. The head and its links follow
+[ADR 0018](adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md)
+and [ADR 0027](adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md).
 The twin opens with `# <Face>`, gives the working's `#<k>` on a line of its
 own, and gives the station in its place line, linked to the station twin
 where it has one. A face with
@@ -329,23 +194,17 @@ An entry holds:
   face = "panthera"          # or `answers`, for a working that answers a face
   published = 2026-11-30     # the day the entry goes up
   tags = ["condition:bracing", "state:vitality"]  # optional: the operator's tags
-  corrected = 2026-12-03     # optional: the day it was last corrected or passed again
+  corrected = 2026-12-03     # optional: the day of its last substantive correction
   ```
 
   `line` describes this particular working in one short phrase of plain
   text. The operator chose it on December 14, 2026, so a card can
   introduce the working even to someone who has never heard its song.
 
-  `corrected` is set when a published entry's text or tags are corrected,
-  or when the entry is passed again against the voice, to the day the
-  change goes live, by
-  [Correcting a published entry](new-entry.md#correcting-a-published-entry)
-  or
-  [Passing a published entry again against the voice](new-entry.md#passing-a-published-entry-again-against-the-voice);
-  an entry neither corrected nor passed again has none. No page shows it. The feed reads it
-  for the item's `<updated>`, and the sitemap for the entry's `<lastmod>`
-  ([The two orders](#the-two-orders)). `site check` refuses one that is not
-  a day alone or is earlier than `published`.
+  Set `corrected` for a substantive
+  [correction](new-entry.md#correcting-a-published-entry). The feed uses it
+  as the item's `<updated>`, and the sitemap as the entry's `<lastmod>`.
+  `site check` requires a date on or after `published`.
 
   A tag is a facet and a value, `facet:value`. The facets are five:
   `condition` (what the face meets), `state` (what it cultivates), `lineage`
@@ -400,190 +259,32 @@ An entry holds:
   The Markdown of a section the page shows is text alone:
   no raw HTML and no images.
 
-  The page leads with its art. In its source, and on one column, an entry's
-  page holds the head, then the art, then the text. The art is the face,
-  drawn live, and under it the song where the entry has one
-  ([A song](#a-song)). The text opens with the lyrics where the entry gives
-  them; then come the entry's facts, as one block: the chord where its
-  station holds one, the face's data, the tags, and the Share key; then the
-  sections in the order of the list above, from what can be checked to what
-  was only observed, each open under its heading and anchor: Function and
-  role, Operational synthesis, Formulation, Reflections, and Field notes.
-  The Morphology stood between the Formulation and the Reflections until
-  the operator's decision of 2026-12-16, which takes it off every surface
-  ([The Morphology stays in the source](#the-morphology-stays-in-the-source)). On a wide screen the art stands in a column of its own, to the
-  left, and is held in view while the text scrolls; the head and the text
-  stand beside it. Every entry has this one layout: an entry without a song
-  has its face alone in the art, and its text opens with its facts.
+  In the one-column reading order, the head comes first, then the live
+  face, the song and lyrics, the statement, and the prose. Chord,
+  Metadata, the published date, and the path follow. On a wide screen
+  the prose stands to the right of the art. Each section stands open
+  under its heading and anchor. The layout decisions are recorded in
+  [ADR 0016](adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md)
+  and [ADR 0018](adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md).
 
-  This is the operator's decision of 2026-12-05 (17:48Z, with its principles
-  agreed at 17:52Z), recorded in
-  [ADR 0018](adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md):
-  the songs are strong enough that a page should lead with what was crafted,
-  the watch face and the music. On one column the whole head stands first and
-  the art follows it, by their decision of the same day (18:43Z): that the
-  art leads never meant that it replaces the page's header. The facts stand
-  after the lyrics because the order after the lyrics still runs from what
-  can be checked, and the face's data, its code and its prayer's hash, is
-  the most checkable thing an entry holds. The data's last line leads to the
-  face's place on the Installation page; no package is offered
-  ([ADR 0043](adr/0043-the-faces-packages-are-not-published.md)).
+  An opening quote in `formulation.md` supplies Statement of intent
+  at `#statement-of-intent`. Formulation shows the commentary after
+  it and has no section if all it held was the quote. Other quotes
+  stay where the author wrote them. The page, twin, and feed all draw
+  from that same quote without repeating it in Formulation.
 
-  The facts carry a heading, Facts, that no page shows. It names the block
-  for a reader who moves by headings, so that the two lists stand under
-  neither the Lyrics nor the chord, whose label on an entry's page is a label
-  and no heading. The face's data and the tags are two lists with one label
-  column.
+  The twin puts the entry's facts in its head. The feed skips those
+  facts and opens each item's content with the chord line where it has
+  one. The twin and feed set the statement before the Song, Lyrics, and
+  the prose sections. Search keeps one record per entry with the song's
+  title and credit, its lyrics, the statement, and the published prose.
 
-  The operator's decision of 2026-12-06 supersedes the placements above:
-  the wide page's left column holds the head, face, song and lyrics,
-  statement, facts through Share, and published date; the right holds the
-  standfirst and six prose sections, ending with the path. Reason: to keep
-  the focus on the song and to keep the sides as near in balance as is
-  natural. Neither column stays in view while the other scrolls. On one
-  column the reading order is the head, face, song and lyrics, statement,
-  standfirst and prose, facts, date, and path. The lyrics keep their heading
-  and anchor, but the heading is out of sight. The earlier account above
-  is kept as history; [ADR 0018](adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md)
-  records the amendment.
-
-  On 2026-12-07 at 00:00Z the operator superseded the hidden Facts heading
-  and the chord's paragraph label with the page's ordinary ruled sections
-  and small capitalized `h2.label` headings. Reason: the left column now
-  reads well, and its lower half should use the format the page already
-  has, instead of devices of its own. Chord at `#chord` has its own heading;
-  Metadata at `#metadata` heads the face's data and tags, whose label column
-  stays shared. Share follows unchanged. A hairline precedes the published
-  date. The new headings have the sections' self-links. Missing content
-  has no section, heading, or divider, and the remaining dividers stand
-  singly. The 2026-12-06 placement and reading order remain in force.
-
-  The order of the six sections is the operator's decision of 2026-12-03
-  (14:12Z), recorded in
-  [ADR 0016](adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md):
-  a field study is ordered so, the object identified and placed, described,
-  and compared with its neighbors, and the observer's own account last, as the
-  most qualified layer of the record, and the order is the one most fitting to
-  an anthropologist and to the stance. It supersedes the operator's decision of 2026-12-02, that an
-  entry leads with the experience. Under it the page set, after the face and
-  its data, the chord and the tags, and then the sections, with the Song
-  after Function and role; the decision of 2026-12-05 supersedes those
-  places and keeps the six sections' order. `SECTIONS` in
-  `tools/site/src/source.rs` sets the order of the six, so a section is
-  placed and named by its file. It was said here that `SECTIONS` alone sets
-  the order of the page, the twin, and the feed, which was loose as to the
-  Song: the song and its lyrics stand before the six on all three, each
-  renderer says so plainly, and a test holds the three to one order.
-
-  The statement was first set in the head: where `formulation.md` opened
-  with a block quote, the head set it, verbatim and whole, between two fine
-  rules, after the station's line and before the day published. A later
-  block quote was never taken, and with no `formulation.md`, or one that
-  opened otherwise, the head had none. It linked no term, was left out of
-  search, and was set once more in the Formulation. This is the earlier
-  account, kept as history beside the amendments below.
-
-  The decision of 2026-12-06 moves that first statement under the lyrics,
-  as recorded above. The operator's decision of 2026-12-07 at 00:00Z
-  supersedes its paired rules there, for the same reason as the other
-  left-column changes: one `.section` hairline and the heading Statement
-  of intent at `#statement-of-intent` now precede the quotation, which
-  stays in capitals. The heading is an `h2.label` with the sections'
-  self-link. With no opening quotation there is no statement section or
-  divider. At that amendment the extraction of the quote, its words, its
-  exclusion from search, and its place in the Formulation remained as
-  before; the decision of 2026-12-08 below supersedes the last two. The
-  twin and feed also name it Statement of intent,
-  keeping their existing order. Neither has a Facts heading to rename:
-  the twin keeps its compact head list, including place and date, and the
-  feed omits the list. Neither gains a Metadata heading.
-
-  On 2026-12-08 the operator decided that Formulation is set without its
-  opening statement. Reason: the left column already presents the
-  Statement of intent cleanly, so repeating it in Formulation is redundant.
-  This supersedes the repetition described above on the HTML page, in the
-  twin, and in the feed. `formulation.md` keeps the opening quote as the
-  statement's one source; all three renderers set Formulation from the
-  commentary after it. A later quote stays in the commentary, with its
-  usual paired rules. With no opening quote, the Formulation is set whole;
-  with only an opening quote, the statement is set and no Formulation
-  section, heading, or anchor is emitted. Every published Formulation has
-  commentary, so every published `#formulation` anchor stays.
-
-  The statement's earlier exclusion from search depended on Formulation
-  holding its words. The same change supersedes that exclusion: search
-  now reads the statement once, from under the art, in the page's reading
-  order. The statement still links no term, and the station line and
-  section labels remain outside the search text.
-  [ADR 0018](adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md)
-  records the amendment and keeps the earlier decisions beside it.
-
-  Nothing is folded. No page of the site renders a `<details>` element: every
-  section stands open, in full, as a page of a book holds all of its text.
-  This is the operator's decision of 2026-12-03 (14:12Z, reasons at 14:21Z):
-  the folds were easy to miss altogether, a grimoire and an anthropological
-  field report can be complex and detailed, so the site may be as complex and
-  detailed as it has to be, and content is edited until it is fit to show,
-  never folded away. It supersedes two decisions, the operator's of
-  2026-12-02, that four of the sections stand under one closed disclosure,
-  Provenance, and the operator's of 2026-12-01, that the list under the
-  Morphology's item "Horological Transmutation" is folded; the last clause of
-  the reason of the second, that no field note becomes testimony, stands. A
-  list that reads badly on a small screen is mended by editing it.
-
-  The Morphology's lists stood open: under "Symbolic Reduction", under
-  "Horological Transmutation", and, for an entry with a song, under "Sonic
-  Transmutation" ([The song's making](#the-songs-making) gives it), and
-  `site check` and the unit tests held the two groups' names. The
-  operator's decision of 2026-12-16 takes the Morphology off every surface,
-  and the rule and its check go with it
-  ([The Morphology stays in the source](#the-morphology-stays-in-the-source)).
-
-  A link to a section, as `/entries/unison/#formulation`, arrives by the
-  browser alone. `site/unfold.js`, the script that opened a closed disclosure
-  for a link, was the operator's decision of 2026-12-02, and the decision of
-  2026-12-03 supersedes it: the script is removed with the disclosures.
-
-  The twin and the feed give the statement as a block quote, then
-  the Song and Lyrics where present. The
-  remaining sections follow in the order of the list, each under its
-  heading. The twin sets the entry's facts as one list in its head, before
-  the statement, as it has since it was first written, and the feed carries
-  none: under the lyrics, a list with no heading of its own would read, to an
-  agent, as part of the song. That the Song stands after Function and role
-  is superseded by the decision of 2026-12-05. The line that named the
-  sections of the closed disclosure, the
-  operator's decision of 2026-12-02, is removed from both, by the decision of
-  2026-12-03. A feed item's content opens with the chord's line where it has
-  one. An item's `id` and `published` stay fixed. Its content and
-  `updated` follow its entry ([The two orders](#the-two-orders)).
-  Search is one record for the entry. It holds the song's title and
-  credit, its lyrics, the Statement of intent, and the rendered prose
-  sections in the page's order. The statement enters
-  once from under the art, and Formulation contributes its commentary. The earlier rule,
-  that the head's statement was left out because Formulation held it, is
-  superseded by the decision of 2026-12-08 above. The station line, section
-  labels, and facts remain outside the search text.
-
-  A section writes no link to the site's own pages: the render makes them,
-  so that every entry links alike and its words stay the draft's. On the
-  entry's page, the first use of a glossary term's form links to the term,
-  the first use of a station's name, as `site/wheel/` writes it, to the
-  station's place on its domain's page, and the first use of an entry's name
-  to the entry, so that a face's notes that name another face link to it; a
-  later use, in the same section or another, does not. With nothing folded
-  there is no region to count apart, so each links at its first use on the
-  page. The lyrics take no automatic links. A term there still gets its first link in the prose.
-  The facts stand before the sections, so a term that the chord's label
-  or the data list links is not linked again in a section. The operator's rule of 2026-12-01 and 2026-12-02,
-  that the open page,
-  the closed disclosure, and each fold within it count on their own, so that
-  a use in one is no first use for another, is superseded by the decision of
-  2026-12-03. A name matches whole and as written, case and diacritics and
-  all, so a draft names a station as the Wheel does (`Samāna`, `Prāṇa`) and a
-  face by its name (`Athanor`). Automatic links in the prose skip the
-  entry and its own station, and names shared by two stations. A name
-  that is also a term's form links to the term.
+  Let the render make internal links from entry prose. It links the first use
+  of a glossary form, a station's name, or another entry's name. Match names
+  as written, with case and diacritics. Names shared by two stations, and
+  the entry and its own station, are skipped. A glossary form takes
+  precedence. A term already linked in facts takes no second link in
+  the prose. Lyrics and Statement of intent take no automatic links.
 
 - `song.md`, optionally where the entry has a song: its words or wordless
   vocalise, as Markdown text. It stands beside a `[song]` table in `entry.toml`, and
@@ -609,16 +310,8 @@ titles, full-screen page titles and headings, feed titles, and `llms.txt`,
 in HTML and text. Where a page already names the station, as a tag's row, a
 domain's ledger, or a station's page does, the station keeps its `№ <n>` and
 each face stands beside its own `#<k>`. In the Thread, `#<k> <Face>` leads.
-Prose names a working by its name alone. This is the operator's decision of
-2026-12-16
-([ADR 0034](adr/0034-the-map-and-the-thread-are-separate.md)). It supersedes
-the name `№ <n> <Station> · <Face>` and a face with no station named alone,
-the operator's decision of 2026-12-08, recorded in
-[ADR 0008](adr/0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md),
-which itself superseded `№ <n> <Face>`; its reason, that the number must not
-read as the face's when it is the station's, holds, and is why the two
-numbers have two signs. The station's layout, one cell for every station on
-a domain's page, is described below.
+Prose names a working by its name alone. The numbered forms follow
+[ADR 0034](adr/0034-the-map-and-the-thread-are-separate.md).
 
 A station's number is written nowhere: it is the station's place in the
 files of `site/wheel/`, read in their order, each file's passes and each
@@ -658,40 +351,14 @@ own log.
 
 ### The Morphology stays in the source
 
-An entry's Morphology, its `crafting.md`, is kept in the source and shown
-on no surface: not on the entry's page, in its Markdown twin, in the feed,
-or in search, which reads the page. This is the operator's decision of
-2026-12-16 (11:12Z), with their reason: the section is very long and adds
-nothing for the reader, and it draws the eye from what matters on each page.
-
-The file stays the record of the working's making, as the circle
-(the session in which the maker and the agents work together) writes
-it: the Engine, the Symbolic Reduction, the Horological Transmutation, and,
-for an entry with a song, the Sonic Transmutation joined into it from
-`song-crafting.md`. The craft reads the earlier makings there, in the
-circle's checkout of this repository at
-`.agents/escapewheel.org/entries/<face>/crafting.md`, where it read them
-from the published entries before. Whether the circle keeps writing a
-Morphology is not part of this decision.
-
-`source::RECORD` names the section, and `Entry::shown` gives every other
-section an entry holds, which the page, the twin and the feed render in
-the order of the list above. The page holds no `#crafting` anchor. The rules
-that held the published section go with it: the Engine's link to the Method
-page and its check, the Sonic Transmutation that a song's entry had to hold,
-the voice's check, and the check that the Markdown is text alone. A
-`crafting.md` is still a file an entry may hold.
-
-It supersedes the published half of the operator's decisions of 2026-12-02
-(05:39Z), that the record shows the face's and the song's makings side by
-side ([The song's making](#the-songs-making)), and of 2026-12-03, that the
-Morphology's lists stand open on the page; and the rewrite of every
-published Morphology to be short and pithy, which the
-[wheel-page design](superpowers/specs/2026-12-08-wheel-page-design.md) set
-on 2026-12-08. The record half of the decision of 2026-12-02 stands: later
-songs read the earlier songs' sound, now from `crafting.md`.
-[ADR 0031](adr/0031-an-entry-s-morphology-stays-in-its-source-and-no-surface-shows-it.md)
-records the decision.
+`crafting.md` records the making for later circles. It holds the Engine,
+Symbolic Reduction, Horological Transmutation, and the Sonic Transmutation
+for a working with a song. The entry routine
+[joins the face and song records](new-entry.md#5-write-the-entry).
+The circle reads earlier makings from `entries/<face>/crafting.md` in
+its checkout. [ADR 0031](adr/0031-an-entry-s-morphology-stays-in-its-source-and-no-surface-shows-it.md)
+records why the file stays in source alone, outside the page, twin, feed,
+search, and the published voice check.
 
 ### A face's own page
 
@@ -705,8 +372,8 @@ height less the line's (`min(100vw, 100dvh - var(--line))`, where `--line`
 is the line's height), and the lesser of its width and its whole height in
 full-screen (`min(100vw, 100dvh)`), with no
 bezel, no minute track, no header, no footer, and no frame. Under the dial
-stands one quiet line in the site's mono: `№ <n> <Station> · <Face>`, or
-the face's name alone where it has no station, as a link to its entry and
+stands one quiet line in the site's mono: `№ <n> <Station> · #<k> <Face>`,
+or `#<k> <Face>` where it has no station, as a link to its entry and
 the page's one `<h1>`; the control of its two forms;
 and a Full screen key, which `site/alone.js` shows only where the browser
 has full-screen, and which asks the browser for it. In full-screen the line
@@ -718,10 +385,7 @@ where the browser cannot hold the screen, nothing is said and nothing else
 changes. A tablet left standing would otherwise go dark in a minute.
 
 The page holds no text of its own, so its head points to where the text is.
-Its title is `№ <n> <Station> · <Face> · escapewheel.org`, or
-`<Face> · escapewheel.org` for a face with no station, by the numbering
-decision of 2026-12-08 above. This supersedes the line and title's earlier
-`№ <n> <Face>` form, kept here as history. Its description is
+Its title appends `· escapewheel.org` to that numbered name. Its description is
 `<Name>, alone and live, drawn from its code.`; it names its entry as
 canonical and the entry's Markdown twin as its text alternate; its `og:*`
 and `twitter:card` are the entry's, its share card the entry's card; and
@@ -735,14 +399,10 @@ scheme; the entry's twin carries the same row.
 
 ### A song
 
-An entry may carry a song. An entry without one is the same page with one
-work: its face stands alone in the art. (It was said here that an entry
-without a song is as it always was, when the song was a section added to an
-unchanged page; the one layout of 2026-12-05 supersedes that.) A song is an
-MP3 kept outside this repository and named by its own bytes
-([ADR 0011](adr/0011-a-song-s-audio-is-kept-outside-the-repository-and-named-by-its-bytes.md)),
-so the entry holds its title, its credit, and the file's hash and size, and
-the site derives where the file is served.
+A song is an MP3 kept outside the repository and named by its own bytes.
+The entry carries its title, credit, hash, and size. The site derives
+its address by
+[ADR 0011](adr/0011-a-song-s-audio-is-kept-outside-the-repository-and-named-by-its-bytes.md).
 
 **The format.** `entry.toml` holds a `[song]` table, and `song.md` beside it
 holds its words or wordless vocalise, where supplied:
@@ -807,15 +467,6 @@ the page where it opens. Under the dial the forms' control keeps its room
 while it is hidden, so that the song does not move when the face is drawn
 and the control shows.
 
-The song was one section, Song, after Function and role and before
-Operational synthesis, under the anchor `#song`, holding the title, the
-audio, the credit, and the lyrics, by the design of 2026-12-02 and the
-decision of 2026-12-03; the decision of 2026-12-05 supersedes its place and
-keeps its anchor, which still leads to the song. The lyrics were
-set in a closed disclosure, labeled Lyrics, and before the closed disclosure
-that held the sections after it, by the design of 2026-12-02; the operator's
-decision of 2026-12-03, that nothing on the site is folded, supersedes both.
-
 After the statement, the twin carries `## Song`, the title, the credit, and
 the link "The audio, as MP3" (a draft of the words, the operator's to change
 on the live site), and then `## Lyrics` and the lyrics, open, before the
@@ -824,41 +475,6 @@ whole address and an enclosure of type `audio/mpeg` and the file's size. In
 both, the Song's heading is the word, with the title under it, where the
 page's block is headed by the title itself: a reader of Markdown or of a
 feed has no dial above the title to say what it is the title of.
-
-#### The song's making
-
-An entry with a song holds, in its Morphology, three groups: the Symbolic
-Reduction, which the face and the song share; the Horological
-Transmutation, the face's making; and the Sonic Transmutation, the song's.
-This is the operator's decision of 2026-12-02 (05:39Z), with their reason:
-the face and the song are two renderings of one sigil, from one reduction,
-so the record shows both makings side by side, and later songs read the
-earlier songs' sound from the published entries. The reason named them two
-sigils when it was given; the operator's decision of 2026-12-06 names the
-face and the song one sigil, rendered as each, since both point to the same
-idea, and the reason is given here in its words. The group is a top-level
-item of the Morphology's list named "Sonic Transmutation", with a list under
-it, beside "Horological Transmutation"; its place among the three is the
-text's.
-
-On the page the list under each of the two Transmutations stands open, under
-its group's name, as the list under the Symbolic Reduction does, and the
-search text keeps the words of all three. The lists were each set in a fold of
-their own, closed, under one line that named its items, the Horological
-Transmutation's since 2026-12-01 and the Sonic Transmutation's by the design
-of 2026-12-02; the operator's decision of 2026-12-03, that nothing on the
-site is folded, supersedes both. The twin and the feed carry them as the page
-does. An entry without a song holds neither the song's block nor a Sonic
-Transmutation.
-
-The operator's decision of 2026-12-16 takes the Morphology off every
-surface ([The Morphology stays in the source](#the-morphology-stays-in-the-source)).
-It supersedes the published half of the decisions of 2026-12-02 and
-2026-12-03 above: the three groups stand side by side in `crafting.md`
-still, and the circle still writes the song's group there, but no page,
-twin, feed or search shows them. The record half stands: the craft reads
-the earlier songs' sound from `crafting.md` in its checkout of this
-repository, in place of the published entries.
 
 #### What `site check` and the commands prove
 
@@ -872,13 +488,6 @@ repository, in place of the published entries.
   `.aac`, `.ogg`, `.oga`, `.opus`, `.flac`, `.wav`, `.aif`, `.aiff`) or by
   an MP3 or ID3 start; and
 - an audio setting that is not a path of the form above.
-
-It refused an entry with a `[song]` whose Morphology did not hold a Sonic
-Transmutation with its list, once, and an entry with no `[song]` whose
-Morphology held one, so that every published song said how it was made.
-The rule held the page, and the operator's decision of 2026-12-16, that no
-surface shows the Morphology, removes it
-([The Morphology stays in the source](#the-morphology-stays-in-the-source)).
 
 Before a file is placed, `target/bin/site song <file>` reads an MP3 that is
 in no repository, by the rule the host holds at its own door, so that a file
@@ -1011,8 +620,6 @@ A pass is shown as a ledger: one list of its stations in the Map's order,
 the apex as any other. Until the operator's decision of 2026-12-25 a ledger
 had a column to each of three tracks
 ([ADR 0035](adr/0035-passes-follow-their-traditions-native-sequence-across-three-tracks.md#amendment-of-2026-12-26)).
-The dial's form is in the design,
-[The dial](superpowers/specs/2026-11-25-sigil-library-design.md#the-dial).
 
 ### Station pages and card data
 
@@ -1300,17 +907,9 @@ anchor. The cell's head holds the station's number, whether or not it holds
 a face, and its name; then the station's line,
 and under it each face, in casting order, as its dial linked for a pointer
 over the face's own `#<k>` and name, which is the link a keyboard meets. A station with no face
-yet is named in quiet ink. No station is marked as the next: "Coming soon",
-which the first station after the last with a face carried, is removed by the
-operator's decision of 2026-12-16
-([ADR 0034](adr/0034-the-map-and-the-thread-are-separate.md)), since the
-Map is no frontier. On the entry of each face of a chord, the chord stands as
-the chord, at the head of the entry's facts, where the page's own face is
-the one face that is no link. (The chord stood under the face's data until
-the decision of 2026-12-05, which sets it first among the facts, so that
-the two lists after it share one label column.) A station with one face is
-shown as before chords
-existed. The dial draws one tick for a station, made once it holds a
+yet is named in quiet ink. An entry at a station with a chord shows
+the chord first among its facts. The page's own face has no link there.
+The dial draws one tick for a station, made once it holds a
 face, and beside the tick of a station that holds a chord, a small mark
 of its own, which the key names while the figure holds one.
 [ADR 0008](adr/0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md)
@@ -1416,12 +1015,9 @@ note = "Cast on 29 November 2026 for Vyāna (then № 9). … Its station in the
 - `cast_at` is the slug of the station it was cast for. It is a record, and
   no page reads it as the face's place.
 - `line` stands where a station's line would: as the entry's standfirst and
-  the description a shared link shows. Its earlier place in the head is
-  superseded by the entry placement of 2026-12-06 recorded above.
+  the description a shared link shows.
 - `text` is the face's sentence in that section.
 - `note` is the dated note after the standfirst, before the prose sections.
-  Its earlier place directly under the head is superseded by the same
-  decision of 2026-12-06.
 
 The heading and the three texts are copy, in Markdown, and the operator's to
 change. `text` and `note` take the Markdown and the links a pass's own text
@@ -1688,16 +1284,8 @@ The page gives no steps for putting a package on a watch by hand.
 
 ## The Approaches page
 
-`/approaches/` gathers the ways to have a face of the Wheel: on any screen,
-as a prayer wheel, and on a watch. The welcome's third way in, "Open a
-face full-screen", leads to it. It was the page the door's line of links
-led to, beside the first entry and the method: "The first entry · The
-method · Approaches". Approaches joined that line by the operator's
-decision of 03:31Z on 2 December 2026, which the site's design of
-25 November records beside the door's first line; the method joined it
-with the door's text of 3 December 2026 (14:26Z), so the routes include the
-page that explains a working. The operator's welcome of 6 December 2026
-took the line's place.
+`/approaches/` gathers the ways to have a face of the Wheel on a screen,
+as a prayer wheel, and on a watch.
 
 The page has two parts. Its copy is `site/copy/approaches.md`, the
 operator's to change: the faces' own addresses, the prayer wheel, and the
@@ -1823,15 +1411,6 @@ of the live checkout.
 
 ## The method page and the Engine link
 
-The operator's decision of 2026-12-16 takes the Morphology, which holds
-the Engine item, off every surface
-([The Morphology stays in the source](#the-morphology-stays-in-the-source)).
-The Method page keeps its sections and anchors. The Engine's link, the
-check of its name against the Method page, `tools/site/src/method.rs`, and
-the glossary's Engine and Morphology terms go with the section; the page
-no longer says that an entry records its reduction, its Engine or its
-rule. What follows records the link as it stood.
-
 The page's rows of letters and numbers turn under themselves where they
 are wider than the text. The page holds each letter to its number, and the
 dot after it, by no-break spaces, so that no pair is split; the twin keeps
@@ -1851,44 +1430,10 @@ external `https` and `http` source links: the Markdown check permits these,
 `mailto`, and site links, while refusing unsafe schemes, raw HTML, and
 images. The lineage is sourced on this page, with its quotations linked.
 
-The operator decided on 2026-12-07 at 04:52Z that entries under the mark
-name `Spare Direct, letter wheel`, with the wording proposed for them and
-open to their later correction. Earlier entries keep `Spare Direct`.
-Reason: the engine distinguishes the transformations. Their intent is that
-each method has its own section and the Engine item leads to it.
 [ADR 0022](adr/0022-each-method-has-a-section-and-an-entrys-engine-links-to-it.md)
-records this published form.
-
-In the Morphology's top-level `Engine:` item, the site links the method's
-plain name, matching `Spare Direct, letter wheel` before `Spare Direct`.
-The latter also covers the earliest entry's `Spare Direct on a verbless
-archetype`. Only the method's name takes the link; the draft's words,
-punctuation, qualifiers, and launch stay as written. `tools/site/src/method.rs`
-is the single mapping used by the render and check. An Engine item whose
-name is unknown, already linked, or not plain text is refused, as is one
-whose method has no corresponding level-2 heading on the Method page.
-An absent Engine item remains outside this check; no new arithmetic check
-of either Symbolic Reduction is imposed.
-
-The generated method link takes precedence over glossary linking at that
-name alone. It is an ordinary link, not a glossary use: it neither nests
-another link nor consumes the glossary's first use. A later prose use can
-therefore link once to the short glossary definition. The Engine label,
-launch, and surrounding terms follow the usual glossary rule. The twin
-carries the generated Markdown link and rewrites its destination to
-`/method/index.md#…`; the feed takes the same linked HTML and makes the
-address absolute. Search continues to read the entry's source text.
-
-Under the letter wheel, Symbolic Reduction gives the statement, then the
-two clauses with their kept letters and positions. It gives no core
-payload, full unique set, or consonant and vowel counts. Each
-Transmutation's Parametric encoding states its own rule, reading and
-carrier, enough to work again from the mark, including the origin,
-direction, scale, and treatment of the formula. Each takes every wish
-position in order and carries the formula whole, in a stated part, or by
-its count. A song's rule is given as made and names any departure of the
-recording. Other facts of sound still rest on the recording. Earlier
-entries keep their counts and their prose.
+records the Engine's former link.
+[ADR 0031](adr/0031-an-entry-s-morphology-stays-in-its-source-and-no-surface-shows-it.md)
+moves the entry's Morphology to the source alone.
 
 ## The glossary
 
@@ -1903,22 +1448,10 @@ term in the glossary.
 
 `site/glossary.toml` is the one home of every term the glossary defines, and
 the one record of every source its definitions rest on. The render links the
-first use of a term's form on each page to the term's definition, and no
-later use on that page; each definition in the glossary links the terms it
-uses on its own, at the first use of each within it. This is the operator's
-decision of 2026-12-01, by their account of the cross-linking discipline,
-and it supersedes the rule of the first use in each section. A page has no
-fold, so it counts no region apart: a term links at its first use on the
-page. The operator's decision of 2026-12-01, that a fold links its terms as a
-definition does, within it and counting for no first use outside it, and
-the extension of it to a closed disclosure and its folds of 2026-12-02, are
-superseded by the decision of 2026-12-03 that nothing on the site is folded
-([An entry](#an-entry) gives the page). A definition of a
-lineage or a discipline links on to its sources. A reader of an entry is so
-two steps from the passage that sets a term out: the exact term, glossed and
-linked, and then its source. This section is the reference that governs the
-file, and [the glossary pass](#the-glossary-pass) is the procedure that
-writes to it.
+first use of a term's form on a page. On the glossary page, each
+definition links its first uses independently. A definition of a lineage
+or discipline links to its sources. [The glossary pass](#the-glossary-pass)
+gives the procedure for editing this file.
 
 The [glossary ignore](../site/glossary.ignore) lists lineages whose terms read
 bare. Each entry is one exact `lineage` key. Surrounding whitespace, blank
@@ -2378,21 +1911,8 @@ does not list them.
 
 ## Drafting an entry
 
-An entry is drafted as any content site's is:
-
-1. A session writes the entry's files on a branch, from `entry/` and
-   `working.toml` in the working's folder in `sigil-workings`, and opens a
-   patch. Nothing the operator would withhold is drafted.
-2. The patch merges, and `target/bin/site publish` runs. The operator's
-   sitting, which copies the entry's face off the watch, is their word to
-   publish. The session checks the rendered entry before opening the
-   patch. A fix found after publication is a quick revision.
-
-An entry goes up only after its working's 24-hour wear has closed, once its
-face is kept and its entry is finished in its working's folder.
-[new-entry.md](new-entry.md)
-gives the routine step by step, from the mail of the liaison (the
-agent session that speaks for the operator) to the published page.
+[The entry routine](new-entry.md) carries a working from sealing and Field
+Notes close through draft, patch, and publication.
 
 ## The preview
 
@@ -2421,30 +1941,15 @@ stop it with Ctrl-C when the review ends.
 - **Over ssh, when the tailnet route does not answer:**
   `ssh -L 8460:127.0.0.1:8460 <Babbie>`, then open `http://127.0.0.1:8460/`.
 
-The review pack, for a reader who cannot open the preview, is shot from the
-preview's render into a folder outside the repository:
-
-```sh
-node tools/frames/pack.mjs target/preview <folder outside the repository>
-```
+For a reader who cannot open the preview, take screenshots of the pages
+under review and keep them outside the repository.
 
 ## How soon the faces draw
 
-The faces are the heaviest part of a page: each is drawn from its tree, its
-XML, images and fonts, which the page fetches before the face appears.
-`tools/frames/measure-faces.mjs` measures, for each face on a page, the time
-until it is drawn, as the median of several loads with nothing cached:
-
-```sh
-node tools/frames/measure-faces.mjs https://escapewheel.org/ phone   # or wide; a third argument sets the loads
-```
-
-`phone` is a 390 px phone on a slow 4G connection with a quarter of the
-host's processor; `wide` is a 1280 px window on the network as it is.
-Measure the live site, or the preview's address, before and after a change
-to how faces load or what they ship, on both profiles. The face module's
-rules, the order the faces load in among them, are in the design's
-[Drawing a face on the site](superpowers/specs/2026-11-25-sigil-library-design.md#drawing-a-face-on-the-site).
+When changing how faces load or what they ship, use Chromium's Performance
+panel to record cold loads before and after the change. Compare when the
+faces first draw in a 390 px viewport with slow 4G and 4× CPU throttling,
+and in a 1280 px viewport without throttling.
 
 ## What a face is served as
 
@@ -2458,8 +1963,7 @@ can take from the data sources it reads, shapes it with HarfBuzz's rules whole, 
 letter at a time, and keeps those glyphs' outlines, every glyph keeping
 its number and metrics; then it shapes every string again in the font as
 served and stops unless each comes out the same. A text whose strings it
-cannot know stops it too ([new-entry.md](new-entry.md#8-check-look-and-patch)
-lists them). `tools/site/src/served.rs` holds the rules, and the face
+cannot know stops the render. `tools/site/src/served.rs` holds the rules, and the face
 module's test draws every served face beside its kept one, pixel for
 pixel. For the seven faces the home page held, when the map stood on it,
 this serves 1.8 MB where 2.9 MB is kept.
@@ -2504,16 +2008,10 @@ search index follow this rule. Every emitted text file follows their
 addresses, including preloads, stylesheet URLs, module imports, the
 full-screen pages, `404.html`, twins, and `llms.txt`. Missing dependencies,
 a dependency cycle, an address that does not resolve, or a filename that
-does not match its bytes stops the render. The local proof driver also
-serves its script and renderer at content addresses; the proof page is
-not a published route.
+does not match its bytes stops the render. The local proof page is served directly from the checkout.
 
-The operator requested this on 2026-12-06 because new HTML had arrived with
-an old stylesheet and broken an entry's layout. The host serves HTML and
-assets alike with `max-age=60, stale-while-revalidate=3600`; the repository
-sets no headers, and query strings do not distinguish the host's files.
 [ADR 0021](adr/0021-a-page-names-its-assets-by-their-bytes-and-publishing-keeps-earlier-sets.md)
-records the decision and its reason.
+records the cache behavior and the reason for the addresses.
 
 A cached page may name the assets of an earlier rendering. Publishing
 keeps the immediately previous rendering's current set, however old, and
@@ -2568,24 +2066,3 @@ node tools/frames/icons.mjs
 ```
 
 `bin/check` fails while the images kept are not what that draws.
-
-## Going public, once
-
-The repository goes public as it is, at the operator's word:
-
-1. The check before going public: every branch, tag, patch revision, comment
-   and design document holds nothing of a personal face outside the Wheel's
-   workings.
-2. `rad id update --visibility public`, which keeps the RID and the history.
-3. The operator registers the repository with WeForge (`weforge init`), at
-   their word.
-4. The identity gains the canonical rule for `refs/heads/pages`, and `main`
-   gains `.weforge/config.toml` and `.weforge/pages.toml`.
-5. The first `target/bin/site publish`.
-6. The operator sets the domain's records at its registrar, and once they
-   resolve, `pages.toml` declares the domain.
-
-The deploy part of the plan,
-`docs/superpowers/plans/2026-11-25-sigil-library.md` in this repository's history
-at commit `fe313b54bcf9`,
-gives each step's commands.

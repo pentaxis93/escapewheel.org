@@ -215,15 +215,7 @@ stop is all it says:
 
 ## What a session does
 
-Your hand runs the sealing on Oreb and at the watch, and a session on
-Babbie does the rest:
-
-| Who | What |
-|---|---|
-| the session, on Babbie | name the face that is due, before you seal |
-| you, at the watch | turn on Wireless debugging (step 1b) and put the face on the watch |
-| you, on Oreb | run `seal` |
-| the session, on Babbie | take the archive, check that the face is the working named, and keep it |
-| the session, on Babbie | pack a new kit, which you install as step B does |
-
-Step 7's undoing stays at your choice.
+The entry routine in escapewheel.org's `docs/new-entry.md` tells the
+session on Babbie how to name
+the due face, check a received archive, and keep the face. The session
+packs a kit when its files change and gives you its SHA-256 for step B.

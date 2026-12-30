@@ -8,7 +8,6 @@ sigil-workings:
 
     .agents/escapewheel.org/craft/tools/circle-meter open
     .agents/escapewheel.org/craft/tools/circle-meter close workings/<casting>/circles.md
-    .agents/escapewheel.org/craft/tools/circle-meter list [workings | a casting's folder | a circles.md]...
 
 open keeps its reading in the repository's git directory, which nothing
 tracks, until close consumes it. A reading is agy's /usage, which starts no
@@ -24,7 +23,6 @@ as `agy --project sigil-workings` runs on: an orchestrator with its planner
 and executor. Python 3's standard library alone."""
 
 import datetime
-import glob
 import json
 import os
 import re
@@ -380,96 +378,10 @@ def cmd_close(args):
     return 0
 
 
-ENTRY = re.compile(r"^## (.+)$", re.M)
-FIELD = re.compile(r"^- (Model|Quota open|Quota close|Quota cost): (.*)$", re.M)
-
-
-def parse_reading(text):
-    if text.startswith("missing"):
-        return {"missing": text[len("missing ("):-1]}
-    at, *parts = text.split("; ")
-    found = {}
-    for part in parts:
-        if part.endswith(" missing"):
-            found[part[:-len(" missing")]] = {"missing": True}
-            continue
-        m = re.match(r"(.+?) (\d+\.\d)% used, (?:resets (\S+)|not begun)$", part)
-        if m:
-            found[m.group(1)] = {"used": float(m.group(2)), "reset": m.group(3)}
-    return {"at": at, "windows": found}
-
-
-def parse_cost(text):
-    if text.startswith("unknown"):
-        return {"unknown": text[len("unknown ("):-1]}
-    found = {}
-    for part in text.split("; "):
-        m = re.match(r"(.+?) (at least )?(\d+\.\d) points", part)
-        if m:
-            found[m.group(1)] = {"points": float(m.group(3)), "at_least": bool(m.group(2))}
-    return found
-
-
-def circles(log):
-    """Each entry of a circles.md that holds the meter's lines."""
-    with open(log) as f:
-        text = f.read()
-    heads = list(ENTRY.finditer(text))
-    casting = os.path.basename(os.path.dirname(os.path.abspath(log)))
-    for i, head in enumerate(heads):
-        body = text[head.end():heads[i + 1].start() if i + 1 < len(heads) else len(text)]
-        fields = dict(FIELD.findall(body))
-        if "Quota cost" not in fields:
-            continue
-        yield {
-            "casting": casting,
-            "circle": head.group(1).strip(),
-            "model": fields.get("Model", ""),
-            "open": parse_reading(fields.get("Quota open", "missing (no line)")),
-            "close": parse_reading(fields.get("Quota close", "missing (no line)")),
-            "cost": parse_cost(fields["Quota cost"]),
-        }
-
-
-def logs(paths):
-    for p in paths or ["workings"]:
-        if os.path.isfile(p):
-            yield p
-        elif os.path.isfile(os.path.join(p, "circles.md")):
-            yield os.path.join(p, "circles.md")
-        else:
-            yield from sorted(glob.glob(os.path.join(p, "*", "circles.md")))
-
-
-def cell(cost, label):
-    if "unknown" in cost:
-        return "unknown"
-    c = cost.get(label)
-    if c is None:
-        return "unknown"
-    return ("≥" if c["at_least"] else "") + f"{c['points']:.1f}"
-
-
-def cmd_list(args):
-    as_json = "--json" in args
-    found = [c for log in logs([a for a in args if a != "--json"]) for c in circles(log)]
-    found.sort(key=lambda c: c["circle"])
-    if as_json:
-        print(json.dumps(found, indent=1, ensure_ascii=False))
-        return 0
-    print("| Circle | Casting | Model | " + " | ".join(LABELS) + " |")
-    print("| --- | --- | --- | " + " | ".join("---:" for _ in LABELS) + " |")
-    for c in found:
-        print(f"| {c['circle']} | {c['casting']} | {c['model']} | "
-              + " | ".join(cell(c["cost"], label) for label in LABELS) + " |")
-    return 0
-
-
 USAGE = """usage: circle-meter open
-       circle-meter close <circles.md>
-       circle-meter list [--json] [workings | a casting's folder | a circles.md]..."""
+       circle-meter close <circles.md>"""
 
-COMMANDS = {"open": cmd_open, "close": cmd_close, "list": cmd_list}
+COMMANDS = {"open": cmd_open, "close": cmd_close}
 
 
 def main(argv):

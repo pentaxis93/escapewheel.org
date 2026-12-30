@@ -43,7 +43,7 @@ entry on its own judgment, and a record that the history contradicts
 would mislead the next session. Chosen over treating each entry as a
 correction, which would have the operator read every entry before it
 lands, and over changing no record.
-[The routine](../new-entry.md#passing-a-published-entry-again-against-the-voice)
+[The routine](../new-entry.md#correcting-a-published-entry)
 gives the steps.
 
 Amended 2026-12-09 by

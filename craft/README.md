@@ -252,13 +252,8 @@ four lines to the entry the closing just wrote.
 - The cost includes whatever other work the city did on the same
   quota during the circle.
 
-`circle-meter list` reads the logs back, one row per circle, with
-each window's cost. From the root of `sigil-workings` it reads every
-casting's `circles.md`. Given a casting's folder, it reads that
-casting's log alone. From a checkout of this repository it takes
-the path to the `workings` folder of a checkout of `sigil-workings`.
-`--json` gives every reading in full. The repository's `bin/check`
-runs the meter's [test](tools/test_circle_meter.py).
+Read the readings and costs in each casting's `circles.md`.
+The repository's `bin/check` runs the meter's [test](tools/test_circle_meter.py).
 
 ## Source
 

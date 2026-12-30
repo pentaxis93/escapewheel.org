@@ -1,11 +1,8 @@
 # The craft
 
-The craft of the Wheel's archetypal invocation: nine skills at
-`craft/skills/<name>/SKILL.md`. Four are the craft (`archetypal-invocation`,
-`archetypal-correspondences`, `pujie-sigils`, `suno-sigils`), and five are
-the crafting circle (`circle-opening`, `circle-closing`, `working-note`,
-`field-notes`, `field-notes-voice`). A circle reads them and never writes
-them; the city changes them.
+The craft of the Wheel's archetypal invocation lives under
+`craft/skills/<name>/SKILL.md`. [The skills](README.md#the-skills) lists them.
+A circle reads them, and the city changes them.
 
 - The craft is `craft/` of escapewheel.org. The section "Everything
   committed is public" in that repository's root `AGENTS.md` holds here.
@@ -26,18 +23,10 @@ them; the city changes them.
   is read from `escapewheel.org`, and a working's notes are written in its
   folder in `sigil-workings`.
 
-Checks: `python3 craft/bin/check`, run from the repository's root; it
-needs Python 3 and git. It tests the tracked tree against what of the rules
-above, the README and
-`.gitignore` a program can read: each skill's frontmatter and that it parses
-as YAML, its `references/` named and present, every skill named here, in the
-README and in `craft/docs/workflows.md`, the plugin manifests, that the documents'
-relative links reach a file or directory, British spellings in the skills from
-a list, the letter wheel as the skills print it (its table, the formula's
-clause, and the ring's stations), and nothing tracked from a session's own
-folders. The circle's quota meter, `craft/tools/circle-meter`, has its
-test beside it, `python3 craft/tools/test_circle_meter.py`; the
-repository's `bin/check` runs both.
+Run `python3 craft/bin/check` from the repository root. It checks the
+tracked skills and their references, the skill list, the plugin manifests,
+document links, American spelling, the letter wheel, and private paths.
+The repository's `bin/check` also runs the quota meter's tests.
 
 ## The test for any change to a skill
 

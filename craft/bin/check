@@ -3,7 +3,7 @@
 documents state that a program can read: each skill's frontmatter, and that it
 parses as YAML; the files its references/ hold, each named by its own skill and
 each one named present; both again for a skill kept outside skills/; every
-skill named in AGENTS.md, the README and the map;
+skill listed in the README;
 the plugin manifests the README describes; the relative links of the documents;
 American spelling in the skills; the letter wheel as the skills print it; and
 nothing tracked from the session folders .gitignore keeps out. The plans, specs and records under docs/superpowers/ are
@@ -373,25 +373,25 @@ for d, refs in apart_references.items():
         if ref not in named:
             fail(f"{d}/references/{ref}", f"is not named in {d}/SKILL.md by its path")
 
-# Every skill is named where the repository maps them: AGENTS.md, the README
-# and docs/workflows.md; and every skill a README table names is one.
-for doc in ("AGENTS.md", "README.md", "docs/workflows.md"):
-    text = read(doc)
-    for skill in skills:
-        if f"`{skill}`" not in text:
-            fail(doc, f"does not name the skill {skill}")
-
+# The README's skill tables enumerate the tracked skills.
+listed = set()
 in_table = False
-for n, line in enumerate(read("README.md").split("\n"), start=1):
+for n, line in enumerate(read("README.md").splitlines(), start=1):
     if re.match(r"^\|\s*Skill\s*\|", line):
         in_table = True
         continue
     if not line.startswith("|"):
         in_table = False
-        continue
     m = re.match(r"^\|\s*`([^`]+)`\s*\|", line)
-    if in_table and m and m.group(1) not in skills:
-        fail(f"README.md:{n}", f"its table names '{m.group(1)}', which is no skill")
+    if in_table and m:
+        skill = m.group(1)
+        if skill not in skills:
+            fail(f"README.md:{n}", f"its table names '{skill}', which is no skill")
+        elif skill in listed:
+            fail(f"README.md:{n}", f"its table lists '{skill}' twice")
+        listed.add(skill)
+for skill in sorted(set(skills) - listed):
+    fail("README.md", f"its skill tables do not list '{skill}'")
 
 # The manifests by which the repository describes itself as one plugin,
 # sigil-craft, whose skills are skills/.

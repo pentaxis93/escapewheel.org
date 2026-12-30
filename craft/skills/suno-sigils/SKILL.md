@@ -4,15 +4,8 @@ description: Render a locked working's statement as a song through Suno, choose 
 ---
 # Suno Sigils
 
-The song is the sigil's second rendering, beside the face and made apart
-from it: rendered from the statement, its mark and the archetype
-alone, as `archetypal-invocation`'s rule of one sigil holds. For a working
-that answers, that skill's *A song that answers a closed face* gives the
-song's root, and what of it stays private. A cast is the
-making of one song: a first generation call, and the further calls the
-failure rule allows. Each call's two clips are audited, and the keeper is
-chosen from the first pair in which a clip did not misfire. Its audio and
-cover are kept, and its words and making go into the entry.
+`archetypal-invocation` gives the song its root, including the wear and
+privacy rules for a song that answers a closed face.
 
 Every file is read and written by its absolute path, in the folders the act
 gave: `intent.md` and the song's three files, `song-notes.md`,
@@ -319,15 +312,11 @@ the core.
    again from the recording, through their gate, and write the final tags
    under the keeper. Load the entry's common rules, and write
    `entry/song.md` and `entry/song-crafting.md` by their rules below.
-   Return to the act: the notch each call was at, how each pair ended,
-   and the notch the keeper came from; the song's title and its credit
-   line; where the operator hears it, the keeper's `song_url`; what in it
-   carries the statement; its rule, and each row in which the keeper
-   departs from it; its reservation; the hashes and sizes of the MP3 and
-   the master, and the cover's hash and size; YouTube's tags as finally
-   chosen; the lyric's language as a BCP-47 code, by What a Voice May
-   Sing, or that there is none for a wordless song; which watched habits
-   appeared; and anything you could not do.
+   Return the call notches, their outcomes, and the keeper's notch. Give
+   the title, credit, `song_url`, rule and departing rows, reservation,
+   what carries the statement, and any watched habits or work that waits.
+   Include the kept MP3, master, and cover hashes and sizes, final YouTube
+   tags, and the lyric's BCP-47 language code or that it is wordless.
 
    The reservation is one plain line, and holds every one that applies:
    each row in which the keeper departs from its rule, a listening test it
@@ -337,23 +326,16 @@ the core.
    Where the song waits, the entry texts wait with it, and the return is the
    one the failure rule gives for a song that waits.
 
-**A request in a later circle.** A song that waits and was never cast is made
-as above. Audio or a cover not yet kept is kept from the keeper `song-notes.md`
-records, by Step 6,
-and returned with the song's title and its credit line, YouTube's tags, and the
-language as Step 7 returns it. Return YouTube's tags as the notes record them
-under the keeper.
-Where none are recorded, choose them from the recorded song, through their gate.
-Record what was kept and chosen in `song-notes.md` alone. Only calls that keep or read are made, and a working's retired draft stays
-as it stands. A
-new cast, at the operator's word alone, reads `song-notes.md` for what was cast
-before, makes a new concept, and works as above; its plan says what in its
-request differs from every call the notes record, and why, since a renderer
-that starts cold would otherwise write the same request again. The entry's two
-texts become the new song's.
+**A request in a later circle.** Take up a cast by Step 2. To keep audio
+or a cover alone, use Step 6 on the keeper named in `song-notes.md`. Make
+only calls that keep or read. Return the kept parts, title, credit, language,
+and tags by Step 7, choosing missing tags from the recording through their
+gate. Record what you kept or chose in `song-notes.md` and leave a retired
+draft as received.
 
-A new cast is made only where the act carries the operator's word for it,
-in this circle or a later one.
+For a new cast the act brings the operator's word. Make a fresh concept and
+record what sets the request apart from every earlier call and why. Replace
+the two entry texts with the new song's.
 
 ## The Ladder
 
@@ -626,8 +608,7 @@ instructions for their server names).
    CDN alone and keeps a JPEG of at most 10 MiB, returning its hash and
    size. For a later request whose audio is already kept, begin here.
 4. **Record.** Write the MP3's, the master's, and the cover's hashes and
-   sizes into `song-notes.md`, and return them; the act writes `[song]`
-   in `working.toml`, its master with it.
+   sizes in the keeper's record in `song-notes.md` and return them.
 
 Where Suno refuses the download, or the keeper refuses the file, the song
 stands: the notes say that its audio is not yet kept, and the return says

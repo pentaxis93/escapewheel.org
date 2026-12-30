@@ -3,7 +3,6 @@
 from a plan of answers, one per read. Run from anywhere:
 python3 craft/tools/test_circle_meter.py. Python 3's standard library alone."""
 
-import contextlib
 import datetime
 import importlib.machinery
 import importlib.util
@@ -162,18 +161,6 @@ class Meter(unittest.TestCase):
         self.assertIn("already holds its quota", again.stdout)
         self.assertEqual(self.entry().count("- Quota cost:"), 1)
 
-        listed = self.run_tool(self.plan(usage(0.1, 0.1)), "list",
-                               os.path.join(self.dir.name, "workings"))
-        self.assertEqual(listed.stdout.splitlines()[2],
-                         "| 2026-12-19T09:43Z | 1-strength-3 | Gemini Carbon (High) "
-                         "| 15.8 | 61.0 | 0.0 | 0.0 |")
-        records = json.loads(self.run_tool(self.plan(usage(0.1, 0.1)), "list", "--json",
-                                           os.path.dirname(self.log)).stdout)
-        self.assertEqual(len(records), 1)
-        self.assertEqual(records[0]["open"]["windows"]["Gemini weekly"],
-                         {"used": 72.2, "reset": WEEK[:16] + "Z"})
-        self.assertEqual(records[0]["cost"]["Gemini 5h"], {"points": 61.0, "at_least": False})
-
     def test_an_orchestrator_is_logged_with_its_planner_and_executor(self):
         self.settings({"model": "Orchestrator (Neon)"})
         self.run_tool(self.plan(usage(0.5, 0.9)), "open")
@@ -195,8 +182,6 @@ class Meter(unittest.TestCase):
         self.assertIn("- Quota open: missing (agy answered ERROR: quota service unavailable)",
                       self.entry())
         self.assertIn("- Quota cost: unknown (the opening reading is missing)", self.entry())
-        self.assertIn("| unknown | unknown | unknown | unknown |",
-                      self.run_tool(self.plan("hang"), "list", self.log).stdout)
 
     def test_a_read_that_hangs_times_out_and_is_missing(self):
         closed = self.run_tool(self.plan("hang"), "close", self.log)
@@ -327,16 +312,6 @@ class Meter(unittest.TestCase):
                                  os.path.join(os.path.realpath(repo), ".git", "circle-meter", "open.json"))
         finally:
             os.chdir(cwd)
-
-    def test_a_sample_reading(self):
-        """Prints a sample of what a circle's entry gains, for the record."""
-        self.run_tool(self.plan(usage(0.272, 0.95)), "open")
-        closed = self.run_tool(self.plan(usage(0.12, 0.34)), "close", self.log)
-        if os.environ.get("CIRCLE_METER_SAMPLE"):
-            with contextlib.redirect_stdout(sys.stderr):
-                print("\n" + closed.stdout)
-        self.assertEqual(len(closed.stdout.splitlines()), 4)
-
 
 if __name__ == "__main__":
     unittest.main()
