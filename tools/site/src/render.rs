@@ -498,6 +498,7 @@ const STATIONS: (&str, &str) = (STATION_INDEX, "Stations");
 const STATIONS_DESCRIPTION: &str = "The Wheel's stations in sequence.";
 
 /// The workings in the order they were cast.
+const FIRST_SEQUENCE: (&str, &str) = ("/wheel/first-sequence/", "The first sequence");
 const THREAD: (&str, &str) = ("/wheel/thread/", "The Thread");
 const THREAD_DESCRIPTION: &str = "Every published working of the Wheel in casting order.";
 
@@ -5425,6 +5426,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         .chain((!studies.is_empty()).then(|| study::LIST.0.to_owned()))
         .chain(studies.iter().map(Study::path))
         .chain((!entries.is_empty()).then(|| THREAD.0.to_owned()))
+        .chain(active.then(|| FIRST_SEQUENCE.0.to_owned()))
         .chain(essays.iter().map(|e| e.path.clone()))
         .chain(
             PHILOSOPHY_ALIASES
@@ -5629,6 +5631,26 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         name: WHEEL.1.to_owned(),
         terms: links.taken(),
     });
+    if let Some(copy) = &checked.first_sequence {
+        let introduction = markdown::render_linked(copy, &links).map_err(one)?;
+        let description = text_of(&introduction, &[]);
+        let html = format!(
+            "<article>\n<h1>{}</h1>\n{introduction}</article>\n",
+            FIRST_SEQUENCE.1
+        );
+        emit(
+            &Page {
+                path: FIRST_SEQUENCE.0,
+                title: "The first sequence · escapewheel.org",
+                description: &description,
+                card: home_card,
+                twin: true,
+                ..Page::default()
+            },
+            &html,
+            Some(&twin::page(FIRST_SEQUENCE.1, copy)),
+        )?;
+    }
     let indexes = [
         (
             STATIONS,

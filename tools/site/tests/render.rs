@@ -9434,3 +9434,40 @@ test = \"A face that differs would go against it.\"
     let old_page = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
     assert!(entry_head(&old_page).contains("Banishing"));
 }
+
+#[test]
+fn first_sequence_pages_follow_the_checked_introduction() {
+    let s = site();
+    let root = s.path();
+    for number in 1..=30 {
+        common::unkept_entry(
+            root,
+            4,
+            &format!("filler-{number}"),
+            &format!("Filler {number}"),
+        );
+    }
+
+    let inactive = root.join("inactive-archive");
+    rendered(root, &inactive, true);
+    assert!(!inactive.join("wheel/first-sequence/index.html").exists());
+    assert!(!inactive.join("wheel/first-sequence/index.md").exists());
+
+    common::write(
+        root,
+        "site/copy/first-sequence.md",
+        "A made-up introduction to an earlier sequence.\n",
+    );
+    let active = root.join("active-archive");
+    rendered(root, &active, true);
+    for extension in ["html", "md"] {
+        let path = active.join(format!("wheel/first-sequence/index.{extension}"));
+        let page =
+            fs::read_to_string(&path).unwrap_or_else(|error| panic!("{}: {error}", path.display()));
+        assert!(page.contains("The first sequence"), "{page}");
+        assert!(
+            page.contains("A made-up introduction to an earlier sequence."),
+            "{page}"
+        );
+    }
+}
