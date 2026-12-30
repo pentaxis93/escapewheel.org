@@ -3242,8 +3242,14 @@ fn part_page(
     if let Some(layers) = checked.layers.as_ref().filter(|_| !part.center()) {
         out.push_str(&layers_of(part, layers, links)?);
     }
-    let told =
-        |home: Home| insight_page::section(&home, &checked.insights, &checked.entries, links);
+    let told = |home: Home| {
+        insight_page::section(
+            &home,
+            &sequence_insights(checked, false),
+            &checked.entries,
+            links,
+        )
+    };
     let domain = told(Home::Domain(part.slug.clone()))?;
     out.push_str(&domain.html);
     let mut passes = Vec::new();
@@ -3334,12 +3340,33 @@ fn part_page(
     Ok((out, md))
 }
 
+fn sequence_insights(checked: &Checked, archived: bool) -> Vec<crate::insight::Insight> {
+    checked
+        .insights
+        .iter()
+        .filter(|insight| {
+            let old = checked.first_sequence.is_some()
+                && checked.entries.iter().any(|(entry, _)| {
+                    entry.face() == Some(insight.record.raised.as_str())
+                        && entry.facts.thread > 0
+                        && !crate::check::current_thread(
+                            entry.facts.thread,
+                            Some(crate::check::FIRST_SEQUENCE_END),
+                        )
+                });
+            old == archived
+        })
+        .cloned()
+        .collect()
+}
+
 fn first_sequence_page(
     copy: &str,
     introduction: &str,
     entries: &[Kept],
     apart: Option<&Apart>,
     settings: &Settings,
+    insights: &insight_page::Section,
 ) -> (String, String, String) {
     let description = text_of(introduction, &[]);
     let mut html = format!(
@@ -3406,6 +3433,8 @@ fn first_sequence_page(
         md.push('\n');
     }
     html.push_str("</ol></nav>\n");
+    html.push_str(&insights.html);
+    insights.after(&mut md);
     let _ = writeln!(
         html,
         "<nav><p><a href=\"{}\">{}</a></p></nav></article>",
@@ -3574,9 +3603,19 @@ fn station_page(
     workings.retain(|(entry, _)| {
         !told(entry) || !answer_to(entries, entry.pictured()).is_none_or(told)
     });
-    if !workings.is_empty() {
-        html.push_str("<section class=\"telling\"><h2>Workings</h2>\n<ul>\n");
-        md.push_str("\n## Workings\n\n");
+    let active = checked.first_sequence.is_some();
+    let authored_workings = markdown::headings(text)
+        .iter()
+        .any(|(_, words)| source::harmonic_anchor(words) == "workings");
+    let has_workings = !workings.is_empty();
+    if has_workings {
+        if active && !authored_workings {
+            html.push_str("<section class=\"telling\"><h2 id=\"workings\">Workings</h2>\n<ul>\n");
+            md.push_str("\n<a id=\"workings\"></a>\n\n## Workings\n\n");
+        } else {
+            html.push_str("<section class=\"telling\"><h2>Workings</h2>\n<ul>\n");
+            md.push_str("\n## Workings\n\n");
+        }
         for (entry, _) in workings {
             let answer = answer_to(entries, entry.pictured());
             let under = answer.map_or_else(String::new, |a| {
@@ -3591,9 +3630,65 @@ fn station_page(
         html.push_str("</ul></section>\n");
     }
     let home = Home::Station(place.station.slug());
-    let told = insight_page::section(&home, &checked.insights, &checked.entries, links)?;
+    let told = insight_page::section(
+        &home,
+        &sequence_insights(checked, false),
+        &checked.entries,
+        links,
+    )?;
     html.push_str(&told.html);
     told.after(&mut md);
+    if active {
+        let mut former = entries_of(place.station, &checked.entries);
+        former.retain(|(entry, _)| {
+            entry.facts.thread > 0
+                && !crate::check::current_thread(
+                    entry.facts.thread,
+                    Some(crate::check::FIRST_SEQUENCE_END),
+                )
+                && !linked.contains(&entry_path(entry))
+        });
+        former.sort_by_key(|(entry, _)| entry.facts.thread);
+        if !former.is_empty() {
+            let join = |names: Vec<String>| names.join(", ");
+            let html_names = join(
+                former
+                    .iter()
+                    .map(|(entry, _)| {
+                        format!(
+                            "<a href=\"{}\">{}</a>",
+                            entry_path(entry),
+                            escape(&entry.facts.name)
+                        )
+                    })
+                    .collect(),
+            );
+            let md_names = join(
+                former
+                    .iter()
+                    .map(|(entry, _)| station_md(&entry.facts.name, &entry_path(entry)))
+                    .collect(),
+            );
+            let id = if !authored_workings && !has_workings {
+                " id=\"workings\""
+            } else {
+                ""
+            };
+            let _ = writeln!(
+                html,
+                "<p{id}>From <a href=\"{}\">the first sequence</a>: {html_names}.</p>",
+                FIRST_SEQUENCE.0
+            );
+            if !authored_workings && !has_workings {
+                md.push_str("\n<a id=\"workings\"></a>\n");
+            }
+            let _ = writeln!(
+                md,
+                "\nFrom [the first sequence]({}): {md_names}.\n",
+                FIRST_SEQUENCE.0
+            );
+        }
+    }
     let before = stations.range(..seq).next_back();
     let after = stations.range(seq..).nth(1);
     let step = |(&seq, &page): (&u32, &&Destination)| Step {
@@ -5707,8 +5802,13 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     let apart = apart_section(checked.apart.as_ref(), parts, entries, &links).map_err(one)?;
     // The Wheel's own insights are last, and their terms link after those
     // of the faces apart.
-    let told =
-        insight_page::section(&Home::Wheel, &checked.insights, entries, &links).map_err(one)?;
+    let told = insight_page::section(
+        &Home::Wheel,
+        &sequence_insights(&checked, false),
+        entries,
+        &links,
+    )
+    .map_err(one)?;
     let wheel = format!(
         "<header class=\"part-head wheel-head\"><div class=\"part-label\">{}</div><h1>{}</h1></header>\n{}{}{index_links}{}{}",
         escape(&domains_heading(parts)),
@@ -5750,12 +5850,19 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     let mut first_sequence_description = None;
     if let Some(copy) = &checked.first_sequence {
         let introduction = markdown::render_linked(copy, &links).map_err(one)?;
+        let mut archived = sequence_insights(&checked, true);
+        for insight in &mut archived {
+            insight.home = Home::Wheel;
+        }
+        let archived =
+            insight_page::section(&Home::Wheel, &archived, entries, &links).map_err(one)?;
         let (description, html, md) = first_sequence_page(
             copy,
             &introduction,
             entries,
             checked.apart.as_ref(),
             settings,
+            &archived,
         );
         emit(
             &Page {

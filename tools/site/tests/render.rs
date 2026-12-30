@@ -9318,6 +9318,108 @@ fn checkouts_and_the_symbolic_link_are_refused_anywhere_else() {
 }
 
 #[test]
+fn first_sequence_station_lists_current_then_former_workings() {
+    let s = site();
+    let root = s.path();
+    common::chords(root);
+    let hub_path = root.join("site/wheel/0-hub.toml");
+    let hub = fs::read_to_string(&hub_path).unwrap();
+    fs::write(
+        &hub_path,
+        hub.replacen(
+            "name = \"Banishing\"",
+            "name = \"Banishing\"\ntext = \"An account of this station.\"",
+            1,
+        ),
+    )
+    .unwrap();
+    for number in 9..=30 {
+        common::unkept_entry(
+            root,
+            4,
+            &format!("filler-{number}"),
+            &format!("Filler {number}"),
+        );
+    }
+    common::write(
+        root,
+        "site/copy/first-sequence.md",
+        "An earlier sequence.\n",
+    );
+    let empty = root.join("empty-station");
+    rendered(root, &empty, true);
+    for path in [
+        "wheel/stations/banishing/index.html",
+        "wheel/stations/banishing/index.md",
+    ] {
+        let page = fs::read_to_string(empty.join(path)).unwrap();
+        assert_eq!(page.matches("id=\"workings\"").count(), 1, "{page}");
+        assert!(page.contains("From "), "{page}");
+    }
+    common::unkept_entry(root, 0, "new-one", "New One");
+    common::write(
+        root,
+        "site/insights/current-insight.toml",
+        "about = [\"banishing\"]\nraised = \"new-one\"\non = 2027-01-11\nstatement = \"A current statement.\"\ntext = \"Its evidence.\"\nrests = [\"new-one\"]\ntest = \"A different face would test it.\"\n",
+    );
+    let out = root.join("out");
+    rendered(root, &out, true);
+
+    let html = fs::read_to_string(out.join("wheel/stations/banishing/index.html")).unwrap();
+    let md = fs::read_to_string(out.join("wheel/stations/banishing/index.md")).unwrap();
+    for page in [&html, &md] {
+        let current = page.find("New One").expect("current working");
+        let history = page.find("From ").expect("historical line");
+        assert!(current < history, "{page}");
+        assert!(page.contains("A current statement."), "{page}");
+        assert!(page[history..].contains("/wheel/first-sequence/"), "{page}");
+        assert!(
+            page[history..].contains("/entries/salt-and-void/"),
+            "{page}"
+        );
+    }
+    assert_eq!(html.matches("id=\"workings\"").count(), 1);
+    assert_eq!(md.matches("id=\"workings\"").count(), 1);
+    let mut rendered_md = String::new();
+    pulldown_cmark::html::push_html(&mut rendered_md, pulldown_cmark::Parser::new(&md));
+    assert!(rendered_md.contains("href=\"/wheel/first-sequence/index.md\""));
+    assert!(rendered_md.contains("href=\"/entries/salt-and-void/index.md\""));
+}
+
+#[test]
+fn first_sequence_primer_keeps_its_workings_anchor() {
+    let s = primer(PRIMER);
+    let root = s.path();
+    for number in 3..=30 {
+        common::unkept_entry(
+            root,
+            0,
+            &format!("filler-{number}"),
+            &format!("Filler {number}"),
+        );
+    }
+    common::write(
+        root,
+        "site/copy/first-sequence.md",
+        "An earlier sequence.\n",
+    );
+    common::unkept_entry(root, 0, "new-one", "New One");
+    let out = root.join("out");
+    rendered(root, &out, true);
+    for path in [
+        "wheel/stations/banishing/index.html",
+        "wheel/stations/banishing/index.md",
+    ] {
+        let page = fs::read_to_string(out.join(path)).unwrap();
+        assert_eq!(page.matches("id=\"workings\"").count(), 1, "{page}");
+        assert!(page.contains("New One"));
+        let history = page.find("From ").unwrap();
+        assert!(!page[history..].contains("/entries/salt-and-void/"));
+        assert!(page[history..].contains("/entries/panthera/"));
+    }
+}
+
+#[test]
 fn first_sequence_renders_only_current_faces_at_historical_stations() {
     let s = site();
     let root = s.path();
@@ -9371,6 +9473,11 @@ text = \"Its evidence.\"
 rests = [\"salt-and-void\"]
 test = \"A face that differs would go against it.\"
 ",
+    );
+    common::write(
+        root,
+        "site/insights/old-beyond.toml",
+        "about = [\"banishing\", \"strength\"]\nraised = \"salt-and-void\"\non = 2027-01-11\nstatement = \"A wider old statement.\"\ntext = \"Its evidence.\"\nrests = [\"salt-and-void\"]\ntest = \"A different face would test it.\"\n",
     );
     let before = root.join("before");
     rendered(root, &before, true);
@@ -9426,11 +9533,22 @@ test = \"A face that differs would go against it.\"
     assert!(wheel_figure(&essay).contains("#32 New Two"));
     let station = fs::read_to_string(out.join("wheel/stations/banishing/index.html")).unwrap();
     assert!(station.contains("New One") && station.contains("New Two"));
-    assert!(station.contains("A made-up statement."));
+    assert!(!station.contains("A made-up statement."));
+    assert!(!station.contains("A wider old statement."));
     assert!(station.contains("/entries/salt-and-void/"));
     let station_twin = fs::read_to_string(out.join("wheel/stations/banishing/index.md")).unwrap();
     assert!(station_twin.contains("New One") && station_twin.contains("New Two"));
-    assert!(station_twin.contains("A made-up statement."));
+    assert!(!station_twin.contains("A made-up statement."));
+    for path in [
+        "wheel/first-sequence/index.html",
+        "wheel/first-sequence/index.md",
+    ] {
+        let archive = fs::read_to_string(out.join(path)).unwrap();
+        assert!(archive.contains("A made-up statement."));
+        assert!(archive.contains("A wider old statement."));
+        assert!(archive.contains("id=\"old-insight\""));
+        assert!(archive.contains("What would test it:"));
+    }
     let old_page = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
     assert!(entry_head(&old_page).contains("Banishing"));
 }
