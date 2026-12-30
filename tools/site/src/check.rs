@@ -412,7 +412,6 @@ pub struct Checked {
     /// The studies, the newest first.
     pub studies: Vec<study::Study>,
     pub(crate) welcome: Option<Welcome>,
-    pub(crate) practice: Option<PracticeOffer>,
     pub(crate) first_turn: Option<FirstTurnOffer>,
     pub notices: Vec<String>,
 }
@@ -452,7 +451,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         Ok(None) => {}
         Err(e) => problems.push(e),
     }
-    let (practice, first_turn, origin) = match source::settings(root) {
+    let (first_turn, origin) = match source::settings(root) {
         Ok(settings) => {
             if let Some(security) = &settings.security {
                 if !security_contact(&security.contact) {
@@ -470,17 +469,6 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
                         "site/site.toml: security.expires must be a date, a time with its seconds, and an offset"
                             .to_owned(),
                     );
-                }
-            }
-            if let Some(course) = &settings.course {
-                if !course_origin(&course.origin, &settings.origin) {
-                    problems.push(
-                        "site/site.toml: course.origin must be an HTTPS origin on a host distinct from the site and its aliases"
-                            .to_owned(),
-                    );
-                }
-                if course.rows == 0 {
-                    problems.push("site/site.toml: course.rows must be positive".to_owned());
                 }
             }
             let audio_valid = hosted_path(&settings.audio);
@@ -501,14 +489,13 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
                 );
             }
             (
-                practice_offer(root, &settings, &mut problems),
                 first_turn_offer(root, &settings, &mut problems),
                 settings.origin,
             )
         }
         Err(e) => {
             problems.push(e);
-            (None, None, String::new())
+            (None, String::new())
         }
     };
     // Each page sets its own title, so its copy holds neither a level-1
@@ -826,7 +813,6 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             insights,
             studies,
             welcome,
-            practice,
             first_turn,
             notices: resolved.notices,
         })
@@ -849,7 +835,7 @@ pub(crate) fn face_name(name: &str) -> bool {
 /// directories and top-level files alike, which a hosted path may not begin
 /// with. The cards, named `card-<hash>.png`, are held by their prefix. A test
 /// holds it to every top-level name of a rendering.
-const WRITTEN_FIRST: [&str; 28] = [
+const WRITTEN_FIRST: &[&str] = &[
     "entries",
     "faces",
     "wheel",
@@ -864,8 +850,6 @@ const WRITTEN_FIRST: [&str; 28] = [
     "tags",
     "search",
     "statistics",
-    "course",
-    "practice",
     "first-turn",
     "design",
     "404.html",
@@ -892,19 +876,6 @@ pub fn written_at_top(segment: &str) -> bool {
         || segment == crate::assets::MANIFEST
 }
 
-pub(crate) struct PracticeOffer {
-    pub copy: String,
-    pub sign_in: String,
-    pub help: String,
-    pub sale: Option<PracticeSale>,
-}
-
-pub(crate) struct PracticeSale {
-    pub monthly: url::Url,
-    pub annual: url::Url,
-    pub terms: url::Url,
-}
-
 fn public_link(value: &str) -> Option<url::Url> {
     let authority = value.strip_prefix("https://")?.split('/').next()?;
     if authority.is_empty()
@@ -916,36 +887,6 @@ fn public_link(value: &str) -> Option<url::Url> {
     }
     let url = url::Url::parse(value).ok()?;
     (url.host().is_some() && url.username().is_empty() && url.password().is_none()).then_some(url)
-}
-
-fn practice_sale(practice: &source::Practice, problems: &mut Vec<String>) -> Option<PracticeSale> {
-    let (monthly, annual, terms) = match (&practice.monthly, &practice.annual, &practice.terms) {
-        (None, None, None) => return None,
-        (Some(monthly), Some(annual), Some(terms)) => (monthly, annual, terms),
-        _ => {
-            problems.push("site/site.toml: practice.monthly, practice.annual, and practice.terms are supplied together".to_owned());
-            return None;
-        }
-    };
-    match (
-        public_link(monthly),
-        public_link(annual),
-        public_link(terms),
-    ) {
-        (Some(monthly), Some(annual), Some(terms))
-            if monthly != annual && monthly != terms && annual != terms =>
-        {
-            Some(PracticeSale {
-                monthly,
-                annual,
-                terms,
-            })
-        }
-        _ => {
-            problems.push("site/site.toml: practice checkout links and terms need distinct HTTPS destinations without credentials, queries, or fragments".to_owned());
-            None
-        }
-    }
 }
 
 /// The offer page of The First Turn, once its sources agree.
@@ -1060,145 +1001,6 @@ fn first_turn_offer(
         description: offer.description.clone(),
         copy,
         checkout,
-    })
-}
-
-fn practice_offer(
-    root: &Path,
-    settings: &source::Settings,
-    problems: &mut Vec<String>,
-) -> Option<PracticeOffer> {
-    const COPY: &str = "site/copy/practice.md";
-    const APPROACHES: &str = "site/copy/approaches.md";
-    let copy = match fs::read_to_string(root.join(COPY)) {
-        Ok(copy) => Some(copy),
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => None,
-        Err(error) => {
-            problems.push(format!("{COPY}: {error}"));
-            None
-        }
-    };
-    let from_approaches = fs::read_to_string(root.join(APPROACHES)).map_or(0, |text| {
-        links_to_page(
-            &markdown::links(&text),
-            &settings.origin,
-            render::PRACTICE.0,
-        )
-    });
-    if copy.is_none() {
-        if from_approaches != 0 {
-            problems.push(format!(
-                "{APPROACHES}: a practice link needs the public offer"
-            ));
-        }
-        if settings.practice.is_some() {
-            problems.push(format!("site/site.toml: practice settings need {COPY}"));
-        }
-    }
-    let copy = copy?;
-    if from_approaches != 1 {
-        problems.push(format!("{APPROACHES}: link to the public offer once"));
-    }
-    if copy.trim().is_empty()
-        || markdown::headings(&copy)
-            .iter()
-            .any(|(level, _)| *level == 1)
-    {
-        problems.push(format!(
-            "{COPY}: supply copy and start its headings at level 2"
-        ));
-    }
-    if let Err(error) = markdown::render(&copy) {
-        problems.push(format!("{COPY}: {error}"));
-    }
-    let (Some(course), Some(practice)) = (&settings.course, &settings.practice) else {
-        problems.push(format!(
-            "{COPY}: a practice offer needs both course and practice settings"
-        ));
-        return None;
-    };
-    let sale = practice_sale(practice, problems);
-    if practice.sign_in != "/course/sign-in/" {
-        problems.push("site/site.toml: practice.sign_in must be /course/sign-in/".to_owned());
-    }
-    let Some(help) = public_link(&practice.help) else {
-        problems.push("site/site.toml: practice.help must be a public HTTPS link without credentials, a query, or a fragment".to_owned());
-        return None;
-    };
-    let is_protected = |url: &url::Url| {
-        url::Url::parse(course.origin()).is_ok_and(|base| url.host() == base.host())
-            && (url.path() == "/course" || url.path().starts_with("/course/"))
-    };
-    if is_protected(&help)
-        || sale.as_ref().is_some_and(|sale| {
-            [&sale.monthly, &sale.annual, &sale.terms]
-                .into_iter()
-                .any(is_protected)
-                || help == sale.monthly
-                || help == sale.annual
-        })
-    {
-        problems.push("site/site.toml: use public help, terms, and checkout destinations outside the course's reading routes".to_owned());
-    }
-    let site = url::Url::parse(&settings.origin).ok();
-    for link in markdown::links(&copy) {
-        let local = (link.starts_with('/') && !link.starts_with("//")) || link.starts_with('#');
-        let canonical = url::Url::parse(&link).ok().is_some_and(|url| {
-            site.as_ref()
-                .is_some_and(|site| url.origin() == site.origin())
-                && !url.path().starts_with("/course/")
-                && url.path() != "/course"
-                && url.username().is_empty()
-                && url.password().is_none()
-                && url.query().is_none()
-        });
-        if !(local || canonical)
-            || link == "/course"
-            || link.starts_with("/course/")
-            || link.contains('?')
-        {
-            problems.push(format!("{COPY}: link to the public site in copy and set the offer's outbound links in site/site.toml"));
-            break;
-        }
-    }
-    Some(PracticeOffer {
-        copy,
-        sign_in: format!("{}{}", course.origin(), practice.sign_in),
-        help: help.into(),
-        sale,
-    })
-}
-
-fn course_origin(value: &str, site_origin: &str) -> bool {
-    const SITE_HOSTS: [&str; 4] = [
-        "escapewheel.org",
-        "www.escapewheel.org",
-        "escapewheel.weforge.page",
-        "z3qzbqqjpzaqnq1nrfuxxut7exnb6.weforge.page",
-    ];
-    let Some(authority) = value.strip_prefix("https://") else {
-        return false;
-    };
-    let authority = authority.strip_suffix('/').unwrap_or(authority);
-    if authority.contains(['/', '\\', '?', '#', '@'])
-        || authority
-            .chars()
-            .any(|c| c.is_whitespace() || c.is_control())
-    {
-        return false;
-    }
-    let Ok(url) = url::Url::parse(value) else {
-        return false;
-    };
-    let site = url::Url::parse(site_origin).ok();
-    url.host_str().is_some_and(|host| {
-        let host = host.trim_end_matches('.');
-        !SITE_HOSTS.contains(&host)
-            && site
-                .as_ref()
-                .and_then(url::Url::host_str)
-                .map(|name| name.trim_end_matches('.'))
-                != Some(host)
     })
 }
 

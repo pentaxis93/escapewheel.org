@@ -433,11 +433,9 @@ const INSTALL: (&str, &str) = ("/install/", "Installation");
 
 /// The page that gathers the ways to have a face.
 const APPROACHES: (&str, &str) = ("/approaches/", "Approaches");
-pub(crate) const PRACTICE: (&str, &str) = ("/practice/", "Guided Practice");
 
 /// The offer page of The First Turn; its title is in `site/site.toml`.
 pub(crate) const FIRST_TURN: &str = "/first-turn/";
-const PRACTICE_DESCRIPTION: &str = "A guided course through the stations of the Escape Wheel.";
 
 /// What the colophon says of the Approaches page, where it leads to it.
 const APPROACHES_LEADS: &str = "Each face on any screen, as a prayer wheel, and on a watch";
@@ -879,7 +877,6 @@ struct StatisticsRow {
     addresses: String,
     /// The address the page had before, which its counts take in.
     former: Option<String>,
-    href: String,
 }
 
 impl From<&Page<'_>> for StatisticsRow {
@@ -889,29 +886,8 @@ impl From<&Page<'_>> for StatisticsRow {
             title: page.title.trim_end_matches(" · escapewheel.org").to_owned(),
             addresses: page.counted_addresses(),
             former: page.former.map(str::to_owned),
-            href: page.path.to_owned(),
         }
     }
-}
-
-fn course_rows(course: &source::Course) -> impl Iterator<Item = StatisticsRow> + '_ {
-    (0..=course.rows).map(|number| {
-        let (path, title) = if number == 0 {
-            ("/course/".to_owned(), "Guided Practice".to_owned())
-        } else {
-            (
-                format!("/course/lessons/{number}/"),
-                format!("Lesson {number}"),
-            )
-        };
-        StatisticsRow {
-            addresses: path.clone(),
-            former: None,
-            href: format!("{}{path}", course.origin()),
-            path,
-            title,
-        }
-    })
 }
 
 /// The fragment of a page's row on Statistics.
@@ -963,7 +939,7 @@ fn statistics_rows(out: &mut String, pages: &[StatisticsRow]) -> Result<(), Stri
             "<tr id=\"{}\" data-addresses=\"{}\"{former}><th scope=\"row\">{old}<a href=\"{}\">{}</a></th><td data-count=\"rotations\"></td><td data-count=\"witnesses\"></td></tr>",
             escape(&id),
             escape(&row.addresses),
-            escape(&row.href),
+            escape(&row.path),
             escape(&row.title),
         );
     }
@@ -977,11 +953,8 @@ fn statistics_page(
 ) -> Result<String, String> {
     let words = &STATISTICS_WORDS;
     let counts = escape(&settings.counts);
-    let course = settings.course.as_ref().map_or_else(String::new, |course| {
-        format!(" data-course-origin=\"{}\"", escape(course.origin()))
-    });
     let mut out = format!(
-        "<article class=\"statistics\" data-counts=\"{counts}\"{course} data-word-not-known=\"{}\" data-word-face=\"{}\">\n<h1>{}</h1>\n{copy}<div class=\"statistics-totals\">\n",
+        "<article class=\"statistics\" data-counts=\"{counts}\" data-word-not-known=\"{}\" data-word-face=\"{}\">\n<h1>{}</h1>\n{copy}<div class=\"statistics-totals\">\n",
         escape(words.not_known),
         escape(words.face),
         escape(words.title),
@@ -1922,50 +1895,6 @@ fn first_turn_page(
 
 /// Approaches: its copy, then every published face's own address, in the
 /// Wheel's order, computed so that a new entry joins it unasked.
-fn practice_page(
-    offer: &check::PracticeOffer,
-    links: &markdown::Links,
-) -> Result<(String, String), String> {
-    let body = markdown::render_linked(&offer.copy, links)?.replace(
-        "<a href=\"https://",
-        "<a rel=\"noreferrer\" href=\"https://",
-    );
-    let mut html = format!(
-        "<article class=\"practice\">\n<h1>{}</h1>\n{body}",
-        PRACTICE.1
-    );
-    let mut twin = twin::page(PRACTICE.1, &offer.copy);
-    let returns = [
-        ("Sign in", offer.sign_in.as_str()),
-        ("Help", offer.help.as_str()),
-    ];
-    if let Some(sale) = &offer.sale {
-        let choices = [
-            ("Choose a monthly amount", sale.monthly.as_str()),
-            ("Choose an annual amount", sale.annual.as_str()),
-            ("Membership terms", sale.terms.as_str()),
-        ];
-        practice_links(&mut html, &mut twin, &choices);
-    }
-    practice_links(&mut html, &mut twin, &returns);
-    html.push_str("</article>\n");
-    Ok((html, twin))
-}
-
-fn practice_links(html: &mut String, twin: &mut String, links: &[(&str, &str)]) {
-    html.push_str("<ul class=\"practice-links\">\n");
-    twin.push('\n');
-    for (label, href) in links {
-        let _ = writeln!(
-            html,
-            "<li><a href=\"{}\" rel=\"noreferrer\">{label}</a></li>",
-            escape(href)
-        );
-        let _ = writeln!(twin, "- [{label}]({href})");
-    }
-    html.push_str("</ul>\n");
-}
-
 fn approaches_page(copy: &str, parts: &[Part], entries: &[Kept]) -> String {
     let mut out = format!(
         "<article class=\"approaches\">\n<h1>{}</h1>\n{copy}",
@@ -4592,13 +4521,6 @@ mod twin {
             "\n[{}]({counts}/index.md)\n\n- [{counts}/pages.json]({counts}/pages.json)\n- [{counts}/site.json]({counts}/site.json)\n\n[{}]({})\n",
             words.as_text, words.credit, words.credit_address,
         );
-        if let Some(course) = &settings.course {
-            out.push_str("\n## Guided Practice\n\n");
-            for row in super::course_rows(course) {
-                let id = super::statistics_row_id(&row.path);
-                let _ = writeln!(out, "- <a id=\"{id}\"></a>[{}]({})", row.title, row.href);
-            }
-        }
         out
     }
 
@@ -4609,7 +4531,7 @@ mod twin {
         entries: &[(Entry, Option<Face>)],
         essays: &[super::Essay],
         destinations: &Destinations,
-        (practice, first_turn): (bool, Option<&super::check::FirstTurnOffer>),
+        first_turn: Option<&super::check::FirstTurnOffer>,
         (library, studies): (&Library, &[Study]),
     ) -> String {
         let origin = &settings.origin;
@@ -4714,14 +4636,6 @@ mod twin {
             out,
             "\n## Optional\n\n- [Glossary]({origin}/glossary/index.md): the technical vocabulary, with its sources in the traditions\n- [Colophon]({origin}/colophon/index.md): how the faces are kept and drawn\n- [Installation]({origin}/install/index.md): how a face reaches a watch, and what each face reads\n- [Approaches]({origin}/approaches/index.md): each face's own address, the prayer wheel, and the route to a watch\n"
         );
-        if practice {
-            let (path, title) = super::PRACTICE;
-            let _ = writeln!(
-                out,
-                "- [{title}]({origin}{path}index.md): {}",
-                super::PRACTICE_DESCRIPTION
-            );
-        }
         if let Some(offer) = first_turn {
             let _ = writeln!(
                 out,
@@ -5403,7 +5317,6 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     };
     // The home page is searched under the words its card carries.
     let home_title = hook.clone();
-    let practice = checked.practice.as_ref();
     let first_turn = checked.first_turn.as_ref();
     let frame = Frame {
         template,
@@ -5429,7 +5342,6 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         ]
         .into_iter()
         .map(str::to_owned)
-        .chain(practice.map(|_| PRACTICE.0.to_owned()))
         .chain(first_turn.map(|_| FIRST_TURN.to_owned()))
         .chain((!stations.is_empty()).then(|| STATIONS.0.to_owned()))
         .chain((!library.copy.is_empty()).then(|| LIBRARY.0.to_owned()))
@@ -5913,10 +5825,6 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         }
         None => String::new(),
     };
-    let practice_listing = practice.map_or_else(String::new, |_| {
-        let (path, title) = PRACTICE;
-        format!("<dt>{title}</dt><dd><a href=\"{path}\">{PRACTICE_DESCRIPTION}</a></dd>\n")
-    });
     let first_turn_listing = first_turn.map_or_else(String::new, |offer| {
         format!(
             "<dt>{}</dt><dd><a href=\"{FIRST_TURN}\">{}</a></dd>\n",
@@ -5925,7 +5833,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         )
     });
     let colophon = format!(
-        "<article class=\"colophon\">\n<h1>Colophon</h1>\n{dedication_html}{}<dl class=\"data\">\n<dt>Repository</dt><dd><a href=\"{repo}\">escapewheel.org on WeForge</a></dd>\n<dt>The Wheel</dt><dd><a href=\"{repo}/tree/site/wheel\">site/wheel/ in the repository</a></dd>\n<dt>Drawn by</dt><dd>wff_web at {}</dd>\n<dt>{}</dt><dd><a href=\"{}\">The public library, and what each face reads</a></dd>\n<dt>{}</dt><dd><a href=\"{}\">{APPROACHES_LEADS}</a></dd>\n<dt>{}</dt><dd><a href=\"{}\">{PHILOSOPHY_LEADS}</a></dd>\n{practice_listing}{first_turn_listing}</dl>\n</article>\n",
+        "<article class=\"colophon\">\n<h1>Colophon</h1>\n{dedication_html}{}<dl class=\"data\">\n<dt>Repository</dt><dd><a href=\"{repo}\">escapewheel.org on WeForge</a></dd>\n<dt>The Wheel</dt><dd><a href=\"{repo}/tree/site/wheel\">site/wheel/ in the repository</a></dd>\n<dt>Drawn by</dt><dd>wff_web at {}</dd>\n<dt>{}</dt><dd><a href=\"{}\">The public library, and what each face reads</a></dd>\n<dt>{}</dt><dd><a href=\"{}\">{APPROACHES_LEADS}</a></dd>\n<dt>{}</dt><dd><a href=\"{}\">{PHILOSOPHY_LEADS}</a></dd>\n{first_turn_listing}</dl>\n</article>\n",
         markdown::render_linked(&colophon_copy, &links).map_err(one)?,
         escape(&renderer),
         INSTALL.1,
@@ -5951,13 +5859,6 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         PHILOSOPHY.0,
         repo = settings.repository,
     );
-    if practice.is_some() {
-        let (path, title) = PRACTICE;
-        let _ = writeln!(
-            colophon_twin,
-            "- {title}: [{PRACTICE_DESCRIPTION}]({path}index.md)"
-        );
-    }
     if let Some(offer) = first_turn {
         let _ = writeln!(
             colophon_twin,
@@ -6029,27 +5930,6 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         name: APPROACHES.1.to_owned(),
         terms: links.taken(),
     };
-
-    if let Some(offer) = practice {
-        let (html, twin) = practice_page(offer, &links).map_err(one)?;
-        emit(
-            &Page {
-                path: PRACTICE.0,
-                title: "Guided Practice · escapewheel.org",
-                description: PRACTICE_DESCRIPTION,
-                card: home_card,
-                twin: true,
-                ..Page::default()
-            },
-            &html,
-            Some(&twin),
-        )?;
-        uses.push(Use {
-            path: PRACTICE.0.to_owned(),
-            name: PRACTICE.1.to_owned(),
-            terms: links.taken(),
-        });
-    }
 
     let first_turn_use = match first_turn {
         Some(offer) => {
@@ -6445,9 +6325,6 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     statistics_rows.push(StatisticsRow::from(&statistics_meta));
     statistics_rows.push(StatisticsRow::from(&search_meta));
     let mut sitemap_pages = sitemap_pages(parts, entries, essays, &stations);
-    if practice.is_some() {
-        sitemap_pages.push((PRACTICE.0.to_owned(), None));
-    }
     if first_turn.is_some() {
         sitemap_pages.push((FIRST_TURN.to_owned(), None));
     }
@@ -6475,9 +6352,6 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             .unwrap_or(usize::MAX)
     });
 
-    if let Some(course) = &settings.course {
-        statistics_rows.extend(course_rows(course));
-    }
     let copy = read(root, "site/copy/statistics.md").map_err(one)?;
     let copy_html = markdown::render(&copy).map_err(one)?;
     let statistics = statistics_page(&copy_html, settings, &statistics_rows).map_err(one)?;
@@ -6562,7 +6436,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             entries,
             essays,
             destinations,
-            (practice.is_some(), first_turn),
+            first_turn,
             (library, studies),
         )
         .as_bytes(),
@@ -6583,27 +6457,14 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             settings.counts
         )]);
     }
-    if practice.is_none() && out.join("practice").exists() {
-        return Err(vec![
-            "practice: this path is reserved for the public offer".to_owned(),
-        ]);
-    }
-    // Each offer's checkouts stand on its own page and twin.
-    let mut checkouts = Vec::new();
-    if let Some(sale) = practice.and_then(|offer| offer.sale.as_ref()) {
-        checkouts.extend([(&sale.monthly, "practice"), (&sale.annual, "practice")]);
-    }
-    if let Some(checkout) = first_turn.and_then(|offer| offer.checkout.as_ref()) {
-        checkouts.push((checkout, "first-turn"));
-    }
     crate::assets::version(out).map_err(one)?;
     crate::assets::check(out)?;
-    output::check_with_offers(
+    output::check_with_checkout(
         out,
         &settings.origin,
         !mode.preview,
         &[&settings.audio, &settings.counts],
-        &checkouts,
+        first_turn.and_then(|offer| offer.checkout.as_ref()),
     )?;
     if !mode.preview {
         weigh(out, CEILING).map_err(one)?;

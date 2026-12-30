@@ -134,12 +134,6 @@ function setRow(row, values) {
   }
 }
 
-function canonicalCoursePath(address) {
-  if (address === "/course/") return true;
-  const match = /^\/course\/lessons\/([1-9][0-9]{0,9})\/$/.exec(address);
-  return match !== null && Number(match[1]) <= 4294967295;
-}
-
 function setPages({ pages }) {
   if (!pages || typeof pages !== "object" || Array.isArray(pages)) throw new TypeError("Invalid pages");
   const body = tableBody("pages");
@@ -155,8 +149,6 @@ function setPages({ pages }) {
   const added = document.createDocumentFragment();
   for (const address of Object.keys(pages)) {
     if (kept.has(address)) continue;
-    const course = address === "/course" || address.startsWith("/course/");
-    if (course && (!article.dataset.courseOrigin || !canonicalCoursePath(address))) continue;
     const row = document.createElement("tr");
     const id = rowId(address);
     if (!ids.has(id)) {
@@ -164,14 +156,7 @@ function setPages({ pages }) {
       ids.add(id);
     }
     row.dataset.addresses = address;
-    const label = labelCell(address);
-    if (course) {
-      const link = document.createElement("a");
-      link.href = article.dataset.courseOrigin + address;
-      link.textContent = address === "/course/" ? "Guided Practice" : `Lesson ${address.split("/")[3]}`;
-      label.replaceChildren(link);
-    }
-    row.append(label);
+    row.append(labelCell(address));
     for (const field of fields) row.insertCell().dataset.count = field;
     setRow(row, pageNumbers([address], pages));
     added.append(row);

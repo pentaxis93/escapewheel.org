@@ -1,8 +1,8 @@
 //! The check of the rendered output, run at the end of `site render`: every
 //! internal link resolves, every page's card exists, every page has one
 //! title and gives no id to two elements, a Markdown twin links to a page's
-//! twin where the page has one, an offer's checkout is linked from that
-//! offer's page and twin alone, and `robots.txt` names the sitemap and keeps
+//! twin where the page has one, The First Turn's checkout is linked from its
+//! page and twin alone, and `robots.txt` names the sitemap and keeps
 //! no crawler out.
 
 use std::collections::HashSet;
@@ -176,52 +176,27 @@ pub fn check(
     cards: bool,
     hosted_paths: &[&str],
 ) -> Result<(), Vec<String>> {
-    check_with_offers(out, origin, cards, hosted_paths, &[])
+    check_with_checkout(out, origin, cards, hosted_paths, None)
 }
 
-/// What `link`, found in the file `rel`, is refused as: an offer's checkout
-/// anywhere but that offer's own page and twin.
-fn misplaced<'a>(
-    rel: &'a str,
-    link: &'a str,
-    checkouts: &'a [(&url::Url, &str)],
-) -> impl Iterator<Item = String> + 'a {
-    checkouts
-        .iter()
-        .filter(move |(checkout, page)| {
-            check::same_destination(link, checkout)
-                && rel != format!("{page}/index.html")
-                && rel != format!("{page}/index.md")
-        })
-        .map(move |(_, page)| format!("{rel}: a checkout link belongs on /{page}/ alone"))
+fn misplaced(rel: &str, link: &str, checkout: Option<&url::Url>) -> Option<String> {
+    (!matches!(rel, "first-turn/index.html" | "first-turn/index.md")
+        && checkout.is_some_and(|checkout| check::same_destination(link, checkout)))
+    .then(|| format!("{rel}: a checkout link belongs on /first-turn/ alone"))
 }
 
-/// [`check`], and each checkout linked from its own offer's page and twin
-/// alone, in HTML and in Markdown. A checkout is given with the folder its
-/// offer's page is written to.
-pub(crate) fn check_with_offers(
+/// [`check`], and The First Turn's checkout confined to its page and twin.
+pub(crate) fn check_with_checkout(
     out: &Path,
     origin: &str,
     cards: bool,
     hosted_paths: &[&str],
-    checkouts: &[(&url::Url, &str)],
+    checkout: Option<&url::Url>,
 ) -> Result<(), Vec<String>> {
     let hosted = |url: &str| hosted(url, hosted_paths);
     let mut all = Vec::new();
     files(out, out, &mut all).map_err(|e| vec![e])?;
     let mut problems = Vec::new();
-    if out.join("course").exists() {
-        problems.push("course: this path is reserved for the separate course origin".to_owned());
-    }
-    // A destination two offers share would be confined to neither.
-    for (i, (checkout, page)) in checkouts.iter().enumerate() {
-        if checkouts[i + 1..]
-            .iter()
-            .any(|(other, at)| at != page && check::same_destination(other.as_str(), checkout))
-        {
-            problems.push(format!("{checkout}: two offers share this checkout"));
-        }
-    }
     for rel in &all {
         let path = out.join(rel);
         if rel.ends_with(".html") {
@@ -244,7 +219,7 @@ pub(crate) fn check_with_offers(
                 }
                 for (key, value) in &tag.attrs {
                     if key == "href" {
-                        problems.extend(misplaced(rel, value, checkouts));
+                        problems.extend(misplaced(rel, value, checkout));
                     }
                     let value = value.strip_prefix(origin).unwrap_or(value);
                     let internal = value.starts_with('/') && !value.starts_with("//");
@@ -296,7 +271,7 @@ pub(crate) fn check_with_offers(
             // Read as Markdown, so that an autolink and a reference are
             // seen as an inline link is.
             for link in markdown::links(&text) {
-                problems.extend(misplaced(rel, &link, checkouts));
+                problems.extend(misplaced(rel, &link, checkout));
             }
             for part in text.split("](").skip(1) {
                 // A link's title stands after its address.
@@ -391,10 +366,8 @@ mod tests {
     const CARD: &str = r#"<meta property="og:image" content="https://e.org/card.png"><h1>t</h1>"#;
 
     #[test]
-    fn a_checkout_stands_on_its_offers_page_and_twin_alone() {
+    fn the_checkout_stands_on_the_first_turn_and_its_twin_alone() {
         let buy = url::Url::parse("https://shop.example/buy").unwrap();
-        let join = url::Url::parse("https://shop.example/join").unwrap();
-        let checkouts = [(&buy, "a"), (&join, "b")];
         let own = format!(r#"{CARD}<a href="https://shop.example/buy">buy</a>"#);
         // The same place by another scheme, a query, a slash after its path
         // or a dot after its host; another path is another place.
@@ -402,26 +375,24 @@ mod tests {
             r#"{CARD}<a href="http://shop.example/buy?from=c">q</a><a href="https://shop.example./buy/">d</a><a href="https://shop.example/other">o</a>"#
         );
         let dir = site(&[
-            ("a/index.html", &own),
+            ("first-turn/index.html", &own),
+            ("first-turn/index.md", "[buy](<https://shop.example/buy>)\n"),
+            ("elsewhere/index.html", &strays),
             (
-                "a/index.md",
-                "[buy](<https://shop.example/buy>) <https://shop.example/join>\n",
+                "elsewhere/index.md",
+                "<https://shop.example/buy?from=elsewhere>\n",
             ),
-            ("c.html", &strays),
         ]);
         let found =
-            check_with_offers(dir.path(), "https://e.org", false, &[], &checkouts).unwrap_err();
-        let stray = "c.html: a checkout link belongs on /a/ alone";
+            check_with_checkout(dir.path(), "https://e.org", false, &[], Some(&buy)).unwrap_err();
         assert_eq!(
-            found.iter().filter(|p| *p == stray).count(),
-            2,
-            "{found:#?}"
+            found,
+            [
+                "elsewhere/index.html: a checkout link belongs on /first-turn/ alone",
+                "elsewhere/index.html: a checkout link belongs on /first-turn/ alone",
+                "elsewhere/index.md: a checkout link belongs on /first-turn/ alone",
+            ]
         );
-        assert!(
-            found.contains(&"a/index.md: a checkout link belongs on /b/ alone".to_owned()),
-            "{found:#?}"
-        );
-        assert_eq!(found.len(), 3, "{found:#?}");
     }
 
     #[test]

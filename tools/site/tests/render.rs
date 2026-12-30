@@ -9132,109 +9132,6 @@ own = true
     ));
 }
 
-#[test]
-fn course_counts_rows_link_to_the_course_without_advertising_lessons() {
-    let s = site();
-    let settings = s.path().join("site/site.toml");
-    let copy = fs::read_to_string(&settings).unwrap();
-    fs::write(
-        settings,
-        format!("{copy}\n[course]\norigin = \"https://course.example.org/\"\nrows = 2\n"),
-    )
-    .unwrap();
-    let out = s.path().join("out");
-    rendered(s.path(), &out, false);
-    let read = |file| fs::read_to_string(out.join(file)).unwrap();
-    let page = read("statistics/index.html");
-    let twin = read("statistics/index.md");
-    assert!(page.contains("data-course-origin=\"https://course.example.org\""));
-    for (id, path, title) in [
-        ("page-course", "/course/", "Guided Practice"),
-        ("page-course-lessons-1", "/course/lessons/1/", "Lesson 1"),
-        ("page-course-lessons-2", "/course/lessons/2/", "Lesson 2"),
-    ] {
-        let address = format!("https://course.example.org{path}");
-        assert!(page.contains(&format!(
-            "id=\"{id}\" data-addresses=\"{path}\"><th scope=\"row\"><a href=\"{address}\">{title}</a>"
-        )));
-        assert!(twin.contains(&format!("[{title}]({address})")));
-    }
-    assert!(!page.contains("page-course-lessons-3"));
-    assert!(!out.join("course").exists());
-    assert!(!out.join("practice").exists());
-    for file in ["sitemap.xml", "llms.txt"] {
-        assert!(!read(file).contains("course.example.org"), "{file}");
-    }
-    let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
-    assert!(!index.contains("course.example.org"));
-}
-
-#[test]
-fn practice_can_be_absent_paused_or_open_without_changing_the_open_wheel() {
-    let s = site();
-    let out = s.path().join("out");
-    rendered(s.path(), &out, false);
-    let read = |file| {
-        let source = if file == "assets/search.json" {
-            common::asset(&out, file)
-        } else {
-            out.join(file)
-        };
-        fs::read_to_string(source).unwrap()
-    };
-    let unchanged = ["index.html", "index.md", "feed.xml"].map(read);
-    assert!(!out.join("practice").exists());
-    for file in [
-        "llms.txt",
-        "sitemap.xml",
-        "colophon/index.html",
-        "colophon/index.md",
-        "assets/search.json",
-        "statistics/index.html",
-    ] {
-        assert!(!read(file).contains("/practice/"), "{file}");
-    }
-
-    for open in [false, true] {
-        common::practice(s.path(), if open { common::PRACTICE_SALE } else { "" });
-        rendered(s.path(), &out, false);
-        assert_eq!(["index.html", "index.md", "feed.xml"].map(read), unchanged);
-        let page = read("practice/index.html");
-        let twin = read("practice/index.md");
-        assert!(
-            page.contains("href=\"https://course.example.org/course/sign-in/\" rel=\"noreferrer\"")
-        );
-        assert!(page.contains("href=\"https://help.example.org/support\" rel=\"noreferrer\""));
-        assert!(read("statistics/index.html").contains("<tr id=\"page-practice\""));
-        assert!(page.contains("The invented practice follows the open Wheel."));
-        assert!(twin.contains("The invented practice follows the open Wheel."));
-        assert!(twin.contains("https://course.example.org/course/sign-in/"));
-        assert!(read("approaches/index.html").contains("href=\"/practice/\""));
-        assert!(read("approaches/index.md").contains("](/practice/index.md)"));
-        for file in [
-            "llms.txt",
-            "sitemap.xml",
-            "colophon/index.html",
-            "colophon/index.md",
-            "assets/search.json",
-            "statistics/index.html",
-        ] {
-            let output = read(file);
-            assert!(output.contains("/practice/"), "{file}");
-            assert!(!output.contains("checkout.example.org"), "{file}");
-        }
-        for destination in [
-            "https://checkout.example.org/monthly",
-            "https://checkout.example.org/annual",
-        ] {
-            assert_eq!(page.contains(destination), open);
-            assert_eq!(twin.contains(destination), open);
-        }
-        assert!(!page.contains("<iframe"));
-        assert!(!page.contains("<script src=\"https://"));
-    }
-}
-
 /// The made-up offer page's checkout, paused and open, where its copy puts it.
 fn turned(page: &str, twin: &str, open: bool) {
     let link = if open {
@@ -9373,12 +9270,10 @@ fn refusals(root: &Path) -> Vec<String> {
 #[test]
 fn checkouts_and_the_symbolic_link_are_refused_anywhere_else() {
     let s = site();
-    common::practice(s.path(), common::PRACTICE_SALE);
     common::first_turn(s.path(), true);
     for (file, link) in [
         ("colophon", "[Buy](https://checkout.example.org/first-turn)"),
         ("install", "[Buy](/first-turn/checkout)"),
-        ("method", "[Give](https://checkout.example.org/monthly)"),
     ] {
         let path = s.path().join(format!("site/copy/{file}.md"));
         let copy = fs::read_to_string(&path).unwrap();
@@ -9388,7 +9283,6 @@ fn checkouts_and_the_symbolic_link_are_refused_anywhere_else() {
     for part in [
         "colophon/index.html: a checkout link belongs on /first-turn/ alone",
         "colophon/index.md: a checkout link belongs on /first-turn/ alone",
-        "method/index.html: a checkout link belongs on /practice/ alone",
         "/first-turn/checkout",
     ] {
         assert!(
@@ -9396,24 +9290,4 @@ fn checkouts_and_the_symbolic_link_are_refused_anywhere_else() {
             "{part:?} not in {found:#?}"
         );
     }
-}
-
-#[test]
-fn first_turn_and_practice_cannot_share_a_checkout() {
-    let s = site();
-    common::practice(s.path(), common::PRACTICE_SALE);
-    common::first_turn(s.path(), true);
-    common::change(
-        s.path(),
-        "site/site.toml",
-        common::FIRST_TURN_CHECKOUT,
-        "https://checkout.example.org/monthly",
-    );
-    let found = refusals(s.path());
-    assert!(
-        found
-            .iter()
-            .any(|p| p == "https://checkout.example.org/monthly: two offers share this checkout"),
-        "{found:#?}"
-    );
 }

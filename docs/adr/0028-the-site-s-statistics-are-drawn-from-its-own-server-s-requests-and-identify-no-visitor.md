@@ -4,12 +4,12 @@ Date: 2026-12-12
 
 ## Status
 
-Accepted, amended 2026-12-16 and twice on 2026-12-19.
+Accepted, amended 2026-12-16, twice on 2026-12-19, and 2026-12-30.
 
 Amended 2026-12-19 by the operator's decision of that day (16:21Z): decision
 10 is withdrawn, and no page of the site shows a count at its foot, as the
 section "Amended 2026-12-19" gives. Later the same day the course reader's
-pages followed, as the last section gives.
+pages followed, as the section on the course's pages gives.
 
 Amended 2026-12-16 by [ADR 0034](0034-the-map-and-the-thread-are-separate.md). A canonical Statistics row claims its retired paths, so the counts follow the page.
 
@@ -113,3 +113,10 @@ no counter there. The course's readings are still counted and keep their
 rows on Statistics. The reading index still tells a reader that a low count
 can show that someone visited a lesson few others read, and links to Statistics,
 where the counts are.
+
+## Amended 2026-12-30, the course implementation is archived
+
+Amended 2026-12-30. The course reading rows leave the site renderer with the
+first Guided Practice implementation, for the reasons recorded in
+[ADR 0030](0030-guided-practice-has-a-separate-member-service-and-one-public-practice.md#amended-2026-12-30-the-first-course-implementation-leaves-main).
+The public site's Statistics still uses the same counts contract.

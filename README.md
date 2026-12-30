@@ -278,7 +278,6 @@ this form serves: “Tincture” by pentaxis93, from
 | `guides/` | The editable HTML source of [The First Turn's listener's guide](guides/the-first-turn.html). |
 | `site/` | The site's settings, page template, copy, glossary, and scripts for the faces, search, sharing, and statistics. `site.toml` names the paths at which the host serves audio and [counts](docs/site.md#statistics). `site/wheel/` gives the Hub and the four Quarters, their anchor seeds, passes, and stations in order. `site/insights/` holds the Wheel's [insights](docs/site.md#the-insights), one file to each. `site/tags.toml` gives the display forms of tags whose wording differs from their names in the source. |
 | `tools/` | The Rust programs `tokens`, `site`, `song-release`, and `starter-kit`, the scripts `take-entry.sh` and `take-release.sh`, the browser driver that draws frames, and the tools that unpack, check, and measure faces. |
-| `tools/course/` | The Guided Practice service, the tool for preparing a private edition, the database migrations, and the test fixture. [docs/course.md](docs/course.md) gives the release procedure. |
 | `craft/` | The [style atlas](craft/skills/pujie-sigils/references/style_atlas.md), the [sound atlas](craft/skills/suno-sigils/references/sound_atlas.md), the circle's skills, the voice reference, the skills for editing prose and checking the glossary, and the craft's own rules and check ([craft/README.md](craft/README.md), [ADR 0025](docs/adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md)). |
 | `proof/`, `vendor/wff_web/` | The browser page that draws a kept face without a build, and the [pinned renderer](vendor/wff_web/README.md). |
 
@@ -366,16 +365,14 @@ Run these commands from the repository root.
 ```sh
 bin/check                        # repository checks and the loopback browser fixture
 bin/check --compare-renders      # also compare repeat site and chord renders
-sh tools/test/course-db.sh        # isolated PostgreSQL transaction checks
 ```
 
 The check needs the Rust toolchain from `rust-toolchain.toml`, Node 24
-with Corepack, Python 3, Chromium, `ffmpeg` and `ffprobe`, and PostgreSQL.
+with Corepack, Python 3, Chromium, `ffmpeg`, and `ffprobe`.
 With Nix, the runners use the Chromium builds at the pin in
-`tools/song-release/ffmpeg-pin` and can use the media tools and PostgreSQL
-from there. The pin's `playwright-driver` must match the version in
-`tools/frames/`. Without Nix, put the media tools and PostgreSQL's
-`initdb` and `pg_ctl` on PATH and install Playwright's browsers once.
+`tools/song-release/ffmpeg-pin` and can use the media tools from there. The
+pin's `playwright-driver` must match the version in `tools/frames/`. Without Nix, put the media tools on PATH and install
+Playwright's browsers once.
 
 ```sh
 cd tools/frames
@@ -414,9 +411,6 @@ more than the checkout.
   recordings kept outside Git. [docs/starter-kit.md](docs/starter-kit.md)
   gives the checks before release and the procedure for correction
   and withdrawal.
-- A deployment of Guided Practice needs a private edition, a database,
-  a mail service, and merchant access. [docs/course.md](docs/course.md)
-  gives the procedure. The public site builds without that service.
 
 ## Decisions
 
@@ -450,9 +444,9 @@ numbers.
 | [0033](docs/adr/0033-a-destination-s-metadata-is-claims-indexed-by-the-wheel-s-own-lenses.md) | A destination's metadata is claims that say where they come from, indexed by the Wheel's own lenses | 2026-12-16 | Accepted, amended |
 | [0032](docs/adr/0032-cognitive-instructions-are-removed-from-published-pages.md) | Cognitive instructions are removed from published pages | 2026-12-16 | Accepted, amended |
 | [0031](docs/adr/0031-an-entry-s-morphology-stays-in-its-source-and-no-surface-shows-it.md) | An entry's Morphology stays in its source, and no surface shows it | 2026-12-16 | Accepted |
-| [0030](docs/adr/0030-guided-practice-has-a-separate-member-service-and-one-public-practice.md) | Guided Practice has a separate member service and one public practice | 2026-12-16; amended 2026-12-16 | Accepted, amended |
+| [0030](docs/adr/0030-guided-practice-has-a-separate-member-service-and-one-public-practice.md) | Guided Practice has a separate member service and one public practice | 2026-12-16; amended 2026-12-16 and 2026-12-30 | Accepted, amended |
 | [0029](docs/adr/0029-every-destination-carries-multi-resolution-metadata-in-toml.md) | Every destination carries typed metadata and takes its structural facts from the graph | 2026-12-15; amended 2026-12-16 and 2026-12-26 | Accepted, amended |
-| [0028](docs/adr/0028-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md) | The site's statistics are drawn from its own server's requests and identify no visitor | 2026-12-12; amended 2026-12-16 and 2026-12-19 | Accepted, amended |
+| [0028](docs/adr/0028-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md) | The site's statistics are drawn from its own server's requests and identify no visitor | 2026-12-12; amended 2026-12-16, 2026-12-19, and 2026-12-30 | Accepted, amended |
 | [0027](docs/adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md) | Navigation is a priority throughout the site | 2026-12-14; amended 2026-12-15, 2026-12-16, and 2026-12-19 | Accepted, amended |
 | [0026](docs/adr/0026-the-starter-kit-is-built-outside-the-public-site.md) | The starter kit is built outside the public site | 2026-12-12; amended 2026-12-15 and 2026-12-23 | Accepted, amended |
 | [0025](docs/adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md) | The craft is kept in this repository, and a commit is checked by the rules it holds | 2026-12-09 | Accepted |

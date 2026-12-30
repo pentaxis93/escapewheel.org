@@ -58,10 +58,6 @@ pub struct Settings {
     /// The path under the origin where the host serves the counts, as
     /// `/counts`.
     pub counts: String,
-    /// A separate origin for course readings, once their rows are published.
-    pub course: Option<Course>,
-    /// Links for the public invitation, once its copy is installed.
-    pub practice: Option<Practice>,
     /// The offer page at `/first-turn/`, once its copy is installed.
     pub first_turn: Option<FirstTurn>,
     /// The security contact, served at `/.well-known/security.txt`.
@@ -78,33 +74,6 @@ pub struct Security {
     /// A date, a time, and an offset; RFC 9116 asks for less than a year
     /// ahead.
     pub expires: toml::value::Datetime,
-}
-
-/// The public course origin and its highest prepared Statistics row.
-#[derive(Debug, Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct Course {
-    pub origin: String,
-    pub rows: u32,
-}
-
-impl Course {
-    /// The origin with its optional trailing slash removed for joining paths.
-    #[must_use]
-    pub fn origin(&self) -> &str {
-        self.origin.trim_end_matches('/')
-    }
-}
-
-/// The public invitation's return routes and optional sale.
-#[derive(Debug, Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct Practice {
-    pub sign_in: String,
-    pub help: String,
-    pub monthly: Option<String>,
-    pub annual: Option<String>,
-    pub terms: Option<String>,
 }
 
 /// How a destination stands to what a claim of it states.

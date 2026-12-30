@@ -4,7 +4,8 @@ Date: 2026-12-16
 
 ## Status
 
-Accepted, amended 2026-12-16.
+Accepted, amended 2026-12-16 and 2026-12-30. The open practice remains in
+force. The first course implementation is retired.
 
 Amended 2026-12-16 by
 [ADR 0032](0032-cognitive-instructions-are-removed-from-published-pages.md),
@@ -42,10 +43,25 @@ progress, writing, merchant and session data outside the collector.
 
 ## Consequences
 
-The public site serves and builds independently of the course. The
-[course procedure](../course.md) coordinates the separate deployment with
-site publication, including verification of [Statistics rows](../course-counts.md)
-before activating an edition. Existing members keep the return route through
+The public site serves and builds independently of the course. The course
+procedure coordinates the separate deployment with site publication,
+including verification of Statistics rows before activating an edition. Existing members keep the return route through
 a sale pause. Withdraw outdated purchasing routes under
 [ADR 0014](0014-the-site-keeps-nothing-that-is-no-longer-true.md). Deploy steps
 gate live offers, sign-in, and lesson activation.
+
+## Amended 2026-12-30, the first course implementation leaves main
+
+Amended 2026-12-30. On December 16, 2026, the operator deferred the course
+until the Wheel had evolved further and a mailing list had grown. They kept
+its code on `main`. On December 24, 2026, the operator changed where the code
+is kept. The course they want needs a new design that can draw
+on the first implementation. In the meantime, keeping it on `main` adds work
+to every full site check and every change to the Wheel. Bringing back that
+implementation would take fresh work.
+
+The `guided-practice-archive` tag names commit
+`d9e7c64600bee8fc21cd95648af99982c68286f9` on this repository's Radicle forge.
+It holds the member service, authoring tool, site integration, checks, and
+operating guides at `docs/course.md` and `docs/course-counts.md`. The Wheel's
+faces, songs, and sequence remain open on the site.

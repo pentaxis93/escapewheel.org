@@ -1,5 +1,8 @@
 # Guided Practice Implementation Plan
 
+The operator deferred the course on December 16, 2026. [ADR 0030](../../adr/0030-guided-practice-has-a-separate-member-service-and-one-public-practice.md)
+records the December 24 decision to archive this implementation and gives the tag.
+
 > **For agentic workers:** Use superpowers:executing-plans or
 > superpowers:subagent-driven-development within the assigned task.
 > Read the order, shared rules, and the linked design before starting.

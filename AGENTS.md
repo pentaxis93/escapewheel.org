@@ -19,8 +19,7 @@ the liaison speaks for the operator in the city. A rig is a repository the city 
 on Babbie. A hand is a session the city starts for one piece of work.
 
 Run `bin/check` from the repository root. The
-[README's checks](README.md#the-repository-checks) give the prerequisites
-and the separate course database check.
+[README's checks](README.md#the-repository-checks) give the prerequisites.
 
 Delivery: Radicle patches to `main` of `rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6`, by
 the WeForge pack's radicle skill. A change is done once its patch is merged.

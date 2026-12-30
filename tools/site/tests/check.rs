@@ -3241,10 +3241,8 @@ fn the_counts_setting_is_a_path_the_site_writes_nothing_under() {
         ("/audio", "/counts#fragment"),
         ("/audio", "/a:b"),
         ("/audio", "/statistics"),
-        ("/audio", "/course"),
-        ("/audio", "/practice/counts"),
-        ("/audio", "/./course/counts"),
-        ("/audio", "/%63ourse/counts"),
+        ("/audio", "/./entries/counts"),
+        ("/audio", "/%65ntries/counts"),
         ("/audio", "/entries/counts"),
         ("/audio", "/feed.xml"),
         ("/audio", "/audio"),
@@ -4184,94 +4182,6 @@ fn a_pass_names_its_operations_by_the_glossarys_terms() {
             .any(|n| n.contains("Pass 1") && n.ends_with("operations: it names no term")),
         "{:?}",
         got.notices
-    );
-}
-
-#[test]
-fn course_counts_require_a_distinct_https_origin_and_positive_rows() {
-    let s = site();
-    let path = s.path().join("site/site.toml");
-    let settings = fs::read_to_string(&path).unwrap();
-    let set = |origin: &str, rows: u32| {
-        fs::write(
-            &path,
-            format!("{settings}\n[course]\norigin = \"{origin}\"\nrows = {rows}\n"),
-        )
-        .unwrap();
-        problems(s.path())
-    };
-    assert!(set("https://course.example.org/", 16).is_empty());
-    assert!(
-        set("https://course.example.org", 0)
-            .iter()
-            .any(|e| e.contains("course.rows"))
-    );
-    for origin in [
-        "http://course.example.org",
-        "https://escapewheel.org",
-        "https://WWW.escapewheel.org.:8443",
-        "https://escapewheel.weforge.page",
-        "https://z3qzbqqjpzaqnq1nrfuxxut7exnb6.weforge.page",
-        "https://key@course.example.org",
-        "https://course.example.org/other",
-        "https://course.example.org/?",
-        "https://course.example.org/#",
-    ] {
-        assert!(
-            set(origin, 16).iter().any(|e| e.contains("course.origin")),
-            "{origin}"
-        );
-    }
-}
-
-#[test]
-fn a_practice_sale_requires_two_distinct_checkout_links_and_reviewed_terms() {
-    let s = site();
-    let set = |extra: &str| common::practice(s.path(), extra);
-    let monthly = "https://checkout.example.org/monthly";
-    let annual = "https://checkout.example.org/annual";
-    let terms = "https://help.example.org/membership";
-    set(&format!("monthly = \"{monthly}\"\n"));
-    has(
-        s.path(),
-        "practice.monthly, practice.annual, and practice.terms",
-    );
-    set(&format!("monthly = \"{monthly}\"\nannual = \"{annual}\"\n"));
-    has(
-        s.path(),
-        "practice.monthly, practice.annual, and practice.terms",
-    );
-    set(&format!(
-        "monthly = \"{monthly}\"\nannual = \"{annual}\"\nterms = \"{terms}\"\n"
-    ));
-    assert!(problems(s.path()).is_empty());
-    for invalid in [
-        "https://checkout.example.org/monthly?utm_source=trial",
-        "https://redacted@checkout.example.org/annual",
-        "https://checkout.example.org/annual#purchase",
-        "http://checkout.example.org/annual",
-        monthly,
-    ] {
-        set(&format!(
-            "monthly = \"{monthly}\"\nannual = \"{invalid}\"\nterms = \"{terms}\"\n"
-        ));
-        has(s.path(), "practice checkout links");
-    }
-}
-
-#[test]
-fn no_practice_invitation_can_be_left_without_the_public_offer() {
-    let s = site();
-    let path = s.path().join("site/copy/approaches.md");
-    let approaches = fs::read_to_string(&path).unwrap();
-    fs::write(
-        &path,
-        format!("{approaches}\n[Guided Practice](/practice/)\n"),
-    )
-    .unwrap();
-    has(
-        s.path(),
-        "site/copy/approaches.md: a practice link needs the public offer",
     );
 }
 

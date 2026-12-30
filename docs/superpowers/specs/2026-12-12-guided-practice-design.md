@@ -6,6 +6,9 @@ Home: escapewheel.org
 
 Date: 2026-12-12
 
+The operator deferred the course on December 16, 2026. [ADR 0030](../../adr/0030-guided-practice-has-a-separate-member-service-and-one-public-practice.md)
+records the December 24 decision to archive this implementation and gives the tag.
+
 ## Intent
 
 Anyone can follow the Wheel at [escapewheel.org](https://escapewheel.org/).

@@ -18,18 +18,13 @@ audio = "/audio"
 # docs/superpowers/specs/2026-12-12-wheel-statistics-design.md.
 counts = "/counts"
 
-# At deployment, [course] names a separate HTTPS origin and the highest
-# lesson number with a Statistics row. Omit it until those rows are ready.
-# The optional [practice] supplies public links for site/copy/practice.md.
-# Publish that copy and its Approaches link only when the offer is ready.
 # The optional [first_turn] gives /first-turn/ its title, listings, and
 # checkout for site/copy/first-turn.md (docs/site.md). Add both, and point
 # Approaches at the page, only when the page is ready.
 
 # The site's security contact, served at /.well-known/security.txt by
-# RFC 9116: the operator's decision of 2026-12-19, since a security contact
-# is the convention for a site that runs a member service. The address
-# reaches the operator. The file holds until `expires`, which RFC 9116 asks
-# to be less than a year ahead: move it forward before it passes. It is an
-# inline table, so that the keys after it in a file stay the file's own.
+# RFC 9116. The operator chose it on 2026-12-19, when the planned member
+# service made a security contact customary. The address reaches the operator.
+# RFC 9116 asks that `expires` be less than a year ahead. Move it forward
+# before it passes. Keep it inline so later keys stay at the top level.
 security = { contact = "mailto:contact@escapewheel.org", expires = 2027-12-01T00:00:00Z }
