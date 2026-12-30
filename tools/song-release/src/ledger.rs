@@ -27,6 +27,8 @@ pub struct Song {
     pub reason: Option<String>,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub notified: bool,
+    #[serde(default)]
+    pub notice_revision: u64,
 }
 
 #[derive(Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -110,7 +112,7 @@ struct LegacySong {
     parked: Option<String>,
     liaison: Option<IgnoredAny>,
     #[serde(default)]
-    told: BTreeMap<String, IgnoredAny>,
+    told: BTreeMap<String, Moment>,
 }
 
 #[derive(Deserialize)]
@@ -132,16 +134,27 @@ impl From<Legacy> for Ledger {
                     Some(LegacyState::Parked) => {
                         (State::Parked, old.parked, old.told.contains_key("parked"))
                     }
-                    None => (State::Waiting, None, !old.told.is_empty()),
+                    None => {
+                        let last = old.told.iter().max_by_key(|(_, sent)| *sent);
+                        (
+                            State::Waiting,
+                            last.map(|(check, _)| format!("{check}: ")),
+                            last.is_some(),
+                        )
+                    }
                 };
+                let title = old
+                    .title
+                    .or_else(|| (state == State::Uploaded).then(|| entry.clone()));
                 (
                     entry,
                     Song {
                         state,
-                        title: old.title,
+                        title,
                         video: old.video,
                         reason,
                         notified,
+                        ..Song::default()
                     },
                 )
             })

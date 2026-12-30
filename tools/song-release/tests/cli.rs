@@ -22,43 +22,28 @@ fn contents(home: &Path) -> BTreeMap<PathBuf, Option<Vec<u8>>> {
 }
 
 #[test]
-fn no_argument_is_still_usage_and_runs_nothing() {
+fn missing_and_unknown_commands_print_usage_without_reading_settings() {
     let home = tempfile::tempdir().unwrap();
-    // Missing and malformed settings must both be irrelevant to a bare invocation.
+    let config = home.path().join(".config/song-release");
     for malformed in [false, true] {
         if malformed {
-            let config = home.path().join(".config/song-release");
             fs::create_dir_all(&config).unwrap();
             fs::write(config.join("config.toml"), "not valid TOML = [").unwrap();
         }
         let before = contents(home.path());
-        let output = Command::new(env!("CARGO_BIN_EXE_song-release"))
-            .env("HOME", home.path())
-            .current_dir(home.path())
-            .output()
-            .unwrap();
-
-        assert_eq!(
-            contents(home.path()),
-            before,
-            "bare invocation changed HOME"
-        );
-        assert_eq!(
-            output.status.code(),
-            Some(2),
-            "bare invocation must be usage"
-        );
-        let printed = format!(
-            "{}{}",
-            String::from_utf8_lossy(&output.stdout),
-            String::from_utf8_lossy(&output.stderr)
-        );
-        assert!(printed.contains("usage:"), "missing usage: {printed}");
-        assert!(
-            printed.contains("song-release"),
-            "missing tool name: {printed}"
-        );
-        assert!(!printed.contains("config.toml"), "read settings: {printed}");
+        for argument in [None, Some("not-a-command")] {
+            let output = Command::new(env!("CARGO_BIN_EXE_song-release"))
+                .args(argument)
+                .env("HOME", home.path())
+                .current_dir(home.path())
+                .output()
+                .unwrap();
+            assert_eq!(contents(home.path()), before);
+            assert_eq!(output.status.code(), Some(2));
+            let printed = String::from_utf8_lossy(&output.stderr);
+            assert!(printed.contains("usage: song-release"));
+            assert!(!printed.contains("config.toml"));
+        }
     }
 }
 
@@ -82,26 +67,6 @@ fn run_without_settings_names_the_file_with_status_2() {
         "missing settings file was not named: {diagnostic}"
     );
     assert!(output.stdout.is_empty());
-}
-
-#[test]
-fn an_unknown_argument_is_usage_with_status_2() {
-    let home = tempfile::tempdir().unwrap();
-    let output = Command::new(env!("CARGO_BIN_EXE_song-release"))
-        .arg("not-a-command")
-        .env("HOME", home.path())
-        .current_dir(home.path())
-        .output()
-        .unwrap();
-    assert_eq!(output.status.code(), Some(2));
-    let printed = format!(
-        "{}{}",
-        String::from_utf8_lossy(&output.stdout),
-        String::from_utf8_lossy(&output.stderr)
-    );
-    assert!(printed.contains("usage:"));
-    assert!(printed.contains("song-release"));
-    assert!(contents(home.path()).is_empty());
 }
 
 #[test]

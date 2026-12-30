@@ -20,6 +20,8 @@ tools. The timer runs `song-release run` every ten minutes when
 The take uses the working repository's deploy key, with the account's
 GitHub sign-in until the deploy key is added.
 
+## Settings
+
 The required settings are the mail route, in a mode 0600 file in a mode
 0700 directory. Use the actual city directory in place of the placeholder.
 
@@ -99,14 +101,16 @@ service clear it after use.
 
 A failed mail send is tried again. The ledger records successful notices
 and Gas City's deduplication suppresses a replay while the earlier message
-is still live in its mailbox.
+is still live in its mailbox. A different waiting check or a new park after
+unparking gets its own notice.
 
 For a parked entry, inspect the channel in Studio, including its nonpublic
 videos. If the ledger has an ID, resolve its visibility first. Unparking it
 schedules a lookup of that video. If the ledger has no ID, establish whether
 the first upload finished before you authorize another attempt by unparking.
 The next run still checks the channel before sending media. YouTube quotas
-and upload limits can defer channel access. An unreadable ledger stops the
+and upload limits can defer channel access. The job keeps pending uploads
+while it waits for access. An unreadable ledger stops the
 job and is left in place for the Mayor to investigate.
 
 ## Upgrade and rollback on Babbie
@@ -119,8 +123,8 @@ job and is left in place for the Mayor to investigate.
    and grant work with either build. Run `song-release prove` while the
    timer is stopped. It uses synthetic media.
 3. Start the timer when ready for the first live run. In the service
-   journal, look for a held run, a failed channel lookup, or a parked
-   song needing attention. Check the first ledger after the service
+   journal, look for any failed channel lookup or parked song needing
+   attention. Check the first ledger after the service
    exits. It has `version: 2` and keeps the earlier uploaded IDs and
    notified states. An earlier in-doubt song has either settled,
    parked, or is still pending while channel access is held. The

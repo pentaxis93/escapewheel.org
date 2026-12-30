@@ -33,15 +33,7 @@ impl Setup {
         places.token = format!("{}/token", server.address());
         places.api = format!("{}/api", server.address());
         places.upload = format!("{}/upload", server.address());
-        fs::create_dir_all(&places.config).unwrap();
-        fs::write(places.grant_file(), serde_json::to_vec(&json!({
-            "client_id":"made-up.apps.googleusercontent.com",
-            "client_secret":"GOCSPX-MADE-UP-SECRET",
-            "refresh_token":"1//MADE-UP-REFRESH",
-            "scopes":["https://www.googleapis.com/auth/youtube.upload","https://www.googleapis.com/auth/youtube.readonly"],
-            "channel":{"id":"UCmadeup","title":"Made-up channel","handle":"@made-up","uploads":"UUmadeup"},
-            "granted":"2026-12-06T00:00:00Z"
-        })).unwrap()).unwrap();
+        write_grant(&places);
         Self { home, places }
     }
 
@@ -62,6 +54,18 @@ impl Setup {
         fs::write(&path, b"0123456789").unwrap();
         path
     }
+}
+
+fn write_grant(places: &Places) {
+    fs::create_dir_all(&places.config).unwrap();
+    fs::write(places.grant_file(), serde_json::to_vec(&json!({
+        "client_id":"made-up.apps.googleusercontent.com",
+        "client_secret":"GOCSPX-MADE-UP-SECRET",
+        "refresh_token":"1//MADE-UP-REFRESH",
+        "scopes":["https://www.googleapis.com/auth/youtube.upload","https://www.googleapis.com/auth/youtube.readonly"],
+        "channel":{"id":"UCmadeup","title":"Made-up channel","handle":"@made-up","uploads":"UUmadeup"},
+        "granted":"2026-12-06T00:00:00Z"
+    })).unwrap()).unwrap();
 }
 
 fn response(status: u16, headers: &[(&str, &str)], body: &str) -> Answer {
@@ -326,9 +330,10 @@ fn an_unreadable_or_malformed_answer_never_becomes_a_video() {
 
 #[test]
 fn a_grant_is_replaced_whole_at_mode_0600_and_a_failed_write_leaves_the_previous_one() {
-    let server = Standin::start();
-    let setup = Setup::new(&server);
-    let path = setup.places.grant_file();
+    let home = tempfile::tempdir().unwrap();
+    let places = Places::read(home.path()).unwrap();
+    write_grant(&places);
+    let path = places.grant_file();
     let grant = Grant::read(&path).unwrap_or_else(|_| panic!("read grant"));
     assert!(grant.write(&path).is_ok());
     assert_eq!(
@@ -336,12 +341,11 @@ fn a_grant_is_replaced_whole_at_mode_0600_and_a_failed_write_leaves_the_previous
         0o600
     );
     let before = fs::read(&path).unwrap();
-    let blocked = setup.places.config.join("blocked");
+    let blocked = places.config.join("blocked");
     fs::create_dir(&blocked).unwrap();
     assert!(grant.write(&blocked).is_err());
     assert_eq!(fs::read(&path).unwrap(), before);
-    assert_eq!(fs::read_dir(&setup.places.config).unwrap().count(), 2);
-    server.finish();
+    assert_eq!(fs::read_dir(&places.config).unwrap().count(), 2);
 }
 
 #[test]
@@ -360,4 +364,26 @@ fn a_listing_renews_only_once_across_all_of_its_pages() {
     server.answer("GET", &next, Answer::json(200, &fixture("uploads-2")));
     assert!(matches!(api.uploads(), Err(Google::Refused)));
     assert_eq!(server.requests().len(), 5);
+}
+
+#[test]
+fn opening_distinguishes_channel_wide_refusals_from_a_package_rejection() {
+    let server = Standin::start();
+    let setup = Setup::new(&server);
+    let mut api = setup.renewed(&server);
+    for (status, reason, expected) in [
+        (403, "accessNotConfigured", Google::Forbidden),
+        (403, "insufficientPermissions", Google::Refused),
+        (403, "quotaExceeded", Google::Quota),
+        (403, "uploadLimitExceeded", Google::UploadLimit),
+        (400, "invalidTitle", Google::Rejected),
+    ] {
+        server.answer(
+            "POST",
+            "/upload?uploadType=resumable&part=snippet%2Cstatus",
+            error(status, reason),
+        );
+        assert_eq!(api.open("{}", 10), Err(expected));
+    }
+    server.finish();
 }

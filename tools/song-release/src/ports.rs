@@ -46,6 +46,7 @@ pub enum Google {
     Quota,
     UploadLimit,
     Rejected,
+    Forbidden,
     Unanswered,
     Unreachable,
 }

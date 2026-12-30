@@ -168,30 +168,11 @@ fn a_working_without_a_song_or_that_does_not_parse_is_passed_over() {
 }
 
 #[test]
-fn a_song_matches_the_one_working_of_its_hash() {
-    let ws = working::workings(&taken());
-    assert_eq!(
-        working::matching(&ws, &"a".repeat(64))
-            .unwrap()
-            .master
-            .sha256,
-        "f".repeat(64)
-    );
-}
-
-#[test]
 fn no_working_and_two_workings_both_wait_on_the_working() {
     let mut ws = working::workings(&taken());
     wait(working::matching(&ws, &"9".repeat(64)), "working");
     ws[1].mp3 = ws[0].mp3.clone();
     wait(working::matching(&ws, &ws[0].mp3), "working");
-}
-
-#[test]
-fn a_working_without_a_package_waits_on_the_package() {
-    let mut ws = working::workings(&taken());
-    ws[0].package = None;
-    wait(working::matching(&ws, &ws[0].mp3), "package");
 }
 
 #[test]

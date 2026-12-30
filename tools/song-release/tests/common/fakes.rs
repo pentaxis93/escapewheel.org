@@ -8,7 +8,7 @@ use song_release::{
 };
 use std::{
     cell::{Cell, RefCell},
-    collections::{BTreeMap, BTreeSet},
+    collections::BTreeMap,
     fs,
     path::{Path, PathBuf},
 };
@@ -79,7 +79,7 @@ pub struct FakeChannel {
     pub opened: Vec<serde_json::Value>,
     pub lists: usize,
     pub sends: usize,
-    pub fail_listing: bool,
+    pub listing_error: Option<Google>,
     pub lose_reply: bool,
     pub die_after_accepting: bool,
     pub has_no_channel_match: bool,
@@ -90,8 +90,8 @@ impl Channel for FakeChannel {
     }
     fn uploads(&mut self) -> Result<Vec<Video>, Google> {
         self.lists += 1;
-        if self.fail_listing {
-            return Err(Google::Unanswered);
+        if let Some(error) = self.listing_error {
+            return Err(error);
         }
         Ok(self
             .videos
@@ -166,10 +166,11 @@ impl Framer for FakeFramer {
     }
 }
 
+type DeliveredMail = (String, bool, String, String, String);
+
 #[derive(Default)]
 pub struct FakeMail {
-    pub sent: RefCell<Vec<(String, bool, String, String)>>,
-    keys: RefCell<BTreeSet<String>>,
+    pub sent: RefCell<Vec<DeliveredMail>>,
     pub fail: Cell<bool>,
 }
 impl Mail for FakeMail {
@@ -184,11 +185,9 @@ impl Mail for FakeMail {
         if self.fail.get() {
             return Err(SECRET.into());
         }
-        if self.keys.borrow_mut().insert(key.into()) {
-            self.sent
-                .borrow_mut()
-                .push((to.into(), notify, subject.into(), body.into()));
-        }
+        self.sent
+            .borrow_mut()
+            .push((to.into(), notify, subject.into(), body.into(), key.into()));
         Ok(())
     }
 }
@@ -228,7 +227,7 @@ impl Rig {
                 opened: vec![],
                 lists: 0,
                 sends: 0,
-                fail_listing: false,
+                listing_error: None,
                 lose_reply: false,
                 die_after_accepting: false,
                 has_no_channel_match: false,

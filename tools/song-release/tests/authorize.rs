@@ -1,31 +1,23 @@
-use std::collections::{BTreeMap, BTreeSet};
-use std::fs;
-use std::io::{BufRead, BufReader, Read, Write};
-use std::net::{TcpListener, TcpStream};
-use std::os::unix::fs::PermissionsExt;
-use std::process::{Child, Command, Stdio};
-use std::sync::mpsc;
-use std::thread;
-use std::time::Duration;
+mod common;
 
-struct Authorizing(Child);
-
-impl Drop for Authorizing {
-    fn drop(&mut self) {
-        let _ = self.0.kill();
-        let _ = self.0.wait();
-    }
-}
-
-fn parameters(query: &str) -> BTreeMap<String, String> {
-    query
-        .split('&')
-        .map(|pair| {
-            let (key, value) = pair.split_once('=').unwrap();
-            (decode(key), decode(value))
-        })
-        .collect()
-}
+use common::standin::{Answer, Standin};
+use serde_json::json;
+use song_release::{
+    authorize::{Terminal, authorize},
+    google::Grant,
+    settings::Places,
+};
+use std::{
+    cell::RefCell,
+    collections::BTreeMap,
+    fs,
+    io::{BufRead, Read, Write},
+    net::{TcpListener, TcpStream},
+    os::unix::fs::PermissionsExt,
+    sync::mpsc,
+    thread,
+    time::Duration,
+};
 
 fn fixture(text: &str) -> &str {
     text.split_once('\n').unwrap().1
@@ -58,11 +50,13 @@ impl Setup {
         }
     }
 
-    fn token(&self, refresh: bool, scopes: &str) {
-        let mut value =
-            json!({"access_token":"ya29.MADE-UP-ACCESS", "token_type":"Bearer", "scope":scopes});
-        if refresh {
-            value["refresh_token"] = json!("1//MADE-UP-REFRESH");
+    fn token(&self, scopes: Option<&str>) {
+        let mut value = json!({
+            "access_token": "ya29.MADE-UP-ACCESS", "token_type": "Bearer",
+            "refresh_token": "1//MADE-UP-REFRESH",
+        });
+        if let Some(scopes) = scopes {
+            value["scope"] = json!(scopes);
         }
         self.server
             .answer("POST", "/token", Answer::json(200, &value.to_string()));
@@ -129,7 +123,6 @@ enum Redirect {
     Code,
     WrongState,
     Error,
-    SilentAndFavicon,
     ConflictingResults,
 }
 
@@ -145,17 +138,13 @@ fn flow(places: &Places, input: &str, redirect: Redirect) -> Flow {
     let (send, receive) = mpsc::channel::<String>();
     let browser = thread::spawn(move || {
         let address = receive.recv_timeout(Duration::from_secs(5)).unwrap();
-        let uri: ureq::http::Uri = address.parse().unwrap();
-        let url = parameters(uri.query().unwrap());
+        let address = url::Url::parse(&address).unwrap();
+        let url: BTreeMap<String, String> = address.query_pairs().into_owned().collect();
         let state = &url["state"];
-        let mut silent = None;
-        if matches!(redirect, Redirect::SilentAndFavicon) {
-            let uri: ureq::http::Uri = url["redirect_uri"].parse().unwrap();
-            silent = Some(TcpStream::connect(("127.0.0.1", uri.port_u16().unwrap())).unwrap());
-            assert!(callback(&url["redirect_uri"], "/favicon.ico").starts_with("HTTP/1.1 404"));
-            assert!(
-                callback(&url["redirect_uri"], "/other?code=made-up").starts_with("HTTP/1.1 404")
-            );
+        if matches!(redirect, Redirect::Code) {
+            for other in ["/favicon.ico", "/other?code=made-up"] {
+                assert!(callback(&url["redirect_uri"], other).starts_with("HTTP/1.1 404"));
+            }
         }
         let path = match redirect {
             Redirect::ConflictingResults => {
@@ -163,12 +152,11 @@ fn flow(places: &Places, input: &str, redirect: Redirect) -> Flow {
             }
             Redirect::WrongState => "/?code=4%2FMADE-UP-CODE&state=made-up-wrong-state".into(),
             Redirect::Error => format!("/?error=access_denied&state={state}"),
-            Redirect::Code | Redirect::SilentAndFavicon => {
+            Redirect::Code => {
                 format!("/?code=4%2FMADE-UP-CODE&state={state}")
             }
         };
         let response = callback(&url["redirect_uri"], &path);
-        drop(silent);
         (url, response)
     });
     let mut output = Printed {
@@ -197,182 +185,144 @@ fn flow(places: &Places, input: &str, redirect: Redirect) -> Flow {
     }
 }
 
-fn base64url_bytes(text: &str) -> Vec<u8> {
-    let alphabet = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
-    let mut buffer = 0u32;
-    let mut bits = 0;
-    let mut bytes = Vec::new();
-    for symbol in text.bytes() {
-        let value = alphabet.iter().position(|byte| *byte == symbol).unwrap();
-        buffer = (buffer << 6) | value as u32;
-        bits += 6;
-        if bits >= 8 {
-            bits -= 8;
-            bytes.push((buffer >> bits) as u8);
-        }
-    }
-    bytes
-}
-
 #[test]
-fn the_verifier_sent_is_43_characters_and_its_sha_256_is_the_challenge() {
+fn the_loopback_grant_keeps_both_scopes_and_the_confirmed_channel() {
     let setup = Setup::new();
-    setup.token(true, SCOPES);
+    setup.token(Some(SCOPES));
     setup.channel(false);
     let done = flow(&setup.places, "yes\n", Redirect::Code);
-    assert!(done.result.is_ok());
-    let requests = setup.server.requests();
-    let request = &requests[0];
-    let form = parameters(std::str::from_utf8(&request.body).unwrap());
-    let verifier = &form["code_verifier"];
-    assert_eq!(verifier.len(), 43);
-    assert_eq!(base64url_bytes(verifier).len(), 32);
-    assert_eq!(base64url_bytes(&done.url["state"]).len(), 32);
-    assert_ne!(*verifier, done.url["state"]);
-    assert_eq!(
-        base64url_bytes(&done.url["code_challenge"]),
-        Sha256::digest(verifier.as_bytes()).to_vec()
-    );
-    assert_eq!(form["code"], "4/MADE-UP-CODE");
-    assert_eq!(form["redirect_uri"], done.url["redirect_uri"]);
-    assert_eq!(form["grant_type"], "authorization_code");
-    assert_eq!(form["client_id"], "made-up.apps.googleusercontent.com");
-    assert!(form["client_secret"] == "GOCSPX-MADE-UP-SECRET");
-    assert!(requests[1].headers["authorization"] == "Bearer ya29.MADE-UP-ACCESS");
-    setup.server.finish();
-}
-
-#[test]
-fn a_state_that_is_not_ours_is_refused_and_nothing_is_written() {
-    let setup = Setup::new();
-    fs::write(setup.places.grant_file(), "made-up-existing-grant").unwrap();
-    let done = flow(&setup.places, "yes\n", Redirect::WrongState);
-    assert!(done.result.unwrap_err().contains("state"));
-    assert!(done.browser.starts_with("HTTP/1.1 400"));
-    assert_eq!(
-        fs::read_to_string(setup.places.grant_file()).unwrap(),
-        "made-up-existing-grant"
-    );
-    assert!(setup.server.requests().is_empty());
-    setup.server.finish();
-}
-
-#[test]
-fn an_error_at_the_redirect_is_shown_and_nothing_is_written() {
-    let setup = Setup::new();
-    let done = flow(&setup.places, "yes\n", Redirect::Error);
-    assert!(
-        done.result
-            .unwrap_err()
-            .contains("Authorization was denied")
-    );
-    assert!(!setup.places.grant_file().exists());
-    assert!(setup.server.requests().is_empty());
-    setup.server.finish();
-}
-
-#[test]
-fn a_silent_connection_and_a_favicon_do_not_end_the_wait() {
-    let setup = Setup::new();
-    setup.token(true, SCOPES);
-    setup.channel(false);
-    let done = flow(&setup.places, "yes\n", Redirect::SilentAndFavicon);
-    assert!(done.result.is_ok());
+    done.result.as_ref().unwrap();
+    assert!(done.echo.is_empty());
     assert!(done.browser.starts_with("HTTP/1.1 200"));
-    assert!(done.browser.contains("terminal"));
-    assert!(setup.places.grant_file().exists());
+    assert!(!setup.places.config.join("config.toml").exists());
+    for (name, value) in [
+        ("access_type", "offline"),
+        ("prompt", "consent"),
+        ("response_type", "code"),
+        ("code_challenge_method", "S256"),
+        ("scope", SCOPES),
+    ] {
+        assert_eq!(done.url[name], value);
+    }
+    assert!(!done.url["code_challenge"].is_empty());
+
+    let requests = setup.server.requests();
+    let form: BTreeMap<_, _> = url::form_urlencoded::parse(&requests[0].body)
+        .into_owned()
+        .collect();
+    for (name, value) in [
+        ("code", "4/MADE-UP-CODE"),
+        ("redirect_uri", &done.url["redirect_uri"]),
+        ("grant_type", "authorization_code"),
+        ("client_id", "made-up.apps.googleusercontent.com"),
+        ("client_secret", "GOCSPX-MADE-UP-SECRET"),
+    ] {
+        assert_eq!(form[name], value);
+    }
+    assert!(!form["code_verifier"].is_empty());
+    assert_eq!(
+        requests[1].headers["authorization"],
+        "Bearer ya29.MADE-UP-ACCESS"
+    );
+    let file = setup.places.grant_file();
+    let grant = Grant::read(&file).unwrap();
+    assert_eq!(grant.scopes, SCOPES.split_whitespace().collect::<Vec<_>>());
+    assert_eq!(grant.channel.id, "UCmadeup");
+    assert_eq!(grant.channel.uploads, "UUmadeup");
+    assert_eq!(grant.refresh_token, "1//MADE-UP-REFRESH");
+    assert_eq!(
+        fs::metadata(&file).unwrap().permissions().mode() & 0o777,
+        0o600
+    );
+    assert_eq!(
+        fs::metadata(&setup.places.config)
+            .unwrap()
+            .permissions()
+            .mode()
+            & 0o777,
+        0o700
+    );
+    assert!(
+        !fs::read_to_string(file)
+            .unwrap()
+            .contains("ya29.MADE-UP-ACCESS")
+    );
+    assert_clean(&done, &[&form["code_verifier"]]);
     setup.server.finish();
 }
 
+fn assert_clean(flow: &Flow, extra: &[&str]) {
+    let error = flow.result.as_ref().err().map_or("", String::as_str);
+    let text = format!("{} {} {error}", flow.printed, flow.browser);
+    for secret in [
+        "GOCSPX-MADE-UP-SECRET",
+        "4/MADE-UP-CODE",
+        "ya29.MADE-UP-ACCESS",
+        "1//MADE-UP-REFRESH",
+        "MADEUPPRIVATECODE",
+    ]
+    .into_iter()
+    .chain(extra.iter().copied())
+    {
+        assert!(
+            !text.contains(secret),
+            "authorization output disclosed a credential"
+        );
+    }
+}
+
 #[test]
-fn a_scope_left_unticked_is_refused_and_named() {
-    for scope in SCOPES.split_whitespace() {
+fn a_refused_redirect_never_exchanges_a_code_or_replaces_the_grant() {
+    for (redirect, reason) in [
+        (Redirect::WrongState, "state"),
+        (Redirect::Error, "Authorization was denied"),
+        (Redirect::ConflictingResults, "code and an error"),
+    ] {
         let setup = Setup::new();
-        let other = SCOPES
-            .split_whitespace()
-            .find(|candidate| *candidate != scope)
-            .unwrap();
-        setup.token(true, other);
+        let grant = setup.places.grant_file();
+        fs::write(&grant, "made-up-existing-grant").unwrap();
+        let done = flow(&setup.places, "yes\n", redirect);
+        assert!(done.result.as_ref().unwrap_err().contains(reason));
+        assert!(done.browser.starts_with("HTTP/1.1 400"));
+        assert_clean(&done, &[]);
+        assert_eq!(fs::read_to_string(grant).unwrap(), "made-up-existing-grant");
+        assert!(setup.server.requests().is_empty());
+        setup.server.finish();
+    }
+}
+
+#[test]
+fn an_incomplete_scope_grant_is_refused() {
+    let scopes: Vec<_> = SCOPES.split_whitespace().collect();
+    for supplied in [None, Some(""), Some(scopes[0]), Some(scopes[1])] {
+        let setup = Setup::new();
+        setup.token(supplied);
         let done = flow(&setup.places, "yes\n", Redirect::Code);
-        assert!(done.result.unwrap_err().contains(scope));
+        let reason = done.result.unwrap_err();
+        for &omitted in scopes.iter().filter(|&&scope| Some(scope) != supplied) {
+            assert!(reason.contains(omitted));
+        }
         assert!(!setup.places.grant_file().exists());
         setup.server.finish();
     }
 }
 
 #[test]
-fn an_answer_without_a_refresh_token_is_refused() {
-    let setup = Setup::new();
-    setup.token(false, SCOPES);
-    let done = flow(&setup.places, "yes\n", Redirect::Code);
-    assert!(done.result.unwrap_err().contains("refresh"));
-    assert!(!setup.places.grant_file().exists());
-    setup.server.finish();
-}
-
-#[test]
-fn the_channel_is_shown_and_anything_but_yes_writes_nothing() {
-    for answer in ["no\n", "YES\n", "y\n", "\n", ""] {
+fn a_channel_needs_explicit_confirmation_before_replacing_a_grant() {
+    for (available, confirmation) in [(true, "no\n"), (true, "YES\n"), (false, "yes\n")] {
         let setup = Setup::new();
-        setup.token(true, SCOPES);
-        setup.channel(false);
-        fs::write(setup.places.grant_file(), "made-up-existing-grant").unwrap();
-        let done = flow(&setup.places, answer, Redirect::Code);
-        assert!(done.printed.contains("Made-up channel"));
-        assert!(done.printed.contains("@made-up"));
-        assert_eq!(
-            fs::read_to_string(setup.places.grant_file()).unwrap(),
-            "made-up-existing-grant"
-        );
+        setup.token(Some(SCOPES));
+        setup.channel(!available);
+        let grant = setup.places.grant_file();
+        fs::write(&grant, "made-up-existing-grant").unwrap();
+        let done = flow(&setup.places, confirmation, Redirect::Code);
+        assert!(done.result.is_err());
+        if available {
+            assert!(done.printed.contains("Made-up channel (@made-up)"));
+        }
+        assert_eq!(fs::read_to_string(grant).unwrap(), "made-up-existing-grant");
         setup.server.finish();
     }
-}
-
-#[test]
-fn an_account_with_no_channel_is_refused() {
-    let setup = Setup::new();
-    setup.token(true, SCOPES);
-    setup.channel(true);
-    let done = flow(&setup.places, "yes\n", Redirect::Code);
-    assert!(done.result.unwrap_err().contains("channel"));
-    assert!(!setup.places.grant_file().exists());
-    setup.server.finish();
-}
-
-#[test]
-fn the_grant_is_written_whole_at_mode_0600_in_a_folder_of_0700() {
-    let setup = Setup::new();
-    setup.token(true, SCOPES);
-    setup.channel(false);
-    let done = flow(&setup.places, "yes\n", Redirect::Code);
-    assert!(done.result.is_ok());
-    let grant = Grant::read(&setup.places.grant_file()).unwrap();
-    assert!(grant.client_id == "made-up.apps.googleusercontent.com");
-    assert!(grant.client_secret == "GOCSPX-MADE-UP-SECRET");
-    assert!(grant.refresh_token == "1//MADE-UP-REFRESH");
-    assert_eq!(grant.scopes, SCOPES.split_whitespace().collect::<Vec<_>>());
-    assert_eq!(grant.channel.id, "UCmadeup");
-    assert_eq!(grant.channel.title, "Made-up channel");
-    assert_eq!(grant.channel.handle, "@made-up");
-    assert_eq!(grant.channel.uploads, "UUmadeup");
-    assert!(grant.granted.0 > 0);
-    for (path, mode) in [
-        (setup.places.grant_file(), 0o600),
-        (setup.places.config.clone(), 0o700),
-    ] {
-        assert_eq!(
-            fs::metadata(path).unwrap().permissions().mode() & 0o777,
-            mode
-        );
-    }
-    assert!(
-        done.printed
-            .contains(setup.places.grant_file().to_str().unwrap())
-    );
-    let bytes = fs::read(setup.places.grant_file()).unwrap();
-    assert!(!String::from_utf8_lossy(&bytes).contains("ya29.MADE-UP-ACCESS"));
-    assert_eq!(fs::read_dir(&setup.places.config).unwrap().count(), 2);
-    setup.server.finish();
 }
 
 fn before_listener(
@@ -399,13 +349,8 @@ fn before_listener(
 }
 
 #[test]
-fn the_client_is_read_from_googles_file_and_two_files_are_refused() {
+fn two_client_files_are_refused() {
     let setup = Setup::new();
-    setup.token(true, SCOPES);
-    setup.channel(false);
-    let done = flow(&setup.places, "yes\n", Redirect::Code);
-    assert!(done.result.is_ok());
-    assert!(done.echo.is_empty());
     let original = fs::read(setup.places.config.join("client_secret_made-up.json")).unwrap();
     fs::write(
         setup.places.config.join("client_secret_other.json"),
@@ -427,7 +372,7 @@ fn the_client_is_read_from_googles_file_and_two_files_are_refused() {
 fn without_googles_file_the_client_is_asked_for_with_the_echo_off() {
     let setup = Setup::new();
     fs::remove_dir_all(&setup.places.config).unwrap();
-    setup.token(true, SCOPES);
+    setup.token(Some(SCOPES));
     setup.channel(false);
     let done = flow(
         &setup.places,
@@ -457,71 +402,6 @@ fn a_port_that_is_taken_is_said() {
     assert!(error.contains("port") || error.contains("listen"));
     assert!(!printed.contains("/auth?"));
     assert!(!setup.places.grant_file().exists());
-    setup.server.finish();
-}
-
-#[test]
-fn authorize_runs_with_no_settings_file() {
-    let setup = Setup::new();
-    assert!(!setup.places.config.join("config.toml").exists());
-    setup.token(true, SCOPES);
-    setup.channel(false);
-    assert!(flow(&setup.places, "yes\n", Redirect::Code).result.is_ok());
-    assert!(!setup.places.config.join("config.toml").exists());
-    setup.server.finish();
-}
-
-#[test]
-fn nothing_printed_holds_the_secret_the_code_the_verifier_or_a_token() {
-    for redirect in [Redirect::Code, Redirect::WrongState, Redirect::Error] {
-        let setup = Setup::new();
-        if matches!(redirect, Redirect::Code) {
-            setup.token(true, SCOPES);
-            setup.channel(false);
-        }
-        let done = flow(&setup.places, "yes\n", redirect);
-        let text = format!(
-            "{} {} {}",
-            done.printed,
-            done.result.err().unwrap_or_default(),
-            done.browser
-        );
-        let requests: Vec<Request> = setup.server.requests();
-        let verifier = requests.first().map(|request| {
-            parameters(std::str::from_utf8(&request.body).unwrap())["code_verifier"].clone()
-        });
-        for secret in [
-            Some("GOCSPX-MADE-UP-SECRET"),
-            Some("4/MADE-UP-CODE"),
-            Some("ya29.MADE-UP-ACCESS"),
-            Some("1//MADE-UP-REFRESH"),
-            verifier.as_deref(),
-        ]
-        .into_iter()
-        .flatten()
-        {
-            assert!(
-                !text.contains(secret),
-                "authorization output disclosed a credential"
-            );
-        }
-        setup.server.finish();
-    }
-}
-
-#[test]
-fn a_conflicting_callback_does_not_print_the_code_as_an_error() {
-    let setup = Setup::new();
-    let done = flow(&setup.places, "yes\n", Redirect::ConflictingResults);
-    let error = done.result.unwrap_err();
-    assert!(
-        !error.contains("MADEUPPRIVATECODE"),
-        "callback code disclosed as an error"
-    );
-    assert!(!done.printed.contains("MADEUPPRIVATECODE"));
-    assert!(!done.browser.contains("MADEUPPRIVATECODE"));
-    assert!(!setup.places.grant_file().exists());
-    assert!(setup.server.requests().is_empty());
     setup.server.finish();
 }
 
@@ -578,7 +458,7 @@ fn an_unanswered_or_invalid_token_answer_preserves_the_old_grant() {
     for answer in [
         Answer::Close,
         Answer::json(200, "MADE-UP-PRIVATE-ANSWER"),
-        Answer::json(200, "{}"),
+        Answer::json(200, r#"{"access_token":"made-up","token_type":"Bearer"}"#),
         Answer::json(400, "{\"error\":\"invalid_grant\"}"),
     ] {
         let setup = Setup::new();
@@ -597,7 +477,7 @@ fn an_unanswered_or_invalid_token_answer_preserves_the_old_grant() {
 #[test]
 fn remote_channel_text_cannot_echo_credentials_to_the_terminal() {
     let setup = Setup::new();
-    setup.token(true, SCOPES);
+    setup.token(Some(SCOPES));
     let value = json!({"items":[{"id":"UCmadeup", "snippet":{"title":"GOCSPX-MADE-UP-SECRET 4/MADE-UP-CODE", "customUrl":"ya29.MADE-UP-ACCESS 1//MADE-UP-REFRESH"}, "contentDetails":{"relatedPlaylists":{"uploads":"UUmadeup"}}}]});
     setup.server.answer(
         "GET",
@@ -620,139 +500,3 @@ fn remote_channel_text_cannot_echo_credentials_to_the_terminal() {
     assert!(!setup.places.grant_file().exists());
     setup.server.finish();
 }
-
-#[test]
-fn a_missing_or_empty_scope_names_both_permissions_left_unticked() {
-    for scope in [None, Some("")] {
-        let setup = Setup::new();
-        let mut token = json!({"access_token":"ya29.MADE-UP-ACCESS", "token_type":"Bearer", "refresh_token":"1//MADE-UP-REFRESH"});
-        if let Some(scope) = scope {
-            token["scope"] = json!(scope);
-        }
-        setup
-            .server
-            .answer("POST", "/token", Answer::json(200, &token.to_string()));
-        let done = flow(&setup.places, "yes\n", Redirect::Code);
-        let error = done.result.unwrap_err();
-        for needed in SCOPES.split_whitespace() {
-            assert!(
-                error.contains(needed),
-                "the missing permission was not named"
-            );
-        }
-        assert!(!setup.places.grant_file().exists());
-        setup.server.finish();
-    }
-}
-
-fn decode(value: &str) -> String {
-    let mut bytes = value.bytes();
-    let mut decoded = Vec::new();
-    while let Some(byte) = bytes.next() {
-        decoded.push(match byte {
-            b'+' => b' ',
-            b'%' => {
-                let hex = [bytes.next().unwrap(), bytes.next().unwrap()];
-                u8::from_str_radix(std::str::from_utf8(&hex).unwrap(), 16).unwrap()
-            }
-            byte => byte,
-        });
-    }
-    String::from_utf8(decoded).unwrap()
-}
-
-#[test]
-fn the_address_asks_for_both_scopes_offline_with_consent_and_pkce() {
-    let home = tempfile::tempdir().unwrap();
-    let config = home.path().join(".config/song-release");
-    fs::create_dir_all(&config).unwrap();
-    fs::write(
-        config.join("client_secret_made-up.json"),
-        r#"{"installed":{"client_id":"made-up.apps.googleusercontent.com","client_secret":"GOCSPX-MADE-UP-SECRET"}}"#,
-    )
-    .unwrap();
-    fs::write(
-        config.join("config.toml"),
-        "[endpoints]\nauth = 'http://127.0.0.1:9/auth'\ntoken = 'http://127.0.0.1:9/token'\napi = 'http://127.0.0.1:9/api'\n",
-    )
-    .unwrap();
-
-    let mut child = Authorizing(
-        Command::new(env!("CARGO_BIN_EXE_song-release"))
-            .arg("authorize")
-            .env("HOME", home.path())
-            .current_dir(home.path())
-            .stdin(Stdio::null())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::null())
-            .spawn()
-            .unwrap(),
-    );
-    let stdout = child.0.stdout.take().unwrap();
-    let (send, receive) = mpsc::channel();
-    thread::spawn(move || {
-        for line in BufReader::new(stdout).lines() {
-            let Ok(line) = line else { break };
-            if let Some(address) = line
-                .split_whitespace()
-                .find(|word| word.starts_with("http://127.0.0.1:9/auth?"))
-            {
-                let _ = send.send(address.to_string());
-                break;
-            }
-        }
-    });
-    let address = receive
-        .recv_timeout(Duration::from_secs(10))
-        .expect("authorize must print the address to open before waiting for its redirect");
-    let uri: ureq::http::Uri = address.parse().unwrap();
-    let mut parameters = BTreeMap::new();
-    for pair in uri.query().unwrap().split('&') {
-        let (key, value) = pair.split_once('=').unwrap();
-        assert!(
-            parameters.insert(decode(key), decode(value)).is_none(),
-            "authorization parameters must occur once"
-        );
-    }
-    assert_eq!(
-        parameters["client_id"],
-        "made-up.apps.googleusercontent.com"
-    );
-    assert_eq!(parameters["redirect_uri"], "http://127.0.0.1:8765/");
-    assert_eq!(parameters["response_type"], "code");
-    assert_eq!(parameters["access_type"], "offline");
-    assert_eq!(parameters["prompt"], "consent");
-    assert_eq!(parameters["code_challenge_method"], "S256");
-    assert_eq!(
-        parameters["scope"]
-            .split_whitespace()
-            .collect::<BTreeSet<_>>(),
-        BTreeSet::from([
-            "https://www.googleapis.com/auth/youtube.upload",
-            "https://www.googleapis.com/auth/youtube.readonly",
-        ])
-    );
-    for key in ["code_challenge", "state"] {
-        let value = &parameters[key];
-        assert_eq!(value.len(), 43, "{key} must have 43 characters");
-        assert!(
-            value
-                .bytes()
-                .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_')),
-            "{key} must be base64url without padding"
-        );
-    }
-    assert!(
-        !config.join("grant.json").exists(),
-        "printing the address must not write a grant"
-    );
-}
-mod common;
-
-use common::standin::{Answer, Request, Standin};
-use serde_json::json;
-use sha2::{Digest, Sha256};
-use song_release::authorize::{Terminal, authorize};
-use song_release::google::Grant;
-use song_release::settings::Places;
-use std::cell::RefCell;

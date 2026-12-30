@@ -162,3 +162,25 @@ fn the_mail_command_passes_one_dedup_key_to_the_local_adapter() {
         ]
     );
 }
+
+#[test]
+fn a_song_blocked_by_a_new_check_gets_one_new_notice() {
+    let mut rig = Rig::new(1);
+    let twin = format!("{}index.md", address(1));
+    let correct = rig.site.twins[&twin].clone();
+    rig.site
+        .twins
+        .insert(twin.clone(), correct.replace("Song 1", "Other title"));
+    rig.run();
+    rig.run();
+    rig.site.twins.insert(twin, correct);
+    rig.framer.fail.set(true);
+    rig.run();
+    rig.run();
+    let mails = rig.mail.sent.borrow();
+    assert_eq!(mails.len(), 2);
+    assert!(mails[0].3.contains("entry:"));
+    assert!(mails[1].3.contains("frame:"));
+    assert_ne!(mails[0].4, mails[1].4);
+    assert_eq!(rig.channel.sends, 0);
+}

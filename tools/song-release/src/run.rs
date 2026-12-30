@@ -87,7 +87,14 @@ pub fn run(outside: &mut Outside, settings: &Settings, now: Moment) -> Ended {
     let cleanup = clean(&take);
     match result.and(cleanup) {
         Ok(()) => {
-            if run.ledger.job.notified.take().is_some() && run.save().is_err() {
+            if run
+                .ledger
+                .job
+                .blocked_until
+                .is_none_or(|until| now >= until)
+                && run.ledger.job.notified.take().is_some()
+                && run.save().is_err()
+            {
                 return Ended::Stopped("The ledger could not be saved.");
             }
             Ended::Ran
@@ -117,21 +124,21 @@ impl Run<'_, '_> {
 
     fn problem(&mut self, reason: Failure) {
         let _ = writeln!(self.outside.lines, "{reason}");
-        if self.ledger.job.notified.as_deref() != Some(reason)
-            && self
-                .outside
-                .mail
-                .send(
-                    &self.settings.mayor,
-                    true,
-                    reason,
-                    "song-release: a run stopped",
-                    reason,
-                )
-                .is_ok()
-        {
+        if self.ledger.job.notified.as_deref() == Some(reason) {
+            return;
+        }
+        let result = self.outside.mail.send(
+            &self.settings.mayor,
+            true,
+            reason,
+            "song-release: a run stopped",
+            reason,
+        );
+        if result.is_ok() {
             self.ledger.job.notified = Some(reason.into());
             let _ = self.save();
+        } else {
+            let _ = writeln!(self.outside.lines, "The Mayor's mail could not be sent.");
         }
     }
 
@@ -182,7 +189,7 @@ impl Run<'_, '_> {
         let result = self.outside.mail.send(
             &self.settings.liaison,
             notify,
-            &format!("{kind} {entry}"),
+            &format!("{kind} {} {entry}", song.notice_revision),
             &subject,
             &body,
         );
@@ -233,21 +240,21 @@ impl Run<'_, '_> {
         why
     }
 
-    fn listing(&mut self) -> Result<&[Video], Failure> {
+    fn check_channel(&mut self) -> Result<(), Google> {
         if self.uploads.is_none() {
-            self.renew()?;
-            self.uploads = Some(
-                self.outside
-                    .channel
-                    .uploads()
-                    .map_err(|error| self.channel_failure(error))?,
-            );
+            self.uploads = Some(self.outside.channel.uploads()?);
         }
-        Ok(self.uploads.as_deref().unwrap())
+        Ok(())
     }
 
-    fn record(&mut self, entry: &str, song: Song) -> Result<(), Failure> {
+    fn record(&mut self, entry: &str, mut song: Song) -> Result<(), Failure> {
         let state = song.state;
+        if state == State::Uploaded && song.title.is_none() {
+            song.title = Some(entry.into());
+        }
+        if let Some(previous) = self.ledger.songs.get(entry) {
+            song.notice_revision = previous.notice_revision.saturating_add(1);
+        }
         self.ledger.songs.insert(entry.into(), song);
         self.save()?;
         match state {
@@ -264,6 +271,14 @@ impl Run<'_, '_> {
 
     fn wait(&mut self, entry: &str, why: Wait) -> Result<(), Failure> {
         let song = self.ledger.songs.entry(entry.into()).or_default();
+        let previous = song
+            .reason
+            .as_deref()
+            .and_then(|reason| reason.split_once(": "));
+        if previous.is_none_or(|(check, _)| check != why.check) {
+            song.notified = false;
+            song.notice_revision = song.notice_revision.saturating_add(1);
+        }
         song.reason = Some(format!("{}: {}", why.check, why.why));
         self.save()?;
         self.notice(entry)
@@ -280,10 +295,18 @@ impl Run<'_, '_> {
         if pending.is_empty() {
             return Ok(true);
         }
-        // A failed sign-in is a job problem. Once the listing is attempted,
-        // unresolved uploads go to the liaison, even if the listing failed.
         self.renew()?;
-        let listed = self.listing().map(|_| ());
+        let listed = match self.check_channel() {
+            Ok(()) => true,
+            Err(Google::Rejected | Google::Unanswered) => {
+                let _ = writeln!(
+                    self.outside.lines,
+                    "The pending uploads' channel lookup failed."
+                );
+                false
+            }
+            Err(error) => return Err(self.channel_failure(error)),
+        };
         for (entry, id) in pending {
             let title = self.ledger.songs[&entry].title.clone();
             let found = self
@@ -306,7 +329,7 @@ impl Run<'_, '_> {
             };
             self.record(&entry, song)?;
         }
-        Ok(listed.is_ok())
+        Ok(listed)
     }
 
     fn release(&mut self) -> Result<(), Failure> {
@@ -419,7 +442,10 @@ impl Run<'_, '_> {
             Err(why) => return self.wait(&live.entry, why),
         };
         let title = Some(package.title);
-        let existing = match matching(self.listing()?, &live.entry, None) {
+        self.renew()?;
+        self.check_channel()
+            .map_err(|error| self.channel_failure(error))?;
+        let existing = match matching(self.uploads.as_deref().unwrap(), &live.entry, None) {
             Ok(Some(video)) => Some(settled(video, title.clone())),
             Ok(None) => None,
             Err(why) => Some(parked(title.clone(), None, why)),
@@ -466,7 +492,10 @@ impl Run<'_, '_> {
             Ok(video) if matching(std::slice::from_ref(&video), &live.entry, None)?.is_some() => {
                 self.record(&live.entry, settled(&video, title))
             }
-            Err(error @ (Google::Quota | Google::UploadLimit)) => Err(self.channel_failure(error)),
+            Err(
+                error @ (Google::Quota | Google::UploadLimit | Google::Refused | Google::Forbidden),
+            ) => Err(self.channel_failure(error)),
+
             Ok(_) | Err(_) => {
                 let _ = writeln!(
                     self.outside.lines,
@@ -517,7 +546,7 @@ fn parked(title: Option<String>, video: Option<String>, reason: &str) -> Song {
         title,
         video,
         reason: Some(reason.into()),
-        notified: false,
+        ..Song::default()
     }
 }
 

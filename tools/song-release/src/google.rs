@@ -124,6 +124,7 @@ impl Api {
             (401, _) | (403, Some("insufficientPermissions")) => Google::Refused,
             (403, Some("quotaExceeded")) => Google::Quota,
             (400 | 403, Some("uploadLimitExceeded")) => Google::UploadLimit,
+            (403, _) => Google::Forbidden,
             (400..=499, _) if !matches!(status, 408 | 429) => Google::Rejected,
             _ => Google::Unanswered,
         }
@@ -357,6 +358,7 @@ impl std::fmt::Display for Google {
             Self::Quota => "YouTube's quota is exhausted",
             Self::UploadLimit => "The channel reached its upload limit",
             Self::Rejected => "YouTube rejected the request",
+            Self::Forbidden => "YouTube forbids access to the channel",
             Self::Unanswered => "YouTube did not give a usable answer",
             Self::Unreachable => "The grant endpoint could not be reached",
         })
