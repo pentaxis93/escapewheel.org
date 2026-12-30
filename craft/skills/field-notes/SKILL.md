@@ -68,13 +68,11 @@ a candidate set aside stay in the private record. An observation they withdrew
 stays in the private Field Notes, with the withdrawal and its date beside it,
 and leaves the public ones.
 
-Hold the site's voice reference, `craft/voice/voice.md` of escapewheel.org (its
-stance, its general clauses, and its section for the Field notes), and its
-companion, `craft/voice/voice-passages.md`. A circle reads both under
-`.agents/escapewheel.org/`. Load `field-notes-voice`, and
-`archetypal-invocation`'s `references/site_entry_standard.md`. Where the voice
-cannot be read or loaded, the writing waits, whole: keep their words on file,
-and say in one line what is missing.
+Before writing, load `field-notes-voice`, the site's voice reference and
+companion, and `archetypal-invocation`'s `references/site_entry_standard.md`.
+The site references are in `craft/voice/` under `.agents/escapewheel.org/`.
+If any cannot be read, keep their words on file and say in one line
+what is missing.
 
 1. **The private Field Notes,** `private-field-notes.md`, are for the operator
    alone, dated and complete: what happened during the wear, in order, with the
@@ -84,13 +82,12 @@ and say in one line what is missing.
    with them the working's entry, as it stands in `entry/` or, once published,
    on the site, the published entry of each working the operator compared it
    with, and, for a working that answers, that of the face it answers. The
-   evidence of a finding is taken from those pages. For a working that answers,
-   whose wear is a pair, a finding bears on the song, alone or as heard with
-   the face, or on the statement, the archetype, the place, or what it names in
-   the world, and that face is shown as its own entry shows it.
-   `field-notes-voice` writes `entry/field-notes.md` fresh from the sources,
-   reads it back, and says what it left out and why. A gap in an observation
-   stays as the operator left it.
+   evidence of a finding is taken from those pages. In an answering wear,
+   give the face as its own entry shows it and take findings about the song,
+   the pair, or the working and what it names.
+   Use `field-notes-voice` to write `entry/field-notes.md` from the sources
+   and read it back by its step 5. Take its account of what was
+   left out to the showing.
 3. **The wear's close.** Where `working.toml` has no `wear_closed`, write
    `wear_closed = YYYY-MM-DD` there, an unquoted date, above every table: the
    day the operator named, or else the sealing's, which comes with the word
@@ -160,11 +157,8 @@ Notes, outside the re-pass. Then have `field-notes-voice` make the change and
 read the text back, and show it whole again, since their yes is to the exact
 text.
 
-A release, and a wording they ask for, work within the clauses. Where a wording
-would bring in a cause, a medical claim, or a private detail, make the change
-as far as the clauses allow, and say in one line which clause held the rest.
-The clauses are the operator's own decisions, and each stands until they decide
-to change it, as a decision of its own.
+Apply `field-notes-voice`'s public-text clauses to wording and releases.
+Where a clause limits the change, say which in one line.
 
 ## The re-pass
 

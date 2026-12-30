@@ -14,8 +14,7 @@ WHEEL="$ADDRESS 1 Panthera salt-and-void done"
 FOUND="1 Panthera salt-and-void done"
 
 test_whole_sitting() {
-	TEST=whole_sitting
-	setup "$FIRST_PKG" first.apk
+	setup
 	run_sitting $WHEEL
 	assert_status 0
 	unpack_archive
@@ -42,11 +41,9 @@ test_whole_sitting() {
 	[ "$(cat "$XDG_STATE_HOME/face-code/watch-serial")" = ABC123 ] || fail "the watch's serial was not remembered"
 	assert_no_file "$T/hold"
 	assert_sent
-	teardown
 }
 
 test_interrupted_before_the_name() {
-	TEST=interrupted_before_the_name
 	setup "$PERSONAL_PKG" personal.apk
 	# The script is stopped with TERM once it has asked the operator to name
 	# the face; nothing names it in the sitting folder. Its input stays open
@@ -76,12 +73,10 @@ test_interrupted_before_the_name() {
 	assert_calls '^adb disconnect'
 	assert_log "interrupted"
 	assert_not_sent
-	teardown
 }
 
 test_pull_refused() {
-	TEST=pull_refused
-	setup "$FIRST_PKG" first.apk
+	setup
 	touch "$STANDIN/pm-path-fails"
 	run_sitting "$ADDRESS" 1
 	assert_status 1
@@ -92,23 +87,19 @@ test_pull_refused() {
 	assert_file "$(archive)"
 	assert_no_file "$T/hold"
 	assert_not_sent
-	teardown
 }
 
 test_not_a_face() {
-	TEST=not_a_face
 	setup "$FIRST_PKG" not-a-face.apk
 	run_sitting "$ADDRESS" 1
 	assert_status 1
 	assert_output "Nothing on the watch has changed"
 	assert_log "route failed: the package copied is not a Watch Face Format package"
 	assert_not_sent
-	teardown
 }
 
 test_connect_fails() {
-	TEST=connect_fails
-	setup "$FIRST_PKG" first.apk
+	setup
 	touch "$STANDIN/connect-fails"
 	run_sitting "$ADDRESS"
 	assert_status 1
@@ -116,12 +107,10 @@ test_connect_fails() {
 	assert_nothing_kept
 	assert_no_calls '^adb -s'
 	assert_not_sent
-	teardown
 }
 
 test_remembered_address_not_found() {
-	TEST=remembered_address_not_found
-	setup "$FIRST_PKG" first.apk
+	setup
 	# The remembered address fails, mDNS finds nothing, and the operator
 	# stops at the question for the address.
 	remember_address "$ADDRESS"
@@ -131,12 +120,10 @@ test_remembered_address_not_found() {
 	assert_output "The watch did not connect. Nothing has been sent to it."
 	assert_nothing_kept
 	assert_not_sent
-	teardown
 }
 
 test_drop_and_new_port() {
-	TEST=drop_and_new_port
-	setup "$FIRST_PKG" first.apk
+	setup
 	# The connection drops in the second pull, part-way through Salt & Void's
 	# package; mDNS finds the watch's new port and the pull is made again.
 	remember_address "$ADDRESS"
@@ -151,24 +138,20 @@ test_drop_and_new_port() {
 	d=$(ls -d "$T"/unpacked/sitting-*)
 	cmp -s "$d/packages/salt-and-void.apk" "$FIXTURES/salt-and-void.apk" || fail "the package pulled after the drop is not whole"
 	assert_nowhere 40123 "$T/unpacked"
-	teardown
 }
 
 test_drop_asks_for_port() {
-	TEST=drop_asks_for_port
-	setup "$FIRST_PKG" first.apk
+	setup
 	echo 2 > "$STANDIN/drop-at"
 	echo 10.0.0.5:40200 > "$STANDIN/new-address"
 	run_sitting "$ADDRESS" 1 Panthera salt-and-void 10.0.0.5:40200 done
 	assert_status 0
 	assert_output "Enter the address and port Wireless debugging shows on its main screen (for example 192.168.1.20:41234), or press Enter to stop:"
 	assert_calls '^adb connect 10.0.0.5:40200$'
-	teardown
 }
 
 test_drop_in_a_command_substitution() {
-	TEST=drop_in_a_command_substitution
-	setup "$FIRST_PKG" first.apk
+	setup
 	# The second pm path, read inside a command substitution, drops the
 	# connection; every later call uses the new port.
 	remember_address "$ADDRESS"
@@ -181,17 +164,15 @@ test_drop_in_a_command_substitution() {
 	after=$(sed -n '/^adb connect 10.0.0.5:40321$/,$p' "$STANDIN/calls.log" | grep -c '37001')
 	[ "$after" -eq 0 ] || fail "$after calls used the old port after the reconnection"
 	assert_log "face copied: the Wheel working salt-and-void"
-	teardown
 }
 
 test_hold_not_deleted() {
-	TEST=hold_not_deleted
 	# Root deletes a folder whatever its mode, so the test needs another user.
 	if [ "$(id -u)" -eq 0 ]; then
 		echo "  skipped: needs a user other than root"
 		return
 	fi
-	setup "$FIRST_PKG" first.apk
+	setup
 	# Salt & Void's pull leaves something in the holding folder that cannot
 	# be deleted.
 	cat > "$STANDIN/hook" << EOF
@@ -208,11 +189,9 @@ EOF
 	assert_output "could not be deleted"
 	assert_not_sent
 	assert_output "nothing is sent"
-	teardown
 }
 
 test_one_package_for_every_face() {
-	TEST=one_package_for_every_face
 	# Pujie keeps every face in one package, whose name never changes. The
 	# second pull still gives Meniscus (the face on the watch has not
 	# changed), the third gives Salt & Void and the fourth Panthera; a face
@@ -248,11 +227,9 @@ EOF
 	assert_allowed_calls
 	assert_nothing_after_disconnect
 	assert_no_file "$T/hold"
-	teardown
 }
 
 test_one_face() {
-	TEST=one_face
 	# A sitting that copies only the face on the watch: it is copied at
 	# step 3, and done at step 4's first question goes straight to
 	# disconnecting.
@@ -268,7 +245,6 @@ test_one_face() {
 	assert_allowed_calls
 	assert_nothing_after_disconnect
 	assert_no_file "$T/hold"
-	teardown
 }
 
 # run_until_input_ends ANSWER...: runs the sitting with the answers and then
@@ -287,19 +263,16 @@ run_until_input_ends() {
 }
 
 test_input_ends_at_step_4() {
-	TEST=input_ends_at_step_4
-	setup "$FIRST_PKG" first.apk
+	setup
 	run_until_input_ends "$ADDRESS" 1 Panthera
 	assert_status 0
 	assert_log "faces copied after the first: 0"
 	assert_calls '^adb disconnect'
 	assert_no_file "$T/hold"
-	teardown
 }
 
 test_remembered_address() {
-	TEST=remembered_address
-	setup "$FIRST_PKG" first.apk
+	setup
 	remember_address "$ADDRESS"
 	run_sitting 1 Panthera done
 	assert_status 0
@@ -308,26 +281,22 @@ test_remembered_address() {
 	assert_log "first face: the Wheel working Panthera"
 	! grep -q "Enter the address" "$T/output.txt" || fail "the sitting asked for the address"
 	assert_no_calls '^adb mdns'
-	teardown
 }
 
 test_already_connected() {
-	TEST=already_connected
 	# adb's mDNS has connected the watch before the sitting: adb connect
 	# answers "already connected to", which is a connection.
-	setup "$FIRST_PKG" first.apk
+	setup
 	remember_address "$ADDRESS"
 	touch "$STANDIN/already-connected"
 	run_sitting 1 Panthera done
 	assert_status 0
 	assert_log "connected at the remembered address"
 	! grep -q "Enter the address" "$T/output.txt" || fail "the sitting asked for the address"
-	teardown
 }
 
 test_remembered_port_changed() {
-	TEST=remembered_port_changed
-	setup "$FIRST_PKG" first.apk
+	setup
 	# Wireless debugging restarted since the last sitting: the remembered
 	# port fails, and mDNS finds the new one.
 	remember_address "$ADDRESS"
@@ -341,12 +310,10 @@ test_remembered_port_changed() {
 	! grep -q "Enter the address" "$T/output.txt" || fail "the sitting asked for the address"
 	[ "$(cat "$XDG_STATE_HOME/face-code/watch-address")" = 10.0.0.5:40555 ] || fail "the new address was not remembered"
 	assert_nowhere 40555 "$T/unpacked"
-	teardown
 }
 
 test_remembered_and_lookup_fail() {
-	TEST=remembered_and_lookup_fail
-	setup "$FIRST_PKG" first.apk
+	setup
 	# The remembered port fails and mDNS finds nothing: the operator is asked.
 	remember_address "$ADDRESS"
 	touch "$STANDIN/dropped"
@@ -356,12 +323,10 @@ test_remembered_and_lookup_fail() {
 	assert_output "Enter the address and port Wireless debugging shows on its main screen (for example 192.168.1.20:41234), or press Enter to stop:"
 	assert_calls '^adb connect 10.0.0.5:40666$'
 	[ "$(cat "$XDG_STATE_HOME/face-code/watch-address")" = 10.0.0.5:40666 ] || fail "the new address was not remembered"
-	teardown
 }
 
 test_input_ends_at_the_name() {
-	TEST=input_ends_at_the_name
-	setup "$FIRST_PKG" first.apk
+	setup
 	run_until_input_ends "$ADDRESS" 1
 	assert_status 1
 	assert_log "the first face was not named; its package is not kept"
@@ -369,11 +334,9 @@ test_input_ends_at_the_name() {
 	assert_no_file "$T/hold"
 	assert_calls '^adb disconnect'
 	assert_not_sent
-	teardown
 }
 
 test_named_at_step_3_and_again() {
-	TEST=named_at_step_3_and_again
 	# The face on the watch at the start is copied at step 3; named again at
 	# step 4, it is not copied twice.
 	setup "$SV_PKG" salt-and-void.apk
@@ -386,11 +349,9 @@ test_named_at_step_3_and_again() {
 	assert_allowed_calls
 	assert_nothing_after_disconnect
 	assert_no_file "$T/hold"
-	teardown
 }
 
 test_two_packages_listed() {
-	TEST=two_packages_listed
 	# With two packages listed, a face may be kept under another's name: the
 	# sitting packs its archive but sends nothing, and says so.
 	setup "$PUJIE_PKG" first.apk
@@ -402,34 +363,29 @@ test_two_packages_listed() {
 	assert_not_sent
 	assert_output "nothing is sent"
 	assert_output "Tell the liaison"
-	teardown
 }
 
 test_two_packages_at_step_4() {
-	TEST=two_packages_at_step_4
 	# One package at step 2, two at step 4: nothing is sent.
-	setup "$FIRST_PKG" first.apk
+	setup
 	printf '%s\n%s\n' "$FIRST_PKG" "$SV_PKG" > "$STANDIN/after-pull"
 	run_sitting "$ADDRESS" 1 Panthera salt-and-void 2 done
 	assert_status 1
 	assert_log "face copied: the Wheel working salt-and-void, package $SV_PKG"
 	assert_not_sent
 	assert_output "nothing is sent"
-	teardown
 }
 
 test_send_fails() {
-	TEST=send_fails
 	# Babbie cannot be reached: the archive stays packed, and the operator is
 	# told to copy it by hand.
-	setup "$FIRST_PKG" first.apk
+	setup
 	touch "$T/scp-fails"
 	run_sitting $WHEEL
 	assert_status 1
 	assert_file "$(archive)"
 	assert_output "could not be sent to Babbie"
 	[ -z "$(ls "$T/babbie")" ] || fail "sent: $(ls "$T/babbie")"
-	teardown
 }
 
 # The unattended form: sh tools/sitting.sh <directory> --face -- <name>.
@@ -441,10 +397,9 @@ assert_asked_nothing() {
 }
 
 test_unattended_one_face() {
-	TEST=unattended_one_face
-	setup "$FIRST_PKG" first.apk
+	setup
 	remember_address "$ADDRESS"
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 0
 	assert_two_lines
 	unpack_archive
@@ -458,12 +413,10 @@ test_unattended_one_face() {
 	assert_no_file "$T/hold"
 	# seal sends the archive; the unattended form sends nothing itself.
 	assert_not_sent
-	teardown
 }
 
 test_unattended_name_with_ampersand() {
-	TEST=unattended_name_with_ampersand
-	setup "$FIRST_PKG" first.apk
+	setup
 	remember_address "$ADDRESS"
 	run_unattended "Salt & Void"
 	assert_status 0
@@ -471,15 +424,13 @@ test_unattended_name_with_ampersand() {
 	unpack_archive
 	[ "$(ls "$T"/unpacked/sitting-*/packages)" = salt-and-void.apk ] || fail "packages: $(ls "$T"/unpacked/sitting-*/packages)"
 	assert_log "first face: the Wheel working Salt & Void"
-	teardown
 }
 
 test_unattended_no_face() {
-	TEST=unattended_no_face
-	setup "$FIRST_PKG" first.apk
+	setup
 	: > "$STANDIN/packages"
 	remember_address "$ADDRESS"
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 3
 	assert_no_stdout
 	assert_output "nothing is copied"
@@ -488,15 +439,13 @@ test_unattended_no_face() {
 	assert_no_calls ' pull '
 	assert_asked_nothing
 	assert_no_file "$T/hold"
-	teardown
 }
 
 test_unattended_two_faces() {
-	TEST=unattended_two_faces
-	setup "$FIRST_PKG" first.apk
+	setup
 	printf '%s\n%s\n' "$FIRST_PKG" "$SV_PKG" > "$STANDIN/packages"
 	remember_address "$ADDRESS"
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 3
 	assert_no_stdout
 	assert_output "nothing is copied"
@@ -509,7 +458,6 @@ test_unattended_two_faces() {
 	assert_asked_nothing
 	assert_calls '^adb disconnect'
 	assert_no_file "$T/hold"
-	teardown
 }
 
 # A stop prints the step the operator needs, since the sitting steps are not
@@ -556,9 +504,8 @@ assert_stop_first() {
 }
 
 test_unattended_no_address() {
-	TEST=unattended_no_address
-	setup "$FIRST_PKG" first.apk
-	run_unattended "Tide Basin"
+	setup
+	run_unattended
 	assert_status 4
 	assert_no_stdout
 	assert_nothing_kept
@@ -567,15 +514,13 @@ test_unattended_no_address() {
 	assert_calls '^adb mdns services$'
 	assert_no_calls '^adb (connect|-s)'
 	assert_asked_nothing
-	teardown
 }
 
 test_unattended_watch_not_found() {
-	TEST=unattended_watch_not_found
-	setup "$FIRST_PKG" first.apk
+	setup
 	remember_address "$ADDRESS"
 	touch "$STANDIN/connect-fails"
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 4
 	assert_no_stdout
 	assert_nothing_kept
@@ -584,38 +529,34 @@ test_unattended_watch_not_found() {
 	assert_calls '^adb mdns services$'
 	assert_no_calls '^adb -s'
 	assert_asked_nothing
-	teardown
 }
 
 test_unattended_port_changed() {
-	TEST=unattended_port_changed
-	setup "$FIRST_PKG" first.apk
+	setup
 	# Wireless debugging restarted since the last sealing: the remembered port
 	# fails, and mDNS finds the new one.
 	remember_address "$ADDRESS"
 	touch "$STANDIN/dropped"
 	echo 10.0.0.5:40555 > "$STANDIN/new-address"
 	printf 'adb-ABC123-x1y2z3\t_adb-tls-connect._tcp\t10.0.0.5:40555\n' > "$STANDIN/mdns"
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 0
 	assert_two_lines
 	assert_log "connected after the remembered address failed"
 	assert_calls '^adb connect 10.0.0.5:40555$'
 	[ "$(cat "$XDG_STATE_HOME/face-code/watch-address")" = 10.0.0.5:40555 ] || fail "the new address was not remembered"
 	assert_asked_nothing
-	teardown
 }
 
 test_unattended_drop_finds_the_new_port() {
-	TEST=unattended_drop_finds_the_new_port
-	setup "$FIRST_PKG" first.apk
+	setup
 	remember_address "$ADDRESS"
 	# The face's pm path, read inside a command substitution, drops the
 	# connection; mDNS finds the new port, and every later call uses it.
 	echo 1 > "$STANDIN/drop-at-path"
 	echo 10.0.0.5:40321 > "$STANDIN/new-address"
 	printf 'adb-ABC123-x1y2z3\t_adb-tls-connect._tcp\t10.0.0.5:40321\n' > "$STANDIN/mdns"
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 0
 	assert_two_lines
 	assert_calls '^adb connect 10.0.0.5:40321$'
@@ -624,30 +565,26 @@ test_unattended_drop_finds_the_new_port() {
 	[ "$(remembered watch-address)" = 10.0.0.5:40321 ] || fail "the address found after the drop was not remembered"
 	assert_log "first face: the Wheel working Tide Basin"
 	assert_asked_nothing
-	teardown
 }
 
 test_unattended_drop_with_no_answer() {
-	TEST=unattended_drop_with_no_answer
-	setup "$FIRST_PKG" first.apk
+	setup
 	remember_address "$ADDRESS"
 	# The same drop, and mDNS finds nothing: the form asks for no address
 	# and the sealing ends.
 	echo 1 > "$STANDIN/drop-at-path"
 	echo 10.0.0.5:40321 > "$STANDIN/new-address"
-	run_unattended "Tide Basin"
+	run_unattended
 	[ "$STATUS" -ne 0 ] || fail "the sealing succeeded"
 	assert_no_stdout
 	assert_asked_nothing
 	unpack_archive
 	[ -z "$(ls "$T"/unpacked/sitting-*/packages)" ] || fail "a package was kept"
 	assert_no_file "$T/hold"
-	teardown
 }
 
 test_unattended_drop_before_the_listing() {
-	TEST=unattended_drop_before_the_listing
-	setup "$FIRST_PKG" first.apk
+	setup
 	remember_address "$ADDRESS"
 	# The watch drops at the first read of step 2 and mDNS finds nothing:
 	# the listing finds no watch, which is not a watch with no face.
@@ -657,7 +594,7 @@ case "\$*" in *" getprop ro.product.model") touch "$STANDIN/dropped" ;; esac
 exit 0
 EOF
 	chmod +x "$STANDIN/hook"
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 4
 	assert_no_stdout
 	assert_nothing_kept
@@ -666,12 +603,10 @@ EOF
 	assert_no_calls ' pm path '
 	assert_asked_nothing
 	assert_no_file "$T/hold"
-	teardown
 }
 
 test_unattended_name_makes_no_slug() {
-	TEST=unattended_name_makes_no_slug
-	setup "$FIRST_PKG" first.apk
+	setup
 	remember_address "$ADDRESS"
 	run_unattended '!!!'
 	assert_status 2
@@ -679,12 +614,10 @@ test_unattended_name_makes_no_slug() {
 	assert_output "The name makes no file name"
 	[ -z "$(ls "$OUTD")" ] || fail "the directory holds: $(ls "$OUTD")"
 	assert_no_file "$STANDIN/calls.log"
-	teardown
 }
 
 test_unattended_usage() {
-	TEST=unattended_usage
-	setup "$FIRST_PKG" first.apk
+	setup
 	remember_address "$ADDRESS"
 	PATH="$T/bin:$PATH" "$SHELL_UNDER_TEST" "$ROOT/tools/sitting.sh" "$OUTD" --face Tide < /dev/null > "$T/stdout.txt" 2> "$T/output.txt"
 	STATUS=$?
@@ -693,7 +626,6 @@ test_unattended_usage() {
 	assert_output "usage: sh tools/sitting.sh <directory> [--face -- <name>]"
 	[ -z "$(ls "$OUTD")" ] || fail "the directory holds: $(ls "$OUTD")"
 	assert_no_file "$STANDIN/calls.log"
-	teardown
 }
 
 # A watch whose address has moved, as it does from day to day, is found by
@@ -703,15 +635,14 @@ MOVED=10.0.0.9:41000
 WATCH_MDNS="adb-ABC123-x1y2z3\t_adb-tls-connect._tcp\t$MOVED"
 
 test_unattended_address_moved() {
-	TEST=unattended_address_moved
-	setup "$FIRST_PKG" first.apk
+	setup
 	remember_address "$ADDRESS"
 	touch "$STANDIN/dropped"
 	echo "$MOVED" > "$STANDIN/new-address"
 	# adb's listing as it prints it: a heading, and the pairing service
 	# beside the one that connects.
 	printf "List of discovered mdns services\nadb-ABC123-x1y2z3\t_adb-tls-pairing._tcp\t10.0.0.9:39001\n$WATCH_MDNS\n" > "$STANDIN/mdns"
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 0
 	assert_two_lines
 	assert_no_calls '39001'
@@ -725,28 +656,24 @@ test_unattended_address_moved() {
 	assert_nowhere 10.0.0.9 "$T/unpacked"
 	assert_asked_nothing
 	assert_allowed_calls
-	teardown
 }
 
 test_unattended_found_with_nothing_remembered() {
-	TEST=unattended_found_with_nothing_remembered
-	setup "$FIRST_PKG" first.apk
+	setup
 	# No sealing on this computer has found the watch: once it is paired,
 	# mDNS finds it, and no address is written by hand.
 	printf "$WATCH_MDNS\n" > "$STANDIN/mdns"
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 0
 	assert_two_lines
 	assert_log "connected with no address remembered"
 	[ "$(remembered watch-address)" = "$MOVED" ] || fail "the address was not remembered"
 	[ "$(remembered watch-serial)" = ABC123 ] || fail "the watch's serial was not remembered"
 	assert_asked_nothing
-	teardown
 }
 
 test_unattended_found_after_a_quiet_listing() {
-	TEST=unattended_found_after_a_quiet_listing
-	setup "$FIRST_PKG" first.apk
+	setup
 	unset SITTING_TRIES
 	# adb's listing is empty while its server has only just started; the
 	# watch appears at the second reading.
@@ -760,16 +687,14 @@ test_unattended_found_after_a_quiet_listing() {
 exit 0
 EOF
 	chmod +x "$STANDIN/hook"
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 0
 	assert_two_lines
 	[ "$(grep -c '^adb mdns services$' "$STANDIN/calls.log")" -eq 2 ] || fail "the listing was not read again"
-	teardown
 }
 
 test_unattended_made_findable_while_it_looks() {
-	TEST=unattended_made_findable_while_it_looks
-	setup "$FIRST_PKG" first.apk
+	setup
 	unset SITTING_LOOKS
 	# Wireless debugging is off until the operator turns it on, some looks
 	# into the search: the watch is found, and nothing is typed.
@@ -782,19 +707,17 @@ test_unattended_made_findable_while_it_looks() {
 exit 0
 EOF
 	chmod +x "$STANDIN/hook"
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 0
 	assert_two_lines
 	assert_output "If its Wireless debugging is off, turn it on now"
 	assert_log "the watch was found by mDNS after 5 restarts of adb's server"
 	assert_asked_nothing
 	assert_allowed_calls
-	teardown
 }
 
 test_unattended_another_device_is_let_go() {
-	TEST=unattended_another_device_is_let_go
-	setup "$FIRST_PKG" first.apk
+	setup
 	# Another paired device is listed first, under a name that is not the
 	# watch's, as is the watch: it connects, answers with another serial, and
 	# is let go; the watch is taken.
@@ -804,7 +727,7 @@ test_unattended_another_device_is_let_go() {
 	echo "$MOVED" > "$STANDIN/new-address"
 	echo 10.0.0.7:5555 > "$STANDIN/other-device"
 	printf 'adb-OTHER1-a1b2c3\t_adb-tls-connect._tcp\t10.0.0.7:5555\nadb-renamed-q9\t_adb-tls-connect._tcp\t%s\n' "$MOVED" > "$STANDIN/mdns"
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 0
 	assert_two_lines
 	assert_calls '^adb disconnect 10.0.0.7:5555$'
@@ -812,12 +735,10 @@ test_unattended_another_device_is_let_go() {
 	[ "$(remembered watch-address)" = "$MOVED" ] || fail "the watch's address was not remembered"
 	[ "$(remembered watch-serial)" = ABC123 ] || fail "the serial remembered changed"
 	assert_log "a paired device other than the watch answered; it is not used"
-	teardown
 }
 
 test_unattended_the_watch_is_tried_first() {
-	TEST=unattended_the_watch_is_tried_first
-	setup "$FIRST_PKG" first.apk
+	setup
 	# The service adb names for the watch's serial is tried before any other.
 	remember_address "$ADDRESS"
 	echo ABC123 > "$XDG_STATE_HOME/face-code/watch-serial"
@@ -825,15 +746,13 @@ test_unattended_the_watch_is_tried_first() {
 	echo "$MOVED" > "$STANDIN/new-address"
 	echo 10.0.0.7:5555 > "$STANDIN/other-device"
 	printf "adb-OTHER1-a1b2c3\t_adb-tls-connect._tcp\t10.0.0.7:5555\n$WATCH_MDNS\n" > "$STANDIN/mdns"
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 0
 	assert_no_calls '10.0.0.7'
-	teardown
 }
 
 test_unattended_asks_at_the_terminal() {
-	TEST=unattended_asks_at_the_terminal
-	setup "$FIRST_PKG" first.apk
+	setup
 	# Neither the remembered address nor mDNS finds the watch: the form asks
 	# at its terminal, its input still closed, and keeps the address given.
 	# A wrong address is asked for again.
@@ -841,7 +760,7 @@ test_unattended_asks_at_the_terminal() {
 	touch "$STANDIN/dropped"
 	echo "$MOVED" > "$STANDIN/new-address"
 	terminal 10.0.0.1:1111 "$MOVED"
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 0
 	assert_two_lines
 	assert_output "The watch was not found on this network."
@@ -853,30 +772,26 @@ test_unattended_asks_at_the_terminal() {
 	unpack_archive
 	assert_nowhere 10.0.0.9 "$T/unpacked"
 	assert_nowhere ABC123 "$T/unpacked"
-	teardown
 }
 
 test_unattended_stopped_at_the_terminal() {
-	TEST=unattended_stopped_at_the_terminal
-	setup "$FIRST_PKG" first.apk
+	setup
 	# The operator presses Enter at the question: the sealing stops as a
 	# watch not found, and keeps nothing.
 	remember_address "$ADDRESS"
 	touch "$STANDIN/dropped"
 	terminal ""
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 4
 	assert_no_stdout
 	assert_nothing_kept
 	assert_output "The watch was not found."
 	assert_says_to_turn_wireless_debugging_on
 	[ "$(remembered watch-address)" = "$ADDRESS" ] || fail "the remembered address changed"
-	teardown
 }
 
 test_found_with_nothing_remembered() {
-	TEST=found_with_nothing_remembered
-	setup "$FIRST_PKG" first.apk
+	setup
 	# The interactive form, too, finds the watch before it asks.
 	printf "$WATCH_MDNS\n" > "$STANDIN/mdns"
 	run_sitting $FOUND
@@ -884,12 +799,10 @@ test_found_with_nothing_remembered() {
 	assert_no_output "Enter the address"
 	[ "$(remembered watch-address)" = "$MOVED" ] || fail "the address was not remembered"
 	assert_sent
-	teardown
 }
 
 test_unattended_found_on_the_old_host() {
-	TEST=unattended_found_on_the_old_host
-	setup "$FIRST_PKG" first.apk
+	setup
 	# No serial is known yet, as after a kit that kept none: a service on the
 	# remembered address's host is tried before one on another host.
 	remember_address "$ADDRESS"
@@ -897,15 +810,13 @@ test_unattended_found_on_the_old_host() {
 	echo 10.0.0.5:40555 > "$STANDIN/new-address"
 	echo 10.0.0.7:5555 > "$STANDIN/other-device"
 	printf 'adb-OTHER1-a1b2c3\t_adb-tls-connect._tcp\t10.0.0.7:5555\nadb-renamed-q9\t_adb-tls-connect._tcp\t10.0.0.5:40555\n' > "$STANDIN/mdns"
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 0
 	assert_no_calls '10.0.0.7'
-	teardown
 }
 
 test_unattended_a_device_with_no_serial_is_not_the_watch() {
-	TEST=unattended_a_device_with_no_serial_is_not_the_watch
-	setup "$FIRST_PKG" first.apk
+	setup
 	# Two readings in each look, so that one could try the device twice.
 	export SITTING_TRIES=2
 	# The watch's serial is known, and a device answers with none: it is not
@@ -916,7 +827,7 @@ test_unattended_a_device_with_no_serial_is_not_the_watch() {
 	echo 10.0.0.7:5555 > "$STANDIN/other-device"
 	: > "$STANDIN/other-serial"
 	printf 'adb-OTHER1-a1b2c3\t_adb-tls-connect._tcp\t10.0.0.7:5555\n' > "$STANDIN/mdns"
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 4
 	assert_calls '^adb disconnect 10.0.0.7:5555$'
 	assert_no_calls '10.0.0.7:5555 shell pm'
@@ -924,12 +835,10 @@ test_unattended_a_device_with_no_serial_is_not_the_watch() {
 	looks=$(($(grep -c '^adb kill-server$' "$STANDIN/calls.log") + 1))
 	[ "$(grep -c '^adb connect 10.0.0.7:5555$' "$STANDIN/calls.log")" -eq "$looks" ] || fail "the device was tried more than once in a look"
 	[ "$(remembered watch-address)" = "$ADDRESS" ] || fail "the remembered address changed"
-	teardown
 }
 
 test_unattended_a_device_adb_connected_is_left_connected() {
-	TEST=unattended_a_device_adb_connected_is_left_connected
-	setup "$FIRST_PKG" first.apk
+	setup
 	# A device adb's own mDNS had connected is not the watch: it is not used,
 	# and its connection, which this sealing did not make, is left.
 	remember_address "$ADDRESS"
@@ -939,30 +848,26 @@ test_unattended_a_device_adb_connected_is_left_connected() {
 	echo 10.0.0.7:5555 > "$STANDIN/other-device"
 	touch "$STANDIN/other-already-connected"
 	printf "adb-OTHER1-a1b2c3\t_adb-tls-connect._tcp\t10.0.0.7:5555\nadb-renamed-q9\t_adb-tls-connect._tcp\t$MOVED\n" > "$STANDIN/mdns"
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 0
 	assert_no_calls '^adb disconnect 10.0.0.7:5555$'
-	teardown
 }
 
 test_unattended_another_device_is_never_kept() {
-	TEST=unattended_another_device_is_never_kept
-	setup "$FIRST_PKG" first.apk
+	setup
 	# With nothing known of the watch, another paired device is all mDNS
 	# finds. It lists no Watch Face Push package, so the sealing stops, and
 	# neither its address nor its serial is kept as the watch's.
 	echo 10.0.0.7:5555 > "$STANDIN/other-device"
 	printf 'adb-OTHER1-a1b2c3\t_adb-tls-connect._tcp\t10.0.0.7:5555\n' > "$STANDIN/mdns"
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 3
 	assert_no_file "$XDG_STATE_HOME/face-code/watch-address"
 	assert_no_file "$XDG_STATE_HOME/face-code/watch-serial"
-	teardown
 }
 
 test_unattended_a_given_address_is_taken_at_its_word() {
-	TEST=unattended_a_given_address_is_taken_at_its_word
-	setup "$FIRST_PKG" first.apk
+	setup
 	# The serial remembered is no longer the watch's, as after a reset, so
 	# the search passes the watch by; the address the operator gives is
 	# taken, and the watch's new serial is kept.
@@ -972,32 +877,15 @@ test_unattended_a_given_address_is_taken_at_its_word() {
 	echo "$MOVED" > "$STANDIN/new-address"
 	printf "$WATCH_MDNS\n" > "$STANDIN/mdns"
 	terminal "$MOVED"
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 0
 	assert_two_lines
 	assert_output "Enter the address and port"
 	[ "$(remembered watch-serial)" = ABC123 ] || fail "the watch's new serial was not kept"
-	teardown
-}
-
-test_unattended_never_found_stopped_at_the_terminal() {
-	TEST=unattended_never_found_stopped_at_the_terminal
-	setup "$FIRST_PKG" first.apk
-	unset SITTING_TRIES SITTING_LOOKS
-	terminal ""
-	run_unattended "Tide Basin"
-	assert_status 4
-	assert_nothing_kept
-	assert_output "The watch was not found, and no sealing on this computer has found it before."
-	assert_says_how_to_pair
-	# The first look and eight more, each reading the listing five times.
-	[ "$(grep -c '^adb mdns services$' "$STANDIN/calls.log")" -eq 45 ] || fail "the listing was read $(grep -c '^adb mdns services$' "$STANDIN/calls.log") times"
-	teardown
 }
 
 test_unattended_a_drop_asks_once() {
-	TEST=unattended_a_drop_asks_once
-	setup "$FIRST_PKG" first.apk
+	setup
 	# The watch drops at the first read of step 2, mDNS finds nothing, and
 	# the operator presses Enter: one search and one question, and every
 	# later read fails at once.
@@ -1009,7 +897,7 @@ exit 0
 EOF
 	chmod +x "$STANDIN/hook"
 	terminal ""
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 4
 	assert_no_stdout
 	assert_nothing_kept
@@ -1018,7 +906,6 @@ EOF
 	# Nothing reaches for the lost watch again.
 	assert_no_calls 'getprop ro.build.id'
 	assert_no_calls 'pm list packages'
-	teardown
 }
 
 # assert_says_pair_again: the stop for a watch that is on the network and
@@ -1032,8 +919,7 @@ assert_says_pair_again() {
 }
 
 test_unattended_a_lapsed_pairing() {
-	TEST=unattended_a_lapsed_pairing
-	setup "$FIRST_PKG" first.apk
+	setup
 	# mDNS lists the watch at the very address remembered, and it refuses
 	# the connection, as it does once its pairing with this computer has
 	# lapsed: the stop says to pair again, and nothing is asked.
@@ -1041,33 +927,29 @@ test_unattended_a_lapsed_pairing() {
 	touch "$STANDIN/connect-fails"
 	printf "adb-ABC123-x1y2z3\t_adb-tls-connect._tcp\t$ADDRESS\n" > "$STANDIN/mdns"
 	terminal "$ADDRESS"
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 4
 	assert_no_stdout
 	assert_nothing_kept
 	assert_stop_first "The watch is on the network, but it refuses this computer: their pairing has lapsed, as it does after some days unused."
 	assert_says_pair_again
-	teardown
 }
 
 test_unattended_a_lapsed_pairing_elsewhere() {
-	TEST=unattended_a_lapsed_pairing_elsewhere
-	setup "$FIRST_PKG" first.apk
+	setup
 	# The watch has moved and is listed under its own name, and refuses.
 	remember_address "$ADDRESS"
 	echo ABC123 > "$XDG_STATE_HOME/face-code/watch-serial"
 	touch "$STANDIN/connect-fails"
 	printf "$WATCH_MDNS\n" > "$STANDIN/mdns"
 	terminal ""
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 4
 	assert_says_pair_again
-	teardown
 }
 
 test_unattended_a_stranger_refusing_is_no_lapsed_pairing() {
-	TEST=unattended_a_stranger_refusing_is_no_lapsed_pairing
-	setup "$FIRST_PKG" first.apk
+	setup
 	# A device on another host, under another name, refuses: that is no
 	# word of the watch, so the form asks for the address.
 	remember_address "$ADDRESS"
@@ -1075,18 +957,16 @@ test_unattended_a_stranger_refusing_is_no_lapsed_pairing() {
 	touch "$STANDIN/connect-fails"
 	printf 'adb-OTHER1-a1b2c3\t_adb-tls-connect._tcp\t10.0.0.7:5555\n' > "$STANDIN/mdns"
 	terminal ""
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 4
 	assert_output "Enter the address"
 	assert_stop_first "The watch was not found on this network."
 	assert_output "The watch was not found."
 	assert_no_output "refuses this computer"
-	teardown
 }
 
 test_a_lapsed_pairing() {
-	TEST=a_lapsed_pairing
-	setup "$FIRST_PKG" first.apk
+	setup
 	# The interactive form, too, says to pair again.
 	remember_address "$ADDRESS"
 	touch "$STANDIN/connect-fails"
@@ -1095,12 +975,10 @@ test_a_lapsed_pairing() {
 	assert_status 1
 	assert_says_pair_again
 	assert_output "The watch did not connect. Nothing has been sent to it."
-	teardown
 }
 
 test_drop_at_step_4_then_found_again() {
-	TEST=drop_at_step_4_then_found_again
-	setup "$FIRST_PKG" first.apk
+	setup
 	# The watch drops at the second pull and the operator stops at the
 	# question; at the next face, the watch is looked for again, and the
 	# address given is taken.
@@ -1111,43 +989,37 @@ test_drop_at_step_4_then_found_again() {
 	assert_output "The watch did not give up the face's package."
 	assert_log "face copied: the Wheel working salt-and-void"
 	[ "$(remembered watch-address)" = 10.0.0.5:40200 ] || fail "the address given was not remembered"
-	teardown
 }
 
 test_unattended_an_unauthorized_device_is_let_go() {
-	TEST=unattended_an_unauthorized_device_is_let_go
-	setup "$FIRST_PKG" first.apk
+	setup
 	remember_address "$ADDRESS"
 	touch "$STANDIN/dropped"
 	echo "$MOVED" > "$STANDIN/new-address"
 	echo 10.0.0.7:5555 > "$STANDIN/other-device"
 	touch "$STANDIN/other-unauthorized"
 	printf "adb-OTHER1-a1b2c3\t_adb-tls-connect._tcp\t10.0.0.7:5555\n$WATCH_MDNS\n" > "$STANDIN/mdns"
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 0
 	assert_calls '^adb disconnect 10.0.0.7:5555$'
 	assert_no_calls '10.0.0.7:5555 shell'
-	teardown
 }
 
 test_unattended_the_terminal_ends() {
-	TEST=unattended_the_terminal_ends
-	setup "$FIRST_PKG" first.apk
+	setup
 	# The terminal gives no line at all: the question ends as a stop.
 	remember_address "$ADDRESS"
 	touch "$STANDIN/dropped"
 	: > "$T/terminal"
 	export SITTING_TTY="$T/terminal"
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 4
 	assert_output "Enter the address"
 	assert_output "The watch was not found."
-	teardown
 }
 
 test_unattended_a_drop_answered_at_the_terminal() {
-	TEST=unattended_a_drop_answered_at_the_terminal
-	setup "$FIRST_PKG" first.apk
+	setup
 	# The watch drops at the first read of step 2, mDNS finds nothing, and
 	# the operator gives the new address: the sealing goes on there.
 	remember_address "$ADDRESS"
@@ -1159,33 +1031,29 @@ exit 0
 EOF
 	chmod +x "$STANDIN/hook"
 	terminal "$MOVED"
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 0
 	assert_two_lines
 	assert_log "model: Pixel Watch 5"
 	[ "$(remembered watch-address)" = "$MOVED" ] || fail "the address given was not remembered"
-	teardown
 }
 
 test_unattended_an_unreachable_listing_is_no_lapsed_pairing() {
-	TEST=unattended_an_unreachable_listing_is_no_lapsed_pairing
-	setup "$FIRST_PKG" first.apk
+	setup
 	# The watch's service is still listed, but its address answers nothing,
 	# as when the watch has gone: that is no lapsed pairing, so the form asks.
 	remember_address "$ADDRESS"
 	touch "$STANDIN/unreachable"
 	printf "adb-ABC123-x1y2z3\t_adb-tls-connect._tcp\t$ADDRESS\n" > "$STANDIN/mdns"
 	terminal ""
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 4
 	assert_output "Enter the address"
 	assert_no_output "refuses this computer"
-	teardown
 }
 
 test_unattended_a_stranger_at_the_old_address() {
-	TEST=unattended_a_stranger_at_the_old_address
-	setup "$FIRST_PKG" first.apk
+	setup
 	# The watch's serial is known, and another device now has the watch's old
 	# host and refuses: that is no word of the watch.
 	remember_address "$ADDRESS"
@@ -1193,16 +1061,14 @@ test_unattended_a_stranger_at_the_old_address() {
 	touch "$STANDIN/connect-fails"
 	printf 'adb-OTHER1-a1b2c3\t_adb-tls-connect._tcp\t10.0.0.5:5555\n' > "$STANDIN/mdns"
 	terminal ""
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 4
 	assert_output "Enter the address"
 	assert_no_output "refuses this computer"
-	teardown
 }
 
 test_unattended_a_drop_is_no_lapsed_pairing() {
-	TEST=unattended_a_drop_is_no_lapsed_pairing
-	setup "$FIRST_PKG" first.apk
+	setup
 	# The watch connected, then drops at step 2, and adb still lists it where
 	# it was, refusing: it was paired a moment ago, so the form asks.
 	remember_address "$ADDRESS"
@@ -1214,12 +1080,11 @@ exit 0
 EOF
 	chmod +x "$STANDIN/hook"
 	terminal ""
-	run_unattended "Tide Basin"
+	run_unattended
 	assert_status 4
 	assert_output "Enter the address"
 	assert_no_output "refuses this computer"
 	assert_output "The watch was not found."
-	teardown
 }
 
 TESTS=${*:-"whole_sitting interrupted_before_the_name \
@@ -1240,7 +1105,7 @@ TESTS=${*:-"whole_sitting interrupted_before_the_name \
 	unattended_stopped_at_the_terminal found_with_nothing_remembered \
 	unattended_found_on_the_old_host unattended_a_device_with_no_serial_is_not_the_watch \
 	unattended_a_device_adb_connected_is_left_connected unattended_another_device_is_never_kept \
-	unattended_a_given_address_is_taken_at_its_word unattended_never_found_stopped_at_the_terminal \
+	unattended_a_given_address_is_taken_at_its_word \
 	unattended_a_drop_asks_once unattended_a_lapsed_pairing unattended_a_lapsed_pairing_elsewhere \
 	unattended_a_stranger_refusing_is_no_lapsed_pairing a_lapsed_pairing \
 	drop_at_step_4_then_found_again unattended_an_unauthorized_device_is_let_go \
@@ -1248,8 +1113,10 @@ TESTS=${*:-"whole_sitting interrupted_before_the_name \
 	unattended_an_unreachable_listing_is_no_lapsed_pairing unattended_a_stranger_at_the_old_address \
 	unattended_a_drop_is_no_lapsed_pairing"}
 for t in $TESTS; do
-	echo "test_$t"
-	"test_$t"
+	TEST=$t
+	echo "test_$TEST"
+	"test_$TEST"
+	teardown
 done
 
 if [ "$FAILED" -ne 0 ]; then

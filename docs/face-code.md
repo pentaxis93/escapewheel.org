@@ -16,49 +16,13 @@ This page also gives the proof of that drawing against the watch, on face
 
 ## The route
 
-A sealing copies a face's code off the watch, and copies code only. The
-operator runs `seal`, their own command, on Oreb, the maintainer's side
-computer that reaches the watch. The command runs the sitting script's
-unattended form. The script and its files keep the act's older word,
-sitting. The script only reads from the watch. It sends it no input and
-leaves nothing on it. It copies the face that is on the watch, so a face
-is sealed while it is there. `seal` calls Babbie, the maintainer's main
-computer, and a session on Babbie holds no key to Oreb. The commands
-and the undo for each step are in
-[sitting-steps.md](sitting-steps.md).
-
-| Step | What happens | Who |
-|---|---|---|
-| 1 | adb is installed, Wireless debugging is turned on at the watch, and the side computer is paired with the watch once | the operator's hand |
-| 2 | `seal` asks Babbie which face is due; the script finds the watch, identifies it, and lists its Watch Face Push packages | `seal` and the script |
-| 3 | the script copies the face on the watch, only when exactly one package is listed, checks it, and names it with the due name | the script |
-| 5 | the script disconnects from the watch | the script |
-| 6 | `seal` sends the archive to Babbie and checks that it arrived whole | `seal` |
-| 7 | debugging and the tools are undone, at the operator's choice | the operator's hand |
-
-Step 4, which copies further faces at one sitting, belongs to the script's
-interactive form, which asks for each answer; a sealing copies one face,
-and several faces are sealed by one run of `seal` each.
-
-Wireless debugging cannot be turned on from afar, so step 1 needs a hand at
-the watch. That is what any fully automatic copy would have to overcome. The
-watch's address moves often: its port whenever Wireless debugging restarts,
-and its address on the network from day to day. The script keeps the address
-that last connected, and the watch's serial number, as hints. When the
-address fails, the script finds the watch as adb finds a paired device, by
-the Wireless debugging services adb's mDNS lists, wherever the watch has
-moved, and takes only the device whose serial is the watch's. Where the
-watch's own service is listed and refuses the connection, its pairing with
-the side computer has lapsed, and the script says to pair again. While the
-search finds nothing, the script tells the operator to turn Wireless
-debugging on if it is off, and looks again for about three quarters of a
-minute, restarting adb's server before each look: a server started before
-the side computer's network was up never lists a service, and one that has
-missed the watch asks the network again only after minutes. Only after that
-does it ask for the address. It keeps the address and serial once the watch
-has listed its faces, and finds the watch the same way when it drops its
-connection mid-sealing. The script takes every face it copies to be a Wheel
-working, under the name it is given.
+The operator's [sealing steps](sitting-steps.md) take the Watch Face Push
+package from the watch and deliver it to Babbie. The
+[entry hand](new-entry.md#3-the-faces-code-the-sealing) prepares the seal
+and verifies the archive on receipt. The sitting script reads the watch
+and takes its current package. It uses mDNS and the watch's serial number
+to find the same watch when its wireless debugging address moves or the
+connection drops.
 
 On Babbie, nothing of a sitting is kept until it is clear of personal
 data. A check reads the log, the package's signing certificates, and every
@@ -206,50 +170,12 @@ the moon.
 
 ## Salt & Void
 
-The watch's captures, the browser's frames, the measures and a side-by-side
-clip stay with the sitting, outside the repository;
-[`faces/salt-and-void/evidence/`](../faces/salt-and-void/evidence/) holds the
-named differences and the verdict. The captures are two interactive stills and a dense run of 47 stills, about a second
-apart, taken through a move into always-on and back. There is no recording.
-`face-measure` draws the browser's frame at each still's fitted instant and
-compares the two, in CIELAB, with a tolerance of ΔE 5.
-
-- **The watch:** a Pixel Watch 5, build CP3A.260905.002 (Android 17), with a
-  426 × 426 screen. The copy is a re-send.
-- **M1, still difference:** the share of the round screen beyond ΔE 5.
-  - Awake: 0.5% to 0.7%, median 0.6%, over eleven stills.
-  - Awake under Wear OS's screenshot badge: 2.7% (eleven stills).
-  - Always-on: 0.2% to 3.0%, median 2.4%, over 27 stills.
-- **M2, geometry:**
-  - Awake, every fitted instant lies inside its still's bracket, a median
-    75 ms before its midpoint, with a mean ΔE of 0.36 to 0.39 left after the
-    fit.
-  - Always-on, 25 of the 27 stills fit at their bracket's edge. The
-    always-on look has no second hand, so its instant is fixed only to the
-    minute.
-- **M3, timing:** the face has no Animation, and its motion follows the
-  clock alone. With no recording, start latency and drift are not
-  measured.
-- **M4, color:** the cyan `#7df9ff` reads flat on four of its elements, at
-  ΔE 0.00 to 0.69 between browser and watch. The face's other palette points
-  never read flat, since glow and antialiasing blend them.
-- **M5, always-on:** M1 and M2 as above. Most of the difference is the
-  minute hand: the watch redraws always-on once a minute, while the browser
-  draws the exact instant.
-- **M6, transition:** the moves into and out of always-on are quicker than
-  the stills can time. The move out of always-on is complete within a
-  second. No still catches the move into always-on, since the watch dims
-  first on its own timeout. The browser keeps wff_web's own transition.
-- **Accepted differences:** every difference in
-  [differences.md](../faces/salt-and-void/evidence/differences.md),
-  including the always-on minute hand. The screenshot badge, the bottom pill
-  and the watch's own dimming belong to the capture, not the face.
-- **The operator's verdict:** Salt & Void's drawing
-  matches the watch, as it is. A face's identity is its code; when the code
-  is the same, small differences in how it is drawn do not matter, and a
-  drawing must be good on every surface without being identical across them.
-  The verdict is in
-  [verdict.md](../faces/salt-and-void/evidence/verdict.md).
+Salt & Void is the comparison with the watch.
+[Differences](../faces/salt-and-void/evidence/differences.md) gives the
+comparisons and their limits, and the
+[verdict](../faces/salt-and-void/evidence/verdict.md) gives the operator's
+judgment of the drawing. The captures and browser frames stay with the
+sitting.
 
 ## Open edges
 

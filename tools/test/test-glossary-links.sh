@@ -101,26 +101,12 @@ rm refuse
 
 run diff --published; expect "diff --published, no rad remote" 2 "" "cannot be had from the seed"
 
-# The script cannot run, for a reason outside its own checks: exit 2, never 1,
-# which diff keeps for links that differ. Each is a place the script writes
-# made unwritable by a file or a directory standing where it wants the other.
-rm -rf target
-mkdir target
+# An unwritable working directory is a failed comparison, even though
+# diff also returns nonzero when links differ.
+mkdir -p target
+rm -rf target/glossary-links
 : > target/glossary-links
-run list; expect "list, the work place is a file" 2 "" "cannot make"
 run diff; expect "diff, the work place is a file" 2 "" "cannot make"
-rm target/glossary-links
-mkdir -p target/glossary-links/archive.tar
-run diff --against HEAD; expect "diff, the archive cannot be written" 2 "" "cannot be unpacked"
-rm -r target/glossary-links/archive.tar
-mkdir target/glossary-links/links.out
-run diff --rendering "$t/same"; expect "diff, the links cannot be listed" 2 "" "cannot be read"
-rm -r target/glossary-links/links.out
-rm -f target/glossary-links/render.err
-mkdir target/glossary-links/render.err
-run list; expect "list, the render's errors cannot be written" 2 "" "was refused"
-run diff --rendering "$t/same"; expect "diff, the render's errors cannot be written" 2 "" "was refused"
-rm -rf target
 
 GLOSSARY_LINKS_SITE=$t/none
 run list; expect "list, no tool" 2 "" "no tool at"

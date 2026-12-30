@@ -18,18 +18,20 @@ LIMIT=120
 # The shell the script runs under: SITTING_SHELL=dash tries it under dash.
 SHELL_UNDER_TEST=${SITTING_SHELL:-sh}
 
-# setup FIRST-PACKAGE-NAME FIRST-FIXTURE: a fresh stand-in watch whose active
-# face is the first package, which becomes Salt & Void after the first pull.
+# A fresh stand-in watch, defaulting to Panthera. The first pull
+# replaces its active package with Salt & Void.
 setup() {
+	package=${1:-$FIRST_PKG}
+	fixture=${2:-first.apk}
 	T=$(mktemp -d "${TMPDIR:-/tmp}/sitting-test.XXXXXX")
 	STANDIN=$T/standin
 	OUTD=$T/out
 	mkdir -p "$STANDIN/apk" "$OUTD" "$T/bin"
 	printf '#!/bin/sh\nexit 0\n' > "$T/bin/sleep"
 	chmod +x "$T/bin/sleep"
-	echo "$1" > "$STANDIN/packages"
+	echo "$package" > "$STANDIN/packages"
 	echo "$SV_PKG" > "$STANDIN/after-pull"
-	cp "$FIXTURES/$2" "$STANDIN/apk/$1"
+	cp "$FIXTURES/$fixture" "$STANDIN/apk/$package"
 	cp "$FIXTURES/salt-and-void.apk" "$STANDIN/apk/$SV_PKG"
 	export STANDIN
 	export ADB="$ROOT/tools/test/stand-in/adb"
@@ -111,7 +113,7 @@ run_sitting() {
 # run_unattended NAME: the unattended form, with its input closed. What a
 # person reads goes to output.txt, and the two lines to stdout.txt.
 run_unattended() {
-	PATH="$T/bin:$PATH" "$SHELL_UNDER_TEST" "$ROOT/tools/sitting.sh" "$OUTD" --face -- "$1" < /dev/null > "$T/stdout.txt" 2> "$T/output.txt"
+	PATH="$T/bin:$PATH" "$SHELL_UNDER_TEST" "$ROOT/tools/sitting.sh" "$OUTD" --face -- "${1:-Tide Basin}" < /dev/null > "$T/stdout.txt" 2> "$T/output.txt"
 	STATUS=$?
 }
 
@@ -172,20 +174,13 @@ assert_allowed_calls() {
 # assert_no_stdout: the unattended form wrote nothing to stdout.
 assert_no_stdout() { [ ! -s "$T/stdout.txt" ] || fail "stdout holds: $(cat "$T/stdout.txt")"; }
 
-# assert_two_lines: stdout is exactly the unattended form's two lines, the
-# archive's absolute path and its SHA-256, and the file is that archive.
+# The unattended form returns exactly the archive's path and SHA-256.
 assert_two_lines() {
-	[ "$(wc -l < "$T/stdout.txt" | tr -d ' ')" -eq 2 ] || { fail "stdout is not two lines: $(cat "$T/stdout.txt")"; return; }
-	a=$(sed -n '1s/^archive //p' "$T/stdout.txt")
-	s=$(sed -n '2s/^sha256 //p' "$T/stdout.txt")
-	case $a in
-	/*.tar) ;;
-	*) fail "the first line is not archive and an absolute path: $(sed -n 1p "$T/stdout.txt")"; return ;;
-	esac
-	[ -f "$a" ] || { fail "no archive at $a"; return; }
-	printf '%s\n' "$s" | grep -q -E '^[0-9a-f]{64}$' || { fail "the second line is not sha256 and 64 hex digits: $(sed -n 2p "$T/stdout.txt")"; return; }
-	[ "$(sha256sum "$a" | cut -d ' ' -f 1)" = "$s" ] || fail "the SHA-256 printed is not the archive's"
-	[ "${a##*/}" = "$(basename "$(archive)")" ] || fail "the archive named is not the one packed"
+	a=$(archive)
+	[ -f "$a" ] || { fail "no archive was packed"; return; }
+	sha=$(sha256sum "$a" | cut -d ' ' -f 1)
+	printf 'archive %s\nsha256 %s\n' "$a" "$sha" | cmp -s - "$T/stdout.txt" ||
+		fail "unexpected unattended output: $(cat "$T/stdout.txt")"
 }
 
 # assert_nothing_after_disconnect: no call reaches the watch after adb's

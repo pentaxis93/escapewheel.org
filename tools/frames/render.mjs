@@ -15,13 +15,12 @@
 //
 // Usage: node tools/frames/render.mjs <tree path from the repository root> <width> <height>
 
-import { createServer } from "node:http";
-import { readFile, writeFile } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
 import { createInterface } from "node:readline";
-import { extname, join, normalize, resolve } from "node:path";
+import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "./chromium.mjs";
-import { proofAssets } from "./proof-assets.mjs";
+import { serve } from "./serve.mjs";
 
 const root = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 const [tree, width, height] = process.argv.slice(2);
@@ -30,36 +29,13 @@ if (!tree || !width || !height) {
   process.exit(2);
 }
 
-const types = {
-  ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json",
-  ".xml": "application/xml", ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg",
-  ".gif": "image/gif", ".ttf": "font/ttf", ".otf": "font/otf",
-};
-
-const proof = await proofAssets(root);
-const server = createServer(async (req, res) => {
-  const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname));
-  const file = join(root, path);
-  if (!file.startsWith(root)) {
-    res.writeHead(403).end();
-    return;
-  }
-  try {
-    const body = proof.get(path) ?? await readFile(file);
-    res.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" }).end(body);
-  } catch {
-    res.writeHead(404).end();
-  }
-});
-await new Promise(ok => server.listen(0, "127.0.0.1", ok));
-const port = server.address().port;
-
+const server = await serve(root);
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: Number(width), height: Number(height) }, deviceScaleFactor: 1 });
 const errors = [];
 page.on("pageerror", e => errors.push(String(e)));
 const treeFromProof = "../" + tree.replace(/^\/+/, "");
-await page.goto(`http://127.0.0.1:${port}/proof/index.html?mode=driver&w=${width}&h=${height}&tree=${encodeURIComponent(treeFromProof)}`);
+await page.goto(`${server.origin}/proof/index.html?mode=driver&w=${width}&h=${height}&tree=${encodeURIComponent(treeFromProof)}`);
 try {
   await page.waitForFunction(() => window.faceProof?.ready === true, null, { timeout: 30000 });
 } catch {

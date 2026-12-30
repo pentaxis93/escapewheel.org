@@ -74,25 +74,9 @@ need a plan that grants them.
 ### The agent skills
 
 The *crafting circle* is the session in which the maker and the agents
-work together. Four of its nine [Agent Skills](https://agentskills.io)
-hold the making of a working.
-
-- [Archetypal Correspondences](craft/skills/archetypal-correspondences/SKILL.md)
-  formulates the wish.
-- [Archetypal Invocation](craft/skills/archetypal-invocation/SKILL.md)
-  reduces the statement to its mark, gives it to the two agents that
-  render it, and places the working on the Wheel.
-- [Pujie Sigils](craft/skills/pujie-sigils/SKILL.md) builds the face in
-  Pujie's app and checks it through Pujie's renders; the operator sends it
-  to the watch from there. Its last section records what the hardware,
-  the connection to the phone, and Watch Face Format allow, down to
-  which shapes can change as the watch runs.
-- [Suno Sigils](craft/skills/suno-sigils/SKILL.md) makes the song and
-  gives the listening tests by which a recording is kept.
-
-The [five other skills](craft/README.md) open and close a circle, keep
-observations made while a face is worn, and write the Field notes. The [map of the circle](craft/docs/workflows.md)
-gives the skills that take part in each act.
+work together. The [craft's skills](craft/README.md#the-skills) formulate
+the wish, build the face and song, and keep the record of the working.
+The [workflow map](craft/docs/workflows.md) shows when each skill acts.
 
 The skills were written for a circle in Antigravity, in the private
 repository `sigil-workings`. They read private working folders and
@@ -420,18 +404,26 @@ previewing the site, and publishing it.
 
 ### The repository checks
 
-The full check runs from the public checkout. It needs the pinned
-Rust toolchain, Node 24 with Corepack and pnpm, the Chromium builds
-of the Playwright version pinned in `tools/frames/`, Python 3,
-`ffmpeg`, `ffprobe`, and PostgreSQL. The runners can take the browsers,
-the media tools, and the database tools from Nix at the pin in
-`tools/song-release/ffmpeg-pin`. [AGENTS.md](AGENTS.md) gives the
-prerequisites and, for a host without Nix, the browser installation
-command.
+Run these commands from the repository root.
 
 ```sh
-bin/check                              # repository checks and the loopback browser fixture
-sh tools/test/course-db.sh              # isolated PostgreSQL transaction checks
+bin/check                        # repository checks and the loopback browser fixture
+bin/check --compare-renders      # also compare repeat site and chord renders
+sh tools/test/course-db.sh        # isolated PostgreSQL transaction checks
+```
+
+The check needs the Rust toolchain from `rust-toolchain.toml`, Node 24
+with Corepack, Python 3, Chromium, `ffmpeg` and `ffprobe`, and PostgreSQL.
+With Nix, the runners use the Chromium builds at the pin in
+`tools/song-release/ffmpeg-pin` and can use the media tools and PostgreSQL
+from there. The pin's `playwright-driver` must match the version in
+`tools/frames/`. Without Nix, put the media tools and PostgreSQL's
+`initdb` and `pg_ctl` on PATH and install Playwright's browsers once.
+
+```sh
+cd tools/frames
+corepack pnpm install --frozen-lockfile
+corepack pnpm exec playwright install chromium chromium-headless-shell
 ```
 
 ### Publishing and the maintainer's services

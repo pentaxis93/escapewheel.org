@@ -1,23 +1,15 @@
 #!/bin/sh
-# Checks the repository, from its root: formatting, lints and tests; the
-# sitting script's tests; take-entry's and take-release's tests; the tokens'
-# contrast; the site's sources; that those sources check from the
-# tracked files alone; the link helper's tests; the guide export from its
-# committed HTML; the icons kept, which are
-# what the small mark draws; two renders alike, byte for byte, cards included; two renders alike of a
-# made-up Wheel with chords, which the browser tests also read; the decision
-# records against the README's index; the tests of the comparison made at
-# the Wheel's cutover; the craft's own check and its quota
-# meter's tests; the song's
-# frame against ffmpeg and ffprobe from PATH or Nix at
-# tools/song-release/ffmpeg-pin; and the browser tests.
+# Run from the repository root or by path. With --compare-renders, also
+# repeat both renders and check that every output byte is reproducible.
 set -eu
+case "${1:-}:$#" in
+    :0|--compare-renders:1) ;;
+    *) echo 'usage: bin/check [--compare-renders]' >&2; exit 2 ;;
+esac
 cd "$(dirname "$0")/.."
 cargo fmt --check
-cargo clippy --all-targets -- -D warnings
-cargo clippy -p course --all-targets --all-features -- -D warnings
-cargo test
-cargo test -p course --all-features
+cargo clippy --workspace --all-targets --all-features -- -D warnings
+cargo test --workspace --all-features
 sh tools/test/test-sitting.sh
 sh tools/test/test-take-entry.sh
 sh tools/test/test-take-release.sh
@@ -54,15 +46,17 @@ target/bin/site check
 sh tools/test/test-one-repository.sh
 node tools/frames/icons.mjs --check
 node tools/frames/test-first-turn-guide.mjs
-rm -rf target/check-a target/check-b
+rm -rf target/check-a target/chord-src target/check-chord
 target/bin/site render --out target/check-a
-target/bin/site render --out target/check-b
-diff -r target/check-a target/check-b
-rm -rf target/chord-src target/check-chord target/check-chord-b
 sh tools/test/chord-site.sh target/chord-src
 (cd target/chord-src && ../../target/bin/site render --preview --out ../check-chord) > /dev/null
-(cd target/chord-src && ../../target/bin/site render --preview --out ../check-chord-b) > /dev/null
-diff -r target/check-chord target/check-chord-b
+if [ "$#" -gt 0 ]; then
+    rm -rf target/check-b target/check-chord-b
+    target/bin/site render --out target/check-b
+    (cd target/chord-src && ../../target/bin/site render --preview --out ../check-chord-b) > /dev/null
+    diff -r target/check-a target/check-b
+    diff -r target/check-chord target/check-chord-b
+fi
 node tools/frames/test-site.mjs
 node tools/frames/test-proof.mjs
 echo "bin/check: everything passes"

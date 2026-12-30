@@ -18,22 +18,9 @@ sessions make up the city. The Mayor is its coordinating session, and
 the liaison speaks for the operator in the city. A rig is a repository the city works in, with its checkout
 on Babbie. A hand is a session the city starts for one piece of work.
 
-Checks: `bin/check`, run from the repository's root. It builds the Rust tools
-with the toolchain that `rust-toolchain.toml` pins, and drives a browser for
-the icons and the site's and proof page's tests, so it also needs Node 24 with
-corepack and the Chromium builds of the Playwright that `tools/frames/` pins.
-It also needs `ffmpeg` and `ffprobe`, from `PATH` or through Nix at the
-commit pinned in `tools/song-release/ffmpeg-pin`.
-Where Nix is, `tools/frames/chromium.mjs` takes the Chromium builds from the
-same commit and passes over the host's browsers, so that an update of the host
-cannot move them. That commit's `playwright-driver` must be the version
-`tools/frames/` pins, so the two move together. Without Nix, install the
-builds once in `tools/frames/` with
-`corepack pnpm exec playwright install chromium chromium-headless-shell`.
-It also needs Python 3 for the craft's own check and PostgreSQL for the
-loopback course fixture. Use `initdb` and `pg_ctl` from `PATH` or let the
-runner use PostgreSQL from the same Nix pin. Run `sh tools/test/course-db.sh`
-separately for the isolated course database checks.
+Run `bin/check` from the repository root. The
+[README's checks](README.md#the-repository-checks) give the prerequisites
+and the separate course database check.
 
 Delivery: Radicle patches to `main` of `rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6`, by
 the WeForge pack's radicle skill. A change is done once its patch is merged.
