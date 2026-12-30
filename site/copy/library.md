@@ -10,10 +10,11 @@ The Hub's two stations at the apex are Banishing and Strength.
 
 - [*Liber O vel Manus et Sagittae*](/library/liber-o/), by Aleister Crowley,
   in its first printing, *The Equinox*, 1909:
-  [IV.4](/library/liber-o/#iv-4), which places banishing at the opening of a
-  ceremony and which the Banishing station cites. The glossary's
+  [IV.3](/library/liber-o/#iv-3), on the sign that a banishing has succeeded,
+  which the Banishing station quotes. The glossary's
   [Banishing](/glossary/#banishing) draws also on
-  [II.6](/library/liber-o/#ii-6) and [IV.3](/library/liber-o/#iv-3), and its
+  [II.6](/library/liber-o/#ii-6) and on [IV.4](/library/liber-o/#iv-4), which
+  places banishing at the opening of a ceremony, and its
   [Lesser Banishing Ritual of the Pentagram](/glossary/#lesser-banishing-ritual-of-the-pentagram)
   on [IV.1](/library/liber-o/#iv-1).
 - [*Timaeus*](/library/timaeus-jowett/), by Plato, translated by Benjamin

@@ -62,3 +62,13 @@ A primer gives its station's number, which moves when a station is placed
 before it. `site check` refuses a number that is no longer the station's, so
 placing a station before a primer waits for the operator's yes to each changed
 line.
+
+## Amendment of 2026-12-30
+
+On 2026-12-30 the operator locked a new primer for Banishing and a first one
+for Strength, and ordered both published. They gave no reason. Banishing's new
+text has two harmonics, at `#cleared-within-for-the-good` and
+`#only-what-belongs`, in place of the four harmonics and four wishes of the
+text locked on 2026-12-27. Once the new text is published, the four earlier
+addresses, `#a-fortified-circle` among them, lead to no section, the loss the
+consequences above foresee for a harmonic renamed after publication.

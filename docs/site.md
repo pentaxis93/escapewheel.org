@@ -676,9 +676,9 @@ no code changes. Its form:
 
 ## <n> · <a harmonic's name>
 
-> <the harmonic's wish, on one line>
-
 <the passage, with a link to its source>
+
+> <the harmonic's wish, on one line>
 
 ## Workings
 
@@ -692,7 +692,7 @@ no code changes. Its form:
   after. The page leads the line of place to the station's place on its domain's
   page, and `site check` refuses a number that is not the station's.
 - A harmonic's address is its name without the number, as
-  `/wheel/stations/banishing/#a-fortified-circle`, so its heading is written
+  `/wheel/stations/banishing/#only-what-belongs`, so its heading is written
   with the number, a space, `·`, a space, and the name. Every other section has
   the address of its heading. The twin gives each above its heading. `site
   check` refuses an address that would open with a number or hold more than
