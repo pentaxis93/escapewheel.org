@@ -1,6 +1,8 @@
 use crate::Wait;
 use serde::Deserialize;
-use std::fs;
+use sha2::{Digest, Sha256};
+use std::fs::{self, File};
+use std::io::{BufRead, BufReader};
 use std::path::{Path, PathBuf};
 
 #[derive(Debug, Deserialize)]
@@ -71,7 +73,7 @@ pub fn matching<'a>(workings: &'a [Working], mp3: &str) -> Result<&'a Working, W
     Ok(working)
 }
 
-/// The cover and master in the keepers' store, each with its recorded size.
+/// The cover and master in the keepers' store, verified against the record.
 pub fn kept(store: &Path, working: &Working) -> Result<(PathBuf, PathBuf), Wait> {
     let cover = working.cover.as_ref().ok_or_else(|| Wait {
         check: "kept",
@@ -80,7 +82,7 @@ pub fn kept(store: &Path, working: &Working) -> Result<(PathBuf, PathBuf), Wait>
     let file = |kept: &Kept, extension: &str, name: &str| -> Result<PathBuf, Wait> {
         let missing = || Wait {
             check: "kept",
-            why: format!("The {name} is missing or has another size."),
+            why: format!("The {name} is missing or differs from its record."),
         };
         if kept.sha256.len() != 64 || !kept.sha256.bytes().all(|b| b.is_ascii_hexdigit()) {
             return Err(missing());
@@ -88,6 +90,22 @@ pub fn kept(store: &Path, working: &Working) -> Result<(PathBuf, PathBuf), Wait>
         let path = store.join(format!("{}.{extension}", kept.sha256));
         let metadata = fs::metadata(&path).map_err(|_| missing())?;
         if !metadata.is_file() || metadata.len() != kept.bytes {
+            return Err(missing());
+        }
+        let file = File::open(&path).map_err(|_| missing())?;
+        let mut reader = BufReader::new(file);
+        let mut hash = Sha256::new();
+        loop {
+            let bytes = reader.fill_buf().map_err(|_| missing())?;
+            if bytes.is_empty() {
+                break;
+            }
+            hash.update(bytes);
+            let consumed = bytes.len();
+            reader.consume(consumed);
+        }
+        let digest: String = hash.finalize().iter().map(|b| format!("{b:02x}")).collect();
+        if !digest.eq_ignore_ascii_case(&kept.sha256) {
             return Err(missing());
         }
         Ok(path)

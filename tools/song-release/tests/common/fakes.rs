@@ -1,3 +1,4 @@
+use sha2::{Digest, Sha256};
 use song_release::{
     ledger::{Ledger, Outcome, State},
     ports::*,
@@ -21,6 +22,18 @@ pub fn address(n: usize) -> String {
 }
 pub fn hash(n: usize) -> String {
     format!("{n:064x}")
+}
+fn digest(bytes: &[u8]) -> String {
+    Sha256::digest(bytes)
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect()
+}
+pub fn cover_hash(n: usize) -> String {
+    digest(&[b'j', b'p', n as u8])
+}
+pub fn master_hash(n: usize) -> String {
+    digest(&[b'w', b'a', b'v', n as u8])
 }
 pub fn video(n: usize, privacy: Option<&str>) -> Video {
     Video {
@@ -343,21 +356,21 @@ impl Rig {
                 PathBuf::from(format!("workings/{n}/release/youtube.json")),
                 serde_json::to_vec_pretty(&package).unwrap(),
             );
-            rig.take.files.insert(PathBuf::from(format!("workings/{n}/working.toml")),format!("[song]\nsha256 = \"{}\"\n[song.master]\nsha256 = \"{}\"\nbytes = 4\n[song.cover]\nsha256 = \"{}\"\nbytes = 3\n",hash(n),hash(n+100),hash(n+200)).into_bytes());
+            rig.take.files.insert(PathBuf::from(format!("workings/{n}/working.toml")),format!("[song]\nsha256 = \"{}\"\n[song.master]\nsha256 = \"{}\"\nbytes = 4\n[song.cover]\nsha256 = \"{}\"\nbytes = 3\n",hash(n),master_hash(n),cover_hash(n)).into_bytes());
             fs::write(
                 rig.settings
                     .places
                     .store
-                    .join(format!("{}.jpeg", hash(n + 200))),
-                b"jpg",
+                    .join(format!("{}.jpeg", cover_hash(n))),
+                [b'j', b'p', n as u8],
             )
             .unwrap();
             fs::write(
                 rig.settings
                     .places
                     .store
-                    .join(format!("{}.wav", hash(n + 100))),
-                b"wave",
+                    .join(format!("{}.wav", master_hash(n))),
+                [b'w', b'a', b'v', n as u8],
             )
             .unwrap();
         }

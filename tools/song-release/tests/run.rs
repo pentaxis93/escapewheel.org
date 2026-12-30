@@ -240,12 +240,20 @@ fn each_check_of_step_four_is_named_to_the_mayor() {
                 });
             }
             4 => {
-                fs::remove_file(r.settings.places.store.join(format!("{}.jpeg", hash(201))))
-                    .unwrap();
+                fs::remove_file(
+                    r.settings
+                        .places
+                        .store
+                        .join(format!("{}.jpeg", cover_hash(1))),
+                )
+                .unwrap();
             }
             _ => {
                 fs::write(
-                    r.settings.places.store.join(format!("{}.wav", hash(101))),
+                    r.settings
+                        .places
+                        .store
+                        .join(format!("{}.wav", master_hash(1))),
                     b"wrong",
                 )
                 .unwrap();
@@ -342,7 +350,7 @@ fn a_closing_line_is_matched_whole() {
 #[test]
 fn ffmpeg_failing_leaves_the_song_waiting_and_the_others_going_on() {
     let mut r = Rig::new(2);
-    r.framer.fail.borrow_mut().push(hash(201));
+    r.framer.fail.borrow_mut().push(cover_hash(1));
     assert!(matches!(run(&mut r), Ended::Ran));
     assert!(matches!(run(&mut r), Ended::Ran));
     assert!(r.ledger().songs[&address(1)].told.contains_key("frame"));
@@ -360,7 +368,7 @@ fn ffmpeg_failing_leaves_the_song_waiting_and_the_others_going_on() {
 #[test]
 fn a_successful_frame_clears_its_wait_mail_before_opening_the_upload() {
     let mut r = Rig::new(1);
-    r.framer.fail.borrow_mut().push(hash(201));
+    r.framer.fail.borrow_mut().push(cover_hash(1));
     assert!(matches!(run(&mut r), Ended::Ran));
     assert!(r.ledger().songs[&address(1)].told.contains_key("frame"));
     r.framer.fail.borrow_mut().clear();

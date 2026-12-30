@@ -477,9 +477,12 @@ fn a_sung_language_on_a_wordless_song_or_none_on_a_song_with_lyrics_waits_on_the
 }
 
 #[test]
-fn the_cover_and_the_master_are_in_the_store_at_their_sizes() {
-    let ws = working::workings(&taken());
-    let w = working::matching(&ws, &"b".repeat(64)).unwrap();
+fn the_cover_and_master_must_match_their_recorded_bytes() {
+    let mut ws = working::workings(&taken());
+    let w = ws.iter_mut().find(|w| w.mp3 == "b".repeat(64)).unwrap();
+    w.cover.as_mut().unwrap().sha256 =
+        "01d448afd928065458cf670b60f5a594d735af0172c8d67f22a81680132681ca".into();
+    w.master.sha256 = "de47c9b27eb8d300dbb5f2c353e632c393262cf06340c4fa7f1b40c4cbd36f90".into();
     let tmp = tempfile::tempdir().unwrap();
     let cover = tmp
         .path()
@@ -495,6 +498,8 @@ fn the_cover_and_the_master_are_in_the_store_at_their_sizes() {
         fs::remove_file(path).unwrap();
         wait(working::kept(tmp.path(), w), "kept");
         fs::write(path, vec![0; size + 1]).unwrap();
+        wait(working::kept(tmp.path(), w), "kept");
+        fs::write(path, vec![1; size]).unwrap();
         wait(working::kept(tmp.path(), w), "kept");
         fs::write(path, vec![0; size]).unwrap();
     }
