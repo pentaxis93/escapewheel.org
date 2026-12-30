@@ -3876,6 +3876,7 @@ fn destination_metadata_projects_wheel_relationships() {
             &checked.philosophy,
             Some(&checked.terms),
             None,
+            None,
         );
         let destinations = got.destinations;
         for (slug, expected) in [("east", expected), ("hub", Some("Spirit"))] {
@@ -4156,7 +4157,7 @@ fn a_pass_names_its_operations_by_the_glossarys_terms() {
     let terms = site::source::glossary(&repo).unwrap();
     let philosophy = site::source::Philosophy::default();
     let resolve = |parts: &[site::source::Part]| {
-        destination::resolve(parts, &[], &philosophy, Some(&terms), None)
+        destination::resolve(parts, &[], &philosophy, Some(&terms), None, None)
     };
     let got = resolve(&parts);
     assert!(got.problems.is_empty(), "{:?}", got.problems);
@@ -4348,5 +4349,96 @@ fn first_turn_settings_are_held_to_the_voice() {
     has(
         s.path(),
         "site/site.toml: first_turn.description: \"zorp\" breaks clause 1",
+    );
+}
+
+#[test]
+fn current_destination_projection_keeps_each_workings_historical_station() {
+    use site::destination::{DestinationId, DestinationKind, resolve};
+    let s = site();
+    common::chords(s.path());
+    let checked = check(s.path()).unwrap();
+    let projected = resolve(
+        &checked.parts,
+        &checked.entries,
+        &checked.philosophy,
+        Some(&checked.terms),
+        None,
+        Some(5),
+    );
+    let destinations = &projected.destinations;
+    assert_eq!(
+        destinations.stations["banishing"].faces,
+        [DestinationId::Working("panthera".into())]
+    );
+    assert_eq!(
+        destinations.stations["calcination"].faces,
+        [
+            DestinationId::Working("meniscus".into()),
+            DestinationId::Working("nadir".into())
+        ]
+    );
+    let hub = destinations
+        .get(&DestinationId::Quarter("hub".into()))
+        .unwrap();
+    assert!(
+        matches!(&hub.kind, DestinationKind::Domain(domain) if domain.published_face_count == 3)
+    );
+    let old = destinations
+        .get(&DestinationId::Working("salt-and-void".into()))
+        .unwrap();
+    assert!(
+        matches!(&old.kind, DestinationKind::Working { station: Some(station), .. } if station == "banishing")
+    );
+    let old = destinations
+        .get(&DestinationId::Working("tide-basin".into()))
+        .unwrap();
+    assert!(
+        matches!(&old.kind, DestinationKind::Working { station: Some(station), .. } if station == "calcination")
+    );
+}
+
+#[test]
+fn first_sequence_copy_is_checked_as_page_prose() {
+    let s = site();
+    let root = s.path();
+    let path = "site/copy/first-sequence.md";
+    for (copy, message) in [
+        ("  \n", "it is empty"),
+        ("# Another heading\n", "level-1 heading"),
+        ("## The first sequence\n", "page's own title"),
+        ("<div>Raw HTML</div>\n", "HTML"),
+    ] {
+        write(root, path, copy);
+        let errors = match check(root) {
+            Ok(_) => panic!("expected a refusal for {copy:?}"),
+            Err(errors) => errors,
+        };
+        assert!(
+            errors
+                .iter()
+                .any(|e| e.contains(path) && e.contains(message)),
+            "{errors:#?}"
+        );
+    }
+    write(root, path, "The face is zorp.\n");
+    let voiced = site::check::voice(root);
+    assert!(
+        voiced
+            .iter()
+            .any(|e| e.contains(path) && e.contains("breaks clause 1")),
+        "{voiced:#?}"
+    );
+    fs::remove_file(root.join(path)).unwrap();
+    fs::create_dir(root.join(path)).unwrap();
+    let errors = match check(root) {
+        Ok(_) => panic!("expected unreadable copy"),
+        Err(errors) => errors,
+    };
+    assert!(
+        errors
+            .iter()
+            .any(|e| e.contains(path) && e.contains("cannot be read")),
+        "{errors:#?}"
     );
 }

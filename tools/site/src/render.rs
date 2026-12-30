@@ -2781,6 +2781,22 @@ fn walked(entries: &[Kept]) -> Vec<&Kept> {
         .collect()
 }
 
+fn current_entries(entries: &[Kept], end: Option<u32>) -> Vec<Kept> {
+    let current_faces: std::collections::BTreeSet<_> = entries
+        .iter()
+        .filter(|(entry, _)| crate::check::current_thread(entry.facts.thread, end))
+        .filter_map(|(entry, _)| entry.face())
+        .collect();
+    entries
+        .iter()
+        .filter(|(entry, _)| {
+            crate::check::current_thread(entry.facts.thread, end)
+                && (entry.face().is_some() || current_faces.contains(entry.pictured()))
+        })
+        .cloned()
+        .collect()
+}
+
 /// The last cast of these workings.
 fn latest(entries: &[Kept]) -> Option<&Entry> {
     entries
@@ -2847,7 +2863,13 @@ fn drawn_domain<'a>(part: &'a Part, entries: &[(Entry, Option<Face>)]) -> dial::
 
 /// The Wheel's page's figure: the Wheel's domains as one dial (see [`dial`]),
 /// and under it a key to its marks, which names the latest working.
-fn figure(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
+fn figure(
+    parts: &[Part],
+    entries: &[Kept],
+    all: &[Kept],
+    apart: Option<&Apart>,
+    active: bool,
+) -> String {
     let Some((center, ring)) = parts.split_first() else {
         return String::new();
     };
@@ -2876,25 +2898,25 @@ fn figure(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
             "<li><svg class=\"key-mark\" viewBox=\"0 0 20 14\" aria-hidden=\"true\" focusable=\"false\">{mark}</svg><span>{what}</span></li>\n"
         )
     };
-    let all: Vec<dial::Tick> = parts
+    let ticks: Vec<dial::Tick> = parts
         .iter()
         .flat_map(|p| made(p, entries))
         .flatten()
         .collect();
     let mut keys = String::new();
-    if all.iter().any(|t| *t != dial::Tick::Coming) {
+    if ticks.iter().any(|t| *t != dial::Tick::Coming) {
         keys.push_str(&key(
             "<line class=\"tick made\" x1=\"10\" y1=\"1\" x2=\"10\" y2=\"13\"/>",
             "A station with a face",
         ));
     }
-    if all.contains(&dial::Tick::Chord) {
+    if ticks.contains(&dial::Tick::Chord) {
         keys.push_str(&key(
             "<line class=\"tick made\" x1=\"10\" y1=\"5\" x2=\"10\" y2=\"13\"/><line class=\"chord-mark\" x1=\"10\" y1=\"0\" x2=\"10\" y2=\"3\"/>",
             "A station holding a chord",
         ));
     }
-    if all.contains(&dial::Tick::Coming) {
+    if ticks.contains(&dial::Tick::Coming) {
         keys.push_str(&key(
             "<line class=\"tick\" x1=\"10\" y1=\"3\" x2=\"10\" y2=\"13\"/>",
             "A station still to come",
@@ -2909,17 +2931,37 @@ fn figure(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
             "An anchor seed",
         ));
     }
-    if let Some(entry) = latest(entries) {
-        let at = place(parts, entry.pictured()).map_or_else(
-            || " (station not yet known)".to_owned(),
-            |place| {
-                format!(
-                    ", at {} (in {})",
-                    station_linked(&place),
-                    escape(&place.name())
-                )
-            },
-        );
+    if let Some(entry) = latest(all).filter(|_| !active || stands(parts, entries).is_some()) {
+        let old_answer = active
+            && entry.face().is_none()
+            && !entries
+                .iter()
+                .any(|(current, _)| current.slug == entry.slug);
+        let at = if old_answer {
+            String::new()
+        } else {
+            place(parts, entry.pictured()).map_or_else(
+                || {
+                    format!(
+                        " ({})",
+                        escape(if active {
+                            apart
+                                .and_then(|a| a.heading.as_deref())
+                                .unwrap_or("station not yet known")
+                        } else {
+                            "station not yet known"
+                        })
+                    )
+                },
+                |place| {
+                    format!(
+                        ", at {} (in {})",
+                        station_linked(&place),
+                        escape(&place.name())
+                    )
+                },
+            )
+        };
         keys.push_str(&key(
             "<line class=\"hand\" x1=\"1\" y1=\"7\" x2=\"19\" y2=\"7\"/>",
             &format!("Latest working: {}{at}", entry_linked(entry)),
@@ -2938,7 +2980,7 @@ fn figure(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
 /// working, its station and its pass; then, while its sources still list them, its anchor seeds.
 /// No zone's passes, stations or faces are set here: each zone's page holds
 /// them.
-fn zones(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
+fn zones(parts: &[Part], entries: &[Kept], all: &[Kept]) -> String {
     let standing = stands(parts, entries);
     let zone = |part: &Part, class: &str| -> String {
         let f = &part.facts;
@@ -2958,7 +3000,7 @@ fn zones(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
             .filter(|(_, place)| place.part.slug == part.slug)
         {
             // A later working with no station is named in the figure's key.
-            let said = if latest(entries).is_some_and(|last| last.slug == entry.slug) {
+            let said = if latest(all).is_some_and(|last| last.slug == entry.slug) {
                 "Latest working"
             } else {
                 "Latest working at a station"
@@ -3227,7 +3269,17 @@ fn part_page(
             .filter(|place| std::ptr::eq(place.pass, pass))
             .copied()
             .collect();
-        out.push_str(&ledger(&stations, &checked.entries, links));
+        out.push_str(&ledger(
+            &stations,
+            &current_entries(
+                &checked.entries,
+                checked
+                    .first_sequence
+                    .as_ref()
+                    .map(|_| crate::check::FIRST_SEQUENCE_END),
+            ),
+            links,
+        ));
         let section = told(Home::Pass {
             domain: part.slug.clone(),
             pass: id,
@@ -3356,7 +3408,14 @@ fn station_page(
     let line = &destination.compact;
     let h1 = escape(title);
     let wrong = |e: String| format!("site/wheel/{}.toml: {title}: {e}", place.part.stem);
-    let entries = &checked.entries;
+    let selected = current_entries(
+        &checked.entries,
+        checked
+            .first_sequence
+            .as_ref()
+            .map(|_| crate::check::FIRST_SEQUENCE_END),
+    );
+    let entries = &selected;
     let (head, lead, text, body) = match place.station.primer() {
         Some((own, rest)) => {
             let lead = format!("[{own}]({up})");
@@ -3931,9 +3990,9 @@ mod twin {
         Faceted, INSTALL, INSTALLED, Kept, LIBRARY_DESCRIPTION, METHOD, Part, Place, Redirects,
         SHELF, STATIONS, STATISTICS, STATISTICS_WORDS, Settings, TAGS, THREAD, Tagged, Term, Use,
         Words, answer_to, answered_path, apart_step, as_typed, casting, code, common, count_word,
-        day, describe, domains_heading, entries_of, entry_linked_md, entry_path, face_path,
-        facet_path, format_words, latest, named, part_path, place, song_path, station_md,
-        station_path, station_title, tag_path,
+        current_entries, day, describe, domains_heading, entries_of, entry_linked_md, entry_path,
+        face_path, facet_path, format_words, latest, named, part_path, place, song_path, stands,
+        station_md, station_path, station_title, tag_path,
     };
     use crate::insight_page::Section;
     use crate::library::{Library, holds};
@@ -4004,21 +4063,42 @@ mod twin {
         apart: Option<&Apart>,
         has_stations: bool,
         insights: &Section,
+        current: &[Kept],
+        active: bool,
     ) -> String {
         let mut out = format!("# The Wheel\n\n## {}\n\n", domains_heading(parts));
         // What the page's figure points at.
-        if let Some(entry) = latest(entries) {
-            let at = place(parts, entry.pictured()).map_or_else(
-                || " (station not yet known)".to_owned(),
-                |place| {
-                    format!(
-                        ", at № {} **{}** (in {})",
-                        place.seq,
-                        place.station.name,
-                        place.name()
-                    )
-                },
-            );
+        if let Some(entry) = latest(entries).filter(|_| !active || stands(parts, current).is_some())
+        {
+            let old_answer = active
+                && entry.face().is_none()
+                && !current.iter().any(|(e, _)| e.slug == entry.slug);
+            let at = if old_answer {
+                String::new()
+            } else {
+                place(parts, entry.pictured()).map_or_else(
+                    || {
+                        format!(
+                            " ({})",
+                            if active {
+                                apart
+                                    .and_then(|a| a.heading.as_deref())
+                                    .unwrap_or("station not yet known")
+                            } else {
+                                "station not yet known"
+                            }
+                        )
+                    },
+                    |place| {
+                        format!(
+                            ", at № {} **{}** (in {})",
+                            place.seq,
+                            place.station.name,
+                            place.name()
+                        )
+                    },
+                )
+            };
             let _ = writeln!(out, "Latest working: {}{at}.\n", entry_linked_md(entry));
         }
         for part in parts {
@@ -4093,6 +4173,14 @@ mod twin {
             library,
             ..
         } = checked;
+        let selected = current_entries(
+            entries,
+            checked
+                .first_sequence
+                .as_ref()
+                .map(|_| crate::check::FIRST_SEQUENCE_END),
+        );
+        let entries = &selected;
         let layers = checked.layers.as_ref();
         let f = &part.facts;
         let mut out = format!("# {} · {}\n\n{}\n", f.label, f.name, aspected(part));
@@ -5275,6 +5363,8 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     let library = &checked.library;
     let studies = &checked.studies;
     let entries = &checked.entries;
+    let active = checked.first_sequence.is_some();
+    let current = current_entries(entries, active.then_some(crate::check::FIRST_SEQUENCE_END));
     let parts = &checked.parts;
     let words = &checked.words;
     let forms: Vec<(String, String)> = checked
@@ -5519,8 +5609,8 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         "<header class=\"part-head wheel-head\"><div class=\"part-label\">{}</div><h1>{}</h1></header>\n{}{}{index_links}{}{}",
         escape(&domains_heading(parts)),
         WHEEL.1,
-        figure(parts, entries),
-        zones(parts, entries),
+        figure(parts, &current, entries, checked.apart.as_ref(), active),
+        zones(parts, &current, entries),
         apart,
         told.html,
     );
@@ -5544,6 +5634,8 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             checked.apart.as_ref(),
             !stations.is_empty(),
             &told,
+            &current,
+            active,
         )),
     )?;
     uses.push(Use {
@@ -5750,7 +5842,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
 
     for (i, essay) in essays.iter().enumerate() {
         let dial = if essay.path == "/philosophy/the-five-domains/" {
-            figure(parts, entries)
+            figure(parts, &current, entries, checked.apart.as_ref(), active)
         } else {
             String::new()
         };
@@ -6385,7 +6477,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     // A missing page leads back to the directory of the Wheel's zones.
     let missing = format!(
         "<article class=\"colophon\">\n<h1>Not here</h1>\n<p>Nothing is kept at this address.</p>\n</article>\n<h2 class=\"label\">The Wheel</h2>\n{}",
-        zones(parts, entries)
+        zones(parts, &current, entries)
     );
     let missing = page(
         &frame,
@@ -6675,6 +6767,141 @@ mod tests {
                 reads: Vec::new(),
             }),
         )
+    }
+
+    #[test]
+    fn current_selection_excludes_the_first_sequence() {
+        let entries = [kept(1, "old", 36, "4"), kept(3, "new", 36, "4")];
+        let current = current_entries(&entries, Some(2));
+        assert_eq!(
+            current
+                .iter()
+                .map(|(entry, _)| entry.slug.as_str())
+                .collect::<Vec<_>>(),
+            vec!["new"]
+        );
+        assert_eq!(current_entries(&entries, None).len(), 2);
+    }
+
+    #[test]
+    fn current_selection_keeps_only_answers_to_current_faces() {
+        let old = kept(1, "old", 36, "4");
+        let new = kept(3, "new", 36, "4");
+        let answer = |number, name: &str, face: &str| {
+            let mut item = kept(number, name, 36, "4");
+            item.0.facts = toml::from_str(&format!(
+                "thread = {number}\nname = \"{name}\"\nanswers = \"{face}\"\nline = \"A quiet moment.\"\npublished = 2026-11-26\n"
+            )).unwrap();
+            item.1 = None;
+            item
+        };
+        let entries = [
+            old,
+            answer(5, "old-answer", "old"),
+            new,
+            answer(4, "new-answer", "new"),
+        ];
+        let current = current_entries(&entries, Some(2));
+        assert_eq!(
+            current
+                .iter()
+                .map(|(e, _)| e.slug.as_str())
+                .collect::<Vec<_>>(),
+            ["new", "new-answer"]
+        );
+        assert_eq!(latest(stationed(&current)).unwrap().slug, "new-answer");
+    }
+
+    #[test]
+    fn current_ticks_follow_map_order_and_start_with_an_empty_station() {
+        let part = Part {
+            stem: "0-hub".into(),
+            number: 0,
+            slug: "hub".into(),
+            telling: String::new(),
+            facts: toml::from_str(include_str!("../../test/chord/0-hub.toml")).unwrap(),
+        };
+        let entries = [
+            kept(1, "salt-and-void", 36, "4"),
+            kept(3, "datum-zero", 36, "4"),
+            kept(4, "panthera", 36, "4"),
+        ];
+        let selected = current_entries(&entries, Some(2));
+        assert_eq!(
+            made(&part, &selected)[0],
+            [dial::Tick::Made, dial::Tick::Made]
+        );
+        assert_eq!(
+            entries_of(&part.facts.passes[0].stations[0], &selected)[0]
+                .0
+                .slug,
+            "panthera"
+        );
+        let old_only = current_entries(&entries, Some(4));
+        assert_eq!(
+            made(&part, &old_only)[0],
+            [dial::Tick::Coming, dial::Tick::Coming]
+        );
+        assert!(stands(&[part], &old_only).is_none());
+    }
+
+    #[test]
+    fn current_dial_waits_for_a_station_and_does_not_restore_an_old_answer() {
+        let part = Part {
+            stem: "0-hub".into(),
+            number: 0,
+            slug: "hub".into(),
+            telling: String::new(),
+            facts: toml::from_str(include_str!("../../test/chord/0-hub.toml")).unwrap(),
+        };
+        let parts = [part];
+        let apart: Apart = toml::from_str(include_str!("../../test/chord/apart.toml")).unwrap();
+        let old = kept(1, "salt-and-void", 36, "4");
+        let mut unstationed = kept(3, "athanor", 36, "4");
+        unstationed.0.apart = Some(apart.faces[0].clone());
+        let before = [old.clone(), unstationed.clone()];
+        let current = current_entries(&before, Some(2));
+        assert!(!figure(&parts, &current, &before, Some(&apart), true).contains("Latest working:"));
+        assert!(!zones(&parts, &current, &before).contains("class=\"standing\""));
+        let new = kept(4, "panthera", 36, "4");
+        let mut answer = kept(5, "old-answer", 36, "4");
+        answer.0.facts = toml::from_str("thread = 5\nname = \"Old answer\"\nanswers = \"salt-and-void\"\nline = \"A quiet moment.\"\npublished = 2026-11-26\n").unwrap();
+        answer.1 = None;
+        let all = [old, answer, new, unstationed];
+        let current = current_entries(&all, Some(2));
+        let dial = figure(&parts, &current, &all, Some(&apart), true);
+        assert!(dial.contains("#5 Old answer</a></span>"), "{dial}");
+        assert!(!dial.contains("#5 Old answer</a>, at"), "{dial}");
+        assert!(zones(&parts, &current, &all).contains("Latest working at a station"));
+    }
+
+    #[test]
+    fn current_latest_apart_heading_is_escaped_and_matches_the_twin() {
+        let parts = [Part {
+            stem: "0-hub".into(),
+            number: 0,
+            slug: "hub".into(),
+            telling: String::new(),
+            facts: toml::from_str(include_str!("../../test/chord/0-hub.toml")).unwrap(),
+        }];
+        let mut apart: Apart = toml::from_str(include_str!("../../test/chord/apart.toml")).unwrap();
+        apart.heading = Some("Apart & unknown".into());
+        let mut unstationed = kept(4, "athanor", 36, "4");
+        unstationed.0.apart = Some(apart.faces[0].clone());
+        let all = [kept(3, "panthera", 36, "4"), unstationed];
+        let current = current_entries(&all, Some(2));
+        let html = figure(&parts, &current, &all, Some(&apart), true);
+        assert!(html.contains("(Apart &amp; unknown)"), "{html}");
+        let twin = twin::wheel_page(
+            &parts,
+            &all,
+            Some(&apart),
+            false,
+            &crate::insight_page::Section::default(),
+            &current,
+            true,
+        );
+        assert!(twin.contains("(Apart & unknown)"), "{twin}");
     }
 
     /// What every package shares stands once; what two packages declare

@@ -387,6 +387,11 @@ pub fn voice(root: &Path) -> Vec<String> {
 /// The last Thread number in the first sequence.
 pub const FIRST_SEQUENCE_END: u32 = 30;
 
+/// Whether a Thread number belongs to the current sequence.
+pub fn current_thread(thread: u32, end: Option<u32>) -> bool {
+    end.is_none_or(|end| thread > end)
+}
+
 /// What a check found: the entries and their faces, ready to render, or every
 /// problem.
 pub struct Checked {
@@ -798,6 +803,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         &philosophy,
         terms.as_deref(),
         lenses.as_ref(),
+        first_sequence.as_ref().map(|_| FIRST_SEQUENCE_END),
     );
     destination::check_gaps(root, &mut resolved, philosophy_loaded);
     resolved.notices.extend(gap);
@@ -2101,4 +2107,48 @@ fn packages_kept(faces: &Path) -> Vec<String> {
     }
     found.sort();
     found
+}
+
+#[cfg(test)]
+mod first_sequence_tests {
+    #![allow(clippy::unwrap_used)]
+    use super::*;
+
+    fn entry(number: u32) -> (Entry, Option<Face>) {
+        (Entry {
+            slug: format!("face-{number}"),
+            facts: toml::from_str(&format!("thread = {number}\nname = \"Face {number}\"\nface = \"face-{number}\"\nline = \"A quiet moment.\"\npublished = 2026-11-26\n")).unwrap(),
+            sections: Vec::new(), lyrics: None, apart: None, answered: None,
+        }, None)
+    }
+
+    #[test]
+    fn first_sequence_requires_every_number_and_keeps_later_gap_notices() {
+        let mut entries: Vec<_> = (1..=30).filter(|n| *n != 15).map(entry).collect();
+        entries.push(entry(32));
+        let mut problems = Vec::new();
+        let notice = thread(&entries, true, &mut problems).unwrap();
+        assert!(problems.iter().any(|p| p.contains("#15")), "{problems:?}");
+        assert!(notice.contains("#31"), "{notice}");
+        entries.push(entry(15));
+        entries.push(entry(15));
+        entries.push(entry(0));
+        problems.clear();
+        let notice = thread(&entries, true, &mut problems).unwrap();
+        assert!(
+            problems.iter().any(|p| p.contains("no two workings")),
+            "{problems:?}"
+        );
+        assert!(
+            problems.iter().any(|p| p.contains("thread is 0")),
+            "{problems:?}"
+        );
+        assert!(
+            !problems
+                .iter()
+                .any(|p| p.contains("first sequence is missing")),
+            "{problems:?}"
+        );
+        assert!(notice.contains("#31"), "{notice}");
+    }
 }

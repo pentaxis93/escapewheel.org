@@ -9316,3 +9316,82 @@ fn checkouts_and_the_symbolic_link_are_refused_anywhere_else() {
         );
     }
 }
+
+#[test]
+fn first_sequence_renders_only_current_faces_at_historical_stations() {
+    let s = site();
+    let root = s.path();
+    common::chords(root);
+    let hub_path = root.join("site/wheel/0-hub.toml");
+    let hub = fs::read_to_string(&hub_path).unwrap();
+    fs::write(
+        &hub_path,
+        hub.replacen(
+            "name = \"Banishing\"",
+            "name = \"Banishing\"\ntext = \"An account of this station.\"",
+            1,
+        ),
+    )
+    .unwrap();
+    let philosophy_path = root.join("site/copy/philosophy.md");
+    let philosophy = fs::read_to_string(&philosophy_path).unwrap();
+    fs::write(
+        &philosophy_path,
+        format!(
+            "{philosophy}\n# The five domains {{#the-five-domains}}\n\nAn account of the domains.\n"
+        ),
+    )
+    .unwrap();
+    common::write(
+        root,
+        "site/copy/philosophy.toml",
+        "[the-five-domains]\nline = \"The domains of the Wheel.\"\n",
+    );
+    for number in 9..=30 {
+        common::unkept_entry(
+            root,
+            4,
+            &format!("filler-{number}"),
+            &format!("Filler {number}"),
+        );
+    }
+    common::write(
+        root,
+        "site/copy/first-sequence.md",
+        "An earlier sequence.\n",
+    );
+    let before = root.join("before");
+    rendered(root, &before, true);
+    let wheel = fs::read_to_string(before.join("wheel/index.html")).unwrap();
+    assert!(!wheel_figure(&wheel).contains("Latest working:"));
+    let old_hub = fs::read_to_string(before.join("wheel/hub/index.html")).unwrap();
+    assert!(!old_hub.contains("face-name\" href=\"/entries/salt-and-void/"));
+    let old_page = fs::read_to_string(before.join("entries/salt-and-void/index.html")).unwrap();
+    assert!(entry_head(&old_page).contains("Banishing"));
+
+    common::unkept_entry(root, 0, "new-one", "New One");
+    common::unkept_entry(root, 0, "new-two", "New Two");
+    let out = root.join("after");
+    rendered(root, &out, true);
+    let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
+    assert!(
+        hub.contains("class=\"turn made chord\" id=\"banishing\""),
+        "{hub}"
+    );
+    assert!(hub.contains("/entries/new-one/") && hub.contains("/entries/new-two/"));
+    assert!(!hub.contains("face-name\" href=\"/entries/salt-and-void/"));
+    let twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
+    assert!(twin.contains("New One") && twin.contains("New Two"));
+    assert!(!twin.contains("Salt & Void"));
+    let wheel = fs::read_to_string(out.join("wheel/index.html")).unwrap();
+    assert!(wheel_figure(&wheel).contains("#32 New Two"));
+    let missing = fs::read_to_string(out.join("404.html")).unwrap();
+    assert!(missing.contains("#32 New Two"));
+    let essay = fs::read_to_string(out.join("philosophy/the-five-domains/index.html")).unwrap();
+    assert!(wheel_figure(&essay).contains("#32 New Two"));
+    let station = fs::read_to_string(out.join("wheel/stations/banishing/index.html")).unwrap();
+    assert!(station.contains("New One") && station.contains("New Two"));
+    assert!(!station.contains("Salt &amp; Void"));
+    let old_page = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
+    assert!(entry_head(&old_page).contains("Banishing"));
+}

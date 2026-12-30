@@ -73,6 +73,8 @@ pub fn site_in(dir: &Path) {
     // The repository's door is the operator's welcome, which a made-up site
     // sets as each test needs. A site with no door's copy has no door.
     let _ = fs::remove_file(dir.join("site/copy/door.md"));
+    // The small Wheel does not contain the first sequence.
+    let _ = fs::remove_file(dir.join("site/copy/first-sequence.md"));
     // A test that wants an offer supplies its own copy and settings.
     let _ = fs::remove_file(dir.join("site/copy/first-turn.md"));
     let settings = dir.join("site/site.toml");

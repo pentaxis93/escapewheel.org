@@ -23,7 +23,7 @@ cp "$repo/vendor/wff_web/COMMIT" "$into/vendor/wff_web/"
 cp -R "$repo/vendor/wff_web/dist" "$into/vendor/wff_web/"
 # The made-up Wheel has its own tags and destinations, and no old address.
 rm -f "$into/site/tags.toml" "$into/site/concept-gaps.toml" \
-  "$into/site/redirects.toml"
+  "$into/site/redirects.toml" "$into/site/copy/first-sequence.md"
 rm -rf "$into/site/insights"
 awk '{
   print
