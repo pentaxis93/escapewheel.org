@@ -384,9 +384,14 @@ pub fn voice(root: &Path) -> Vec<String> {
     problems
 }
 
+/// The last Thread number in the first sequence.
+pub const FIRST_SEQUENCE_END: u32 = 30;
+
 /// What a check found: the entries and their faces, ready to render, or every
 /// problem.
 pub struct Checked {
+    /// The checked introduction, present when the first sequence is active.
+    pub first_sequence: Option<String>,
     /// Each entry, with its face once the face's code is kept.
     pub entries: Vec<(Entry, Option<Face>)>,
     /// The parts of the Wheel's architecture, in order.
@@ -423,6 +428,26 @@ pub struct Checked {
 /// Every problem found, one line each.
 pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
     let mut problems = Vec::new();
+    let first_sequence = match source::first_sequence(root) {
+        Ok(copy) => copy,
+        Err(error) => {
+            problems.push(error);
+            None
+        }
+    };
+    if let Some(text) = &first_sequence {
+        const COPY: &str = "site/copy/first-sequence.md";
+        if let Err(error) = markdown::render(text) {
+            problems.push(format!("{COPY}: {error}"));
+        }
+        for (level, heading) in markdown::headings(text) {
+            if heading.trim() == "The first sequence" {
+                problems.push(format!("{COPY}: its heading The first sequence is the page's own title, which the page sets"));
+            } else if level == 1 {
+                problems.push(format!("{COPY}: a level-1 heading, {}; the page sets its own title, and its copy's headings begin at level 2", heading.trim()));
+            }
+        }
+    }
     match source::dedication(root) {
         Ok(Some(text)) => {
             let events: Vec<_> = Parser::new(&text).collect();
@@ -704,7 +729,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
     problems.extend(philosophy_problems);
     problems.extend(wheel(root, &ready));
     problems.extend(places(&parts, apart.as_ref(), &ready));
-    let gap = thread(&ready, &mut problems);
+    let gap = thread(&ready, first_sequence.is_some(), &mut problems);
     let redirects = redirects::load(root).unwrap_or_else(|e| {
         problems.push(e);
         Redirects::default()
@@ -799,6 +824,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
     };
     if problems.is_empty() {
         Ok(Checked {
+            first_sequence,
             entries: ready,
             parts,
             layers,
@@ -1849,7 +1875,11 @@ fn told(at: &str, station: &Station, seq: u32, problems: &mut Vec<String>) {
 /// The Thread: each entry's number in it is from 1 and its own. A number
 /// between them that no entry has is a working still unpublished, or one that
 /// never will be, and is said and not refused.
-fn thread(entries: &[(Entry, Option<Face>)], problems: &mut Vec<String>) -> Option<String> {
+fn thread(
+    entries: &[(Entry, Option<Face>)],
+    first_sequence: bool,
+    problems: &mut Vec<String>,
+) -> Option<String> {
     let mut taken: BTreeMap<u32, &str> = BTreeMap::new();
     for (entry, _) in entries {
         let k = entry.facts.thread;
@@ -1862,6 +1892,18 @@ fn thread(entries: &[(Entry, Option<Face>)], problems: &mut Vec<String>) -> Opti
             problems.push(format!(
                 "entries/{}: its thread, {k}, is {first}'s; no two workings share a number",
                 entry.slug
+            ));
+        }
+    }
+    if first_sequence {
+        let missing: Vec<_> = (1..=FIRST_SEQUENCE_END)
+            .filter(|number| !taken.contains_key(number))
+            .map(|number| format!("#{number}"))
+            .collect();
+        if !missing.is_empty() {
+            problems.push(format!(
+                "entries: the first sequence is missing {} of the Thread",
+                missing.join(", ")
             ));
         }
     }

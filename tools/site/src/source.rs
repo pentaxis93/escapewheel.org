@@ -375,6 +375,21 @@ pub fn door(root: &Path) -> Result<Option<String>, String> {
     Ok(Some(text).filter(|text| !text.trim().is_empty()))
 }
 
+/// The introduction switches on the first sequence when it is present.
+///
+/// # Errors
+///
+/// Why the introduction cannot be read, or is empty.
+pub fn first_sequence(root: &Path) -> Result<Option<String>, String> {
+    const COPY: &str = "site/copy/first-sequence.md";
+    match fs::read_to_string(root.join(COPY)) {
+        Ok(text) if text.trim().is_empty() => Err(format!("{COPY}: it is empty")),
+        Ok(text) => Ok(Some(text)),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(e) => Err(format!("{COPY}: cannot be read: {e}")),
+    }
+}
+
 /// Reads `site/copy/dedication.md`, the colophon's dedication: one line,
 /// set apart at the colophon's head as a book's dedication page is. A
 /// site with no such file, or with no word in it, has none.

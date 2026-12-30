@@ -1592,6 +1592,32 @@ fn a_station_writes_no_track_and_no_number() {
     }
 }
 
+#[test]
+fn an_active_first_sequence_requires_the_first_working() {
+    let s = site();
+    let root = s.path();
+    entry(root, 0, "salt-and-void", "Salt & Void");
+    common::threaded(root, "salt-and-void", 2);
+    assert!(
+        check(root).is_ok(),
+        "a missing number is only a notice without the archive"
+    );
+
+    write(
+        root,
+        "site/copy/first-sequence.md",
+        "An earlier sequence.\n",
+    );
+    let errors = match check(root) {
+        Ok(_) => panic!("an active archive cannot omit Thread #1"),
+        Err(errors) => errors,
+    };
+    assert!(
+        errors.iter().any(|error| error.contains("#1")),
+        "{errors:#?}"
+    );
+}
+
 /// The Thread: a working's number is its own, from 1, and never moves.
 #[test]
 fn a_workings_number_is_its_own_in_the_thread() {
