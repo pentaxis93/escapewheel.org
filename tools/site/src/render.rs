@@ -1062,7 +1062,11 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
     };
     // The navigation marks the page one is on, or the Wheel for its pages.
     let in_wheel = meta.part.is_some() || [STATIONS.0, THREAD.0].contains(&meta.path);
-    let mut nav = String::from("<nav aria-label=\"Site\">");
+    let mut nav = if frame.twins.contains(FIRST_SEQUENCE.0) {
+        String::from("<nav class=\"archive-menu\" aria-label=\"Site\">")
+    } else {
+        String::from("<nav aria-label=\"Site\">")
+    };
     for (href, name) in NAV {
         let current = if meta.path == href {
             " aria-current=\"page\""
@@ -1072,6 +1076,18 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
             ""
         };
         let _ = write!(nav, "<a href=\"{href}\"{current}>{name}</a>");
+        if href == WHEEL.0 && frame.twins.contains(FIRST_SEQUENCE.0) {
+            let current = if meta.path == FIRST_SEQUENCE.0 {
+                " aria-current=\"page\""
+            } else {
+                ""
+            };
+            let _ = write!(
+                nav,
+                "<a href=\"{}\"{current}>{}</a>",
+                FIRST_SEQUENCE.0, FIRST_SEQUENCE.1
+            );
+        }
     }
     nav.push_str("</nav>");
     // The footer maps the site in headed groups, the header's pages among
@@ -1092,7 +1108,7 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
         };
         let _ = write!(foot, "<li><a href=\"{href}\"{current}>{name}</a></li>");
     }
-    for (path, name) in [STATIONS, THREAD] {
+    for (path, name) in [STATIONS, THREAD, FIRST_SEQUENCE] {
         if !frame.twins.contains(path) {
             continue;
         }
@@ -3996,13 +4012,13 @@ mod twin {
     use std::fmt::Write as _;
 
     use super::{
-        APPROACHES, Apart, Checked, DestinationId, Destinations, Entry, EntryPath, Face, Facet,
-        Faceted, INSTALL, INSTALLED, Kept, LIBRARY_DESCRIPTION, METHOD, Part, Place, Redirects,
-        SHELF, STATIONS, STATISTICS, STATISTICS_WORDS, Settings, TAGS, THREAD, Tagged, Term, Use,
-        Words, answer_to, answered_path, apart_step, as_typed, casting, code, common, count_word,
-        day, describe, domains_heading, entries_of, entry_linked_md, entry_path, face_path,
-        facet_path, format_words, named, part_path, place, song_path, stands, station_md,
-        station_path, station_title, tag_path,
+        APPROACHES, Apart, Checked, DestinationId, Destinations, Entry, EntryPath, FIRST_SEQUENCE,
+        Face, Facet, Faceted, INSTALL, INSTALLED, Kept, LIBRARY_DESCRIPTION, METHOD, Part, Place,
+        Redirects, SHELF, STATIONS, STATISTICS, STATISTICS_WORDS, Settings, TAGS, THREAD, Tagged,
+        Term, Use, Words, answer_to, answered_path, apart_step, as_typed, casting, code, common,
+        count_word, day, describe, domains_heading, entries_of, entry_linked_md, entry_path,
+        face_path, facet_path, format_words, named, part_path, place, song_path, stands,
+        station_md, station_path, station_title, tag_path,
     };
     use crate::insight_page::Section;
     use crate::library::{Library, holds};
@@ -4113,11 +4129,15 @@ mod twin {
                 let _ = writeln!(out, "  - Anchor seeds: {}", names.join("; "));
             }
         }
-        let indexes: Vec<String> = [(STATIONS, has_stations), (THREAD, !all.is_empty())]
-            .into_iter()
-            .filter(|(_, held)| *held)
-            .map(|((path, label), _)| format!("[{label}]({path})"))
-            .collect();
+        let indexes: Vec<String> = [
+            (STATIONS, has_stations),
+            (THREAD, !all.is_empty()),
+            (FIRST_SEQUENCE, active),
+        ]
+        .into_iter()
+        .filter(|(_, held)| *held)
+        .map(|((path, label), _)| format!("[{label}]({path})"))
+        .collect();
         if !indexes.is_empty() {
             let _ = writeln!(out, "\n{}", indexes.join(" · "));
         }
@@ -4606,7 +4626,7 @@ mod twin {
         entries: &[(Entry, Option<Face>)],
         essays: &[super::Essay],
         destinations: &Destinations,
-        first_turn: Option<&super::check::FirstTurnOffer>,
+        (first_turn, first_sequence): (Option<&super::check::FirstTurnOffer>, Option<&str>),
         (library, studies): (&Library, &[Study]),
     ) -> String {
         let origin = &settings.origin;
@@ -4620,6 +4640,13 @@ mod twin {
             let _ = writeln!(
                 out,
                 "- [{label}]({origin}{path}index.md): every published working in casting order"
+            );
+        }
+        if let Some(description) = first_sequence {
+            let _ = writeln!(
+                out,
+                "- [{}]({origin}{}index.md): {description}",
+                FIRST_SEQUENCE.1, FIRST_SEQUENCE.0
             );
         }
         for part in parts {
@@ -5578,6 +5605,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     let indexes: String = [
         (STATIONS, !stations.is_empty()),
         (THREAD, !entries.is_empty()),
+        (FIRST_SEQUENCE, active),
     ]
     .into_iter()
     .filter(|(_, held)| *held)
@@ -5634,10 +5662,80 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     if let Some(copy) = &checked.first_sequence {
         let introduction = markdown::render_linked(copy, &links).map_err(one)?;
         let description = text_of(&introduction, &[]);
-        let html = format!(
-            "<article>\n<h1>{}</h1>\n{introduction}</article>\n",
-            FIRST_SEQUENCE.1
+        let mut html = format!(
+            "<article class=\"first-sequence\">\n<a class=\"up\" href=\"{}\">{}</a>\n<h1>{}</h1>\n{introduction}<nav aria-label=\"{}\"><ol class=\"archive-list\">\n",
+            WHEEL.0, WHEEL.1, FIRST_SEQUENCE.1, FIRST_SEQUENCE.1
         );
+        let mut md = twin::page(
+            FIRST_SEQUENCE.1,
+            &format!("[{}]({}index.md)\n\n{copy}", WHEEL.1, WHEEL.0),
+        );
+        let mut selected: Vec<_> = entries
+            .iter()
+            .filter(|(entry, _)| {
+                entry.facts.thread > 0
+                    && !crate::check::current_thread(
+                        entry.facts.thread,
+                        Some(crate::check::FIRST_SEQUENCE_END),
+                    )
+            })
+            .collect();
+        selected.sort_by_key(|(entry, _)| entry.facts.thread);
+        let mut has_audio = false;
+        for (entry, face) in selected {
+            let dial = entry.dial(face.as_ref());
+            let _ = write!(
+                html,
+                "<li class=\"archive-row\">{}<div>{}",
+                small_linked(dial, entry),
+                entry_linked(entry)
+            );
+            let _ = write!(md, "\n- {}", entry_linked_md(entry));
+            if let Some(face) = dial {
+                let _ = write!(md, " · [Full screen](/faces/{}/)", face.name);
+            }
+            if let Some(apart) = checked
+                .apart
+                .as_ref()
+                .filter(|apart| apart.faces.iter().any(|face| face.face == entry.pictured()))
+                && let Some(heading) = apart.heading.as_deref()
+            {
+                let path = format!("{}#{}", WHEEL.0, source::anchor(heading));
+                let _ = write!(
+                    html,
+                    " · <a href=\"{}\">{}</a>",
+                    escape(&path),
+                    escape(heading)
+                );
+                let _ = write!(md, " · {}", station_md(heading, &path));
+            }
+            if let Some(song) = &entry.facts.song {
+                has_audio = true;
+                let _ = write!(
+                    html,
+                    "<div class=\"archive-song\"><span>{}</span>{}</div>",
+                    escape(&song.title),
+                    home_song(settings, song)
+                );
+                let _ = write!(
+                    md,
+                    " · {}",
+                    station_md(&song.title, &song_path(settings, song))
+                );
+            }
+            html.push_str("</div></li>\n");
+            md.push('\n');
+        }
+        html.push_str("</ol></nav>\n");
+        let _ = writeln!(
+            html,
+            "<p><a href=\"{}\">{}</a></p></article>",
+            THREAD.0, THREAD.1
+        );
+        let _ = writeln!(md, "\n[{}]({}index.md)", THREAD.1, THREAD.0);
+        if has_audio {
+            html.push_str("<script type=\"module\" src=\"/assets/songs.js\"></script>\n");
+        }
         emit(
             &Page {
                 path: FIRST_SEQUENCE.0,
@@ -5648,8 +5746,13 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 ..Page::default()
             },
             &html,
-            Some(&twin::page(FIRST_SEQUENCE.1, copy)),
+            Some(&md),
         )?;
+        uses.push(Use {
+            path: FIRST_SEQUENCE.0.to_owned(),
+            name: FIRST_SEQUENCE.1.to_owned(),
+            terms: links.taken(),
+        });
     }
     let indexes = [
         (
@@ -6432,6 +6535,9 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     statistics_rows.push(StatisticsRow::from(&statistics_meta));
     statistics_rows.push(StatisticsRow::from(&search_meta));
     let mut sitemap_pages = sitemap_pages(parts, entries, essays, &stations);
+    if active {
+        sitemap_pages.insert(2, (FIRST_SEQUENCE.0.to_owned(), None));
+    }
     if first_turn.is_some() {
         sitemap_pages.push((FIRST_TURN.to_owned(), None));
     }
@@ -6543,7 +6649,16 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             entries,
             essays,
             destinations,
-            first_turn,
+            (
+                first_turn,
+                checked
+                    .first_sequence
+                    .as_ref()
+                    .map(|copy| markdown::render(copy).map(|html| text_of(&html, &[])))
+                    .transpose()
+                    .map_err(one)?
+                    .as_deref(),
+            ),
             (library, studies),
         )
         .as_bytes(),

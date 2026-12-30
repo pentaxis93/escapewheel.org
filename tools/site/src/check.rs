@@ -1460,7 +1460,11 @@ fn places(parts: &[Part], apart: Option<&Apart>, entries: &[(Entry, Option<Face>
     let seqs = source::station_seqs(parts);
     for part in parts {
         let at = format!("site/wheel/{}.toml", part.stem);
-        for (slug, page) in [("stations", "the station index"), ("thread", "the Thread")] {
+        for (slug, page) in [
+            ("stations", "the station index"),
+            ("thread", "the Thread"),
+            ("first-sequence", "the first sequence"),
+        ] {
             if part.slug == slug {
                 problems.push(format!("{at}: /wheel/{slug}/ is {page}"));
             }

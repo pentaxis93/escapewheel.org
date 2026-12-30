@@ -65,3 +65,15 @@
   .frame-head nav { flex-wrap: wrap; }
   .frame-head nav a { letter-spacing: 0; }
 }
+
+/* The archive adds a fifth link to the site's menu. */
+.frame-head nav.archive-menu { flex-wrap: wrap; justify-content: flex-start; gap: var(--space-2) var(--space-6); }
+.frame-head nav.archive-menu a { margin-block: 0; }
+.archive-list { padding: 0; list-style: none; }
+.archive-row { display: flex; align-items: center; gap: var(--space-4); margin-block: var(--space-4); }
+.archive-song { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.archive-song audio { max-width: 100%; }
+@media (max-width: 720px) {
+  .archive-song { flex-direction: column; align-items: flex-start; }
+  .archive-row > div { min-width: 0; }
+}

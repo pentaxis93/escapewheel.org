@@ -9439,19 +9439,34 @@ test = \"A face that differs would go against it.\"
 fn first_sequence_pages_follow_the_checked_introduction() {
     let s = site();
     let root = s.path();
-    for number in 1..=30 {
-        common::unkept_entry(
-            root,
-            4,
-            &format!("filler-{number}"),
-            &format!("Filler {number}"),
-        );
+    common::apart(
+        root,
+        "heading = \"Everyday carry\"\n[[face]]\nface = \"filler-10\"\ncast_at = \"banishing\"\nline = \"A made-up line.\"\ntext = \"Filler 10 was cast for Banishing.\"\nnote = \"Cast for Banishing.\"\n[[face]]\nface = \"filler-27\"\ncast_at = \"banishing\"\nline = \"A made-up line.\"\ntext = \"Filler 27 was cast for Banishing.\"\nnote = \"Cast for Banishing.\"\n",
+    );
+    for number in 1..=31 {
+        if number == 30 {
+            common::entry(root, 4, "panthera", "Panthera");
+        } else {
+            common::unkept_entry(
+                root,
+                4,
+                &format!("filler-{number}"),
+                &format!("Filler {number}"),
+            );
+        }
     }
 
+    common::song(root, "filler-1", Some("Made up words.\n"));
+    common::song(root, "filler-2", Some("More made up words.\n"));
     let inactive = root.join("inactive-archive");
     rendered(root, &inactive, true);
     assert!(!inactive.join("wheel/first-sequence/index.html").exists());
     assert!(!inactive.join("wheel/first-sequence/index.md").exists());
+    assert!(
+        !fs::read_to_string(inactive.join("wheel/index.html"))
+            .unwrap()
+            .contains("/wheel/first-sequence/")
+    );
 
     common::write(
         root,
@@ -9460,6 +9475,65 @@ fn first_sequence_pages_follow_the_checked_introduction() {
     );
     let active = root.join("active-archive");
     rendered(root, &active, true);
+    let html = fs::read_to_string(active.join("wheel/first-sequence/index.html")).unwrap();
+    assert!(html.contains("<ol"), "archive needs its ordered list");
+    assert!(html.contains("/entries/filler-1/"));
+    assert!(html.contains("preload=\"none\""));
+    assert!(html.contains("A made-up song"));
+    assert_eq!(
+        html.matches("href=\"/wheel/first-sequence/\" aria-current=\"page\"")
+            .count(),
+        2
+    );
+    assert!(!html.contains("href=\"/wheel/\" aria-current"));
+    let twin = fs::read_to_string(active.join("wheel/first-sequence/index.md")).unwrap();
+    assert!(twin.contains("/entries/filler-1/index.md"));
+    assert!(twin.contains("A made-up song](/audio/"));
+    assert!(twin.contains("[Full screen](/faces/panthera/)"));
+    assert_eq!(
+        html.matches("href=\"/wheel/#everyday-carry\"").count(),
+        2,
+        "{html}"
+    );
+    assert_eq!(
+        twin.matches("[Everyday carry](/wheel/index.md#everyday-carry)")
+            .count(),
+        2,
+        "{twin}"
+    );
+    assert!(html.find("/entries/filler-1/").unwrap() < html.find("/entries/filler-2/").unwrap());
+    assert!(
+        twin.find("/entries/filler-1/index.md").unwrap()
+            < twin.find("/entries/filler-2/index.md").unwrap()
+    );
+    assert!(!html.contains("/entries/filler-31/"));
+    assert!(!twin.contains("/entries/filler-31/index.md"));
+    let search: serde_json::Value =
+        serde_json::from_slice(&fs::read(common::asset(&active, "assets/search.json")).unwrap())
+            .unwrap();
+    let record = search
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|row| row["path"] == "/wheel/first-sequence/")
+        .unwrap();
+    assert!(record.to_string().contains("A made-up introduction"));
+    assert!(!record.to_string().contains("Filler 1"));
+    assert!(
+        fs::read_to_string(active.join("statistics/index.html"))
+            .unwrap()
+            .contains("/wheel/first-sequence/")
+    );
+    assert!(
+        fs::read_to_string(active.join("sitemap.xml"))
+            .unwrap()
+            .contains("/wheel/first-sequence/")
+    );
+    assert!(
+        fs::read_to_string(active.join("llms.txt"))
+            .unwrap()
+            .contains("A made-up introduction")
+    );
     for extension in ["html", "md"] {
         let path = active.join(format!("wheel/first-sequence/index.{extension}"));
         let page =
@@ -9470,4 +9544,18 @@ fn first_sequence_pages_follow_the_checked_introduction() {
             "{page}"
         );
     }
+    common::write(
+        root,
+        "site/copy/first-sequence.md",
+        "A different made-up introduction.\n",
+    );
+    let changed = root.join("changed-archive");
+    rendered(root, &changed, true);
+    let changed_html = fs::read_to_string(changed.join("wheel/first-sequence/index.html")).unwrap();
+    assert!(changed_html.contains("content=\"A different made-up introduction.\""));
+    assert!(
+        fs::read_to_string(changed.join("llms.txt"))
+            .unwrap()
+            .contains("A different made-up introduction.")
+    );
 }

@@ -1757,6 +1757,16 @@ fn a_domain_cannot_take_an_indexs_address() {
         problems(s.path()),
         ["site/wheel/1-thread.toml: /wheel/thread/ is the Thread"]
     );
+    fs::rename(
+        wheel.join("1-thread.toml"),
+        wheel.join("1-first-sequence.toml"),
+    )
+    .unwrap();
+    fs::rename(wheel.join("1-thread.md"), wheel.join("1-first-sequence.md")).unwrap();
+    assert_eq!(
+        problems(s.path()),
+        ["site/wheel/1-first-sequence.toml: /wheel/first-sequence/ is the first sequence"]
+    );
 }
 
 #[test]
