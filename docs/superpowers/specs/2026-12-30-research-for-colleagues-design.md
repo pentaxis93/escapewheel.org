@@ -11,7 +11,8 @@ the Mayor's charge of that day, on Claude Opus 5.6 (`claude-opus-5-6`), with
 the operator not in the session. Reviewed the same day by a model of another
 family, and revised to [that review](#the-outside-review). Then revised to the
 liaison's two corrections of that day, on a file the text does not name and on
-the sentence for the page on the method.
+the sentence for the page on the method. Approved by the
+liaison on 2026-12-30 at `8d7d31672fb19c463350a41080b807f431f4855f`.
 
 Sources: escapewheel.org at `d9e7c646`. A claim these sources do not establish
 is marked unverified.
