@@ -4,7 +4,7 @@ Date: 2026-12-06
 
 ## Status
 
-Accepted.
+Accepted, amended 2026-12-30.
 
 ## Context
 
@@ -58,9 +58,9 @@ lives, while separate current sets make pruning possible without allowing
 a carried file to renew itself. No server configuration is needed.
 
 
-## Local proof amendment of 2026-12-30
+## The local proof
 
-The proof driver serves the proof page and its imports directly from the
+Amended 2026-12-30. The proof driver serves the proof page and its imports directly from the
 checkout on a new loopback port per run. It shares the static server used by
 the browser tests. The proof never goes through the site's publication cache,
 so rewriting and hashing its two scripts only duplicated the publishing

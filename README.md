@@ -459,7 +459,7 @@ numbers.
 | [0024](docs/adr/0024-the-craft-s-rules-are-kept-privately.md) | The craft's rules are kept privately | 2026-12-08 | Superseded |
 | [0023](docs/adr/0023-a-song-goes-up-on-youtube-by-a-job-that-reads-the-live-site.md) | A song goes up on YouTube by a job that reads the live site | 2026-12-05, 2026-12-06, 2026-12-16, 2026-12-25 | Accepted, amended |
 | [0022](docs/adr/0022-each-method-has-a-section-and-an-entrys-engine-links-to-it.md) | Each method has a section, and an entry's Engine links to it | 2026-12-07 | Superseded in part |
-| [0021](docs/adr/0021-a-page-names-its-assets-by-their-bytes-and-publishing-keeps-earlier-sets.md) | A page names its assets by their bytes, and publishing keeps earlier sets | 2026-12-06 | Accepted |
+| [0021](docs/adr/0021-a-page-names-its-assets-by-their-bytes-and-publishing-keeps-earlier-sets.md) | A page names its assets by their bytes, and publishing keeps earlier sets | 2026-12-06 | Accepted, amended |
 | [0020](docs/adr/0020-the-footer-maps-every-page-and-repeats-the-header.md) | The footer maps every page and repeats the header | 2026-12-06 | Superseded |
 | [0019](docs/adr/0019-the-home-page-is-the-operator-s-welcome-and-the-wheel-and-its-ideas-have-pages-of-their-own.md) | The home page opens with a playable working, and the Wheel and its ideas have pages of their own, including the Philosophy essays | 2026-12-06; amended 2026-12-07, 2026-12-08, 2026-12-13, 2026-12-14, and 2026-12-15, and 2026-12-16 | Accepted, amended |
 | [0018](docs/adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md) | An entry leads with its art, and its text opens with the lyrics | 2026-12-05; amended 2026-12-06, 2026-12-07, 2026-12-08, 2026-12-12, 2026-12-15, and 2026-12-16 | Accepted, amended |
