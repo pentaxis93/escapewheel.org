@@ -52,8 +52,9 @@ At 17:35 UTC the operator chose a merchant of record to handle sales
 tax and VAT and a quiet offer on Approaches, leaving the welcome to
 its author. The operator chose a prepaid year of hosting because a
 turn of the Wheel could be supplied without promising an effect.
-The [wheel-revenue design](2026-12-12-wheel-revenue-design.md) at
-`a2db027a` records that offer. The requirement to make no claim of
+The wheel-revenue design
+(`docs/superpowers/specs/2026-12-12-wheel-revenue-design.md` at commit
+`a2db027a`) records that offer. The requirement to make no claim of
 an effect stands.
 
 At 19:30 the operator opened the price to people of different means,
@@ -77,7 +78,7 @@ Escape Wheel free and open source and the site free to grow. The
 liaison answers and approves as envoy because the principles are settled.
 
 At 20:47 the operator included the course in
-[wheel-statistics](2026-12-12-wheel-statistics-design.md). The project
+wheel-statistics (`docs/superpowers/specs/2026-12-12-wheel-statistics-design.md` at commit `f012467843f1`). The project
 measures the reach of its work across the channels it uses. Count
 real page requests. The draft's single page with anchors could not
 distinguish them.
@@ -403,8 +404,9 @@ lesson address confer no access.
 
 ## Counting pages without counting members
 
-Follow the [statistics design](2026-12-12-wheel-statistics-design.md)
-and [plan](../plans/2026-12-12-wheel-statistics.md) at `4d49f69f`.
+Follow the statistics design and plan at commit `4d49f69f`, at
+`docs/superpowers/specs/2026-12-12-wheel-statistics-design.md` and
+`docs/superpowers/plans/2026-12-12-wheel-statistics.md`.
 The public offer and its twin count together as `/practice/`. The
 face still counts with its entry. Following a song link counts
 only the entry request that actually arrives. A fragment

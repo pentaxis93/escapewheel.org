@@ -7,7 +7,7 @@ Date: 2026-12-02
 Accepted
 
 Recorded on 2026-12-02 from the bridges design
-([2026-12-02-bridges-structure-design.md](../superpowers/specs/2026-12-02-bridges-structure-design.md)),
+(`docs/superpowers/specs/2026-12-02-bridges-structure-design.md` at commit `f012467843f1`),
 which gives the decision with its time.
 
 ## Context

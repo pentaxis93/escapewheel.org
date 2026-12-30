@@ -77,7 +77,7 @@ proof. A merge alone never turns on a sale.
 
 ### Dependencies on other changes
 
-- [wheel-statistics](2026-12-12-wheel-statistics.md) owns the
+- wheel-statistics (`docs/superpowers/plans/2026-12-12-wheel-statistics.md` at commit `f012467843f1`) owns the
   counts contract, stream, country handling, and common start. On
   December 12 its infrastructure Part 2 was still building with
   seven tasks remaining at handoff. Its Parts 3 and 4 supply edge
@@ -85,7 +85,7 @@ proof. A merge alone never turns on a sale.
   integration with the corresponding files until merged, and public
   activation until the common start and Statistics publication.
   Neither reinstate a historical count nor create a second collector.
-- [wheel-revenue](2026-12-12-wheel-revenue.md) shares the seller
+- wheel-revenue (`docs/superpowers/plans/2026-12-12-wheel-revenue.md` at commit `f012467843f1`) shares the seller
   and the paragraph on Approaches. The sandbox token is still with
   the operator. Check the additional permissions for subscriptions,
   customer state, events, orders, and remedies privately before D1.

@@ -300,6 +300,6 @@ The statement still links no term. The earlier decisions are kept above
 as history; the placement and format below the face's name remain those
 of the December 6 and 7 amendments.
 
-The [design](../superpowers/specs/2026-12-08-wheel-page-design.md) specifies
+The design (`docs/superpowers/specs/2026-12-08-wheel-page-design.md` at commit `f012467843f1`) specifies
 the head and Formulation, and the
-[plan](../superpowers/plans/2026-12-08-wheel-page.md) gives their checks.
+plan (`docs/superpowers/plans/2026-12-08-wheel-page.md` at commit `f012467843f1`) gives their checks.

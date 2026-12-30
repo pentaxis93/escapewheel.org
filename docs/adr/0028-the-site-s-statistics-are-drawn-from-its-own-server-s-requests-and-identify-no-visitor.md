@@ -16,7 +16,7 @@ Amended 2026-12-16 by [ADR 0034](0034-the-map-and-the-thread-are-separate.md). A
 ## Context
 
 Server requests give the site a way to measure its reach and readership.
-The [statistics design](../superpowers/specs/2026-12-12-wheel-statistics-design.md)
+The statistics design (`docs/superpowers/specs/2026-12-12-wheel-statistics-design.md` at commit `f012467843f1`)
 gives the contract between this repository and weforge-infra, which owns
 collection, counting, and serving the public files.
 

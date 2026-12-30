@@ -19,7 +19,7 @@ the sigil-library design
 and the operator's own record, which the liaison checked.
 
 Amended 2026-12-02 by the bridges-structure design
-([2026-12-02-bridges-structure-design.md](../superpowers/specs/2026-12-02-bridges-structure-design.md)):
+(`docs/superpowers/specs/2026-12-02-bridges-structure-design.md` at commit `f012467843f1`):
 the decision said where a still does not stand, and now says where a face is
 shown and where a still does stand. The first wording below is kept, and the
 Decision and the Consequences gain what the design adds.

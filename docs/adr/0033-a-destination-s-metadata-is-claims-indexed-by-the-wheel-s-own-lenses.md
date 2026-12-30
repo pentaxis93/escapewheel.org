@@ -47,7 +47,7 @@ source and apart from what the Wheel asserts.
 The operator made the design on 2026-12-16, and chose in it to pay the
 cost of changing ADR 0029 and the existing specifications now, to build
 the right long-term emergent structure. The
-[design](../superpowers/specs/2026-12-16-metadata-emergence-design.md)
+design (`docs/superpowers/specs/2026-12-16-metadata-emergence-design.md` at commit `f012467843f1`)
 gives each decision with its time and what was answered on the operator's
 behalf.
 

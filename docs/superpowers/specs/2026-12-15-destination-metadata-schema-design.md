@@ -288,7 +288,7 @@ for published destinations is decided once the passes are done.
 ## Amended 2026-12-16: claims replace the summary, concepts, and images
 
 [ADR 0033](../../adr/0033-a-destination-s-metadata-is-claims-indexed-by-the-wheel-s-own-lenses.md) and the
-[emergent destination metadata design](2026-12-16-metadata-emergence-design.md)
+emergent destination metadata design (`docs/superpowers/specs/2026-12-16-metadata-emergence-design.md` at commit `f012467843f1`)
 change this design, on the operator's decision of that day to pay the cost
 of changing it now, to build the right long-term emergent structure. The
 change lands with that design's build, and the text above is kept.

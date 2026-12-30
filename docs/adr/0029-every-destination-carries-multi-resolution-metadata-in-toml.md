@@ -26,7 +26,7 @@ Philosophy companion file, incremental population, and enrichment that is
 no correction stand.
 
 Amended 2026-12-16 by the
-[working-placement design](../superpowers/specs/2026-12-16-working-placement-design.md).
+working-placement design (`docs/superpowers/specs/2026-12-16-working-placement-design.md` at commit `f012467843f1`).
 The circle makes a new working's line, summary, concepts, and images during
 crafting, and the entry routine carries them. ADR 0033 changes the form of
 the last three fields to claims when its cutover lands. The circle still

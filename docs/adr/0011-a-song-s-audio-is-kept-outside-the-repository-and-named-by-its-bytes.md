@@ -11,7 +11,7 @@ Amended 2026-12-16 by [ADR 0031](0031-an-entry-s-morphology-stays-in-its-source-
 song's making stays in `crafting.md`, where later songs read it.
 
 Recorded on 2026-12-03 from the bridges design
-([2026-12-02-bridges-structure-design.md](../superpowers/specs/2026-12-02-bridges-structure-design.md)),
+(`docs/superpowers/specs/2026-12-02-bridges-structure-design.md` at commit `f012467843f1`),
 which gives the decision with its time.
 
 ## Context

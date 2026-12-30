@@ -283,7 +283,7 @@ as ADR 0001 requires.
 ## Amended 2026-12-16: the card's body and touchstones come from claims
 
 [ADR 0033](../../adr/0033-a-destination-s-metadata-is-claims-indexed-by-the-wheel-s-own-lenses.md) and the
-[emergent destination metadata design](2026-12-16-metadata-emergence-design.md#composing-a-card)
+emergent destination metadata design (`docs/superpowers/specs/2026-12-16-metadata-emergence-design.md` at commit `f012467843f1`, section `#composing-a-card`)
 change what a card is filled from, on the operator's decision of that day to
 pay the cost of changing this contract now, to build the right long-term
 emergent structure. The change lands with that design's build, and the text

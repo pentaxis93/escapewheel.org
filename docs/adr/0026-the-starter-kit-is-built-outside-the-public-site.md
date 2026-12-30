@@ -16,7 +16,7 @@ A number alone cannot select a song. More than one face can stand
 at the same station.
 
 On December 12, 2026, the operator replaced the proposed free album
-and prepaid year in the [design](../superpowers/specs/2026-12-12-wheel-revenue-design.md#decisions-of-december-12-2026)
+and prepaid year in the design (`docs/superpowers/specs/2026-12-12-wheel-revenue-design.md` at commit `f012467843f1`, section `#decisions-of-december-12-2026`)
 with one song to begin with and a small first purchase. The song gives
 a visitor a way in, and the modest price makes a first transaction
 easier. The operator set the price of the guide and album at US$0.93

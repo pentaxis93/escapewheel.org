@@ -15,7 +15,8 @@ founded = 2026-11-25
 audio = "/audio"
 # The host serves the counts at this path, and the site writes nothing
 # under it. The contract is in
-# docs/superpowers/specs/2026-12-12-wheel-statistics-design.md.
+# docs/superpowers/specs/2026-12-12-wheel-statistics-design.md
+# at commit f012467843f1.
 counts = "/counts"
 
 # The optional [first_turn] gives /first-turn/ its title, listings, and

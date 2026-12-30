@@ -1,6 +1,6 @@
 # The free song and starter kit
 
-Release evidence for [wheel-revenue](../superpowers/plans/2026-12-12-wheel-revenue.md).
+Release evidence for wheel-revenue (`docs/superpowers/plans/2026-12-12-wheel-revenue.md` at commit `f012467843f1`).
 
 ## White in the Kiln
 

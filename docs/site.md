@@ -1207,7 +1207,7 @@ the Wheel's borrowing under the voice's clauses on
 On 12 December 2026 (07:51Z), the operator approved the removal of the
 colophon's whole sentence on other hosts, cookies, and analytics. Its last
 clause stops being true when the server begins counting requests.
-The [statistics design](superpowers/specs/2026-12-12-wheel-statistics-design.md)
+The statistics design (`docs/superpowers/specs/2026-12-12-wheel-statistics-design.md` at commit `f012467843f1`)
 calls for the Statistics page to say what is counted.
 
 ## Consent and privacy banners
@@ -1215,7 +1215,7 @@ calls for the Statistics page to say what is counted.
 On 3 December 2026 (03:32Z), the operator decided that the site never
 shows a consent or privacy banner because it should not put off the
 people who come to it. The
-[bridges design](superpowers/specs/2026-12-02-bridges-structure-design.md#the-operators-decisions)
+bridges design (`docs/superpowers/specs/2026-12-02-bridges-structure-design.md` at commit `f012467843f1`, section `#the-operators-decisions`)
 records the decision.
 
 ## The Installation page
@@ -1343,7 +1343,7 @@ The host serves `pages.json`, `site.json`, and `index.md` under the
 `counts` path in `site/site.toml`, normally `/counts`. The site render
 leaves that path to the host. The Statistics twin and the page link to the
 hosted data, including its Markdown rendition. The
-[statistics design](superpowers/specs/2026-12-12-wheel-statistics-design.md#the-contract)
+statistics design (`docs/superpowers/specs/2026-12-12-wheel-statistics-design.md` at commit `f012467843f1`, section `#the-contract`)
 sets the routes, data shape, and caching.
 
 The browser tests serve a shared fixture from `tools/frames/fixtures/counts/`.

@@ -360,7 +360,7 @@ The ink-on-ground pairs the contrast check reads are declared in
   then, and smaller than on its own entry page, and that the whole site
   reads larger, since at 100% zoom it looked small, the header and the links
   most of all; the sizes are those of
-  [bridges-structure](2026-12-02-bridges-structure-design.md#the-look). A
+  bridges-structure (`docs/superpowers/specs/2026-12-02-bridges-structure-design.md` at commit `f012467843f1`, section `#the-look`). A
   key is now 2.5 times its label tall, and 40 px at least under a coarse
   pointer);
 - **the entry head:** the working's place in the Wheel, the number in mono
@@ -626,7 +626,7 @@ reason of their own; they took the name as the liaison put it, with this
 reason: Approaches stands in the site's register beside Glossary, Colophon,
 Method, and Installation; it names the ways of approaching a face; and it
 implies no maker. The
-[bridges design](2026-12-02-bridges-structure-design.md) records it.) Nothing beside the face names its entry, so the
+bridges design (`docs/superpowers/specs/2026-12-02-bridges-structure-design.md` at commit `f012467843f1`) records it.) Nothing beside the face names its entry, so the
 face is a link a keyboard and a screen reader meet too, named for its entry.
 The copy's link to the first entry leads where the Wheel begins, and
 `site check` refuses a door whose copy holds none. The sentence's terms are
@@ -652,7 +652,7 @@ text and the text beneath it.)
 page's face is clearly larger than then, and smaller than on its own entry
 page, and that the whole site reads larger, since at 100% zoom it looked
 small, the header and the links most of all; the sizes are those of
-[bridges-structure](2026-12-02-bridges-structure-design.md#the-look). The
+bridges-structure (`docs/superpowers/specs/2026-12-02-bridges-structure-design.md` at commit `f012467843f1`, section `#the-look`). The
 door's face, drawn here small as the map draws it, is drawn there at half
 the dial, 213 px.)
 
@@ -1054,7 +1054,7 @@ better placed than the site to let a visitor choose and install.
 [ADR 0042](../../adr/0042-the-faces-are-found-in-pujie-s-library-by-one-search.md) records it.)
 
 (Superseded on 2026-12-02 as to the closed list of fields and of files, by
-[the bridges design](2026-12-02-bridges-structure-design.md) and
+the bridges design (`docs/superpowers/specs/2026-12-02-bridges-structure-design.md` at commit `f012467843f1`) and
 [ADR 0011](../../adr/0011-a-song-s-audio-is-kept-outside-the-repository-and-named-by-its-bytes.md),
 by the operator's decision of 02:58Z that a song's audio is kept outside the
 repository and served from WeForge's own server: an entry may hold a `[song]`
@@ -1232,7 +1232,7 @@ only be text, so nothing in an entry can stand in for its face.
    phone, the record stays whole on the page, and no field note becomes
    testimony.) (Superseded on 2026-12-02, in the sections' one order and in
    "nothing is moved or raised" as they bear on the order, by
-   [the bridges design](2026-12-02-bridges-structure-design.md) and
+   the bridges design (`docs/superpowers/specs/2026-12-02-bridges-structure-design.md` at commit `f012467843f1`) and
    [ADR 0010](../../adr/0010-an-entry-leads-with-the-experience-and-folds-its-provenance.md),
    by the operator's decision that an entry leads with the experience: the
    site is dense and hard to enter because it leads with mechanism, and the

@@ -180,5 +180,5 @@ frontier; the Wheel's own page no longer sets it, since that page is the
 map of the five domains and holds no station
 ([ADR 0019](0019-the-home-page-is-the-operator-s-welcome-and-the-wheel-and-its-ideas-have-pages-of-their-own.md)).
 This is the layout part of the same
-[design](../superpowers/specs/2026-12-08-wheel-page-design.md), and the
+design (`docs/superpowers/specs/2026-12-08-wheel-page-design.md` at commit `f012467843f1`), and the
 specimen shows the cell.

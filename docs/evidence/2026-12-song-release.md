@@ -5,7 +5,7 @@
 `song-release` uploads each live song of the Escape Wheel to the Escape
 Wheel channel on YouTube once. A video carries its song's cover and
 master, and it links to its entry. The
-[spec](../superpowers/specs/2026-12-06-song-release-design.md) gives the
+spec (`docs/superpowers/specs/2026-12-06-song-release-design.md` at commit `f012467843f1`) gives the
 design, the plan (`docs/superpowers/plans/2026-12-06-song-release.md` at commit `fe313b54bcf9`) gives
 the build, and [docs/song-release.md](../song-release.md) gives the
 operations. The job has run on Babbie every ten minutes since 9 December
@@ -14,7 +14,7 @@ cover, its description whole, its link to its entry, and YouTube's label
 for the AI declaration.
 
 What follows takes each item of the spec's
-[How it is proven](../superpowers/specs/2026-12-06-song-release-design.md#how-it-is-proven)
+How it is proven (`docs/superpowers/specs/2026-12-06-song-release-design.md` at commit `f012467843f1`, section `#how-it-is-proven`)
 in turn and says where its proof is. The record closes with what the live
 system answered otherwise than the build expected, and with the two
 corrections this change makes for it.

@@ -36,7 +36,7 @@ the new wording.
 
 Recorded on 2026-12-07 from the operator's decisions given through the
 liaison on 5 and 6 December 2026, and the liaison's answers as envoy in the
-[approved design](../superpowers/specs/2026-12-06-song-release-design.md).
+approved design (`docs/superpowers/specs/2026-12-06-song-release-design.md` at commit `f012467843f1`).
 Each decision keeps its date and reason below.
 
 ## Context
