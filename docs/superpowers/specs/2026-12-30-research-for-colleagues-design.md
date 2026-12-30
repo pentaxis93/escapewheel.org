@@ -9,7 +9,9 @@ Home: escapewheel.org
 Status: derived in the city on 2026-12-30 from the feature's public brief and
 the Mayor's charge of that day, on Claude Opus 5.6 (`claude-opus-5-6`), with
 the operator not in the session. Reviewed the same day by a model of another
-family, and revised to [that review](#the-outside-review).
+family, and revised to [that review](#the-outside-review). Then revised to the
+liaison's two corrections of that day, on a file the text does not name and on
+the sentence for the page on the method.
 
 Sources: escapewheel.org at `d9e7c646`. A claim these sources do not establish
 is marked unverified.
@@ -42,8 +44,8 @@ loaded, files beside a piece that its text links, a list of corrections in place
 of one day, three forms of Markdown that the site's parser already knows, and
 one link in each of two pages. The design is that change. It adds no script, no
 store, and no step that runs by itself. What it costs to keep is one short
-function that writes a feed, one check of what a piece's links name, and their
-tests. It lives as long as the section does.
+function that writes a feed, one check that a piece's folder holds the files its
+text names and no other, and their tests. It lives as long as the section does.
 
 **What this grounding takes for granted.** A colleague who follows Research need
 not want each new watch face, and the reverse. A piece is still one page of prose
@@ -133,7 +135,8 @@ None.
 1. Research has a feed of its own, at `/research/feed.xml`, and `/feed.xml` stays
    as it is.
 2. A piece's files stand in a folder beside its text. What the text links or
-   shows is published, and nothing else in the folder is.
+   shows is published, and `site check` refuses anything else in the folder
+   before it can be committed.
 3. A piece lists its corrections, each with its day and what it changed.
 4. A piece's Markdown takes tables, pictures, and notes.
 5. The page on the method and the colophon each link Research in their own
@@ -192,11 +195,17 @@ A piece `site/studies/<name>.toml` may have a folder beside it,
 
 A file's name is lower-case letters, digits, and hyphens before its ending.
 
-**What is published is what the text names.** The program reads the links and
-pictures of the text and publishes those files. It walks no folder. A file that
-the text does not name never reaches the site. It is still in a public
-repository, which is why the second reader reads the whole commit first
-([The routine](#the-routine)).
+**What is published is what the text names, and the folder holds nothing else.**
+The program reads the links and pictures of the text and publishes those files.
+`site check` refuses every other file in `site/studies/`. A file the site does not
+serve would still be public for good once it was committed, and a table of raw
+answers can carry something private more easily than prose does. So the refusal
+comes before the commit and does not depend on someone noticing: the check reads
+what is on the disk, committed or not, hidden files among it, and
+[the routine](#the-routine) has it run before anything is committed. The Library's
+folder is guarded in the same way, by a walk that this one can share. What the
+check cannot tell is whether a file that the text does name holds something
+private. The second reader reads for that.
 
 **A page and its evidence arrive together.** Both kinds are served under
 `/assets/`, where a file's address carries the hash of its bytes
@@ -217,7 +226,12 @@ files alone.
 read whole before that happens, and it opens on any machine. A spreadsheet, an
 archive, or a PDF can hold what nobody saw. CSV is the usual form for a table.
 
-`site check` refuses, in a piece's text:
+`site check` refuses, in `site/studies/`, whatever is neither a piece's own
+`.toml` nor a file that its text names: a file beside those, a hidden one, one in
+a folder below, one in a folder that no piece has, and a symbolic link, wherever
+it leads.
+
+It refuses, in a piece's text:
 
 - an address under `/assets/research/` that is not a file of that piece's own
   folder, of a kind and a name given above, or that is reached by a symbolic
@@ -312,10 +326,12 @@ own, so that a quotation left open in one cell does not hide the next.
 Two sentences of the site's copy change.
 
 - **The page on the method,** at the end of "What is exact and what is chosen",
-  directly after it says what has not been tested, gains: "Results on the
-  method, and tests that others can join, are published in
-  [Research](/research/)." There a reader who doubts the method has just been
-  told where its evidence ends.
+  after it says what has not been tested, gains a paragraph: "The Wheel's own
+  [research](/research/) is published with what it rests on and what could not
+  be verified." There a reader who doubts the method has just been told where its
+  evidence ends. The sentence is true from the day it goes up, whatever the first
+  piece is about, since the routine asks both things of every piece. It promises
+  no result on the method and no open test, of which there may be none that day.
 - **The colophon's** sentence on the license names it: "The faces, the entries,
   the [research](/research/) with its files, and the craft are anyone's to use,
   share, and adapt under Creative Commons Attribution 4.0 International." It
@@ -355,13 +371,16 @@ a text takes follow the sections above, and the routine gains:
   with it, before any commit. A file holds what the text says it holds, nothing
   private, nothing of the private workshop, and no more of another's text than a
   piece may quote. A picture shows nothing else. A note's place is as its source
-  has it. No file stands in the folder that the text does not name.
+  has it.
 - **An open test** says what to do, what would count for and against, and that
   results go to the contact address in the colophon. What a stranger sends goes
   into no piece without a decision of the operator's.
 - **The operator** approves the text with its files. The liaison compares the
   final text, files, and corrections with what they read, before the first
   public commit.
+- **Whoever commits** first runs `target/bin/site check` on the working tree,
+  after the last change to the text or its folder, and commits only when it
+  passes. A change after that means running it again.
 - **One commit** adds the text and its files, and nothing else.
 - **Whoever publishes** opens each offered file on the live page, compares its
   bytes with the committed ones, and sees that the browser takes it for what it
@@ -384,9 +403,11 @@ day.
   piece has no feed of theirs and no link to one.
 - An offered file is served with the bytes that were committed, one of them a
   `.txt` that holds an address under `/assets/`. The page and the twin lead to it
-  and to the picture by their hashed addresses. A file that the text does not
-  name is not in the output.
-- `site check` refuses each thing named under [A piece's files](#a-pieces-files),
+  and to the picture by their hashed addresses.
+- `site check` refuses a file that the text does not name, in each of the places
+  given under [A piece's files](#a-pieces-files), in a tree where nothing is
+  committed. It passes the same tree once that file is gone.
+- It refuses each other thing named under [A piece's files](#a-pieces-files),
   a correction before the piece's day or out of order, and one with no words.
 - Page and twin show both corrections, in order. The sitemap has the later day.
 - The list, the page's description, `llms.txt`, and the feed's summary hold the
@@ -419,7 +440,9 @@ is amended, and its line in the README's index with it:
 > or both. A piece may have files beside it, of kinds that can be read whole
 > before they are public. The site publishes those that its text names, under
 > addresses that carry their hash, so that a page and its evidence arrive
-> together. A piece lists its corrections, each with its day and what it changed,
+> together. `site check` refuses any other file there, and the routine runs it
+> before the commit, since what is committed is public whether or not the site
+> serves it. A piece lists its corrections, each with its day and what it changed,
 > so that a reader who has cited it can tell what is different. By the liaison's
 > reading, open to the operator's correction, a piece's files are published under
 > the same approval as its text.
@@ -478,7 +501,7 @@ fixed, and one minor.
 | 5 | A whole piece in the feed needs link handling that does not exist | Taken. An item has the first paragraph and the links |
 | 6 | A piece's text has more readers than the design names | Taken, with one reading for all, and what search and the voice take is stated |
 | 7 | The phone test proves less than the brief asks | Taken. A row keeps its name in view, a keyboard reaches each column, and the way back from a note is tried |
-| 8 | Share the PNG check, and publish only what the text names, with no walk of the folder | Taken |
+| 8 | Share the PNG check, and publish only what the text names, with no walk of the folder | Taken for the PNG check and for what is published. The folder is walked all the same, by the liaison's correction ([Answered from silence](#answered-from-silence), 8) |
 | 9 | A changed citation, a file taken out, and the liaison's comparison are left implicit, and a correction's characters can mean two things | Taken. `changed` is Markdown in both, by which its characters mean the same |
 | 10 | Readers among the tests and fixtures are missing | Taken as the plan's floor ([Left to the plan](#left-to-the-plan)) |
 | 11 | Decisions are recorded with a wider scope or with reasons that were not given, and some are missing | Taken for the scope of the decision on navigation and for the missing ones. Declined for the reasons given with the decisions on mistakes, on convention, and on raw answers: each stands in the decision's own record, which the review could not open |
@@ -487,8 +510,9 @@ fixed, and one minor.
 
 ## Answered from silence
 
-All by the designer, on 2026-12-30. Those marked † came with the triage of the
-review.
+All by the designer, on 2026-12-30, but for 8 and what 14 says of the first
+sentence, which are the liaison's of the same day. Those marked † came with the
+triage of the review.
 
 1. **A feed of its own** and not a place in `/feed.xml`. Not taken: one feed for
    everything, which would give one address to follow and need no second
@@ -512,9 +536,13 @@ review.
 7. **An offered file's address changes with its bytes.**† Not taken: a plain
    address that lasts, which a colleague's program could go on fetching, but which
    a cached page could follow to a later table than its own.
-8. **A file that the text does not name is not published, and is not refused
-   either.**† Not taken: a check that refuses it, which would also catch one left
-   by mistake in a commit. The second reader looks for that.
+8. **A file that the text does not name is refused before the commit.** The
+   liaison's, by its own judgment. Reason: what is committed is public for good,
+   and by the standing decision of 2026-12-23 a guard against private data
+   getting out, or against what cannot be undone, stays strict whatever it costs.
+   Not taken: leaving it to the second reader's eye, as the review advised and
+   the design first had it, which would save one check but rests on someone
+   noticing.
 9. **Every correction is kept.** Not taken: the last alone.
 10. **No way back from a note** but the browser's own. Not taken: an arrow after
     each note, which is a common convention. It would take code to place, and the
@@ -528,7 +556,10 @@ review.
     would touch every file of the section for a name no reader sees.
 14. **The two sentences of copy are published with the first piece,**† and their
     words are the design's. Not taken: written by the program where there is a
-    piece.
+    piece. That the sentence on the page on the method must be true whatever the
+    first piece is, is the liaison's. Not taken for it: naming results on the
+    method and open tests, which would tell a reader who doubts it more, but
+    might not be true that day.
 15. **The colophon's license sentence names the research.** It states a license
     the README already gives.
 16. **No mark for the kind of piece.** Not taken: a field and a label, by which a
@@ -545,7 +576,8 @@ review.
 
 ## Constraints
 
-- No piece, and no file of one, is committed before the operator has approved it.
+- No piece, and no file of one, is committed before the operator has approved it,
+  and no file that its piece does not name is committed at all.
 - With no piece in the tree, the site a reader sees is the same as before.
 - `/feed.xml`, its items, their ids, and their instants do not change.
 - The Library's rules and its texts do not change.
