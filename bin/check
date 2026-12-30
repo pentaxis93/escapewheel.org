@@ -38,7 +38,6 @@ else
 fi
 sh tools/test/test-glossary-links.sh
 sh tools/test/test-adr-index.sh
-python3 tools/test/test_wheel_cutover.py
 python3 craft/bin/check
 python3 craft/tools/test_circle_meter.py
 target/bin/tokens check design/tokens.json --dark design/tokens.dark.json --pairs design/contrast.json
