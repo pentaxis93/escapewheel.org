@@ -97,12 +97,13 @@ Production sources in this task leave the file absent.
   the current faces for `StationFacts` and the domain's published-face count.
   Give the HTML and twin station cells, ledgers, directory, and dial the
   same current selection, in the existing station order. Follow all callers
-  of `entries_of`, `stationed`, `stands`, and `latest` in `render.rs` before
-  editing. Use full history for an old entry's place, card sign, and the
-  Thread. Keep the prayer manifest and `source::wheel_order` and starter-kit
-  album selection on the existing full records. Use the existing empty cell
-  and preserve its name, number, line, and destination as well as passes,
-  seeds, wishes, and anchors.
+  of `entries_of`, `stationed`, `stands`, and `latest` in `render.rs`. Include
+  the dial in The five domains and the directory on the 404 page. Use full
+  history for entry and feed chords until the sequence split, and for an old
+  entry's place, card sign, and the Thread. Keep the prayer manifest,
+  `source::wheel_order`, and starter-kit album selection on the full records.
+  Use the existing empty cell and preserve its name, number, line, and
+  destination as well as passes, seeds, wishes, and anchors.
 - Select current faces before making ticks, counts, or the latest stationary
   result. New faces set the hand and the directory by Thread. An answer to a
   current face can contribute to the last stationed working as before, and
@@ -139,9 +140,9 @@ A phone visitor should reach the whole first sequence from The Wheel or the
 menu and play its songs in place. In `tools/site/src/{render,check}.rs`, use
 the optional checked `site/copy/first-sequence.md` and the set of Thread #1–30
 from the full collection. Keep the actual introduction absent from main
-until release and use made-up copy in tests. Use the title “The first sequence”
-and the approved introduction for its metadata. The known copy is in the
-approved spec under “Approved wording.”
+until release and use made-up copy in tests. Use the title “The first sequence”.
+Derive the plain text for the page description, share description, and
+`llms.txt` from the checked file, so an introduction edit updates them together.
 
 - At `/wheel/first-sequence/`, render one ordered list in Thread order. Link
   the number and name to the entry, and the live small face to the same entry.
@@ -158,8 +159,8 @@ approved spec under “Approved wording.”
 - Reserve `first-sequence` among the domain slugs. Register the page and twin
   with `Frame::twins` and the existing paired-page emitter, sitemap, search,
   Statistics, glossary uses, and `llms.txt`. Share the existing site card.
-  Use the title and approved introduction for discovery. Insert the link
-  beside The Wheel in the header, beside The Thread in the footer's Wheel
+  Use that title and checked copy for discovery. Insert the link beside
+  The Wheel in the header, beside The Thread in the footer's Wheel
   group, and among the indexes on the Wheel and its twin. Use presence in
   `Frame::twins` to admit the links. A visitor on the archive sees only its
   own link marked current in each menu. Keep the four fixed `NAV` links
@@ -173,9 +174,10 @@ approved spec under “Approved wording.”
 Verify: `cargo test -p site --lib --test check --test render --test links`
 passes. Compare HTML and Markdown order, destinations, title, player and
 audio counts, and the two section links. Check current nav marks, sitemap,
-search, Statistics, and `llms.txt`. Check the inactive menu as well. Use the
-local serving and browser helpers in `tools/frames/test-site.mjs` for
-390 × 844 and 360-pixel trials in both themes. Check
+search, Statistics, and `llms.txt`. Change test copy and check that descriptions
+and discovery follow it. Check the inactive menu as well. Use the local
+serving and browser helpers in `tools/frames/test-site.mjs` for 390 × 844
+and 360 × 640 trials in both themes. Check
 touch and keyboard focus, horizontal overflow, link wrapping, the bottom of
 `.latest audio` within the first screen, pause-on-other-play with the existing
 silent fixture, and a dial drawing as the last row enters view. The complete
@@ -199,11 +201,13 @@ take effect together.
   order after the body, current workings and current insights, before path
   navigation. Use “From the first sequence:” and the names of the former
   workings, reproducing the eleven lines under “Approved wording” in the
-  approved spec. Link the archive phrase and each name to its page. Respect
-  the station primer's existing rule for a working it already links. Keep
-  only one `workings` ID in either edition. Use the authored heading if
-  present, otherwise the generated current heading if there is one, otherwise
-  the foot line. Verify the Markdown rendering as well as the raw twin.
+  [approved spec](../specs/2026-12-30-first-sequence-archive-design.md#approved-wording).
+  Link the archive phrase and each name to its page. Respect the station
+  primer's existing rule for a working it already links. With the archive
+  active, the authored heading owns the `workings` ID if present. Otherwise
+  give it to the generated current heading, or to the foot line if there is
+  no current heading. Without the archive, preserve existing Workings markup
+  and IDs. Verify the Markdown rendering as well as the raw twin.
 - Use the insight's raising casting to place it. Continue to validate standing,
   evidence and original homes on the full records. Reuse `insight_page::section`
   and its full-record rendering for the archive, in existing date and ID order.
@@ -257,10 +261,11 @@ the publication patch.
   working, use the newest eligible old face with a song and the next three
   eligible songs. As soon as a new working is published,
   feature the latest eligible new working even if silent. Draw earlier songs
-  from all eligible entries, excluding the feature. Mark only archived
-  choices after the player's section and after each earlier card's summary.
-  Give those marks their own archive link and keep the same order and links
-  in the twin. Keep the offer links, checkout, and behavior as they stand.
+  from all eligible entries, excluding the feature. Mark an archived feature
+  after the audio control inside `section.latest`. Mark an archived earlier
+  card after the summary inside `.home-card-copy`. Give those marks their own
+  archive link and keep the same order and links in the twin. Keep the offer
+  links, checkout, and behavior as they stand.
 
 Verify: `cargo test -p site --lib --test render --test answering` passes.
 Exercise both ends of each walk, silent entries between songs, an answer on
@@ -269,9 +274,13 @@ a publication day that differs from Thread order. With #31 at Banishing,
 Azimuth still leads to Panthera and its Next song still leads to Marrow.
 Use small equivalent records before those real assertions can run. Check the
 two home selections with no new working and with a later silent working.
-Check the archived link near the entry title and the distinct welcome links
-in both editions. Compare Atom
-ID, dates, and enclosures across the change. Commit the entry and welcome
+In `tools/site/tests/render.rs`, update the real-repository test
+`the_welcome_offers_the_latest_working_then_three_earlier_songs` to compute the
+four expected welcome entries from eligible publications and the archive
+state, separately from the complete feed. Include a latest publication that
+the active archive's welcome skips. Check the archived link near the entry
+title and the distinct welcome links in both editions. Compare Atom ID,
+dates, and enclosures across the change. Commit the entry and welcome
 presentation and the two walks.
 
 #### Task 1.5: Prove the dormant merge and record the cutover
@@ -308,16 +317,20 @@ publication patch.
 - In `tools/frames/test-site.mjs`, distinguish genuinely archive-dependent
   expectations from the established ordinary Wheel checks. Keep chord,
   three-face phone layout, both themes, the 360-pixel cases, and the optional
-  offer example. Check the header row count, domain-link selection, the
-  Hub triple, the station list versus ledger, and each working's link back
-  to its historical station or place apart. Let the archive-aware tests run
-  when the archive is present. Exercise the active render sections with the
-  existing small fixtures and test-local range cases.
+  offer example. Check header rows, domain links, and the station list versus
+  ledger. At phone width compare the production Hub's displayed faces to
+  current occupancy, including an empty Hub. Keep the occupied-station
+  containment and three-face checks in the chord fixture. Match the welcome's
+  player counts to its selected entries, including a future silent feature,
+  and exercise playback on a fixture with audio. Keep each working's link
+  back to its historical station or place apart. Let the archive-aware tests
+  run when the archive is present. Exercise the active render sections with
+  the existing small fixtures and test-local range cases.
 
 Verify: run `/var/mnt/scratch/site-lock/site-run.sh first-sequence-archive bin/check`
-from the candidate checkout. Compare its `target/check-a` to one ordinary
-render of the integration base under the same lock and toolchain, with the
-introduction absent from both. Account for the expected stylesheet hash
+from the candidate checkout. Compare its `target/check-a` to one render made
+with the integration base's own renderer under the same lock and toolchain,
+with the introduction absent from both. Account for the expected stylesheet hash
 change in the asset map and links. Treat any remaining archive-caused delta
 in public output as a regression and prove the inactive browser layout is
 unchanged. Record the base, candidate,
@@ -360,8 +373,11 @@ the operator approved publication without a preview gate.
    the latest applicable decisions on the epic. Keep the glossary's Working
    and the approved sentence about #31. Keep Unison's changes from Libation.
    Compare the working tree and the rendered words, including the twins,
-   previews, and `llms.txt`, to those decisions. All conditions must hold before
-   this patch reaches `main`, which can be published by another session.
+   previews, and `llms.txt`, to those decisions. Where `tools/site/tests/render.rs`
+   expects the replaced dial-key or discovery prose, keep checks of which
+   marks and links appear and compare the public words in the reviewed render.
+   All conditions must hold before this patch reaches `main`, which can be
+   published by another session.
 3. Run the full repository checks with the same site lock. Render the real
    thirty and compare to the baseline. Compare the list, dates, and eighteen
    players to the entries and twins. Check 390 × 844 and 360 pixels in both
