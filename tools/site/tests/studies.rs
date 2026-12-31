@@ -54,7 +54,6 @@ fn a_study_has_its_page_and_its_place() {
         (
             "research/index.html",
             r#"<h1>Research</h1>
-               The Wheel's own research
                <a href="/research/wicks/">Wicks</a>
                No made-up book says where its wicks were cut.
                2027-01-20
@@ -101,15 +100,15 @@ fn a_study_has_its_page_and_its_place() {
             "wheel/hub/index.html",
             r#"<section class="pass" id="pass-1-the-body">
                Its source texts</a></p>
-               <p>Study: <a href="/research/lamp-list/">Where the made-up lamp list comes from</a></p>
-               <p>Study: <a href="/research/lamp-oil/">What the made-up lamps burn</a></p>
+               <a href="/research/lamp-list/">Where the made-up lamp list comes from</a>
+               <a href="/research/lamp-oil/">What the made-up lamps burn</a>
                Calcination"#,
         ),
         (
             "wheel/hub/index.md",
             "## Pass 1 · The body
-             Study: [Where the made-up lamp list comes from](/research/lamp-list/index.md)
-             Study: [What the made-up lamps burn](/research/lamp-oil/index.md)
+             [Where the made-up lamp list comes from](/research/lamp-list/index.md)
+             [What the made-up lamps burn](/research/lamp-oil/index.md)
              Calcination",
         ),
         (
@@ -253,4 +252,73 @@ fn the_voice_reads_a_studys_title_and_text() {
     for at in [format!("{LIST}: title"), format!("{LIST}: text")] {
         assert!(read.contains(&at), "{at}");
     }
+}
+
+#[test]
+fn invalid_corrections_are_refused() {
+    for correction in [
+        "{ day = 2027-01-04, changed = 'Early.' }",
+        "{ day = 2027-02-01T12:00:00Z, changed = 'Timed.' }",
+        "{ day = 2027-02-02, changed = 'Later.' }, { day = 2027-02-01, changed = 'Earlier.' }",
+        "{ day = 2027-02-01, changed = ' ' }",
+        "{ day = 2027-02-01, changed = \"First.\\n\\nSecond.\" }",
+        "{ day = 2027-02-01, changed = '![image](image.png)' }",
+        "{ day = 2027-02-01, changed = 'A note[^one].' }",
+        "{ day = 2027-02-01, changed = 'A note[^sources].' }",
+        "{ day = 2027-02-01, changed = '# Heading' }",
+        "{ day = 2027-02-01, changed = '<b>Raw</b>' }",
+        "{ day = 2027-02-01, changed = '[bad](javascript:alert)' }",
+    ] {
+        let site = wheel();
+        change(
+            site.path(),
+            "site/studies/lamp-oil.toml",
+            "corrections = [{ day = 2027-02-01, changed = \"The oil was corrected.\" }]",
+            &format!("corrections = [{correction}]"),
+        );
+        change(
+            site.path(),
+            "site/studies/lamp-oil.toml",
+            "Every made-up lamp burns the same oil, and the books differ only in the wick.",
+            "Every made-up lamp burns the same oil, and the books differ only in the wick.\n\n[^sources]: A definition in the body.",
+        );
+        let problems = check(site.path()).err().unwrap_or_default();
+        assert!(
+            problems
+                .iter()
+                .any(|p| p.contains("site/studies/lamp-oil.toml: correction")),
+            "accepted {correction}: {problems:?}"
+        );
+    }
+}
+
+#[test]
+fn research_reads_notes_and_table_cells_in_outputs_and_search() {
+    let site = wheel();
+    change(
+        site.path(),
+        LIST,
+        "No other record settles it.",
+        "Noteword remains.\n\n| First | Second |\n| --- | --- |\n| \"quoted | cellword |",
+    );
+    let read = rendered(site.path());
+    let page = read("research/lamp-list/index.html");
+    assert!(page.contains("<table>"));
+    assert!(page.contains("footnote-reference"));
+    let list = read("research/index.html");
+    assert!(list.contains("Two made-up books name"));
+    let opening = "Two made-up books name the seven lamps, and no two places agree on which comes first. The Made Book lights the sill lamp in its second part.";
+    assert!(page.contains(opening), "metadata lacks the plain opening");
+    assert!(read("llms.txt").contains(opening));
+    let out = site.path().join("out");
+    let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
+    let record = index
+        .lines()
+        .find(|line| line.contains("/research/lamp-list/"))
+        .unwrap();
+    assert!(record.contains("cellword"));
+    assert!(record.contains("Noteword"));
+    assert!(record.contains("books name"), "{record}");
+    assert!(!record.contains("books 1"), "{record}");
+    assert!(!record.contains("1 The names"), "{record}");
 }

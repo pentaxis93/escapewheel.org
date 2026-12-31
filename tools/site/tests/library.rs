@@ -308,3 +308,21 @@ fn a_site_with_no_library_leads_to_none() {
         assert!(!page.contains("/library/"), "{file}");
     }
 }
+
+#[test]
+fn library_pipe_and_note_syntax_remain_literal() {
+    let site = wheel();
+    let out = site.path().join("out");
+    render(
+        site.path(),
+        &out,
+        &Mode {
+            preview: false,
+            cards: &FakeCards,
+        },
+    )
+    .unwrap();
+    let page = fs::read_to_string(out.join("library/made-book/index.html")).unwrap();
+    assert!(page.contains("A pipe | and a mark [^1] stay literal."));
+    assert!(!page.contains("footnote-reference"));
+}

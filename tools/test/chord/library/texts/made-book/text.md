@@ -1,6 +1,6 @@
 ## One {#one}
 
-The lamp is set on the sill, which is made of slate.
+The lamp is set on the sill, which is made of slate. A pipe | and a mark [^1] stay literal.
 
 ![A lamp standing on a sill.](/assets/library/made-book/lamp.png)
 

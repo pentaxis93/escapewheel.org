@@ -559,7 +559,7 @@ fn is_inline_tag(after_open: &str) -> bool {
         .collect();
     matches!(
         name.as_str(),
-        "a" | "em" | "strong" | "code" | "time" | "cite"
+        "a" | "em" | "strong" | "code" | "time" | "cite" | "sup"
     )
 }
 
@@ -792,6 +792,17 @@ fn text_of(html: &str, known: &[String]) -> String {
         ("<figure class=\"map-face\"", "</figure>"),
     ] {
         html = without(&html, open, close);
+    }
+    // Generated note marks are navigation, not words. Remove them without
+    // adding a space, so punctuation remains next to its preceding word.
+    for class in ["footnote-reference", "footnote-definition-label"] {
+        let open = format!("<sup class=\"{class}\"");
+        while let Some(start) = html.find(&open) {
+            let Some(end) = html[start..].find("</sup>") else {
+                break;
+            };
+            html.replace_range(start..start + end + "</sup>".len(), "");
+        }
     }
     // A tag within a line of text leaves its words joined; any other parts
     // them.
@@ -4158,14 +4169,10 @@ fn study_page(
         .corrections
         .iter()
         .map(|correction| {
-            let text = markdown::render(&correction.changed).unwrap_or_default();
-            format!(
-                "<p>Corrected {}: {}</p>\n",
-                time(&correction.day),
-                text.trim()
-                    .trim_start_matches("<p>")
-                    .trim_end_matches("</p>")
-            )
+            let text = markdown::event_html(
+                markdown::inline(&correction.changed).expect("correction was checked"),
+            );
+            format!("<p>Corrected {}: {}</p>\n", time(&correction.day), text)
         })
         .collect();
     let html = format!(
@@ -6888,6 +6895,12 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
 #[cfg(test)]
 mod tests {
     #![allow(clippy::unwrap_used)]
+
+    #[test]
+    fn search_omits_note_marks_without_losing_punctuation_or_superscripts() {
+        let html = "<p>Word<sup class=\"footnote-reference\"><a href=\"#n\">1</a></sup>, H<sup>2</sup>O.</p><div class=\"footnote-definition\" id=\"n\"><sup class=\"footnote-definition-label\">1</sup><p>Note words.</p></div>";
+        assert_eq!(super::text_of(html, &[]), "Word, H2O. Note words.");
+    }
 
     use super::*;
     use face_unpack::facts::Facts as PackageFacts;

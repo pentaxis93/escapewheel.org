@@ -429,6 +429,57 @@ pub(crate) fn reading(text: &str, images: bool) -> Result<Vec<Event<'_>>, String
     )
 }
 
+/// The Research reading, shared by its checks and rendered page.
+pub(crate) fn research_options() -> Options {
+    Options::ENABLE_HEADING_ATTRIBUTES | Options::ENABLE_TABLES | Options::ENABLE_FOOTNOTES
+}
+
+pub(crate) fn research(text: &str) -> Result<Vec<Event<'_>>, String> {
+    allowed(Parser::new_ext(text, research_options()), false)
+}
+
+/// One checked paragraph, returned as its inline events.
+pub(crate) fn inline(text: &str) -> Result<Vec<Event<'_>>, String> {
+    if text.trim().is_empty() {
+        return Err("it is blank".to_owned());
+    }
+    // Unresolved references also become references when the twin includes definitions.
+    for (i, _) in text.match_indices("[^") {
+        let slashes = text[..i].bytes().rev().take_while(|b| *b == b'\\').count();
+        if slashes % 2 == 0 && text[i + 2..].contains(']') {
+            return Err("it holds a footnote reference".to_owned());
+        }
+    }
+    let mut events = research(text)?;
+    if !matches!(events.first(), Some(Event::Start(Tag::Paragraph)))
+        || !matches!(events.last(), Some(Event::End(TagEnd::Paragraph)))
+        || events[1..events.len() - 1].iter().any(|e| {
+            matches!(
+                e,
+                Event::Start(Tag::Paragraph) | Event::End(TagEnd::Paragraph)
+            )
+        })
+    {
+        return Err("it must be one paragraph".to_owned());
+    }
+    events.remove(0);
+    events.pop();
+    Ok(events)
+}
+
+pub(crate) fn opening(events: &[Event<'_>]) -> String {
+    let mut out = String::new();
+    for event in events.iter().skip(1) {
+        match event {
+            Event::End(TagEnd::Paragraph) => break,
+            Event::Text(t) | Event::Code(t) => out.push_str(t),
+            Event::SoftBreak | Event::HardBreak => out.push(' '),
+            _ => {}
+        }
+    }
+    out
+}
+
 /// Where each of `text`'s links leads, in order.
 #[must_use]
 pub fn links(text: &str) -> Vec<String> {

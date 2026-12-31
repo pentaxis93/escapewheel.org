@@ -3538,6 +3538,7 @@ fn the_facets_notes_are_read_and_judged_as_any_text() {
                     at: at.clone(),
                     words: sentence.to_owned(),
                     markdown: false,
+                    research: false,
                     place: Place::Elsewhere,
                 },
                 &made_up(),
@@ -4451,4 +4452,29 @@ fn first_sequence_copy_is_checked_as_page_prose() {
             .any(|e| e.contains(path) && e.contains("cannot be read")),
         "{errors:#?}"
     );
+}
+
+#[test]
+fn research_voice_reads_separate_cells_notes_and_corrections() {
+    let s = site();
+    common::studies(s.path());
+    change(
+        s.path(),
+        "site/studies/lamp-list.toml",
+        "No other record settles it.",
+        "blicks.\n\n| First | Second |\n| --- | --- |\n| \"quoted | zorps |",
+    );
+    change(
+        s.path(),
+        "site/studies/lamp-oil.toml",
+        "The oil was corrected.",
+        "The oil is quim.",
+    );
+    let found: Vec<_> = site::check::texts(s.path())
+        .iter()
+        .flat_map(|text| site::check::voiced(text, &made_up()))
+        .collect();
+    for word in ["zorps", "blicks", "quim"] {
+        assert!(found.iter().any(|p| p.contains(word)), "{word}: {found:?}");
+    }
 }

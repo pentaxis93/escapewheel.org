@@ -144,6 +144,27 @@ pub fn check(
             problems.push(format!("{at}: title is blank"));
         }
         check::days(&at, &record.published, None, &mut problems);
+        let mut previous = check::date(&record.published);
+        for (i, correction) in record.corrections.iter().enumerate() {
+            let day = check::date(&correction.day);
+            match (&day, &previous) {
+                (None, _) => problems.push(format!(
+                    "{at}: correction {}: day must be a date alone",
+                    i + 1
+                )),
+                (Some(day), Some(previous)) if day < previous => problems.push(format!(
+                    "{at}: correction {}: day is before the preceding day",
+                    i + 1
+                )),
+                _ => {}
+            }
+            if day.is_some() {
+                previous = day;
+            }
+            if let Err(e) = markdown::inline(&correction.changed) {
+                problems.push(format!("{at}: correction {}: changed: {e}", i + 1));
+            }
+        }
         let mut about = Vec::new();
         for address in &record.passes {
             match passes.get(address) {
@@ -151,7 +172,7 @@ pub fn check(
                 None => problems.push(format!("{at}: {address} is no pass of the Wheel")),
             }
         }
-        let events = match markdown::reading(&record.text, false) {
+        let events = match markdown::research(&record.text) {
             Ok(events) => events,
             Err(e) => {
                 problems.push(format!("{at}: text: {e}"));
@@ -174,7 +195,7 @@ pub fn check(
         }
         studies.push(Study {
             name,
-            opening: markdown::first_paragraph(&record.text),
+            opening: markdown::opening(&events),
             html: markdown::event_html(events),
             passes: about,
             record,

@@ -350,11 +350,21 @@ pub fn unkept(companion: &str, voice: &Voice) -> Vec<String> {
 /// link's label and never its address, and neither code nor a block quote.
 #[must_use]
 pub fn prose(markdown: &str) -> Vec<String> {
+    prose_with_options(markdown, Options::empty())
+}
+
+/// Research uses the same event rules as its rendered page.
+#[must_use]
+pub fn research_prose(markdown: &str) -> Vec<String> {
+    prose_with_options(markdown, crate::markdown::research_options())
+}
+
+fn prose_with_options(markdown: &str, options: Options) -> Vec<String> {
     let mut out = Vec::new();
     let mut text = String::new();
     let mut hidden = 0;
     let mut depth = 0;
-    for event in Parser::new_ext(markdown, Options::empty()) {
+    for event in Parser::new_ext(markdown, options) {
         match event {
             Event::Start(Tag::BlockQuote(_) | Tag::CodeBlock(_)) => {
                 finish(&mut text, &mut out);
@@ -362,11 +372,23 @@ pub fn prose(markdown: &str) -> Vec<String> {
             }
             Event::End(TagEnd::BlockQuote(_) | TagEnd::CodeBlock) => hidden -= 1,
             _ if hidden > 0 => {}
-            Event::Start(Tag::Paragraph | Tag::Heading { .. } | Tag::Item) => {
+            Event::Start(
+                Tag::Paragraph
+                | Tag::Heading { .. }
+                | Tag::Item
+                | Tag::TableCell
+                | Tag::FootnoteDefinition(_),
+            ) => {
                 finish(&mut text, &mut out);
                 depth += 1;
             }
-            Event::End(TagEnd::Paragraph | TagEnd::Heading(_) | TagEnd::Item) => {
+            Event::End(
+                TagEnd::Paragraph
+                | TagEnd::Heading(_)
+                | TagEnd::Item
+                | TagEnd::TableCell
+                | TagEnd::FootnoteDefinition,
+            ) => {
                 finish(&mut text, &mut out);
                 depth -= 1;
             }

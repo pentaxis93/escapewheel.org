@@ -4,7 +4,7 @@ title = "Where the made-up lamp list comes from"
 passes = ["/wheel/hub/#pass-1-the-body"]
 published = 2027-01-10
 text = '''
-Two made-up books name the seven lamps, and no two places agree on which
+Two made-up books[^sources] name the seven lamps, and no two places agree on which
 comes first. *The Made Book* lights the sill lamp
 [in its second part](/library/made-book/#two).
 
@@ -18,5 +18,9 @@ to the door, and says of itself:
 
 ## What could not be verified
 
-Whether either maker had seen the other's list.
+Whether either maker had seen the other's list.[^uncertain]
+
+[^sources]: The names are made up for this test.
+
+[^uncertain]: No other record settles it.
 '''

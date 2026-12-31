@@ -30,6 +30,8 @@ pub struct Text {
     pub words: String,
     /// Whether its words are Markdown, or one plain line.
     pub markdown: bool,
+    /// Whether Markdown uses Research tables and footnotes.
+    pub research: bool,
     pub place: voice::Place,
 }
 
@@ -45,6 +47,7 @@ pub fn texts(root: &Path) -> Vec<Text> {
             at,
             words: words.to_owned(),
             markdown,
+            research: false,
             place,
         });
     };
@@ -257,11 +260,6 @@ pub fn texts(root: &Path) -> Vec<Text> {
             }
         }
     }
-    for (name, record) in study::load(root).0 {
-        let at = format!("site/studies/{name}.toml");
-        add(format!("{at}: title"), &record.title, false, Elsewhere);
-        add(format!("{at}: text"), &record.text, true, Elsewhere);
-    }
     for (name, words) in [("LEAD", insight::LEAD), ("BEYOND", insight::BEYOND)] {
         let at = format!("tools/site/src/insight.rs: {name}");
         add(at, words, false, Elsewhere);
@@ -301,6 +299,32 @@ pub fn texts(root: &Path) -> Vec<Text> {
             }
         }
     }
+    for (name, record) in study::load(root).0 {
+        let at = format!("site/studies/{name}.toml");
+        out.push(Text {
+            at: format!("{at}: title"),
+            words: record.title,
+            markdown: false,
+            research: false,
+            place: Elsewhere,
+        });
+        out.push(Text {
+            at: format!("{at}: text"),
+            words: record.text,
+            markdown: true,
+            research: true,
+            place: Elsewhere,
+        });
+        for (i, correction) in record.corrections.into_iter().enumerate() {
+            out.push(Text {
+                at: format!("{at}: correction {}: changed", i + 1),
+                words: correction.changed,
+                markdown: true,
+                research: true,
+                place: Elsewhere,
+            });
+        }
+    }
     out
 }
 
@@ -316,7 +340,9 @@ fn claim_texts<'a>(at: &str, claims: &'a [Claim]) -> impl Iterator<Item = (Strin
 /// What `voice` refuses in `text`, one problem's line to each word.
 #[must_use]
 pub fn voiced(text: &Text, voice: &voice::Voice) -> Vec<String> {
-    let blocks = if text.markdown {
+    let blocks = if text.research {
+        voice::research_prose(&text.words)
+    } else if text.markdown {
         voice::prose(&text.words)
     } else {
         vec![text.words.clone()]
