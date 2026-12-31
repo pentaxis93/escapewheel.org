@@ -1091,10 +1091,10 @@ window.ready = true;
     const ledgers = await turns(p);
     // A phone reads a pass as one column, in the Map's order.
     check(ledgers.length > 0 && ledgers.every(oneColumn), `at a phone's width every station of a pass stands in one column, in the Map's order (${ledgers.length} passes)`);
-    const map = (await readFile(join(root, "site/wheel/0-hub.toml"), "utf8")).split("[[pass.station]]").length - 1;
+    const source = await readFile(join(root, "site/wheel/0-hub.toml"), "utf8");
+    const map = source.split("[[pass.station]]").length - 1;
     check(ledgers.flat().length === map, `every station of the Map stands on the page (${ledgers.flat().length} of ${map})`);
     const faces = ledgers.flat().filter(t => t.face);
-    const source = await readFile(join(root, "site/wheel/0-hub.toml"), "utf8");
     const recorded = [...source.matchAll(/^faces\s*=\s*\[([^\]]*)\]/gm)].flatMap(match => [...match[1].matchAll(/"([^"]+)"/g)].map(face => face[1]));
     const active = existsSync(join(root, "target/check-a/wheel/first-sequence/index.html"));
     const wantedFaces = [];
@@ -1105,10 +1105,7 @@ window.ready = true;
     }
     const shownFaces = await p.locator(".turns .station-faces a.face-name").evaluateAll(links => links.map(a => a.getAttribute("href")));
     check([...shownFaces].sort().join() === wantedFaces.sort().join(), `the Hub displays exactly its current faces (${shownFaces.length} of ${wantedFaces.length})`);
-    const facesWhole = rows => rows.every(t => t.face.left >= t.left - 1 && t.face.right <= t.right + 1 && t.face.width >= 72);
-    check(facesWhole(faces), `at a phone's width a working's face stands whole in its station (${faces.length} faces)`);
-    // A Hub without current faces is a valid layout after the archive cutover.
-    check(facesWhole([]), "an empty Hub has no faces outside their stations");
+    check(faces.every(t => t.face.left >= t.left - 1 && t.face.right <= t.right + 1 && t.face.width >= 72), `at a phone's width a working's face stands whole in its station (${faces.length} faces)`);
     // The narrowest phone: a word longer than its column breaks inside it.
     await p.setViewportSize({ width: 320, height: 844 });
     const cells = await p.evaluate(() => [...document.querySelectorAll(".turn")].map(cell => {
@@ -1219,7 +1216,7 @@ if (existsSync(join(root, "target/check-a/wheel/first-sequence/index.html"))) {
       }
       const lastWell = p.locator(".archive-row .well").last();
       await lastWell.scrollIntoViewIfNeeded();
-      await p.waitForFunction(() => document.querySelector('.archive-row:last-child .well')?.dataset.state === "drawn", null, { timeout: SETTLE_MS });
+      await p.waitForFunction(() => [...document.querySelectorAll('.archive-row .well')].at(-1)?.dataset.state === "drawn", null, { timeout: SETTLE_MS });
       check(await lastWell.getAttribute("data-state") === "drawn", `archive at ${width} px in ${colorScheme}: the last face draws when reached`);
       await context.close();
     }
@@ -2126,7 +2123,7 @@ if (existsSync(join(root, "target/check-a/wheel/first-sequence/index.html"))) {
             // it by its own link under that name.
             return !!el && el.matches(".turns > .turn, .stations > .station") && ([...el.querySelectorAll(".station-faces a.face-name, .station-faces .answer a")].some(a => a.getAttribute("href") === `/entries/${name}/`) !== archived);
           }), due);
-          due.forEach((item, i) => { if (!found[i]) problems.push(`${item.name} to ${path}#${item.id}, which does not hold its face`); });
+          due.forEach((item, i) => { if (!found[i]) problems.push(`${item.name} to ${path}#${item.id}, which ${item.archived ? "still holds an archived face or lacks its station" : "does not hold its face"}`); });
         }
         await p.goto(`${heard.origin}/wheel/`);
         for (const e of apart) {

@@ -47,10 +47,15 @@ spec-fix changes. From the candidate checkout:
 
 ```sh
 /var/mnt/scratch/site-lock/site-run.sh first-sequence-archive bin/check
-/var/mnt/scratch/site-lock/site-run.sh first-sequence-archive node tools/frames/compare-dormant.mjs /var/mnt/scratch/first-sequence-integration-base/target/base-render target/check-a
+/var/mnt/scratch/site-lock/site-run.sh first-sequence-archive node tools/frames/compare-dormant.mjs /var/mnt/scratch/first-sequence-integration-base/target/base-render target/check-a # one-off script, since removed
 ```
 
 Both commands exited 0. The comparison found 1,763 matching normalized files,
 with the stylesheet filename above the only path change, and all 18 browser
-layout comparisons matched. The comparison tool records its selectors and
-normalization in `tools/frames/compare-dormant.mjs`.
+layout comparisons matched. The comparison normalized both
+`assets/site-c64aab5b5c08.css` and `assets/site-800ba504a06c.css` to a
+placeholder in both trees, so it did not check which stylesheet path each
+file referenced. It measured `.frame-head`,
+`.frame-head nav a`, `main`, `.latest`, `.home-card`, `.turn`,
+`.station-faces a`, and `.frame-foot`. The one-off script verified at
+`108e6d07` was removed afterward, leaving `tools/frames/` for permanent tools.
