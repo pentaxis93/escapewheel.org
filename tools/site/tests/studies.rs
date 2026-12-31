@@ -46,32 +46,43 @@ fn holds(file: &str, page: &str, held: &str) {
     }
 }
 
+const ATOM: &str = "http://www.w3.org/2005/Atom";
+
+fn atom_text<'a>(node: roxmltree::Node<'a, '_>, name: &str) -> &'a str {
+    node.children()
+        .find(|child| child.has_tag_name((ATOM, name)))
+        .and_then(|child| child.text())
+        .unwrap()
+}
+
+fn atom_entries<'a, 'input>(feed: roxmltree::Node<'a, 'input>) -> Vec<roxmltree::Node<'a, 'input>> {
+    feed.children()
+        .filter(|n| n.has_tag_name((ATOM, "entry")))
+        .collect()
+}
+
 #[test]
-fn research_feed_has_its_own_atom_identity() {
+fn research_feed_items_and_discovery_follow_corrections() {
     let site = wheel();
-    let read = rendered(site.path());
+    let root = site.path();
+    let read = rendered(root);
+    let site_feed = read("feed.xml");
     let xml = read("research/feed.xml");
     let doc = roxmltree::Document::parse(&xml).unwrap();
     let feed = doc.root_element();
-    let atom = "http://www.w3.org/2005/Atom";
-    assert_eq!(feed.tag_name().namespace(), Some(atom));
+    assert_eq!(feed.tag_name().namespace(), Some(ATOM));
     assert_eq!(feed.tag_name().name(), "feed");
-    let child = |name| {
-        feed.children()
-            .find(|node| node.has_tag_name((atom, name)))
-            .and_then(|node| node.text())
-    };
-    assert_eq!(child("title"), Some("Research · escapewheel.org"));
-    assert_eq!(child("id"), Some("https://escapewheel.org/research/"));
-    assert_eq!(child("subtitle"), Some(site::study::DESCRIPTION));
+    assert_eq!(atom_text(feed, "title"), "Research · escapewheel.org");
+    assert_eq!(atom_text(feed, "id"), "https://escapewheel.org/research/");
+    assert_eq!(atom_text(feed, "subtitle"), site::study::DESCRIPTION);
     let author = feed
         .children()
-        .find(|n| n.has_tag_name((atom, "author")))
+        .find(|n| n.has_tag_name((ATOM, "author")))
         .unwrap();
     assert_eq!(
         author
             .children()
-            .find(|n| n.has_tag_name((atom, "name")))
+            .find(|n| n.has_tag_name((ATOM, "name")))
             .and_then(|n| n.text()),
         Some("escapewheel.org")
     );
@@ -79,90 +90,36 @@ fn research_feed_has_its_own_atom_identity() {
         ("alternate", "https://escapewheel.org/research/"),
         ("self", "https://escapewheel.org/research/feed.xml"),
     ] {
-        assert!(feed.children().any(|n| n.has_tag_name((atom, "link"))
+        assert!(feed.children().any(|n| n.has_tag_name((ATOM, "link"))
             && n.attribute("rel") == Some(rel)
             && n.attribute("href") == Some(href)));
     }
-}
-
-#[test]
-fn research_feed_items_and_discovery_follow_corrections() {
-    let site = wheel();
-    let root = site.path();
-    change(
-        root,
-        "site/studies/lamp-oil.toml",
-        "corrections = [{ day = 2027-02-01, changed = \"The oil was corrected.\" }]\n",
-        "",
-    );
-    let read = rendered(root);
-    let xml = read("research/feed.xml");
-    let doc = roxmltree::Document::parse(&xml).unwrap();
-    let atom = "http://www.w3.org/2005/Atom";
-    let feed = doc.root_element();
-    let entries: Vec<_> = feed
-        .children()
-        .filter(|n| n.has_tag_name((atom, "entry")))
-        .collect();
-    let text = |node: roxmltree::Node<'_, '_>, name| {
-        node.children()
-            .find(|n| n.has_tag_name((atom, name)))
-            .and_then(|n| n.text())
-            .unwrap()
-            .to_owned()
-    };
+    let entries = atom_entries(feed);
     assert_eq!(
-        text(entries[2], "id"),
-        "https://escapewheel.org/research/lamp-oil/"
-    );
-    assert_eq!(text(entries[2], "published"), "2027-01-05T00:00:00Z");
-    assert_eq!(text(entries[2], "updated"), "2027-01-05T00:00:00Z");
-    assert_eq!(text(feed, "updated"), "2027-01-20T00:00:00Z");
-    change(
-        root,
-        "site/studies/lamp-oil.toml",
-        "published = 2027-01-05\n",
-        "published = 2027-01-05\ncorrections = [{ day = 2027-02-01, changed = \"The oil was corrected.\" }]\n",
-    );
-    let read = rendered(root);
-    let site_feed = read("feed.xml");
-    let xml = read("research/feed.xml");
-    let doc = roxmltree::Document::parse(&xml).unwrap();
-    let atom = "http://www.w3.org/2005/Atom";
-    let feed = doc.root_element();
-    let value = |node: roxmltree::Node<'_, '_>, name| {
-        node.children()
-            .find(|n| n.has_tag_name((atom, name)))
-            .and_then(|n| n.text())
-            .unwrap()
-            .to_owned()
-    };
-    let entries: Vec<_> = feed
-        .children()
-        .filter(|n| n.has_tag_name((atom, "entry")))
-        .collect();
-    assert_eq!(
-        entries.iter().map(|n| value(*n, "id")).collect::<Vec<_>>(),
+        entries
+            .iter()
+            .map(|n| atom_text(*n, "id"))
+            .collect::<Vec<_>>(),
         [
             "https://escapewheel.org/research/wicks/",
             "https://escapewheel.org/research/lamp-list/",
             "https://escapewheel.org/research/lamp-oil/"
         ]
     );
-    assert_eq!(value(entries[0], "published"), "2027-01-20T00:00:00Z");
-    assert_eq!(value(entries[0], "updated"), "2027-01-20T00:00:00Z");
-    assert_eq!(value(entries[2], "published"), "2027-01-05T00:00:00Z");
-    assert_eq!(value(entries[2], "updated"), "2027-02-01T00:00:01Z");
+    assert_eq!(atom_text(entries[0], "published"), "2027-01-20T00:00:00Z");
+    assert_eq!(atom_text(entries[0], "updated"), "2027-01-20T00:00:00Z");
+    assert_eq!(atom_text(entries[2], "published"), "2027-01-05T00:00:00Z");
+    assert_eq!(atom_text(entries[2], "updated"), "2027-02-01T00:00:01Z");
     assert_eq!(
-        value(entries[1], "title"),
+        atom_text(entries[1], "title"),
         "Where the made-up lamp list comes from"
     );
-    assert!(entries[1].children().any(|n| n.has_tag_name((atom, "link"))
+    assert!(entries[1].children().any(|n| n.has_tag_name((ATOM, "link"))
         && n.attribute("rel") == Some("alternate")
         && n.attribute("href") == Some("https://escapewheel.org/research/lamp-list/")));
-    assert_eq!(value(feed, "updated"), "2027-02-01T00:00:01Z");
-    assert!(value(entries[1], "summary").starts_with("Two made-up books name"));
-    assert!(entries[1].children().any(|n| n.has_tag_name((atom, "link"))
+    assert_eq!(atom_text(feed, "updated"), "2027-02-01T00:00:01Z");
+    assert!(atom_text(entries[1], "summary").starts_with("Two made-up books name"));
+    assert!(entries[1].children().any(|n| n.has_tag_name((ATOM, "link"))
         && n.attribute("rel") == Some("alternate")
         && n.attribute("type") == Some("text/markdown")
         && n.attribute("href") == Some("https://escapewheel.org/research/lamp-list/index.md")));
@@ -203,21 +160,40 @@ class=\"feed\" href=\"/feed.xml\"",
     let xml = read("research/feed.xml");
     let doc = roxmltree::Document::parse(&xml).unwrap();
     let feed = doc.root_element();
-    let entries: Vec<_> = feed
-        .children()
-        .filter(|n| n.has_tag_name((atom, "entry")))
-        .collect();
+    let entries = atom_entries(feed);
     assert_eq!(
-        entries.iter().map(|n| value(*n, "id")).collect::<Vec<_>>(),
+        entries
+            .iter()
+            .map(|n| atom_text(*n, "id"))
+            .collect::<Vec<_>>(),
         [
             "https://escapewheel.org/research/wicks/",
             "https://escapewheel.org/research/lamp-list/",
             "https://escapewheel.org/research/lamp-oil/",
         ]
     );
-    assert_eq!(value(entries[2], "published"), "2027-01-05T00:00:00Z");
-    assert_eq!(value(entries[2], "updated"), "2027-02-01T00:00:02Z");
-    assert_eq!(value(feed, "updated"), "2027-02-01T00:00:02Z");
+    assert_eq!(atom_text(entries[2], "published"), "2027-01-05T00:00:00Z");
+    assert_eq!(atom_text(entries[2], "updated"), "2027-02-01T00:00:02Z");
+    assert_eq!(atom_text(feed, "updated"), "2027-02-01T00:00:02Z");
+    assert_eq!(site_feed, read("feed.xml"));
+    change(
+        root,
+        "site/studies/lamp-oil.toml",
+        "corrections = [{ day = 2027-02-01, changed = \"First.\" }, { day = 2027-02-01, changed = \"Second.\" }]\n",
+        "",
+    );
+    let read = rendered(root);
+    let xml = read("research/feed.xml");
+    let doc = roxmltree::Document::parse(&xml).unwrap();
+    let feed = doc.root_element();
+    let entries = atom_entries(feed);
+    assert_eq!(
+        atom_text(entries[2], "id"),
+        "https://escapewheel.org/research/lamp-oil/"
+    );
+    assert_eq!(atom_text(entries[2], "published"), "2027-01-05T00:00:00Z");
+    assert_eq!(atom_text(entries[2], "updated"), "2027-01-05T00:00:00Z");
+    assert_eq!(atom_text(feed, "updated"), "2027-01-20T00:00:00Z");
     assert_eq!(site_feed, read("feed.xml"));
     fs::remove_dir_all(root.join("site/studies")).unwrap();
     let read = rendered(root);
