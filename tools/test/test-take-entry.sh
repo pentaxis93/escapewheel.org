@@ -191,6 +191,23 @@ if [ -n "${SONG_MAP:-}" ]; then
   rev=$(git -C "$t/film" rev-parse HEAD)
   guard() { "$SONG_MAP" entry-check "$t/film" film "$rev"; }
   guard
+  # Unpack the sparse clone locally, then remove its release tree. An invalid
+  # external remote leaves a marker if Git tries to fetch the missing object.
+  cp -a "$t/film" "$t/broken"
+  release_tree=$(git -C "$t/broken" rev-parse HEAD:workings/film/release)
+  mkdir "$t/packs"
+  mv "$t/broken/.git/objects/pack/"* "$t/packs/"
+  for pack in "$t/packs/"*.pack; do
+    GIT_NO_LAZY_FETCH=1 git -C "$t/broken" unpack-objects -r < "$pack"
+  done
+  tree_dir=$(printf '%s' "$release_tree" | cut -c1-2)
+  tree_rest=$(printf '%s' "$release_tree" | cut -c3-)
+  rm "$t/broken/.git/objects/$tree_dir/$tree_rest"
+  git -C "$t/broken" config remote.origin.url "ext::touch $t/network-attempt"
+  git -C "$t/broken" config protocol.ext.allow always
+  if "$SONG_MAP" entry-check "$t/broken" film "$rev" 2> "$t/tree.err"; then echo 'missing release tree accepted' >&2; exit 1; fi
+  test ! -e "$t/network-attempt"
+  grep -q 'git ls-tree failed:' "$t/tree.err"
   (cd "$t" && "$SONG_MAP" entry-check film film "$rev")
   test ! -e "$t/film/workings/film/release"
   test ! -e "$t/film/workings/film/song-map.md"
@@ -229,6 +246,12 @@ if [ -n "${SONG_MAP:-}" ]; then
   git add -A workings/film
   check_variant 'Film package is a symlink'
   rm workings/film/release/film.json
+  rmdir workings/film/release
+  printf 'not a tree\n' > workings/film/release
+  git add -A workings/film
+  check_variant 'Release is a file'
+  rm workings/film/release
+  mkdir workings/film/release
   printf 'PRIVATE-RELEASE\n' > workings/film/release/film.json
   printf 'station = "film"\nthread = 3\n[song]\n' > workings/film/working.toml
   git add -A workings/film

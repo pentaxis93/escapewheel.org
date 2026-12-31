@@ -6,16 +6,27 @@ fn git(repo: &Path, args: &[&str]) -> Result<Vec<u8>, String> {
         .arg("-C")
         .arg(repo)
         .args(args)
+        .env("GIT_NO_LAZY_FETCH", "1")
+        .env("GIT_TERMINAL_PROMPT", "0")
         .output()
         .map_err(|e| format!("git: {e}"))?;
     if !out.status.success() {
-        return Err(format!("git {} failed", args[0]));
+        let stderr = String::from_utf8_lossy(&out.stderr);
+        let detail = stderr
+            .lines()
+            .rev()
+            .find(|line| !line.trim().is_empty())
+            .unwrap_or("unknown error");
+        return Err(format!("git {} failed: {detail}", args[0]));
     }
     Ok(out.stdout)
 }
 
 pub fn check(repo: &Path, working: &str, revision: &str) -> Result<(), String> {
-    if working.is_empty()
+    if !working
+        .as_bytes()
+        .first()
+        .is_some_and(u8::is_ascii_lowercase)
         || !working
             .bytes()
             .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
