@@ -75,11 +75,7 @@ pub fn check(repo: &Path, working: &str, revision: &str) -> Result<(), String> {
     let file = repo.join(&metadata_path);
     let actual = String::from_utf8(git(
         repo,
-        &[
-            "hash-object",
-            "--no-filters",
-            file.to_str().ok_or("invalid path")?,
-        ],
+        &["hash-object", "--no-filters", "--", &metadata_path],
     )?)
     .map_err(|_| "invalid hash")?;
     if actual.trim() != oid {
@@ -96,7 +92,15 @@ pub fn check(repo: &Path, working: &str, revision: &str) -> Result<(), String> {
         if !doc.get("song").is_some_and(toml::Value::is_table) {
             return Err("film without song declaration".into());
         }
-        crate::film::FilmRecord::checked(value.clone())?;
+        let record = crate::film::FilmRecord::checked(value.clone())?;
+        let master = doc
+            .get("song")
+            .and_then(|song| song.get("master"))
+            .and_then(|master| master.get("sha256"))
+            .and_then(toml::Value::as_str);
+        if master != Some(record.master_sha256.as_str()) {
+            return Err("film master does not match song master".into());
+        }
     }
     let mut film_package = None;
     let mut youtube_package = None;

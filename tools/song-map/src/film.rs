@@ -114,7 +114,7 @@ pub fn check_probe(
         .as_str()
         .and_then(|s| s.split_once('/'))
         .and_then(|(a, b)| Some((a.parse::<i128>().ok()?, b.parse::<i128>().ok()?)))
-        .filter(|(a, b)| *a > 0 && *b > 0)
+        .filter(|(a, b)| *a > 0 && a.checked_mul(24).is_some_and(|minimum| *b >= minimum))
         .ok_or("invalid video time base")?;
     let frames = info["frames"].as_array().ok_or("missing frame timing")?;
     let video_index = v["index"].as_u64().ok_or("missing video index")?;
@@ -125,10 +125,15 @@ pub fn check_probe(
     if u64::try_from(frames.len()).ok() != Some(count) {
         return Err("wrong frame count".into());
     }
+    let mut previous = None;
     for (i, frame) in frames.iter().enumerate() {
         let pts = frame["best_effort_timestamp"]
             .as_i64()
             .ok_or("missing frame timestamp")? as i128;
+        if previous.is_some_and(|prior| pts <= prior) {
+            return Err("invalid video cadence".into());
+        }
+        previous = Some(pts);
         let actual = pts
             .checked_mul(num)
             .and_then(|n| n.checked_mul(24))

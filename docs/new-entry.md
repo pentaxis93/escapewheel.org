@@ -722,6 +722,7 @@ against the closed intake before merging its head.
 
 ```sh
 sh tools/take-entry.sh "$casting" "$scratch/fresh" || exit 1
+sh tools/build-tool.sh song-map || exit 1
 target/bin/song-map entry-check "$scratch/fresh" "$casting" "$(git -C "$scratch/fresh" rev-parse HEAD)" || exit 1
 cmp "$scratch/draft/$w/working.toml" "$scratch/fresh/$w/working.toml" || exit 1
 git -C "$scratch/draft" ls-tree HEAD -- "$w/release" > "$scratch/release-before" || exit 1

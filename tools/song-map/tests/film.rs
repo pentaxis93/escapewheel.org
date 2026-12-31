@@ -125,3 +125,79 @@ fn film_record_verifies_the_kept_bytes() {
     std::fs::write(&path, b"change").unwrap();
     assert!(record.verify_file(&path).is_err());
 }
+
+#[test]
+fn rejects_coarse_and_duplicate_frame_timestamps() {
+    let mut coarse = report();
+    coarse["streams"][0]["time_base"] = json!("1/12");
+    for (i, frame) in coarse["frames"]
+        .as_array_mut()
+        .unwrap()
+        .iter_mut()
+        .enumerate()
+    {
+        frame["best_effort_timestamp"] = json!(i / 2);
+    }
+    assert!(!valid(&coarse));
+    let mut duplicate = report();
+    duplicate["streams"][0]["time_base"] = json!("1/24");
+    for (i, frame) in duplicate["frames"]
+        .as_array_mut()
+        .unwrap()
+        .iter_mut()
+        .enumerate()
+    {
+        frame["best_effort_timestamp"] = json!(i);
+    }
+    duplicate["frames"][1]["best_effort_timestamp"] = json!(0);
+    assert!(!valid(&duplicate));
+}
+
+#[cfg(unix)]
+#[test]
+fn film_check_cli_checks_both_modes_and_file_size() {
+    use std::{fs, os::unix::fs::PermissionsExt, process::Command};
+    let tmp = tempfile::tempdir().unwrap();
+    let media = tmp.path().join("film.mp4");
+    fs::write(&media, b"sample").unwrap();
+    let probe = tmp.path().join("probe");
+    let output = tmp.path().join("probe.json");
+    fs::write(&probe, format!("#!/bin/sh\ncat '{}'\n", output.display())).unwrap();
+    fs::set_permissions(&probe, fs::Permissions::from_mode(0o755)).unwrap();
+    let check = |value: &Value, mode: &str| {
+        fs::write(&output, serde_json::to_vec(value).unwrap()).unwrap();
+        Command::new(env!("CARGO_BIN_EXE_song-map"))
+            .arg("film-check")
+            .arg(&probe)
+            .arg(&media)
+            .args(["48000", "48000", mode])
+            .output()
+            .unwrap()
+            .status
+            .success()
+    };
+    let mut silent = report();
+    silent["streams"].as_array_mut().unwrap().pop();
+    assert!(check(&silent, "silent"));
+    assert!(!check(&report(), "silent"));
+    let mut good = report();
+    good["streams"][1]["duration"] = json!("1.050");
+    good["format"]["duration"] = json!("0.950");
+    assert!(check(&good, "finished"));
+    for (pointer, value) in [
+        ("/streams/1/start_time", json!("0.001")),
+        ("/streams/1/duration", json!("1.051")),
+        ("/format/duration", json!("0.949")),
+    ] {
+        let mut bad = report();
+        *bad.pointer_mut(pointer).unwrap() = value;
+        assert!(!check(&bad, "finished"), "accepted {pointer}");
+    }
+    fs::OpenOptions::new()
+        .write(true)
+        .open(&media)
+        .unwrap()
+        .set_len(MAX_FILM_BYTES + 1)
+        .unwrap();
+    assert!(!check(&report(), "finished"));
+}
