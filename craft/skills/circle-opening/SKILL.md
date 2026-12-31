@@ -305,8 +305,9 @@ it. Leave their send to the operator's word.
 | a send | `circle-closing`, whose step 4 is the act |
 | a return | whichever the request calls for; for a request about a song, `archetypal-invocation` |
 
-`pujie-sigils`, `suno-sigils`, `film-sigils`, `palate`, and `circle-closing` for the song's send
-at readiness are loaded as `archetypal-invocation` says.
+The renderers and their skills are named under **One sigil and its renderings**
+in `archetypal-invocation`. Load them, `palate`, and `circle-closing` for the
+song's send at readiness as that skill says.
 
 **The working's own files.**
 

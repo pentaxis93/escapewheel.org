@@ -32,10 +32,17 @@ a song, sung, and, when chosen, as a film. The face and the song are not two sig
 same idea, as two pointers name one place in memory (the operator's
 decision of 6 December 2026). Each is rendered from the statement, its mark
 and the archetype, and each describes and refers to that root alone. Every
-choice in either is recorded with a reason drawn from that root, and the
-reason names that root alone. So the two are made apart, each by a renderer
+choice in each is recorded with a reason drawn from that root, and the
+reason names that root alone. The renderings are made apart, each by a renderer
 in a context of its own, and the structure is the guard: any rule of
 conduct is only a check on top of it.
+
+The act starts each maker at its moment in the build:
+
+- `face-renderer` follows `pujie-sigils` after the mark is reduced.
+- `song-renderer` follows `suno-sigils` once Pujie answers and the mark is settled.
+- When chosen, `film-renderer` follows `film-sigils` as soon as the kept song
+  has a current checked map, even while the face is outstanding.
 
 By the operator's decision of 16 December 2026, give each rendering room
 to find the form that evokes its archetype. Each renderer takes up
@@ -409,11 +416,9 @@ casts anything, and goes on from the mark as the act settles it.
 
 ## A build
 
-A build is one act with a face and song renderer and, when chosen, a film
-renderer. The act is the session the operator is in; each renderer is a
-subagent in a context of its own: `face-renderer` follows `pujie-sigils`,
-`song-renderer` follows `suno-sigils`, and `film-renderer` follows
-`film-sigils`. Every rendering is its renderer's. The act alone writes
+A build is one act with the renderers named under **One sigil and its
+renderings**. The act is the session the operator is in; each renderer is a
+subagent. Every rendering is its renderer's. The act alone writes
 `working.toml` and commits. The renderers use their own tools. The act
 calls the keeper for the song's send, the moment the song is ready.
 
