@@ -86,7 +86,7 @@ pub fn write_clock(map: &CheckedMap, output: &Path) -> Result<(), String> {
     let swell = map.swell.as_deref().unwrap_or(&[]);
     let times = |v: Vec<String>| v.join(", ");
     let contents = format!(
-        "namespace bloodshot.celadon_proof_clock\n\npub const RATE_HZ: u64 = {}\npub const LENGTH_S: f64 = {}\npub const BEAT_KNOWN: bool = {}\npub const BEAT_S: [f64; {}] = [{}]\npub const SWELL_KNOWN: bool = {}\npub const SWELL_S: [f64; {}] = [{}]\npub const SWELL_RMS: [Option<f64>; {}] = [{}]\n",
+        "namespace bloodshot.song_clock\n\npub const RATE_HZ: u64 = {}\npub const LENGTH_S: f64 = {}\npub const BEAT_KNOWN: bool = {}\npub const BEAT_S: [f64; {}] = [{}]\npub const SWELL_KNOWN: bool = {}\npub const SWELL_S: [f64; {}] = [{}]\npub const SWELL_RMS: [Option<f64>; {}] = [{}]\n",
         map.rate_hz,
         float(map.length_s),
         map.beat_s.is_some(),

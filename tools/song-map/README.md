@@ -62,7 +62,11 @@ Both commands validate the map and match the WAV's bytes and digest to exactly
 one receipt. They print the SHA-256 of the entire map on success. A changed map
 has a different identity even if the recording is unchanged. `clock` writes its
 unit only after the check succeeds, replacing the destination atomically. Its
-namespace is `bloodshot.celadon_proof_clock`; `BEAT_KNOWN` distinguishes an
+namespace is `bloodshot.song_clock`. Its qualified constants are
+`bloodshot.song_clock.RATE_HZ`, `bloodshot.song_clock.LENGTH_S`,
+`bloodshot.song_clock.BEAT_KNOWN`, `bloodshot.song_clock.BEAT_S`,
+`bloodshot.song_clock.SWELL_KNOWN`, `bloodshot.song_clock.SWELL_S`, and
+`bloodshot.song_clock.SWELL_RMS`. `BEAT_KNOWN` distinguishes an
 unknown line from a known empty array, and `SWELL_RMS` uses `Option<f64>` to
 distinguish unknown values from measured zero. `SWELL_KNOWN` distinguishes an
 unknown line from a known empty one. Errors exit 1; invalid command usage exits 2.

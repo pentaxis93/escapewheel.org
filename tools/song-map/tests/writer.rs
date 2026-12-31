@@ -583,8 +583,32 @@ fn clock_accepts_a_writer_map_with_an_optional_measure() {
         String::from_utf8_lossy(&result.stderr)
     );
     let clock = fs::read_to_string(clock_path).unwrap();
-    assert!(clock.contains("0.017"), "{clock}");
-    assert!(clock.contains("0.073"), "{clock}");
+    let expected_hash = sha256_hex(&fs::read(&map_path).unwrap());
+    assert_eq!(
+        String::from_utf8(result.stdout).unwrap().trim(),
+        expected_hash
+    );
+    assert_eq!(
+        clock,
+        "namespace bloodshot.song_clock\n\npub const RATE_HZ: u64 = 1000\npub const LENGTH_S: f64 = 0.1\npub const BEAT_KNOWN: bool = true\npub const BEAT_S: [f64; 2] = [0.017, 0.073]\npub const SWELL_KNOWN: bool = true\npub const SWELL_S: [f64; 2] = [0.0, 0.05]\npub const SWELL_RMS: [Option<f64>; 2] = [.Some(0.0), .Some(0.0)]\n"
+    );
+    let check = std::process::Command::new(env!("CARGO_BIN_EXE_song-map"))
+        .arg("check")
+        .args([&map_path, &receipt_path, &wav_path])
+        .output()
+        .unwrap();
+    assert_eq!(check.status.code(), Some(0));
+    assert_eq!(
+        String::from_utf8(check.stdout).unwrap().trim(),
+        expected_hash
+    );
+    fs::write(&wav_path, b"invalid").unwrap();
+    let failure = std::process::Command::new(env!("CARGO_BIN_EXE_song-map"))
+        .arg("check")
+        .args([&map_path, &receipt_path, &wav_path])
+        .output()
+        .unwrap();
+    assert_eq!(failure.status.code(), Some(1));
 }
 
 fn map_text(value: &Value) -> String {
@@ -604,11 +628,32 @@ fn reader_rejects_bad_core_and_wav_and_tracks_whole_map_identity() {
     let original: Value = serde_json::from_str(extract_json(&text)).unwrap();
     let checked = song_map::check_map(&text, &receipts, &wav).unwrap();
     assert_eq!(checked.sha256, sha256_hex(text.as_bytes()));
-    assert_eq!(checked.length_s, 0.1);
-    assert_eq!(checked.beat_s.as_deref(), Some(&[0.017, 0.073][..]));
-    let mut changed = original.clone();
-    changed["mood"]["values"][0]["name"] = json!("Warm");
-    let new = song_map::check_map(&map_text(&changed), &receipts, &wav).unwrap();
+    assert_eq!(
+        checked.rate_hz,
+        original["recording"]["sample_rate"].as_u64().unwrap() as u32
+    );
+    assert_eq!(
+        checked.length_s,
+        original["recording"]["length_s"].as_f64().unwrap()
+    );
+    let beats: Vec<f64> = original["beat"]["values"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|v| v["time_s"].as_f64().unwrap())
+        .collect();
+    let swell: Vec<(f64, Option<f64>)> = original["swell"]["values"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|v| (v["start_s"].as_f64().unwrap(), v["value"].as_f64()))
+        .collect();
+    assert_eq!(checked.beat_s, Some(beats));
+    assert_eq!(checked.swell, Some(swell));
+    let changed = text.replacen("\"Still\"", "\"Warm\"", 1);
+    assert_ne!(text, changed);
+    let new = song_map::check_map(&changed, &receipts, &wav).unwrap();
+    assert_eq!(new.sha256, sha256_hex(changed.as_bytes()));
     assert_ne!(checked.sha256, new.sha256);
     let mut bad_wav = wav.clone();
     *bad_wav.last_mut().unwrap() ^= 1;
@@ -662,17 +707,23 @@ fn clock_preserves_zero_unknown_and_empty_and_failed_check_keeps_output() {
     let clock = dir.path().join("clock.blood");
     song_map::write_clock(&checked, &clock).unwrap();
     let known = fs::read_to_string(&clock).unwrap();
-    assert!(known.contains("BEAT_KNOWN: bool = true"));
-    assert!(known.contains(".Some(0.0), .None"));
+    assert_eq!(
+        known,
+        "namespace bloodshot.song_clock\n\npub const RATE_HZ: u64 = 1000\npub const LENGTH_S: f64 = 0.1\npub const BEAT_KNOWN: bool = true\npub const BEAT_S: [f64; 0] = []\npub const SWELL_KNOWN: bool = true\npub const SWELL_S: [f64; 2] = [0.0, 0.05]\npub const SWELL_RMS: [Option<f64>; 2] = [.Some(0.0), .None]\n"
+    );
     map["beat"]["basis"] = json!("unknown");
     map["beat"]["method"] = json!("not supplied");
     map["beat"]["values"] = Value::Null;
+    map["swell"]["basis"] = json!("unknown");
+    map["swell"]["method"] = json!("not supplied");
+    map["swell"]["values"] = Value::Null;
     let unknown = song_map::check_map(&map_text(&map), &receipts, &wav).unwrap();
     song_map::write_clock(&unknown, &clock).unwrap();
-    assert!(
-        fs::read_to_string(&clock)
-            .unwrap()
-            .contains("BEAT_KNOWN: bool = false")
+    assert_eq!(unknown.beat_s, None);
+    assert_eq!(unknown.swell, None);
+    assert_eq!(
+        fs::read_to_string(&clock).unwrap(),
+        "namespace bloodshot.song_clock\n\npub const RATE_HZ: u64 = 1000\npub const LENGTH_S: f64 = 0.1\npub const BEAT_KNOWN: bool = false\npub const BEAT_S: [f64; 0] = []\npub const SWELL_KNOWN: bool = false\npub const SWELL_S: [f64; 0] = []\npub const SWELL_RMS: [Option<f64>; 0] = []\n"
     );
     let before = fs::read(&clock).unwrap();
     fs::write(&path, map_text(&map)).unwrap();

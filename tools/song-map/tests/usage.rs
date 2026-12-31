@@ -16,8 +16,17 @@ fn bare_invocation_prints_usage_and_exits_two() {
         String::from_utf8_lossy(&output.stdout),
         String::from_utf8_lossy(&output.stderr)
     );
-    assert!(
-        combined.to_lowercase().contains("usage"),
-        "bare invocation must print usage: {combined}"
-    );
+    for expected in [
+        "song-map write <notes.md> <receipts.json> <take.wav> <take.mp3> <song-map.md>",
+        "song-map check <song-map.md> <receipts.json> <take.wav>",
+        "song-map clock <song-map.md> <receipts.json> <take.wav> <clock.blood>",
+        "0: success",
+        "1: command failure",
+        "2: usage error",
+    ] {
+        assert!(
+            combined.contains(expected),
+            "missing {expected}: {combined}"
+        );
+    }
 }

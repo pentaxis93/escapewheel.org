@@ -38,7 +38,7 @@ fn main() -> ExitCode {
     }
     if args.len() != 6 || args[0] != "write" {
         eprintln!(
-            "usage: song-map write <notes.md> <receipts.json> <take.wav> <take.mp3> <song-map.md>\n       song-map check <song-map.md> <receipts.json> <take.wav>\n       song-map clock <song-map.md> <receipts.json> <take.wav> <clock.blood>"
+            "usage: song-map write <notes.md> <receipts.json> <take.wav> <take.mp3> <song-map.md>\n       song-map check <song-map.md> <receipts.json> <take.wav>\n       song-map clock <song-map.md> <receipts.json> <take.wav> <clock.blood>\nexit status: 0: success; 1: command failure; 2: usage error"
         );
         return ExitCode::from(2);
     }
