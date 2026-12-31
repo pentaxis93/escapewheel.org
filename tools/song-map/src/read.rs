@@ -1,9 +1,8 @@
 use crate::map::Map;
 use serde::Deserialize;
-use sha2::{Digest, Sha256};
-use std::{io::Write, path::Path};
+use std::path::Path;
 
-const KEY: &str = include_str!("../key.md");
+use crate::{KEY, sha256_hex, write_atomic};
 
 #[derive(Deserialize)]
 struct Identity {
@@ -16,19 +15,13 @@ struct Receipt {
 }
 
 /// The numeric clock and identity of a validated map.
+#[derive(Debug)]
 pub struct CheckedMap {
     pub sha256: String,
     pub rate_hz: u32,
     pub length_s: f64,
     pub beat_s: Option<Vec<f64>>,
     pub swell: Option<Vec<(f64, Option<f64>)>>,
-}
-
-fn digest(bytes: &[u8]) -> String {
-    Sha256::digest(bytes)
-        .iter()
-        .map(|b| format!("{b:02x}"))
-        .collect()
 }
 
 /// Check the entire map, kept WAV, and its receipt before exposing numeric values.
@@ -40,7 +33,7 @@ pub fn check_map(text: &str, receipts: &str, wav: &[u8]) -> Result<CheckedMap, S
         .ok_or("invalid map envelope or key")?;
     let map: Map = serde_json::from_str(body).map_err(|e| format!("map: {e}"))?;
     map.validate()?;
-    let hash = digest(wav);
+    let hash = sha256_hex(wav);
     let receipts: Vec<Receipt> =
         serde_json::from_str(receipts).map_err(|e| format!("receipts: {e}"))?;
     if map.recording.sha256 != hash
@@ -58,7 +51,7 @@ pub fn check_map(text: &str, receipts: &str, wav: &[u8]) -> Result<CheckedMap, S
         return Err("WAV clock does not match map".into());
     }
     Ok(CheckedMap {
-        sha256: digest(text.as_bytes()),
+        sha256: sha256_hex(text.as_bytes()),
         rate_hz: map.recording.sample_rate,
         length_s: map.recording.length_s,
         beat_s: map
@@ -73,8 +66,8 @@ pub fn check_map(text: &str, receipts: &str, wav: &[u8]) -> Result<CheckedMap, S
 }
 
 fn float(v: f64) -> String {
-    let mut s = v.to_string();
-    if !s.contains('.') && !s.contains('e') && !s.contains('E') {
+    let mut s = (if v == 0.0 { 0.0 } else { v }).to_string();
+    if !s.contains('.') {
         s.push_str(".0");
     }
     s
@@ -84,35 +77,32 @@ fn float(v: f64) -> String {
 pub fn write_clock(map: &CheckedMap, output: &Path) -> Result<(), String> {
     let beats = map.beat_s.as_deref().unwrap_or(&[]);
     let swell = map.swell.as_deref().unwrap_or(&[]);
-    let times = |v: Vec<String>| v.join(", ");
     let contents = format!(
         "namespace bloodshot.song_clock\n\npub const RATE_HZ: u64 = {}\npub const LENGTH_S: f64 = {}\npub const BEAT_KNOWN: bool = {}\npub const BEAT_S: [f64; {}] = [{}]\npub const SWELL_KNOWN: bool = {}\npub const SWELL_S: [f64; {}] = [{}]\npub const SWELL_RMS: [Option<f64>; {}] = [{}]\n",
         map.rate_hz,
         float(map.length_s),
         map.beat_s.is_some(),
         beats.len(),
-        times(beats.iter().map(|&v| float(v)).collect()),
+        beats
+            .iter()
+            .map(|&v| float(v))
+            .collect::<Vec<_>>()
+            .join(", "),
         map.swell.is_some(),
         swell.len(),
-        times(swell.iter().map(|v| float(v.0)).collect()),
+        swell
+            .iter()
+            .map(|v| float(v.0))
+            .collect::<Vec<_>>()
+            .join(", "),
         swell.len(),
-        times(
-            swell
-                .iter()
-                .map(|v| v
-                    .1
-                    .map_or(".None".into(), |n| format!(".Some({})", float(n))))
-                .collect()
-        )
+        swell
+            .iter()
+            .map(|v| v
+                .1
+                .map_or(".None".into(), |n| format!(".Some({})", float(n))))
+            .collect::<Vec<_>>()
+            .join(", ")
     );
-    let parent = output
-        .parent()
-        .filter(|p| !p.as_os_str().is_empty())
-        .unwrap_or(Path::new("."));
-    let mut temp = tempfile::NamedTempFile::new_in(parent).map_err(|e| e.to_string())?;
-    temp.write_all(contents.as_bytes())
-        .map_err(|e| e.to_string())?;
-    temp.as_file().sync_all().map_err(|e| e.to_string())?;
-    temp.persist(output).map_err(|e| e.to_string())?;
-    Ok(())
+    write_atomic(output, contents.as_bytes())
 }

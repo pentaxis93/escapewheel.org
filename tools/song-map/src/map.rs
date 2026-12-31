@@ -130,9 +130,32 @@ fn optional_seconds<S: serde::Serializer>(
     }
 }
 
+fn number(x: f64) -> bool {
+    x.is_finite() && x >= 0.0
+}
+fn interval(a: f64, b: f64, p: f64, length: f64) -> bool {
+    number(a) && number(b) && number(p) && a < b && b <= length
+}
+fn ordered_spans<T>(
+    values: Option<&[T]>,
+    length: f64,
+    span: impl Fn(&T) -> (f64, f64, f64),
+) -> bool {
+    values.is_none_or(|values| {
+        values.iter().all(|p| {
+            let (a, b, p) = span(p);
+            interval(a, b, p, length)
+        }) && values.windows(2).all(|p| span(&p[0]).0 <= span(&p[1]).0)
+    })
+}
 impl Map {
     pub(crate) fn validate(&self) -> Result<(), String> {
-        use std::collections::BTreeSet;
+        self.validate_recording()?;
+        self.validate_lines()?;
+        self.validate_parts_and_moods()?;
+        self.validate_observations()
+    }
+    fn validate_recording(&self) -> Result<(), String> {
         if self.version != 1 {
             return Err("unsupported version".into());
         }
@@ -147,54 +170,19 @@ impl Map {
             return Err("invalid recording identity".into());
         }
         let length = self.recording.length_s;
+        if !(length.is_finite() && length >= 0.0)
+            || length == 0.0
+            || self.recording.sample_rate == 0
+            || self.recording.frames == 0
+        {
+            return Err("invalid recording".into());
+        }
         if length != self.recording.frames as f64 / f64::from(self.recording.sample_rate) {
             return Err("recording clock mismatch".into());
         }
-        let mut ids = BTreeSet::new();
-        for p in self.parts.values.as_ref().ok_or("missing parts")? {
-            match (&p.id, p.basis.as_str()) {
-                (Some(id), "heard")
-                    if part_id_ok(id) && ids.insert(id) && p.precision_s.is_some() => {}
-                (None, "unknown") if p.letter.is_none() && p.precision_s.is_none() => {}
-                _ => return Err("invalid part identity".into()),
-            }
-            if p.letter
-                .as_ref()
-                .is_some_and(|s| s.len() != 1 || !s.as_bytes()[0].is_ascii_uppercase())
-            {
-                return Err("invalid part letter".into());
-            }
-        }
-        let mut mood_ids = BTreeSet::new();
-        for mood in self.mood.values.as_ref().ok_or("missing moods")? {
-            if !ids.contains(&mood.part_id)
-                || !mood_ids.insert(&mood.part_id)
-                || !mood_ok(&mood.name)
-            {
-                return Err("invalid mood reference".into());
-            }
-        }
-        if mood_ids.len() != ids.len() {
-            return Err("missing part mood".into());
-        }
-        if self
-            .instruments
-            .values
-            .as_ref()
-            .is_some_and(|v| v.iter().any(|i| !instrument_ok(&i.name)))
-        {
-            return Err("invalid instrument".into());
-        }
-        if self.voice.values.as_ref().is_some_and(|v| {
-            v.iter().any(|i| {
-                i.count == Some(0)
-                    || i.contour.as_ref().is_some_and(|s| {
-                        !["rising", "falling", "level", "mixed"].contains(&s.as_str())
-                    })
-            })
-        }) {
-            return Err("invalid voice".into());
-        }
+        Ok(())
+    }
+    fn validate_lines(&self) -> Result<(), String> {
         for (basis, method, known) in [
             (
                 &self.parts.basis,
@@ -244,16 +232,13 @@ impl Map {
                 return Err("invalid line basis".into());
             }
         }
-        let number = |x: f64| x.is_finite() && x >= 0.0;
-        let interval =
-            |a: f64, b: f64, p: f64| number(a) && number(b) && number(p) && a < b && b <= length;
-        if !number(length)
-            || length == 0.0
-            || self.recording.sample_rate == 0
-            || self.recording.frames == 0
-        {
-            return Err("invalid recording".into());
-        }
+        Ok(())
+    }
+    fn validate_parts_and_moods(&self) -> Result<(), String> {
+        use std::collections::BTreeSet;
+        let length = self.recording.length_s;
+        let interval = |a, b, p| interval(a, b, p, length);
+        let mut ids = BTreeSet::new();
         let parts = self.parts.values.as_ref().ok_or("missing parts")?;
         let mut cursor = 0.0;
         for p in parts {
@@ -261,31 +246,63 @@ impl Map {
                 return Err("invalid part coverage".into());
             }
             cursor = p.end_s;
+            match (&p.id, p.basis.as_str()) {
+                (Some(id), "heard")
+                    if part_id_ok(id) && ids.insert(id) && p.precision_s.is_some() => {}
+                (None, "unknown") if p.letter.is_none() && p.precision_s.is_none() => {}
+                _ => return Err("invalid part identity".into()),
+            }
+            if !part_letter_ok(p.letter.as_deref()) {
+                return Err("invalid part letter".into());
+            }
         }
         if cursor != length {
             return Err("invalid part coverage".into());
         }
-        if self.voice.values.as_ref().is_some_and(|values| {
-            values
-                .iter()
-                .any(|p| !interval(p.start_s, p.end_s, p.precision_s))
-                || values.windows(2).any(|p| p[0].start_s > p[1].start_s)
+        let mut mood_ids = BTreeSet::new();
+        for mood in self.mood.values.as_ref().ok_or("missing moods")? {
+            if !ids.contains(&mood.part_id)
+                || !mood_ids.insert(&mood.part_id)
+                || !mood_ok(&mood.name)
+            {
+                return Err("invalid mood reference".into());
+            }
+        }
+        if mood_ids.len() != ids.len() {
+            return Err("missing part mood".into());
+        }
+        if self
+            .instruments
+            .values
+            .as_ref()
+            .is_some_and(|v| v.iter().any(|i| !instrument_ok(&i.name)))
+        {
+            return Err("invalid instrument".into());
+        }
+        if self
+            .voice
+            .values
+            .as_ref()
+            .is_some_and(|v| v.iter().any(|i| !voice_ok(i.count, i.contour.as_deref())))
+        {
+            return Err("invalid voice".into());
+        }
+        Ok(())
+    }
+    fn validate_observations(&self) -> Result<(), String> {
+        let length = self.recording.length_s;
+        if !ordered_spans(self.voice.values.as_deref(), length, |p| {
+            (p.start_s, p.end_s, p.precision_s)
         }) {
             return Err("invalid voice intervals".into());
         }
-        if self.instruments.values.as_ref().is_some_and(|values| {
-            values
-                .iter()
-                .any(|p| !interval(p.start_s, p.end_s, p.precision_s))
-                || values.windows(2).any(|p| p[0].start_s > p[1].start_s)
+        if !ordered_spans(self.instruments.values.as_deref(), length, |p| {
+            (p.start_s, p.end_s, p.precision_s)
         }) {
             return Err("invalid instrument intervals".into());
         }
-        if self.silences.values.as_ref().is_some_and(|values| {
-            values
-                .iter()
-                .any(|p| !interval(p.start_s, p.end_s, p.precision_s))
-                || values.windows(2).any(|p| p[0].start_s > p[1].start_s)
+        if !ordered_spans(self.silences.values.as_deref(), length, |p| {
+            (p.start_s, p.end_s, p.precision_s)
         }) {
             return Err("invalid silence intervals".into());
         }
@@ -357,10 +374,17 @@ pub(crate) fn instrument_ok(s: &str) -> bool {
     NAMES.contains(&s)
 }
 
-fn required_option<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
+pub(crate) fn required_option<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
 where
     D: serde::Deserializer<'de>,
     T: Deserialize<'de>,
 {
     Option::<T>::deserialize(deserializer)
+}
+
+pub(crate) fn part_letter_ok(letter: Option<&str>) -> bool {
+    letter.is_none_or(|s| s.len() == 1 && s.as_bytes()[0].is_ascii_uppercase())
+}
+pub(crate) fn voice_ok(count: Option<u32>, contour: Option<&str>) -> bool {
+    count != Some(0) && contour.is_none_or(|s| ["rising", "falling", "level", "mixed"].contains(&s))
 }

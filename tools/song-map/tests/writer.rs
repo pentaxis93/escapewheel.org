@@ -739,3 +739,77 @@ fn clock_preserves_zero_unknown_and_empty_and_failed_check_keeps_output() {
     assert!(!result.status.success());
     assert_eq!(fs::read(clock).unwrap(), before);
 }
+
+#[test]
+fn checked_clock_normalizes_negative_zero() {
+    let (dir, notes, receipts, wav, mp3) = fixture();
+    let path = dir.path().join("map");
+    write_map(&notes, &receipts, &wav, &mp3, &path).unwrap();
+    let text = fs::read_to_string(path).unwrap();
+    let mut map: Value = serde_json::from_str(extract_json(&text)).unwrap();
+    map["beat"]["values"][0]["time_s"] = json!(-0.0);
+    map["swell"]["values"][0]["start_s"] = json!(-0.0);
+    map["swell"]["values"][0]["value"] = json!(-0.0);
+    let checked = song_map::check_map(&map_text(&map), &receipts, &wav).unwrap();
+    let clock = dir.path().join("clock");
+    song_map::write_clock(&checked, &clock).unwrap();
+    assert!(!fs::read_to_string(clock).unwrap().contains("-0.0"));
+}
+
+#[test]
+fn reader_requires_exactly_one_matching_receipt() {
+    let (dir, notes, receipts, wav, mp3) = fixture();
+    let path = dir.path().join("map");
+    write_map(&notes, &receipts, &wav, &mp3, &path).unwrap();
+    let text = fs::read_to_string(path).unwrap();
+    let original: Value = serde_json::from_str(&receipts).unwrap();
+    let mut mismatch = original.clone();
+    mismatch[0]["wav"]["sha256"] = json!("wrong");
+    let duplicate = json!([original[0].clone(), original[0].clone()]);
+    for bad in [json!([]), mismatch, duplicate] {
+        assert_eq!(
+            song_map::check_map(&text, &bad.to_string(), &wav)
+                .err()
+                .unwrap(),
+            "WAV or receipt does not match map"
+        );
+    }
+}
+
+#[test]
+fn reader_rejects_bad_envelope_clock_and_line_basis() {
+    let (dir, notes, receipts, wav, mp3) = fixture();
+    let path = dir.path().join("map");
+    write_map(&notes, &receipts, &wav, &mp3, &path).unwrap();
+    let text = fs::read_to_string(path).unwrap();
+    for bad in [format!("X{}", &text[1..]), text.trim_end().to_string()] {
+        assert_eq!(
+            song_map::check_map(&bad, &receipts, &wav).err().unwrap(),
+            "invalid map envelope or key"
+        );
+    }
+    let original: Value = serde_json::from_str(extract_json(&text)).unwrap();
+    let mut bad = original.clone();
+    bad["recording"]["length_s"] = json!(0.2);
+    assert_eq!(
+        song_map::check_map(&map_text(&bad), &receipts, &wav)
+            .err()
+            .unwrap(),
+        "recording clock mismatch"
+    );
+    for (basis, values) in [
+        ("unknown", json!([])),
+        ("heard", Value::Null),
+        ("measured", Value::Null),
+    ] {
+        let mut bad = original.clone();
+        bad["beat"]["basis"] = json!(basis);
+        bad["beat"]["values"] = values;
+        assert_eq!(
+            song_map::check_map(&map_text(&bad), &receipts, &wav)
+                .err()
+                .unwrap(),
+            "invalid line basis"
+        );
+    }
+}

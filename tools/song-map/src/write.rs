@@ -1,10 +1,9 @@
 use crate::{map::*, measurement};
 
 use serde::Deserialize;
-use sha2::{Digest, Sha256};
-use std::{collections::BTreeSet, io::Write, path::Path};
+use std::{collections::BTreeSet, path::Path};
 
-const KEY: &str = include_str!("../key.md");
+use crate::{KEY, sha256_hex, write_atomic};
 
 #[derive(Deserialize)]
 struct FileIdentity {
@@ -77,19 +76,6 @@ struct HeardBeat {
     downbeat: Option<bool>,
     #[serde(default)]
     precision_ms: Option<f64>,
-}
-fn required_option<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
-where
-    D: serde::Deserializer<'de>,
-    T: Deserialize<'de>,
-{
-    Option::<T>::deserialize(deserializer)
-}
-fn hash(bytes: &[u8]) -> String {
-    Sha256::digest(bytes)
-        .iter()
-        .map(|b| format!("{b:02x}"))
-        .collect()
 }
 fn seconds(ms: f64) -> f64 {
     ms / 1000.0
@@ -182,10 +168,10 @@ pub fn write_map(
         .iter()
         .filter(|r| r.clip_id == hearing.clip_id)
         .collect();
-    let wav_hash = hash(wav);
+    let wav_hash = sha256_hex(wav);
     if matches.len() != 1
         || !verify_file(&matches[0].wav, wav, &wav_hash)
-        || !verify_file(&matches[0].mp3, mp3, &hash(mp3))
+        || !verify_file(&matches[0].mp3, mp3, &sha256_hex(mp3))
     {
         return Err("receipt missing, ambiguous, or does not match kept files".into());
     }
@@ -211,9 +197,7 @@ pub fn write_map(
         if seconds(p.start_ms) < cursor
             || !part_id_ok(&p.id)
             || !ids.insert(&p.id)
-            || p.letter
-                .as_ref()
-                .is_some_and(|s| s.len() != 1 || !s.as_bytes()[0].is_ascii_uppercase())
+            || !part_letter_ok(p.letter.as_deref())
         {
             return Err("invalid part order, ID, or letter".into());
         }
@@ -264,11 +248,7 @@ pub fn write_map(
             v.into_iter()
                 .map(|p| {
                     span_ms(p.start_ms, p.end_ms, p.precision_ms, length)?;
-                    if p.count == Some(0)
-                        || p.contour.as_ref().is_some_and(|c| {
-                            !["rising", "falling", "level", "mixed"].contains(&c.as_str())
-                        })
-                    {
+                    if !voice_ok(p.count, p.contour.as_deref()) {
                         return Err("invalid voice".into());
                     }
                     Ok(Voice {
@@ -445,13 +425,5 @@ pub fn write_map(
 
 fn persist_map(map: &Map, output: &Path) -> Result<(), String> {
     let json = serde_json::to_string_pretty(map).map_err(|e| e.to_string())?;
-    let parent = output
-        .parent()
-        .filter(|p| !p.as_os_str().is_empty())
-        .unwrap_or(Path::new("."));
-    let mut temp = tempfile::NamedTempFile::new_in(parent).map_err(|e| e.to_string())?;
-    write!(temp, "{KEY}\n```json\n{json}\n```\n").map_err(|e| e.to_string())?;
-    temp.as_file().sync_all().map_err(|e| e.to_string())?;
-    temp.persist(output).map_err(|e| e.to_string())?;
-    Ok(())
+    write_atomic(output, format!("{KEY}\n```json\n{json}\n```\n").as_bytes())
 }
