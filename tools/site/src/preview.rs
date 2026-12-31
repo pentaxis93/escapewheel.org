@@ -395,6 +395,18 @@ mod tests {
     }
 
     #[test]
+    fn csv_is_served_with_its_media_type() {
+        let (dir, addr) = site();
+        fs::write(dir.path().join("out/data.csv"), "a,b\n").unwrap();
+        let answer = ask(addr, b"GET /data.csv HTTP/1.1\r\n\r\n");
+        assert!(answer.starts_with("HTTP/1.1 200"), "{answer}");
+        assert!(
+            answer.contains("Content-Type: text/csv; charset=utf-8\r\n"),
+            "{answer}"
+        );
+    }
+
+    #[test]
     fn pages_are_served() {
         let (_dir, addr) = site();
         let home = ask(addr, b"GET / HTTP/1.1\r\n\r\n");

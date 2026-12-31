@@ -486,25 +486,33 @@ fn unaccounted_folders_and_bad_png_bytes_are_rejected() {
         fs::remove_dir(site.path().join(folder)).unwrap();
         assert!(check(site.path()).is_ok());
     }
-    let source =
-        fs::read(common::repo().join("tools/test/chord/studies/lamp-list/lamp.png")).unwrap();
-    for extra in [b"trailing".as_slice(), b"\0\0\0\0tEXt\0\0\0\0".as_slice()] {
+    for chunk in [false, true] {
         let site = wheel();
         let path = site.path().join("site/studies/lamp-list/lamp.png");
-        let mut bytes = source.clone();
-        if extra.starts_with(b"\0") {
-            let end = bytes.len() - 12;
-            bytes.splice(end..end, extra.iter().copied());
-        } else {
-            bytes.extend_from_slice(extra);
-        }
-        fs::write(path, bytes).unwrap();
-        assert!(
-            check(site.path())
-                .err()
+        if chunk {
+            let mut encoder = png::Encoder::new(fs::File::create(&path).unwrap(), 1, 1);
+            encoder
+                .add_text_chunk("Author".to_owned(), "A name".to_owned())
+                .unwrap();
+            encoder
+                .write_header()
                 .unwrap()
-                .iter()
-                .any(|p| p.contains("lamp.png"))
+                .write_image_data(&[0])
+                .unwrap();
+        } else {
+            let mut bytes = fs::read(&path).unwrap();
+            bytes.extend_from_slice(b"trailing");
+            fs::write(&path, bytes).unwrap();
+        }
+        let expected = if chunk {
+            "its tEXt chunk"
+        } else {
+            "bytes after its end"
+        };
+        let problems = check(site.path()).err().unwrap();
+        assert!(
+            problems.iter().any(|p| p.contains(expected)),
+            "{problems:?}"
         );
     }
 }
@@ -527,4 +535,122 @@ fn corrections_may_only_reference_text_offered_by_the_body() {
         );
         assert_eq!(check(site.path()).is_ok(), accepted, "{url}");
     }
+}
+
+#[test]
+fn nested_picture_checks_every_destination() {
+    let site = wheel();
+    change(
+        site.path(),
+        LIST,
+        "No other record settles it.",
+        "![![inner](/assets/research/lamp-list/lamp.png)](https://example.com/remote.png)",
+    );
+    let problems = check(site.path()).err().unwrap();
+    assert!(
+        problems
+            .iter()
+            .any(|p| p.contains("https://example.com/remote.png")
+                && p.contains("no picture evidence")),
+        "{problems:?}"
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn sibling_folder_requires_a_regular_validly_named_record() {
+    use std::os::unix::fs::symlink;
+    let site = wheel();
+    let dir = site.path().join("site/studies");
+    symlink("lamp-list.toml", dir.join("linked.toml")).unwrap();
+    fs::create_dir(dir.join("linked")).unwrap();
+    fs::copy(dir.join("lamp-list.toml"), dir.join("Bad.toml")).unwrap();
+    fs::create_dir(dir.join("Bad")).unwrap();
+    let (_, problems) = site::study::load(site.path());
+    for path in ["site/studies/linked", "site/studies/Bad"] {
+        assert!(
+            problems.iter().any(|p| p.contains(&format!("{path}:"))),
+            "{problems:?}"
+        );
+    }
+}
+
+#[test]
+fn evidence_reference_errors_are_specific() {
+    for (reference, expected) in [
+        (
+            "![ ](/assets/research/lamp-list/lamp.png)",
+            "has no description",
+        ),
+        (
+            "[x](/assets/research/lamp-list/lamp.png)",
+            "no text evidence",
+        ),
+        (
+            "![x](/assets/research/lamp-list/notes.txt)",
+            "no picture evidence",
+        ),
+        (
+            "[x](/assets/research/lamp-list/notes.txt#frag)",
+            "no text evidence",
+        ),
+        (
+            "[x](/assets/research/lamp-oil/foreign.txt)",
+            "no text evidence",
+        ),
+    ] {
+        let site = wheel();
+        write(site.path(), "site/studies/lamp-oil/foreign.txt", "foreign");
+        change(site.path(), LIST, "No other record settles it.", reference);
+        let problems = check(site.path()).err().unwrap();
+        assert!(
+            problems.iter().any(|p| p.contains(expected)),
+            "{reference}: {problems:?}"
+        );
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn symlinked_research_paths_are_never_read() {
+    use std::os::unix::fs::symlink;
+    for target in ["missing", "notes.txt"] {
+        let site = wheel();
+        let path = site.path().join("site/studies/lamp-list/link.txt");
+        symlink(target, &path).unwrap();
+        let (_, problems) = site::study::load(site.path());
+        assert!(
+            problems.iter().any(|p| p.contains("lamp-list/link.txt")),
+            "{problems:?}"
+        );
+    }
+    let site = wheel();
+    let dir = site.path().join("site/studies");
+    fs::remove_file(dir.join("lamp-list.toml")).unwrap();
+    symlink("lamp-oil.toml", dir.join("lamp-list.toml")).unwrap();
+    assert!(
+        !texts(site.path())
+            .iter()
+            .any(|t| t.at.starts_with("site/studies/lamp-list.toml"))
+    );
+    let (_, problems) = site::study::load(site.path());
+    assert!(
+        problems
+            .iter()
+            .any(|p| p.contains("site/studies/lamp-list.toml"))
+    );
+    let site = wheel();
+    let dir = site.path().join("site/studies");
+    fs::rename(&dir, site.path().join("saved-studies")).unwrap();
+    symlink(site.path().join("saved-studies"), &dir).unwrap();
+    let (records, problems) = site::study::load(site.path());
+    assert!(
+        records.is_empty() && problems.iter().any(|p| p.contains("site/studies")),
+        "{problems:?}"
+    );
+    assert!(
+        !texts(site.path())
+            .iter()
+            .any(|t| t.at.starts_with("site/studies/"))
+    );
 }

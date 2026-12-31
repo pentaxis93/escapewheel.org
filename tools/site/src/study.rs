@@ -116,7 +116,9 @@ pub fn load(root: &Path) -> (Vec<(String, Record)>, Vec<String>) {
     for path in candidates {
         let file = path.file_name().unwrap_or_default().to_string_lossy();
         if fs::symlink_metadata(&path).is_ok_and(|m| m.is_dir()) {
-            if dir.join(format!("{file}.toml")).is_file() {
+            if check::face_name(&file)
+                && fs::symlink_metadata(dir.join(format!("{file}.toml"))).is_ok_and(|m| m.is_file())
+            {
                 files.remove(&path);
             }
             continue;
@@ -143,19 +145,21 @@ pub fn load(root: &Path) -> (Vec<(String, Record)>, Vec<String>) {
                 let prefix = format!("/assets/research/{name}/");
                 let mut offered = BTreeSet::new();
                 if let Ok(events) = markdown::research(&record.text) {
-                    let mut image: Option<(String, bool)> = None;
+                    let mut images: Vec<(String, bool)> = Vec::new();
                     for event in events {
                         match event {
                             Event::Start(Tag::Image { dest_url, .. }) => {
-                                image = Some((dest_url.to_string(), false))
+                                images.push((dest_url.to_string(), false))
                             }
-                            Event::Text(text) | Event::Code(text) if image.is_some() => {
+                            Event::Text(text) | Event::Code(text) if !images.is_empty() => {
                                 if !text.trim().is_empty() {
-                                    image.as_mut().unwrap().1 = true;
+                                    for image in &mut images {
+                                        image.1 = true;
+                                    }
                                 }
                             }
                             Event::End(TagEnd::Image) => {
-                                if let Some((url, described)) = image.take() {
+                                if let Some((url, described)) = images.pop() {
                                     if !described {
                                         problems
                                             .push(format!("{at}: image {url} has no description"));
