@@ -3,7 +3,7 @@
 Date: 2026-12-31
 Slug: film-sigils
 Home: escapewheel.org
-Status: Draft derived in-city from the film-sigils brief of December 31 on gpt-6.3-astra. Revised after review by gemini-4-neon-high on December 31. Awaiting a second reading of the delivery change and approval.
+Status: Draft derived in-city from the film-sigils brief of December 31 on gpt-6.3-astra. Revised after two reviews by gemini-4-neon-high on December 31. Awaiting liaison approval.
 
 Read escapewheel.org at `df5754ad`, the neighboring palate-and-atlases
 design at `c4e87e75` with the liaison’s December 31 corrections,
@@ -67,6 +67,8 @@ project’s account and the liaison’s corrections.
   At 10:37 they specified the map because the film has time to fill
   as a face has a circle. At 16:38 they chose to try Bloodshot for
   this work. A change of tool remains theirs.
+- December 31, 09:44 UTC. Banishing’s first new casting includes
+  the film. The approval named no separate reason.
 - December 31, 10:50 UTC. Keep the choices and reasons for each new
   casting in a common form so a later maker can use them. At 12:15
   and 12:17 the operator put the description of the map on the map
@@ -79,7 +81,6 @@ project’s account and the liaison’s corrections.
   the liaison, except that an existing pointer follows its destination
   and the project is told. At 13:15 the operator located the circle’s
   boundary at the making so the whole act takes place within it.
-  Banishing includes the film.
 - December 31, 13:26 UTC. For a song with a film, a picture from it
   replaces Suno’s cover. This supersedes decision 3 of ADR 0023 for those
   songs alone. The reason put with the choice was the quality of the
@@ -299,19 +300,24 @@ out of the inputs or results. Pass silent output by local reference.
 Never run a command from a film in the keeper’s own environment.
 
 Install `craft/skills/film-sigils/SKILL.md` byte for byte. Move
-the waiting atlas from `craft/film-sigils/` if present, leaving
+`craft/film-sigils/references/film_atlas.md` to
 `references/film_atlas.md` relative to the skill. Give the maker
 the center and film skill, then the map before any choice. On
 December 31 the liaison chose to put three pointers in the public
 `archetypal-invocation` so the skill stays intact and a private
-registration is unnecessary to find a page. Keep them at their
-respective steps.
+registration is unnecessary to find a page.
 
-- After the mark, at choosing, open `skills/palate/SKILL.md` with
-  its own links and the shared `skills/palate/references/matter-light-color.md`
-  and `skills/palate/references/space-and-what-moves-it.md`.
-- Only when writing `film-notes.md`, open
-  `skills/palate/references/what-it-is-made-of.md` for the record.
+In the one-sigil section, where each maker takes up `palate` after
+working the mark, point the film maker to `skills/palate/SKILL.md`,
+its own links, and the two shared pages
+`skills/palate/references/matter-light-color.md` and
+`skills/palate/references/space-and-what-moves-it.md`.
+
+In **A build**, give the film maker a separate notes step before
+**Gather**. Only there, when the picture is finished and the maker
+writes `film-notes.md`, point to
+`skills/palate/references/what-it-is-made-of.md`. Keep this form
+out of the opening roster so choosing stays free of it.
 
 The working keeps `film/` with the Blood source, local inputs needed
 to rebuild it, the tool and dependency revisions, settings, map digest,
@@ -346,11 +352,19 @@ the master whole. Add no silence to round the song up.
 Encode the silent sequence once as H.264, `yuv420p`, starting at
 CRF 18. Copy that video stream into the final fast-start MP4 and
 encode the WAV as stereo AAC-LC at 48 kHz, targeting 384 kb/s.
-Share the stream checks in `tools/song-release/src/frame.rs` with
-the keeper. Require exactly these two streams, both starting at zero,
+Put the map, film record, and film stream checks in the Rust
+library of `tools/song-map` in part 1. The keeper calls its CLI in
+part 2. In part 3, `song-release` links the library directly.
+Its package builds only the release executable.
+
+For a film, require exactly these two streams, both starting at zero,
 the stated cadence and frame count, and audio and container lengths
-each within 50 ms of the master. Allow at most 1 GiB per finished
-MP4 for this first delivery. At 4 Mbit/s that takes about 36 minutes
+each within 50 ms of the master. Keep the existing still proof in
+`tools/song-release/src/frame.rs` with its one-second container
+tolerance.
+
+Allow at most 1 GiB per finished MP4 for this first delivery.
+At 4 Mbit/s that takes about 36 minutes
 of an hour’s service limit before overhead. Check the actual budget
 before deployment. An oversized result waits for a new encode.
 
@@ -409,16 +423,19 @@ An incomplete film package waits. Neither repairing the cover nor
 repeating a gathering can create the old filename. An existing
 release under another name needs investigation before changing paths.
 
-At entry intake, `tools/take-entry.sh` keeps its present sparse
-checkout. For a film, inspect only names and modes in the Git tree
-of the revision taken. Require a regular `release/film.json` and
-no `release/youtube.json`. Refuse an inconsistent declaration or
-unreadable tree. Repeat the check against a fresh revision before
-publication and stop if the metadata changed. The entry hand never
-takes the release blobs, map, source, or notes. Keep the check of
-film intent in Rust with the working reader. Build its entry check
-before intake and let the shell pass the tree listing to it. The
-check takes no release file as input and needs no account settings.
+Keep `tools/take-entry.sh` a standalone shell script with its present
+sparse checkout. The host’s login check runs it from a checkout
+without compiled tools. In `docs/new-entry.md`, build `song-map`
+and run its separate entry check in step 2 after intake and again
+in step 9 on the fresh intake immediately before merge. Stop on
+failure or changed metadata.
+
+The check reads `working.toml` and inspects only names and modes
+for the release paths in the Git tree of that same revision. For
+a film require a regular `release/film.json` and no
+`release/youtube.json`. Reject inconsistent declarations and an
+unreadable tree. The entry hand takes no release blobs, map, source,
+or notes. The check needs no account settings.
 
 The installed and older readers both require the old filename.
 Without it they stop before framing. A marker alone would be ignored.
@@ -477,6 +494,12 @@ unchanged. That reader rejects unknown settings and the older
 
 For a change of build, stop the timer and service and back up the
 current ledger privately. Follow the [release guide](../../song-release.md#upgrade-and-rollback-on-babbie).
+After the restart deployment, run `song-release prove` on Babbie
+with the timer stopped. This is the existing synthetic still proof.
+The package’s Rust tests do not run it. Keep this proof within
+the operator’s permission for test media. Check the installed
+revision and ledger before restoring the timer.
+
 Rollback to the version 2 reader reuses the current ledger directly.
 Only a return to the version 1 reader at `90699f3c` needs the guide’s
 conversion of a version 2 ledger. Translate the current record,
@@ -518,9 +541,13 @@ rollback. Older readers ignore the permission and leave films held.
   the two measured Celadon frames split and together before casting.
   Make no other test film. Check visible measures, the complete
   picture, cover, and sound on the authorized casting.
-- Extend `tools/test/test-take-entry.sh` and `test-take-release.sh`
-  with missing and conflicting packages, a late change, and excluded
-  blobs. Confirm the entry clone fetches no map or release content.
+- Run `tools/test/test-take-entry.sh` without prebuilt tools. After
+  building `song-map` in `bin/check`, test the separate entry check
+  with missing and conflicting packages and a late change. Confirm
+  that the clone fetches no map or release content. Extend
+  `tools/test/test-take-release.sh` to check map intake and excluded
+  blobs. Keep the release script’s repository default readable by
+  the infrastructure login test.
   Read a growing record with the phone sender and the entry sweep.
 - With fake site, channel, and store, run the old reader on the new
   layout and the new reader on both. No film may reach the still
@@ -540,10 +567,14 @@ Keep the older decisions and their reasons. Record the map, maker
 boundary, and gathering with their rationale in a new indexed ADR
 at implementation. Bring the craft index, workflow map, package
 reference, and opening and closing instructions along with their
-owners. Use the current closing line from the release guide in
+owners. In `circle-opening` restrict reads of `film-notes.md`,
+`film/`, and `song-map.md` to the current working.
+Use the current closing line from the release guide in
 `youtube-package.md`. Keep recognition of both lines. Explain the
-wait, first release, and rollback in
-`docs/song-release.md`. In `docs/new-entry.md` preserve the field
+wait, first release, and rollback in `docs/song-release.md`. Correct
+its build section to distinguish the service definition from the
+`weforge-infra` pin that the deployed service follows.
+In `docs/new-entry.md` preserve the field
 allowlist and check the package path before publication. Keep the
 station page and site schema untouched.
 
@@ -554,10 +585,10 @@ for the casting. The latter two can follow it.
 
 | Part | Repository | Result and dependency |
 | --- | --- | --- |
-| 1 | escapewheel.org | Supply the Rust map writer and reader, shared media checks, film skill, build, gathering, and entry guard. Register the tool in `Cargo.toml`, `tools/build-tool.sh`, `bin/check`, and the README. A bare invocation gives usage and exits 2. Integrate with the atlas paths and prove the installed reader waits. |
-| 2 | sigil-workings | With part 1, register both harness roles and the project’s skill link, pin and provision the tools on Babbie, connect the keeper operations, and update the circle instructions outside the operator’s own text. Verify the handoff, waits, and return against the merged craft. |
+| 1 | escapewheel.org | Merge after palate-and-atlases reaches `main` so every shared reference resolves. Move the waiting atlas. Supply the Rust library and CLI, film skill, build, gathering, and entry guard. Register the tool in `Cargo.toml`, `tools/build-tool.sh`, `bin/check`, and the README. A bare invocation gives usage and exits 2. Integrate with the atlas paths and prove the installed reader waits. |
+| 2 | sigil-workings | After part 1, register both harness roles and the project’s skill link, pin and provision the tools on Babbie, connect the keeper operations, and update `AGENTS.md` and `README.md` outside the operator’s own text. Verify the handoff, waits, and return against the merged craft. |
 | 3 | escapewheel.org | Using part 1’s record, extend the release take, reader, recovery tests, and guide for held and enabled film packages. Keep the ordinary path working. |
-| 4 | weforge-infra | Pin the merged release reader after part 3, check the packaged service locally, and follow the host’s restart deployment procedure with films held. Verify the running version and ledger before restoring the timer. |
+| 4 | weforge-infra | After part 3, update the deployment pin and lock together. Leave the standalone configuration pin independent. Check the package and login test, then follow the restart deployment procedure with films held. Run `song-release prove` and verify the installed reader and ledger before restoring the timer. |
 
 ## Completion
 
@@ -609,6 +640,28 @@ and deployment sources. I checked the deployment against
     out. The keeper binds the audio and the existing roles separate
     makers. The executable boundary has its own check.
 
+### Second review
+
+On December 31, `gemini-4-neon-high` judged `cb02e54c` approvable
+after revision and confirmed all four cuts. It read `df5754ad`,
+`d9e7c646`, `90699f3c`, the atlas build at `c4f2b6b7`, WeForge
+Method at `4f7d2b70`, the deployment at `539d9d66`, infrastructure
+at `2eecd9a2`, and the circle and service records. All six findings
+were taken.
+
+1. Kept the sparse intake independent of compiled tools for the
+   login check. The entry routine runs the Rust check twice.
+2. Required the atlas merge first and separated the choosing and
+   notes pointers in the center.
+3. Put shared checks in a library with a CLI for the keeper and
+   direct linkage for the job. Preserved the still proof’s tolerance.
+4. Assigned the deployment correction to the release guide and the
+   installed proof to the upgrade while the timer is stopped.
+5. Corrected the time of the Banishing decision and recorded the
+   alternatives for measurement, reuse, provisioning, and sound.
+6. Added the opening’s private file list and both circle guides to
+   the work.
+
 ## Answered from silence
 
 These are the designer’s choices except where the liaison is named.
@@ -621,15 +674,18 @@ These are the designer’s choices except where the liaison is named.
   ID. Milliseconds and a stated precision let the maker report what
   was heard without knowing the sample rate. Return an incomplete
   hearing to its maker to avoid guessing another person’s choices.
-- Use linear RMS in 50 ms windows. Zero has a direct representation
-  and finer windows would cost space. Energy changes give candidates
-  for the hearing to check. Automatic transcription alone could give
-  unjustified precision. Hash the whole map for conservative reuse.
+- Use linear RMS in 50 ms windows. Decibels would compress the
+  range but need a convention for silence. Matching windows to
+  video frames would simplify playback at one cadence and tie the
+  map to that cadence. Energy changes give candidates for the hearing
+  to check. Automatic transcription alone could give unjustified
+  precision. Hashing only timings would save rerenders but miss
+  changes to mood. Hash the whole map.
 - Continue the casting on Babbie when both returns arrive. Keep
   `film/` for rebuildable source and settings. Reuse the two harness
   roles’ conventions and isolate Bloodshot itself, where code runs.
-  Have the keeper integration supply pinned tools so a casting does
-  not depend on a host installation or an unpublished build.
+  Let the keeper pin its own tools. System packages would make
+  them available to every session but tie casting to a host upgrade.
 - The liaison chose the public center for the shared pointers to
   preserve the approved skill. Keep the notes pointer out of choosing.
 - Keep the maker and full render on Babbie. Yield the lock between
@@ -637,8 +693,10 @@ These are the designer’s choices except where the liaison is named.
   compressed segments. Compare two frames per process on Mani to
   separate startup from the cost of another frame.
 - Let the keeper join sound, extract the nominated still, and keep
-  the film by digest. Skip the unused Suno fetch. Leave thumbnail
-  selection to YouTube under ADR 0023. Reuse the 1080p, 24 fps
+  the film by digest. Joining sound in Bloodshot could save a pass
+  but would bring the recording into the render. Skip the unused
+  Suno fetch. Leave thumbnail selection to YouTube under ADR 0023.
+  Reuse the 1080p, 24 fps
   profile for motion. A final frame can outlast the master by less
   than 42 ms. This avoids custom track timing. CRF 18 favors detail,
   and a 1 GiB limit bounds storage and transfer. Check the actual
@@ -647,6 +705,13 @@ These are the designer’s choices except where the liaison is named.
   A distinct name holds even on rollback. Check tree names during
   entry intake to keep the clone narrow. Taking the map at release
   costs a small private file per song and catches late edits.
+  A separate Rust command preserves standalone intake. Keeping the
+  check inside the shell script would spare the entry hand a step
+  but make every caller depend on a build.
+- Share validation in the map library. A second executable in the
+  release package would let both callers use the CLI but would
+  change the service packaging. Keep separate duration limits so
+  a tighter film check leaves the existing still proof intact.
 - Keep first permission and confirmation separate from settings in
   `film-release.toml` so old readers still work. Split making from
   delivery and reuse the existing job. Another uploader would need
