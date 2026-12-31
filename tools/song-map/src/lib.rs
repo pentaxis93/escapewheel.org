@@ -1,3 +1,5 @@
+pub mod entry;
+pub mod film;
 mod map;
 pub mod measurement;
 mod read;

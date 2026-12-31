@@ -85,6 +85,8 @@ to the absolute path of that directory and `casting` to that name.
 sh tools/take-entry.sh "$casting" "$scratch/draft" || exit 1
 git -C "$scratch/draft" rev-parse --verify HEAD > "$scratch/intake.commit" || exit 1
 w=workings/$casting
+sh tools/build-tool.sh song-map || exit 1
+target/bin/song-map entry-check "$scratch/draft" "$casting" "$(cat "$scratch/intake.commit")" || exit 1
 ```
 
 The tool makes a clone that holds no file's content and checks out the three
@@ -98,7 +100,7 @@ metadata, the close marker, and the tree entry ID of the public Field Notes
 to decide when to start a hand.
 
 - `working.toml`: `station`, `thread`, `working`, `stage`, `face`, `tags`,
-  and, where the working has a song, its `[song]` table.
+  and, where the working has a song, its `[song]` table and film record where present.
 - `field-notes.closed`: the close of the public Field Notes.
 - `entry/`: one Markdown file for each section the operator publishes, named
   as this repository names them, and in this site's own form. `crafting.md`
@@ -711,12 +713,20 @@ patch (the radicle skill).
 ## 9. Merge and publish
 
 Take a fresh sparse intake immediately before the merge. Verify the
-Field Notes close and the finished entry as in step 2.
+Field Notes close and the finished entry as in step 2. Run the entry check on
+the fresh intake and compare its `working.toml` to the reviewed intake; a
+changed record or failed check holds the merge.
 If a gate is due, tell the liaison and hold the merge. Set `entry` to
 the entry's directory in this repository. Check the patch's Field Notes
 against the closed intake before merging its head.
 
 ```sh
+sh tools/take-entry.sh "$casting" "$scratch/fresh" || exit 1
+target/bin/song-map entry-check "$scratch/fresh" "$casting" "$(git -C "$scratch/fresh" rev-parse HEAD)" || exit 1
+cmp "$scratch/draft/$w/working.toml" "$scratch/fresh/$w/working.toml" || exit 1
+git -C "$scratch/draft" ls-tree HEAD -- "$w/release" > "$scratch/release-before" || exit 1
+git -C "$scratch/fresh" ls-tree HEAD -- "$w/release" > "$scratch/release-after" || exit 1
+cmp "$scratch/release-before" "$scratch/release-after" || exit 1
 git diff --quiet HEAD -- "$entry/field-notes.md" || exit 1
 git diff --cached --quiet HEAD -- "$entry/field-notes.md" || exit 1
 if test -f "$entry/field-notes.md"; then

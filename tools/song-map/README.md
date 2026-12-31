@@ -71,3 +71,21 @@ unknown line from a known empty array, and `SWELL_RMS` uses `Option<f64>` to
 distinguish unknown values from measured zero. `SWELL_KNOWN` distinguishes an
 unknown line from a known empty one. Errors exit 1; invalid command usage exits 2.
 The library exposes the same checked seconds and digest through `check_map`.
+
+## Film and entry checks
+
+`film-frames <sample-frames> <sample-rate>` prints the number of pictures at
+24 fps. `film-check <ffprobe> <file> <sample-frames> <sample-rate>
+<silent|finished>` checks the stream profile, every video timestamp, and the
+finished file's size and duration. The shared `film` module also checks the
+film record and can verify a file's digest and length. A partially gathered
+record waits.
+
+`entry-check <sparse-clone> <working> <revision>` checks the sparse metadata
+against the exact revision and inspects release tree names and modes without
+reading release blobs. It rejects a film without a complete record and regular
+`film.json`, or a film with `youtube.json` alongside it.
+
+The keeper encodes silent pictures as H.264 yuv420p at CRF 18. It copies that
+video into a fast-start MP4 and encodes the master as 48 kHz stereo AAC-LC,
+targeting 384 kb/s, before extracting the nominated frame for the cover.

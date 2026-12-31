@@ -176,4 +176,62 @@ if unchanged moved; then
   exit 1
 fi
 
+# The optional built tool checks the same sparse intake. The ordinary shell
+# test remains usable before any tools have been built.
+if [ -n "${SONG_MAP:-}" ]; then
+  mkdir -p workings/film/entry workings/film/release
+  digest=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  printf 'station = "film"\nthread = 3\n[song]\n[film]\nsha256 = "%s"\nbytes = 10\nmaster_sha256 = "%s"\nmap_sha256 = "%s"\n' "$digest" "$digest" "$digest" > workings/film/working.toml
+  printf 'A song.\n' > workings/film/entry/song.md
+  printf 'PRIVATE-RELEASE\n' > workings/film/release/film.json
+  git add workings/film
+  commit_fixture 'Add a film casting'
+  sh "$here/take-entry.sh" film "$t/film" "file://$t/src"
+  rev=$(git -C "$t/film" rev-parse HEAD)
+  guard() { "$SONG_MAP" entry-check "$t/film" film "$rev"; }
+  guard
+  test ! -e "$t/film/workings/film/release"
+  release_blob=$(printf 'PRIVATE-RELEASE\n' | git hash-object --stdin)
+  git -C "$t/film" rev-list --objects --all --missing=print | grep -qx "?$release_blob"
+  printf '# changed\n' >> "$t/film/workings/film/working.toml"
+  if guard; then echo 'changed metadata accepted' >&2; exit 1; fi
+  git -C "$t/film" checkout -q -- workings/film/working.toml
+  # Every case is a new committed tree, then a fresh sparse intake.
+  check_variant() {
+    commit_fixture "$1"
+    rm -rf "$t/film"
+    sh "$here/take-entry.sh" film "$t/film" "file://$t/src"
+    rev=$(git -C "$t/film" rev-parse HEAD)
+    if guard; then echo "invalid film accepted: $1" >&2; exit 1; fi
+  }
+  rm workings/film/release/film.json
+  git add -A workings/film
+  check_variant 'Missing film package'
+  printf 'PRIVATE-RELEASE\n' > workings/film/release/film.json
+  printf 'other\n' > workings/film/release/youtube.json
+  git add -A workings/film
+  check_variant 'Both package names'
+  rm workings/film/release/youtube.json workings/film/release/film.json
+  ln -s target workings/film/release/film.json
+  git add -A workings/film
+  check_variant 'Film package is a symlink'
+  rm workings/film/release/film.json
+  printf 'PRIVATE-RELEASE\n' > workings/film/release/film.json
+  printf 'station = "film"\nthread = 3\n[song]\n' > workings/film/working.toml
+  git add -A workings/film
+  check_variant 'Orphan film package'
+  printf 'station = "film"\nthread = 3\n[song]\n[film]\n' > workings/film/working.toml
+  git add -A workings/film
+  check_variant 'Incomplete film record'
+  rm workings/film/release/film.json
+  printf 'station = "film"\nthread = 3\n[song]\n' > workings/film/working.toml
+  git add -A workings/film
+  commit_fixture 'Ordinary song'
+  rm -rf "$t/film"
+  sh "$here/take-entry.sh" film "$t/film" "file://$t/src"
+  rev=$(git -C "$t/film" rev-parse HEAD)
+  guard
+  if "$SONG_MAP" entry-check "$t/film" film HEAD~1; then echo 'wrong revision accepted' >&2; exit 1; fi
+fi
+
 echo "All of take-entry's tests pass."
