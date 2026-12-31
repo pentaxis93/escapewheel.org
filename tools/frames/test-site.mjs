@@ -1460,6 +1460,48 @@ if (existsSync(join(root, "target/check-a/wheel/first-sequence/index.html"))) {
     check(fits.every(Boolean), `at 390 px a reader goes from the footer to Research, to a study, to its pass, and back, and each page fits (${fits})`);
     await p.close();
   }
+  for (const colorScheme of ["light", "dark"]) {
+    const context = await full.newContext({ viewport: { width: 390, height: 844 }, colorScheme, hasTouch: true, isMobile: true });
+    const p = await context.newPage();
+    await p.goto(`${site.origin}/research/lamp-list/`);
+    const claim = p.locator(".research-body p").first();
+    const note = p.locator(".footnote-definition").first();
+    await claim.scrollIntoViewIfNeeded();
+    check((await note.boundingBox()).y > await p.evaluate(() => innerHeight), `in ${colorScheme}, the claim precedes its note below the viewport`);
+    await claim.locator(".footnote-reference a").click();
+    await p.goBack();
+    check(await claim.evaluate(el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }), `in ${colorScheme}, Back returns to the claim`);
+    const box = p.locator(".research-body .table-scroll");
+    await box.scrollIntoViewIfNeeded();
+    const bounds = await box.boundingBox();
+    const cdp = await context.newCDPSession(p);
+    const y = bounds.y + bounds.height / 2;
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: bounds.x + bounds.width - 15, y }] });
+    for (let x = bounds.x + bounds.width - 30; x > bounds.x + 15; x -= 20) {
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y }] });
+    }
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    check(await box.evaluate(el => el.scrollLeft > 0), `in ${colorScheme}, touch scrolls the table`);
+    await box.evaluate(el => { el.scrollLeft = 0; });
+    await box.focus();
+    for (let i = 0; i < 60; i++) await p.keyboard.press("ArrowRight");
+    await p.waitForFunction(() => { const el = document.querySelector(".research-body .table-scroll"); return el.scrollLeft >= el.scrollWidth - el.clientWidth - 1; });
+    const table = await box.evaluate(el => {
+      const label = el.querySelector("tbody tr > :first-child").getBoundingClientRect();
+      const answer = el.querySelector("tbody tr > :last-child").getBoundingClientRect();
+      const frame = el.getBoundingClientRect();
+      return { label: label.left >= frame.left - 1 && label.right <= frame.right + 1, answer: answer.right <= frame.right + 1, scrolled: el.scrollLeft > 0 };
+    });
+    check(table.label && table.answer && table.scrolled && await sideways(p), `in ${colorScheme}, the keyboard reaches the last answer with the row label visible and no page overflow`);
+    check(await p.locator(".research-body img").evaluate(el => el.naturalWidth > 0), `in ${colorScheme}, the research picture loads`);
+    const urls = await p.locator('.research-body a[href*="/assets/research/"]').evaluateAll(links => links.map(a => a.href));
+    for (const url of urls) {
+      const response = await p.request.get(url);
+      const expected = url.includes(".csv") ? "text/csv; charset=utf-8" : "text/plain; charset=utf-8";
+      check(response.headers()["content-type"] === expected, `in ${colorScheme}, ${url} has its text media type`);
+    }
+    await context.close();
+  }
   // A song, on the first entry of that Wheel, whose audio the host serves and
   // the render does not: the fixture is mounted at its hash. The control
   // plays, and nothing scrolls sideways.

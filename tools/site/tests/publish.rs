@@ -801,3 +801,42 @@ fn a_publish_carries_old_assets_but_records_only_its_own_set() {
         "the manifest never includes carried files"
     );
 }
+
+#[test]
+fn replaced_research_text_keeps_its_old_address_and_bytes() {
+    let f = fixture_with(|root| {
+        common::write(
+            root,
+            "site/studies/test.toml",
+            "title = 'Evidence'\npasses = []\npublished = 2027-01-01\ntext = '[Notes](/assets/research/test/notes.txt).'\n",
+        );
+        common::write(
+            root,
+            "site/studies/test/notes.txt",
+            "Old /assets/example.css data.\n",
+        );
+    });
+    publish(&f.work, &f.rad(), &f.options()).unwrap();
+    let first = pages(&f.seed).unwrap();
+    let manifest = |commit: &str| -> site::assets::Addresses {
+        serde_json::from_str(&git(
+            &f.seed,
+            &["show", &format!("{commit}:{}", site::assets::MANIFEST)],
+        ))
+        .unwrap()
+    };
+    let old = manifest(&first)["assets/research/test/notes.txt"].clone();
+    f.advance("site/studies/test/notes.txt", "New data.\n");
+    publish(&f.work, &f.rad(), &f.options()).unwrap();
+    let second = pages(&f.seed).unwrap();
+    let new = manifest(&second)["assets/research/test/notes.txt"].clone();
+    assert_ne!(old, new);
+    assert_eq!(
+        git(&f.seed, &["show", &format!("{second}:{old}")]),
+        "Old /assets/example.css data."
+    );
+    assert_eq!(
+        git(&f.seed, &["show", &format!("{second}:{new}")]),
+        "New data."
+    );
+}

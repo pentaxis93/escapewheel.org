@@ -248,6 +248,24 @@ fn a_file_that_is_no_study_is_refused() {
 }
 
 #[test]
+fn hidden_unaccounted_study_file_is_refused_until_removed() {
+    let site = wheel();
+    let root = site.path();
+    assert!(check(root).is_ok());
+
+    let path = "site/studies/lamp-list/.unaccounted";
+    write(root, path, "A stray file.\n");
+    let problems = check(root).err().unwrap_or_default();
+    assert!(
+        problems.iter().any(|problem| problem.contains(path)),
+        "unaccounted file was not reported: {problems:#?}"
+    );
+
+    fs::remove_file(root.join(path)).unwrap();
+    assert!(check(root).is_ok());
+}
+
+#[test]
 fn the_voice_reads_a_studys_title_and_text() {
     let site = wheel();
     let read: Vec<String> = texts(site.path()).into_iter().map(|t| t.at).collect();
@@ -323,4 +341,190 @@ fn research_reads_notes_and_table_cells_in_outputs_and_search() {
     assert!(record.contains("books name"), "{record}");
     assert!(!record.contains("books 1"), "{record}");
     assert!(!record.contains("1 The names"), "{record}");
+}
+
+#[test]
+fn offered_text_is_versioned_without_changing_its_bytes() {
+    let site = wheel();
+    let root = site.path();
+    change(
+        root,
+        LIST,
+        "No other record settles it.",
+        "See the [data](/assets/research/lamp-list/data.txt).",
+    );
+    let bytes = "Literal /assets/missing.css is data.\n";
+    write(root, "site/studies/lamp-list/data.txt", bytes);
+    let read = rendered(root);
+    let manifest: serde_json::Value = serde_json::from_str(&read(".site-assets.json")).unwrap();
+    let address = manifest["assets/research/lamp-list/data.txt"]
+        .as_str()
+        .unwrap();
+    assert_eq!(
+        fs::read(root.join("out").join(address)).unwrap(),
+        bytes.as_bytes()
+    );
+    assert!(read("research/lamp-list/index.html").contains(&format!("/{address}")));
+    assert!(read("research/lamp-list/index.md").contains(&format!("/{address}")));
+}
+
+#[test]
+fn research_rejects_bad_evidence_and_unaccounted_paths() {
+    for (reference, file, bytes) in [
+        ("[x](/assets/research/lamp-list/missing.csv)", "", &b""[..]),
+        ("[x](/assets/research/foreign/data.txt)", "", &b""[..]),
+        ("[x](/assets/research/lamp-list/data.png)", "", &b""[..]),
+        ("[x](/assets/research/lamp-list/Bad.txt)", "", &b""[..]),
+        ("[x](/assets/research/lamp-list/data.txt?x)", "", &b""[..]),
+        (
+            "![ ](/assets/research/lamp-list/data.png)",
+            "site/studies/lamp-list/data.png",
+            &b"bad"[..],
+        ),
+        ("![x](https://example.com/a.png)", "", &b""[..]),
+        (
+            "[x](/assets/research/lamp-list/data.txt)",
+            "site/studies/lamp-list/data.txt",
+            &b"\xff"[..],
+        ),
+        (
+            "![x](/assets/research/lamp-list/data.png)",
+            "site/studies/lamp-list/data.png",
+            &b"bad"[..],
+        ),
+    ] {
+        let site = wheel();
+        change(site.path(), LIST, "No other record settles it.", reference);
+        if !file.is_empty() {
+            let path = site.path().join(file);
+            fs::create_dir_all(path.parent().unwrap()).unwrap();
+            fs::write(path, bytes).unwrap();
+        }
+        assert!(check(site.path()).is_err(), "accepted {reference}");
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn evidence_directory_symlink_is_never_followed() {
+    use std::os::unix::fs::symlink;
+    let site = wheel();
+    let root = site.path();
+    change(
+        root,
+        LIST,
+        "No other record settles it.",
+        "See [data](/assets/research/lamp-list/data.txt).",
+    );
+    write(root, "outside/data.txt", "must not be read");
+    fs::remove_dir_all(root.join("site/studies/lamp-list")).unwrap();
+    symlink(root.join("outside"), root.join("site/studies/lamp-list")).unwrap();
+    let problems = check(root).err().unwrap();
+    assert!(
+        problems
+            .iter()
+            .any(|p| p.contains("site/studies/lamp-list/data.txt")
+                && p.contains("not a regular file")),
+        "{problems:?}"
+    );
+}
+
+#[test]
+fn research_tables_have_a_keyboard_scroll_region() {
+    let site = wheel();
+    change(
+        site.path(),
+        LIST,
+        "No other record settles it.",
+        "A table.\n\n| Row | Answer |\n| --- | --- |\n| Lamp | Yes |",
+    );
+    let read = rendered(site.path());
+    let page = read("research/lamp-list/index.html");
+    assert!(page.contains("<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>"), "{page}");
+    assert!(page.contains("</table>\n</div>"));
+}
+
+#[test]
+fn research_picture_is_emitted_and_keeps_its_description() {
+    let site = wheel();
+    let root = site.path();
+    change(
+        root,
+        LIST,
+        "No other record settles it.",
+        "![A made-up picture](/assets/research/lamp-list/picture.png)",
+    );
+    let source =
+        fs::read(common::repo().join("tools/test/chord/library/texts/made-book/lamp.png")).unwrap();
+    let path = root.join("site/studies/lamp-list/picture.png");
+    fs::create_dir_all(path.parent().unwrap()).unwrap();
+    fs::write(&path, &source).unwrap();
+    let read = rendered(root);
+    let manifest: serde_json::Value = serde_json::from_str(&read(".site-assets.json")).unwrap();
+    let address = manifest["assets/research/lamp-list/picture.png"]
+        .as_str()
+        .unwrap();
+    assert_eq!(fs::read(root.join("out").join(address)).unwrap(), source);
+    assert!(
+        read("research/lamp-list/index.html")
+            .contains(&format!("src=\"/{address}\" alt=\"A made-up picture\""))
+    );
+}
+
+#[test]
+fn unaccounted_folders_and_bad_png_bytes_are_rejected() {
+    for folder in ["site/studies/orphan", "site/studies/lamp-list/nested"] {
+        let site = wheel();
+        fs::create_dir_all(site.path().join(folder)).unwrap();
+        assert!(
+            check(site.path())
+                .err()
+                .unwrap()
+                .iter()
+                .any(|p| p.contains(folder))
+        );
+        fs::remove_dir(site.path().join(folder)).unwrap();
+        assert!(check(site.path()).is_ok());
+    }
+    let source =
+        fs::read(common::repo().join("tools/test/chord/studies/lamp-list/lamp.png")).unwrap();
+    for extra in [b"trailing".as_slice(), b"\0\0\0\0tEXt\0\0\0\0".as_slice()] {
+        let site = wheel();
+        let path = site.path().join("site/studies/lamp-list/lamp.png");
+        let mut bytes = source.clone();
+        if extra.starts_with(b"\0") {
+            let end = bytes.len() - 12;
+            bytes.splice(end..end, extra.iter().copied());
+        } else {
+            bytes.extend_from_slice(extra);
+        }
+        fs::write(path, bytes).unwrap();
+        assert!(
+            check(site.path())
+                .err()
+                .unwrap()
+                .iter()
+                .any(|p| p.contains("lamp.png"))
+        );
+    }
+}
+
+#[test]
+fn corrections_may_only_reference_text_offered_by_the_body() {
+    for (url, accepted) in [
+        ("/assets/research/lamp-list/notes.txt", true),
+        ("/assets/research/lamp-list/other.txt", false),
+        ("/assets/research/lamp-oil/notes.txt", false),
+    ] {
+        let site = wheel();
+        change(
+            site.path(),
+            LIST,
+            "published = 2027-01-10",
+            &format!(
+                "published = 2027-01-10\ncorrections = [{{ day = 2027-01-11, changed = '[Notes]({url}).' }}]"
+            ),
+        );
+        assert_eq!(check(site.path()).is_ok(), accepted, "{url}");
+    }
 }

@@ -4172,7 +4172,7 @@ fn study_page(
         .map(|(correction, text)| format!("<p>Corrected {}: {}</p>\n", time(&correction.day), text))
         .collect();
     let html = format!(
-        "<article class=\"method library\">\n<h1>{}</h1>\n<div class=\"published\">{}</div>\n{}{}</article>\n{}",
+        "<article class=\"method library research\">\n<h1>{}</h1>\n<div class=\"published\">{}</div>\n{}<div class=\"research-body\">{}</div></article>\n{}",
         escape(title),
         study_facts(study, time, |path, name| format!(
             "<a href=\"{path}\">{}</a>",
@@ -5618,6 +5618,16 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
 
     let library = &checked.library;
     let studies = &checked.studies;
+    for study in studies {
+        for (file, bytes) in &study.record.evidence {
+            write(
+                out,
+                &format!("assets/research/{}/{file}", study.name),
+                bytes,
+            )
+            .map_err(one)?;
+        }
+    }
     let entries = &checked.entries;
     let active = checked.first_sequence.is_some();
     let current = current_entries(entries, active.then_some(crate::check::FIRST_SEQUENCE_END));

@@ -121,7 +121,7 @@ pub fn load(root: &Path) -> (Library, Vec<String>) {
     let (shelves, places) = shelves(&events);
     let mut texts = Vec::new();
     let mut files = BTreeSet::new();
-    match leaves(&root.join("library"), &mut files) {
+    match inventory(&root.join("library"), &mut files, false) {
         Err(e) if e.kind() != io::ErrorKind::NotFound => problems.push(format!("library: {e}")),
         _ => {}
     }
@@ -198,13 +198,20 @@ fn shelves<'a>(events: &'a [Event<'_>]) -> (Vec<Shelf>, Vec<(&'a str, usize)>) {
 }
 
 /// Every path at or below `path` that is no directory. No link is followed.
-fn leaves(path: &Path, found: &mut BTreeSet<PathBuf>) -> io::Result<()> {
+pub(crate) fn inventory(
+    path: &Path,
+    found: &mut BTreeSet<PathBuf>,
+    directories: bool,
+) -> io::Result<()> {
     if !fs::symlink_metadata(path)?.is_dir() {
         found.insert(path.to_owned());
         return Ok(());
     }
+    if directories {
+        found.insert(path.to_owned());
+    }
     for item in fs::read_dir(path)? {
-        leaves(&item?.path(), found)?;
+        inventory(&item?.path(), found, directories)?;
     }
     Ok(())
 }
@@ -287,7 +294,7 @@ fn route_name(name: &str) -> bool {
 /// That `bytes` are one PNG with nothing after it, where a page cut down in
 /// place can keep what was cut, and with nothing in it but the picture: a
 /// scan's own notes can carry a name or a place.
-fn whole_png(bytes: &[u8]) -> Result<(), String> {
+pub(crate) fn whole_png(bytes: &[u8]) -> Result<(), String> {
     let mut at = Cursor::new(bytes);
     let mut reader = png::Decoder::new(&mut at)
         .read_info()

@@ -231,7 +231,7 @@ pub fn version(out: &Path) -> Result<Addresses, String> {
         let mut progressed = false;
         for rel in pending.clone() {
             let mut bytes = fs::read(out.join(&rel)).map_err(|e| format!("{rel}: {e}"))?;
-            if text_file(&rel) {
+            if text_file(&rel) && !rel.starts_with("assets/research/") {
                 let text = std::str::from_utf8(&bytes).map_err(|e| format!("{rel}: {e}"))?;
                 let refs = references(text, &rel);
                 if refs.iter().any(|(_, path)| pending.contains(path)) {
@@ -295,7 +295,7 @@ pub(crate) fn check_with_legacy(out: &Path, legacy: &BTreeSet<String>) -> Result
         {
             problems.push(format!("{rel}: its name does not match its bytes"));
         }
-        if text_file(&rel) {
+        if text_file(&rel) && !rel.starts_with("assets/research/") {
             let text = String::from_utf8_lossy(&bytes);
             for (_, path) in references(&text, &rel) {
                 if !out.join(&path).is_file() {

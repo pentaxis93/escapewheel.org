@@ -84,6 +84,7 @@ pub fn content_type(path: &Path) -> &'static str {
     match path.extension().and_then(|e| e.to_str()) {
         Some("html") => "text/html; charset=utf-8",
         Some("css") => "text/css; charset=utf-8",
+        Some("csv") => "text/csv; charset=utf-8",
         Some("js" | "mjs") => "text/javascript; charset=utf-8",
         Some("json") => "application/json",
         Some("xml") => "application/xml",
@@ -513,6 +514,10 @@ mod tests {
         assert!(answer.contains("Content-Type: audio/mpeg\r\n"), "{answer}");
         assert!(answer.ends_with("\r\n\r\nsong bytes"), "{answer:?}");
         assert_eq!(content_type(Path::new("x.mp3")), "audio/mpeg");
+        assert_eq!(
+            content_type(Path::new("data.csv")),
+            "text/csv; charset=utf-8"
+        );
     }
 
     #[test]

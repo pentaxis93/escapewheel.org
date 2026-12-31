@@ -435,7 +435,7 @@ pub(crate) fn research_options() -> Options {
 }
 
 pub(crate) fn research(text: &str) -> Result<Vec<Event<'_>>, String> {
-    allowed(Parser::new_ext(text, research_options()), false)
+    allowed(Parser::new_ext(text, research_options()), true)
 }
 
 /// One checked paragraph, returned as its inline events.
@@ -451,6 +451,12 @@ pub(crate) fn inline(text: &str) -> Result<Vec<Event<'_>>, String> {
         }
     }
     let mut events = research(text)?;
+    if events
+        .iter()
+        .any(|e| matches!(e, Event::Start(Tag::Image { .. })))
+    {
+        return Err("it holds an image".to_owned());
+    }
     if !matches!(events.first(), Some(Event::Start(Tag::Paragraph)))
         || !matches!(events.last(), Some(Event::End(TagEnd::Paragraph)))
         || events[1..events.len() - 1].iter().any(|e| {

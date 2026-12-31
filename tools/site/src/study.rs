@@ -2,18 +2,18 @@
 //! `site/studies/`, with its page and the list of them.
 
 use std::cmp::Reverse;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
 
-use pulldown_cmark::{Event, HeadingLevel, Tag};
+use pulldown_cmark::{Event, HeadingLevel, Tag, TagEnd};
 use serde::Deserialize;
 use toml::value::Datetime;
 
 use crate::check;
 use crate::destination::part_path;
 use crate::markdown;
-use crate::source::{self, Part, Pass, one_line};
+use crate::source::{Part, Pass, one_line};
 
 /// The list's address and name.
 pub const LIST: (&str, &str) = ("/research/", "Research");
@@ -36,6 +36,8 @@ pub struct Record {
     #[serde(default)]
     pub corrections: Vec<Correction>,
     pub text: String,
+    #[serde(skip)]
+    pub evidence: Vec<(String, Vec<u8>)>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -96,11 +98,29 @@ fn address(part: &Part, pass: &Pass) -> String {
 pub fn load(root: &Path) -> (Vec<(String, Record)>, Vec<String>) {
     let mut records = Vec::new();
     let mut problems = Vec::new();
-    let files = source::listing(&root.join("site/studies")).unwrap_or_else(|e| {
-        problems.push(e);
-        Vec::new()
-    });
-    for (file, path) in files {
+    let dir = root.join("site/studies");
+    let mut files = BTreeSet::new();
+    if let Err(e) = crate::library::inventory(&dir, &mut files, true)
+        && e.kind() != std::io::ErrorKind::NotFound
+    {
+        problems.push(format!("site/studies: {e}"));
+    }
+    if fs::symlink_metadata(&dir).is_ok_and(|m| m.is_dir()) {
+        files.remove(&dir);
+    }
+    let candidates: Vec<_> = files
+        .iter()
+        .filter(|path| path.parent() == Some(dir.as_path()))
+        .cloned()
+        .collect();
+    for path in candidates {
+        let file = path.file_name().unwrap_or_default().to_string_lossy();
+        if fs::symlink_metadata(&path).is_ok_and(|m| m.is_dir()) {
+            if dir.join(format!("{file}.toml")).is_file() {
+                files.remove(&path);
+            }
+            continue;
+        }
         let at = format!("site/studies/{file}");
         let Some(name) = file
             .strip_suffix(".toml")
@@ -111,15 +131,153 @@ pub fn load(root: &Path) -> (Vec<(String, Record)>, Vec<String>) {
             ));
             continue;
         };
-        let record = fs::read_to_string(path)
+        if !fs::symlink_metadata(&path).is_ok_and(|m| m.is_file()) {
+            continue;
+        }
+        files.remove(&path);
+        let record = fs::read_to_string(&path)
             .map_err(|e| e.to_string())
-            .and_then(|text| toml::from_str(&text).map_err(|e| one_line(&e.to_string())));
+            .and_then(|text| toml::from_str::<Record>(&text).map_err(|e| one_line(&e.to_string())));
         match record {
-            Ok(record) => records.push((name.to_owned(), record)),
+            Ok(mut record) => {
+                let prefix = format!("/assets/research/{name}/");
+                let mut offered = BTreeSet::new();
+                if let Ok(events) = markdown::research(&record.text) {
+                    let mut image: Option<(String, bool)> = None;
+                    for event in events {
+                        match event {
+                            Event::Start(Tag::Image { dest_url, .. }) => {
+                                image = Some((dest_url.to_string(), false))
+                            }
+                            Event::Text(text) | Event::Code(text) if image.is_some() => {
+                                if !text.trim().is_empty() {
+                                    image.as_mut().unwrap().1 = true;
+                                }
+                            }
+                            Event::End(TagEnd::Image) => {
+                                if let Some((url, described)) = image.take() {
+                                    if !described {
+                                        problems
+                                            .push(format!("{at}: image {url} has no description"));
+                                    }
+                                    evidence_name(
+                                        &url,
+                                        &prefix,
+                                        true,
+                                        &at,
+                                        &mut offered,
+                                        &mut problems,
+                                    );
+                                }
+                            }
+                            Event::Start(Tag::Link { dest_url, .. })
+                                if dest_url.starts_with("/assets/research/") =>
+                            {
+                                evidence_name(
+                                    &dest_url,
+                                    &prefix,
+                                    false,
+                                    &at,
+                                    &mut offered,
+                                    &mut problems,
+                                );
+                            }
+                            _ => {}
+                        }
+                    }
+                }
+                for correction in &record.corrections {
+                    if let Ok(events) = markdown::inline(&correction.changed) {
+                        for event in events {
+                            if let Event::Start(Tag::Link { dest_url, .. }) = event
+                                && dest_url.starts_with("/assets/research/")
+                            {
+                                let mut used = BTreeSet::new();
+                                evidence_name(
+                                    &dest_url,
+                                    &prefix,
+                                    false,
+                                    &at,
+                                    &mut used,
+                                    &mut problems,
+                                );
+                                if !used.is_subset(&offered) {
+                                    problems.push(format!(
+                                        "{at}: correction names unoffered evidence {dest_url}"
+                                    ));
+                                }
+                            }
+                        }
+                    }
+                }
+                for file in offered {
+                    let path = dir.join(name).join(&file);
+                    if !fs::symlink_metadata(dir.join(name)).is_ok_and(|m| m.is_dir())
+                        || !fs::symlink_metadata(&path).is_ok_and(|m| m.is_file())
+                    {
+                        problems.push(format!(
+                            "{}: evidence is missing or is not a regular file",
+                            path.strip_prefix(root).unwrap_or(&path).display()
+                        ));
+                        continue;
+                    }
+                    files.remove(&path);
+                    match fs::read(&path) {
+                        Ok(bytes) => {
+                            let valid = if file.ends_with(".png") {
+                                crate::library::whole_png(&bytes)
+                            } else {
+                                std::str::from_utf8(&bytes)
+                                    .map(|_| ())
+                                    .map_err(|e| e.to_string())
+                            };
+                            if let Err(e) = valid {
+                                problems.push(format!("{at}: {file}: {e}"));
+                            } else {
+                                record.evidence.push((file, bytes));
+                            }
+                        }
+                        Err(e) => problems.push(format!("{at}: {file}: {e}")),
+                    }
+                }
+                records.push((name.to_owned(), record));
+            }
             Err(e) => problems.push(format!("{at}: {e}")),
         }
     }
+    problems.extend(files.iter().map(|path| {
+        let at = path.strip_prefix(root).unwrap_or(path).display();
+        format!("{at}: only a study's file or its accounted evidence belongs here")
+    }));
     (records, problems)
+}
+
+fn evidence_name(
+    url: &str,
+    prefix: &str,
+    image: bool,
+    at: &str,
+    offered: &mut BTreeSet<String>,
+    problems: &mut Vec<String>,
+) {
+    let valid = url.strip_prefix(prefix).and_then(|file| {
+        let (stem, ext) = file.rsplit_once('.')?;
+        (check::face_name(stem)
+            && if image {
+                ext == "png"
+            } else {
+                matches!(ext, "csv" | "json" | "txt")
+            })
+        .then_some(file)
+    });
+    if let Some(file) = valid {
+        offered.insert(file.to_owned());
+    } else {
+        problems.push(format!(
+            "{at}: {url} is no {} evidence file here",
+            if image { "picture" } else { "text" }
+        ));
+    }
 }
 
 /// The studies `load` read, the newest first, and every problem in them. The
@@ -203,7 +361,13 @@ pub fn check(
         studies.push(Study {
             name,
             opening: markdown::opening(&events),
-            html: markdown::event_html(events),
+            html: markdown::event_html(events.into_iter().flat_map(|event| {
+                match event {
+                    Event::Start(Tag::Table(_)) => vec![Event::Html("<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\">".into()), event],
+                    Event::End(TagEnd::Table) => vec![event, Event::Html("</div>".into())],
+                    _ => vec![event],
+                }
+            }).collect()),
             passes: about,
             corrections_html,
             record,
