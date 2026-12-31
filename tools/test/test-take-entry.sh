@@ -202,7 +202,8 @@ if [ -n "${SONG_MAP:-}" ]; then
   done
   tree_dir=$(printf '%s' "$release_tree" | cut -c1-2)
   tree_rest=$(printf '%s' "$release_tree" | cut -c3-)
-  rm "$t/broken/.git/objects/$tree_dir/$tree_rest"
+  test -f "$t/broken/.git/objects/$tree_dir/$tree_rest"
+  rm -f "$t/broken/.git/objects/$tree_dir/$tree_rest"
   git -C "$t/broken" config remote.origin.url "ext::touch $t/network-attempt"
   git -C "$t/broken" config protocol.ext.allow always
   if "$SONG_MAP" entry-check "$t/broken" film "$rev" 2> "$t/tree.err"; then echo 'missing release tree accepted' >&2; exit 1; fi
