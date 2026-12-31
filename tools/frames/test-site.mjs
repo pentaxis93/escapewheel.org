@@ -1487,23 +1487,22 @@ if (existsSync(join(root, "target/check-a/wheel/first-sequence/index.html"))) {
       await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
       if (await box.evaluate(el => el.scrollLeft >= el.scrollWidth - el.clientWidth - 1)) break;
     }
-    const touch = await box.evaluate(el => {
+    const readTable = () => box.evaluate(el => {
       const label = el.querySelector("tbody tr > :first-child").getBoundingClientRect();
       const answer = el.querySelector("tbody tr > :last-child").getBoundingClientRect();
       const frame = el.getBoundingClientRect();
       return { label: label.left >= frame.left - 1 && label.right <= frame.right + 1, answer: answer.right <= frame.right + 1 && answer.left >= frame.left - 1, scrolled: el.scrollLeft >= el.scrollWidth - el.clientWidth - 1 };
     });
+    const touch = await readTable();
     check(touch.label && touch.answer && touch.scrolled && await sideways(p), `in ${colorScheme}, touch reaches the last answer with the row label visible and no page overflow`);
     await box.evaluate(el => { el.scrollLeft = 0; });
     await box.focus();
-    for (let i = 0; i < 60; i++) await p.keyboard.press("ArrowRight");
+    for (let i = 0; i < 60; i++) {
+      await p.keyboard.press("ArrowRight");
+      if ((await readTable()).scrolled) break;
+    }
     await p.waitForFunction(() => { const el = document.querySelector(".research-body .table-scroll"); return el.scrollLeft >= el.scrollWidth - el.clientWidth - 1; });
-    const table = await box.evaluate(el => {
-      const label = el.querySelector("tbody tr > :first-child").getBoundingClientRect();
-      const answer = el.querySelector("tbody tr > :last-child").getBoundingClientRect();
-      const frame = el.getBoundingClientRect();
-      return { label: label.left >= frame.left - 1 && label.right <= frame.right + 1, answer: answer.right <= frame.right + 1, scrolled: el.scrollLeft > 0 };
-    });
+    const table = await readTable();
     check(table.label && table.answer && table.scrolled && await sideways(p), `in ${colorScheme}, the keyboard reaches the last answer with the row label visible and no page overflow`);
     check(await p.locator(".research-body img").evaluate(el => el.naturalWidth > 0), `in ${colorScheme}, the research picture loads`);
     const urls = await p.locator('.research-body a[href*="/assets/research/"]').evaluateAll(links => links.map(a => a.href));

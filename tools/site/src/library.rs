@@ -197,7 +197,7 @@ fn shelves<'a>(events: &'a [Event<'_>]) -> (Vec<Shelf>, Vec<(&'a str, usize)>) {
     (shelves, places)
 }
 
-/// Every path at or below `path` that is no directory. No link is followed.
+/// Every non-directory path at or below `path`, and directories when requested. No link is followed.
 pub(crate) fn inventory(
     path: &Path,
     found: &mut BTreeSet<PathBuf>,

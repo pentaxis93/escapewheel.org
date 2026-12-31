@@ -123,6 +123,9 @@ pub fn load(root: &Path) -> (Vec<(String, Record)>, Vec<String>) {
             }
             continue;
         }
+        if !fs::symlink_metadata(&path).is_ok_and(|m| m.is_file()) {
+            continue;
+        }
         let at = format!("site/studies/{file}");
         let Some(name) = file
             .strip_suffix(".toml")
@@ -131,119 +134,25 @@ pub fn load(root: &Path) -> (Vec<(String, Record)>, Vec<String>) {
             problems.push(format!(
                 "{at}: only a study's file belongs here, <name>.toml, its name in lowercase letters, digits, and hyphens"
             ));
+            files.remove(&path);
             continue;
         };
-        if !fs::symlink_metadata(&path).is_ok_and(|m| m.is_file()) {
-            continue;
-        }
         files.remove(&path);
         let record = fs::read_to_string(&path)
             .map_err(|e| e.to_string())
             .and_then(|text| toml::from_str::<Record>(&text).map_err(|e| one_line(&e.to_string())));
         match record {
             Ok(mut record) => {
-                let prefix = format!("/assets/research/{name}/");
-                let mut offered = BTreeSet::new();
-                if let Ok(events) = markdown::research(&record.text) {
-                    let mut images: Vec<(String, bool)> = Vec::new();
-                    for event in events {
-                        match event {
-                            Event::Start(Tag::Image { dest_url, .. }) => {
-                                images.push((dest_url.to_string(), false))
-                            }
-                            Event::Text(text) | Event::Code(text) if !images.is_empty() => {
-                                if !text.trim().is_empty() {
-                                    for image in &mut images {
-                                        image.1 = true;
-                                    }
-                                }
-                            }
-                            Event::End(TagEnd::Image) => {
-                                if let Some((url, described)) = images.pop() {
-                                    if !described {
-                                        problems
-                                            .push(format!("{at}: image {url} has no description"));
-                                    }
-                                    evidence_name(
-                                        &url,
-                                        &prefix,
-                                        true,
-                                        &at,
-                                        &mut offered,
-                                        &mut problems,
-                                    );
-                                }
-                            }
-                            Event::Start(Tag::Link { dest_url, .. })
-                                if dest_url.starts_with("/assets/research/") =>
-                            {
-                                evidence_name(
-                                    &dest_url,
-                                    &prefix,
-                                    false,
-                                    &at,
-                                    &mut offered,
-                                    &mut problems,
-                                );
-                            }
-                            _ => {}
-                        }
-                    }
-                }
-                for correction in &record.corrections {
-                    if let Ok(events) = markdown::inline(&correction.changed) {
-                        for event in events {
-                            if let Event::Start(Tag::Link { dest_url, .. }) = event
-                                && dest_url.starts_with("/assets/research/")
-                            {
-                                let mut used = BTreeSet::new();
-                                evidence_name(
-                                    &dest_url,
-                                    &prefix,
-                                    false,
-                                    &at,
-                                    &mut used,
-                                    &mut problems,
-                                );
-                                if !used.is_subset(&offered) {
-                                    problems.push(format!(
-                                        "{at}: correction names unoffered evidence {dest_url}"
-                                    ));
-                                }
-                            }
-                        }
-                    }
-                }
-                for file in offered {
-                    let path = dir.join(name).join(&file);
-                    if !fs::symlink_metadata(dir.join(name)).is_ok_and(|m| m.is_dir())
-                        || !fs::symlink_metadata(&path).is_ok_and(|m| m.is_file())
-                    {
-                        problems.push(format!(
-                            "{}: evidence is missing or is not a regular file",
-                            path.strip_prefix(root).unwrap_or(&path).display()
-                        ));
-                        continue;
-                    }
-                    files.remove(&path);
-                    match fs::read(&path) {
-                        Ok(bytes) => {
-                            let valid = if file.ends_with(".png") {
-                                crate::library::whole_png(&bytes)
-                            } else {
-                                std::str::from_utf8(&bytes)
-                                    .map(|_| ())
-                                    .map_err(|e| e.to_string())
-                            };
-                            if let Err(e) = valid {
-                                problems.push(format!("{at}: {file}: {e}"));
-                            } else {
-                                record.evidence.push((file, bytes));
-                            }
-                        }
-                        Err(e) => problems.push(format!("{at}: {file}: {e}")),
-                    }
-                }
+                let offered = evidence_references(&record, name, &at, &mut problems);
+                load_evidence(
+                    root,
+                    name,
+                    &at,
+                    offered,
+                    &mut files,
+                    &mut record,
+                    &mut problems,
+                );
                 records.push((name.to_owned(), record));
             }
             Err(e) => problems.push(format!("{at}: {e}")),
@@ -256,32 +165,135 @@ pub fn load(root: &Path) -> (Vec<(String, Record)>, Vec<String>) {
     (records, problems)
 }
 
-fn evidence_name(
-    url: &str,
-    prefix: &str,
-    image: bool,
+fn evidence_references(
+    record: &Record,
+    name: &str,
     at: &str,
-    offered: &mut BTreeSet<String>,
+    problems: &mut Vec<String>,
+) -> BTreeSet<String> {
+    let prefix = format!("/assets/research/{name}/");
+    let mut offered = BTreeSet::new();
+    if let Ok(events) = markdown::research(&record.text) {
+        let mut images: Vec<(String, bool)> = Vec::new();
+        for event in events {
+            match event {
+                Event::Start(Tag::Image { dest_url, .. }) => {
+                    images.push((dest_url.to_string(), false))
+                }
+                Event::Text(text) | Event::Code(text)
+                    if !images.is_empty() && !text.trim().is_empty() =>
+                {
+                    for image in &mut images {
+                        image.1 = true;
+                    }
+                }
+                Event::End(TagEnd::Image) => {
+                    if let Some((url, described)) = images.pop() {
+                        if !described {
+                            problems.push(format!("{at}: image {url} has no description"));
+                        }
+                        match evidence_name(&url, &prefix, true) {
+                            Ok(file) => {
+                                offered.insert(file.to_owned());
+                            }
+                            Err(e) => problems.push(format!("{at}: {e}")),
+                        }
+                    }
+                }
+                Event::Start(Tag::Link { dest_url, .. })
+                    if dest_url.starts_with("/assets/research/") =>
+                {
+                    match evidence_name(&dest_url, &prefix, false) {
+                        Ok(file) => {
+                            offered.insert(file.to_owned());
+                        }
+                        Err(e) => problems.push(format!("{at}: {e}")),
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+    for correction in &record.corrections {
+        if let Ok(events) = markdown::inline(&correction.changed) {
+            for event in events {
+                if let Event::Start(Tag::Link { dest_url, .. }) = event
+                    && dest_url.starts_with("/assets/research/")
+                {
+                    match evidence_name(&dest_url, &prefix, false) {
+                        Ok(file) if !offered.contains(file) => problems.push(format!(
+                            "{at}: correction names unoffered evidence {dest_url}"
+                        )),
+                        Err(e) => problems.push(format!("{at}: {e}")),
+                        _ => {}
+                    }
+                }
+            }
+        }
+    }
+    offered
+}
+
+fn load_evidence(
+    root: &Path,
+    name: &str,
+    at: &str,
+    offered: BTreeSet<String>,
+    files: &mut BTreeSet<std::path::PathBuf>,
+    record: &mut Record,
     problems: &mut Vec<String>,
 ) {
-    let valid = url.strip_prefix(prefix).and_then(|file| {
-        let (stem, ext) = file.rsplit_once('.')?;
-        (check::face_name(stem)
-            && if image {
-                ext == "png"
-            } else {
-                matches!(ext, "csv" | "json" | "txt")
-            })
-        .then_some(file)
-    });
-    if let Some(file) = valid {
-        offered.insert(file.to_owned());
-    } else {
-        problems.push(format!(
-            "{at}: {url} is no {} evidence file here",
-            if image { "picture" } else { "text" }
-        ));
+    let dir = root.join("site/studies");
+    for file in offered {
+        let path = dir.join(name).join(&file);
+        if !fs::symlink_metadata(dir.join(name)).is_ok_and(|m| m.is_dir())
+            || !fs::symlink_metadata(&path).is_ok_and(|m| m.is_file())
+        {
+            problems.push(format!(
+                "{}: evidence is missing or is not a regular file",
+                path.strip_prefix(root).unwrap_or(&path).display()
+            ));
+            continue;
+        }
+        files.remove(&path);
+        match fs::read(&path) {
+            Ok(bytes) => {
+                let valid = if file.ends_with(".png") {
+                    crate::library::whole_png(&bytes)
+                } else {
+                    std::str::from_utf8(&bytes)
+                        .map(|_| ())
+                        .map_err(|e| e.to_string())
+                };
+                if let Err(e) = valid {
+                    problems.push(format!("{at}: {file}: {e}"));
+                } else {
+                    record.evidence.push((file, bytes));
+                }
+            }
+            Err(e) => problems.push(format!("{at}: {file}: {e}")),
+        }
     }
+}
+
+fn evidence_name<'a>(url: &'a str, prefix: &str, image: bool) -> Result<&'a str, String> {
+    url.strip_prefix(prefix)
+        .and_then(|file| {
+            let (stem, ext) = file.rsplit_once('.')?;
+            (check::face_name(stem)
+                && if image {
+                    ext == "png"
+                } else {
+                    matches!(ext, "csv" | "json" | "txt")
+                })
+            .then_some(file)
+        })
+        .ok_or_else(|| {
+            format!(
+                "{url} is no {} evidence file here",
+                if image { "picture" } else { "text" }
+            )
+        })
 }
 
 /// The studies `load` read, the newest first, and every problem in them. The
@@ -365,13 +377,7 @@ pub fn check(
         studies.push(Study {
             name,
             opening: markdown::opening(&events),
-            html: markdown::event_html(events.into_iter().flat_map(|event| {
-                match event {
-                    Event::Start(Tag::Table(_)) => vec![Event::Html("<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\">".into()), event],
-                    Event::End(TagEnd::Table) => vec![event, Event::Html("</div>".into())],
-                    _ => vec![event],
-                }
-            }).collect()),
+            html: markdown::event_html(wrap_tables(events)),
             passes: about,
             corrections_html,
             record,
@@ -380,4 +386,19 @@ pub fn check(
     // The records come by name, which a stable sort keeps within a day.
     studies.sort_by_key(|study| Reverse(study.record.published));
     (studies, problems)
+}
+
+fn wrap_tables<'a>(events: Vec<Event<'a>>) -> Vec<Event<'a>> {
+    let mut wrapped = Vec::with_capacity(events.len());
+    for event in events {
+        if matches!(event, Event::Start(Tag::Table(_))) {
+            wrapped.push(Event::Html("<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\">".into()));
+        }
+        let end = matches!(event, Event::End(TagEnd::Table));
+        wrapped.push(event);
+        if end {
+            wrapped.push(Event::Html("</div>".into()));
+        }
+    }
+    wrapped
 }

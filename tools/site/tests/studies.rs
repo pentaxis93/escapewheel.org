@@ -344,64 +344,37 @@ fn research_reads_notes_and_table_cells_in_outputs_and_search() {
 }
 
 #[test]
-fn offered_text_is_versioned_without_changing_its_bytes() {
+fn offered_evidence_is_rendered_and_versioned_unchanged() {
     let site = wheel();
     let root = site.path();
-    change(
-        root,
-        LIST,
-        "No other record settles it.",
-        "See the [data](/assets/research/lamp-list/data.txt).",
-    );
-    let bytes = "Literal /assets/missing.css is data.\n";
-    write(root, "site/studies/lamp-list/data.txt", bytes);
     let read = rendered(root);
     let manifest: serde_json::Value = serde_json::from_str(&read(".site-assets.json")).unwrap();
-    let address = manifest["assets/research/lamp-list/data.txt"]
-        .as_str()
-        .unwrap();
-    assert_eq!(
-        fs::read(root.join("out").join(address)).unwrap(),
-        bytes.as_bytes()
-    );
-    assert!(read("research/lamp-list/index.html").contains(&format!("/{address}")));
-    assert!(read("research/lamp-list/index.md").contains(&format!("/{address}")));
-}
-
-#[test]
-fn research_rejects_bad_evidence_and_unaccounted_paths() {
-    for (reference, file, bytes) in [
-        ("[x](/assets/research/lamp-list/missing.csv)", "", &b""[..]),
-        ("[x](/assets/research/foreign/data.txt)", "", &b""[..]),
-        ("[x](/assets/research/lamp-list/data.png)", "", &b""[..]),
-        ("[x](/assets/research/lamp-list/Bad.txt)", "", &b""[..]),
-        ("[x](/assets/research/lamp-list/data.txt?x)", "", &b""[..]),
-        (
-            "![ ](/assets/research/lamp-list/data.png)",
-            "site/studies/lamp-list/data.png",
-            &b"bad"[..],
-        ),
-        ("![x](https://example.com/a.png)", "", &b""[..]),
-        (
-            "[x](/assets/research/lamp-list/data.txt)",
-            "site/studies/lamp-list/data.txt",
-            &b"\xff"[..],
-        ),
-        (
-            "![x](/assets/research/lamp-list/data.png)",
-            "site/studies/lamp-list/data.png",
-            &b"bad"[..],
-        ),
-    ] {
-        let site = wheel();
-        change(site.path(), LIST, "No other record settles it.", reference);
-        if !file.is_empty() {
-            let path = site.path().join(file);
-            fs::create_dir_all(path.parent().unwrap()).unwrap();
-            fs::write(path, bytes).unwrap();
+    let html = read("research/lamp-list/index.html");
+    let twin = read("research/lamp-list/index.md");
+    for file in ["lamps.csv", "notes.txt", "lamp.png"] {
+        let source = fs::read(root.join("site/studies/lamp-list").join(file)).unwrap();
+        let key = format!("assets/research/lamp-list/{file}");
+        let address = manifest[&key].as_str().unwrap();
+        assert_eq!(fs::read(root.join("out").join(address)).unwrap(), source);
+        assert_eq!(
+            site::assets::hash_in_name(address),
+            Some(&site::source::sha256(&source)[..12])
+        );
+        assert!(html.contains(&format!("/{address}")), "{file}");
+        assert!(twin.contains(&format!("/{address}")), "{file}");
+        if file == "notes.txt" {
+            assert!(
+                source
+                    .windows(b"/assets/missing.css".len())
+                    .any(|w| w == b"/assets/missing.css")
+            );
         }
-        assert!(check(site.path()).is_err(), "accepted {reference}");
+        if file == "lamp.png" {
+            assert!(html.contains(&format!("src=\"/{address}\" alt=\"A made-up lamp\"")));
+        }
     }
+    assert!(html.contains("<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>"));
+    assert!(html.contains("</table>\n</div>"));
 }
 
 #[cfg(unix)]
@@ -430,49 +403,7 @@ fn evidence_directory_symlink_is_never_followed() {
 }
 
 #[test]
-fn research_tables_have_a_keyboard_scroll_region() {
-    let site = wheel();
-    change(
-        site.path(),
-        LIST,
-        "No other record settles it.",
-        "A table.\n\n| Row | Answer |\n| --- | --- |\n| Lamp | Yes |",
-    );
-    let read = rendered(site.path());
-    let page = read("research/lamp-list/index.html");
-    assert!(page.contains("<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\"><table>"), "{page}");
-    assert!(page.contains("</table>\n</div>"));
-}
-
-#[test]
-fn research_picture_is_emitted_and_keeps_its_description() {
-    let site = wheel();
-    let root = site.path();
-    change(
-        root,
-        LIST,
-        "No other record settles it.",
-        "![A made-up picture](/assets/research/lamp-list/picture.png)",
-    );
-    let source =
-        fs::read(common::repo().join("tools/test/chord/library/texts/made-book/lamp.png")).unwrap();
-    let path = root.join("site/studies/lamp-list/picture.png");
-    fs::create_dir_all(path.parent().unwrap()).unwrap();
-    fs::write(&path, &source).unwrap();
-    let read = rendered(root);
-    let manifest: serde_json::Value = serde_json::from_str(&read(".site-assets.json")).unwrap();
-    let address = manifest["assets/research/lamp-list/picture.png"]
-        .as_str()
-        .unwrap();
-    assert_eq!(fs::read(root.join("out").join(address)).unwrap(), source);
-    assert!(
-        read("research/lamp-list/index.html")
-            .contains(&format!("src=\"/{address}\" alt=\"A made-up picture\""))
-    );
-}
-
-#[test]
-fn unaccounted_folders_and_bad_png_bytes_are_rejected() {
+fn unaccounted_folders_are_rejected_and_removal_restores_check() {
     for folder in ["site/studies/orphan", "site/studies/lamp-list/nested"] {
         let site = wheel();
         fs::create_dir_all(site.path().join(folder)).unwrap();
@@ -486,6 +417,10 @@ fn unaccounted_folders_and_bad_png_bytes_are_rejected() {
         fs::remove_dir(site.path().join(folder)).unwrap();
         assert!(check(site.path()).is_ok());
     }
+}
+
+#[test]
+fn png_extra_chunks_and_trailing_bytes_are_rejected() {
     for chunk in [false, true] {
         let site = wheel();
         let path = site.path().join("site/studies/lamp-list/lamp.png");
@@ -577,32 +512,82 @@ fn sibling_folder_requires_a_regular_validly_named_record() {
 
 #[test]
 fn evidence_reference_errors_are_specific() {
-    for (reference, expected) in [
+    for (reference, file, bytes, expected) in [
         (
-            "![ ](/assets/research/lamp-list/lamp.png)",
-            "has no description",
+            "[x](/assets/research/lamp-list/missing.csv)",
+            "",
+            &b""[..],
+            "evidence is missing",
+        ),
+        (
+            "[x](/assets/research/lamp-oil/foreign.txt)",
+            "site/studies/lamp-oil/foreign.txt",
+            &b"foreign"[..],
+            "no text evidence",
         ),
         (
             "[x](/assets/research/lamp-list/lamp.png)",
+            "",
+            &b""[..],
             "no text evidence",
         ),
         (
             "![x](/assets/research/lamp-list/notes.txt)",
+            "",
+            &b""[..],
             "no picture evidence",
         ),
         (
-            "[x](/assets/research/lamp-list/notes.txt#frag)",
+            "[x](/assets/research/lamp-list/Bad.txt)",
+            "",
+            &b""[..],
             "no text evidence",
         ),
         (
-            "[x](/assets/research/lamp-oil/foreign.txt)",
+            "[x](/assets/research/lamp-list/notes.txt?x)",
+            "",
+            &b""[..],
             "no text evidence",
+        ),
+        (
+            "[x](/assets/research/lamp-list/notes.txt#frag)",
+            "",
+            &b""[..],
+            "no text evidence",
+        ),
+        (
+            "![ ](/assets/research/lamp-list/lamp.png)",
+            "",
+            &b""[..],
+            "has no description",
+        ),
+        (
+            "![x](https://example.com/a.png)",
+            "",
+            &b""[..],
+            "no picture evidence",
+        ),
+        (
+            "[x](/assets/research/lamp-list/data.txt)",
+            "site/studies/lamp-list/data.txt",
+            &b"\xff"[..],
+            "invalid utf-8",
+        ),
+        (
+            "![x](/assets/research/lamp-list/data.png)",
+            "site/studies/lamp-list/data.png",
+            &b"bad"[..],
+            "data.png: unexpected end of file",
         ),
     ] {
         let site = wheel();
-        write(site.path(), "site/studies/lamp-oil/foreign.txt", "foreign");
         change(site.path(), LIST, "No other record settles it.", reference);
-        let problems = check(site.path()).err().unwrap();
+        if !file.is_empty() {
+            let path = site.path().join(file);
+            fs::create_dir_all(path.parent().unwrap()).unwrap();
+            fs::write(path, bytes).unwrap();
+        }
+        let (_, problems) = site::study::load(site.path());
         assert!(
             problems.iter().any(|p| p.contains(expected)),
             "{reference}: {problems:?}"
@@ -652,5 +637,20 @@ fn symlinked_research_paths_are_never_read() {
         !texts(site.path())
             .iter()
             .any(|t| t.at.starts_with("site/studies/"))
+    );
+}
+
+#[test]
+fn invalid_root_entry_is_reported_once() {
+    let site = wheel();
+    write(site.path(), "site/studies/Bad.toml", "invalid");
+    let (_, problems) = site::study::load(site.path());
+    assert_eq!(
+        problems
+            .iter()
+            .filter(|p| p.contains("site/studies/Bad.toml:"))
+            .count(),
+        1,
+        "{problems:?}"
     );
 }

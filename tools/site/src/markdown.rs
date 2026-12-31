@@ -450,13 +450,7 @@ pub(crate) fn inline(text: &str) -> Result<Vec<Event<'_>>, String> {
             return Err("it holds a footnote reference".to_owned());
         }
     }
-    let mut events = research(text)?;
-    if events
-        .iter()
-        .any(|e| matches!(e, Event::Start(Tag::Image { .. })))
-    {
-        return Err("it holds an image".to_owned());
-    }
+    let mut events = allowed(Parser::new_ext(text, research_options()), false)?;
     if !matches!(events.first(), Some(Event::Start(Tag::Paragraph)))
         || !matches!(events.last(), Some(Event::End(TagEnd::Paragraph)))
         || events[1..events.len() - 1].iter().any(|e| {

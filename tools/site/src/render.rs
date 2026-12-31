@@ -4172,7 +4172,7 @@ fn study_page(
         .map(|(correction, text)| format!("<p>Corrected {}: {}</p>\n", time(&correction.day), text))
         .collect();
     let html = format!(
-        "<article class=\"method library research\">\n<h1>{}</h1>\n<div class=\"published\">{}</div>\n{}<div class=\"research-body\">{}</div></article>\n{}",
+        "<article class=\"method library\">\n<h1>{}</h1>\n<div class=\"published\">{}</div>\n{}<div class=\"research-body\">{}</div></article>\n{}",
         escape(title),
         study_facts(study, time, |path, name| format!(
             "<a href=\"{path}\">{}</a>",
