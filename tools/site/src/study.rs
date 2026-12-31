@@ -320,6 +320,12 @@ pub fn check(
             problems.push(format!("{at}: title is blank"));
         }
         check::days(&at, &record.published, None, &mut problems);
+        if record.corrections.len() >= 24 * 60 * 60 {
+            problems.push(format!(
+                "{at}: {} corrections is no second of a day",
+                record.corrections.len()
+            ));
+        }
         let mut previous = check::date(&record.published);
         let mut corrections_html = Vec::new();
         for (i, correction) in record.corrections.iter().enumerate() {
@@ -401,4 +407,34 @@ fn wrap_tables<'a>(events: Vec<Event<'a>>) -> Vec<Event<'a>> {
         }
     }
     wrapped
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Correction, Record, check};
+
+    #[test]
+    fn correction_count_must_fit_in_a_day() {
+        let day = "2027-01-01".parse().unwrap();
+        let record = Record {
+            title: "A study".into(),
+            passes: vec![],
+            published: day,
+            corrections: (0..86_400)
+                .map(|_| Correction {
+                    day,
+                    changed: "A correction".into(),
+                })
+                .collect(),
+            text: "An opening paragraph.".into(),
+            evidence: vec![],
+        };
+        let (_, problems) = check((vec![("study".into(), record)], vec![]), &[]);
+        assert!(
+            problems
+                .iter()
+                .any(|problem| problem.contains("86400 corrections is no second of a day")),
+            "{problems:?}"
+        );
+    }
 }

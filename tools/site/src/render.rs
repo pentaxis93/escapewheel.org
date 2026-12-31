@@ -5055,37 +5055,11 @@ fn updated(entry: &Entry, redirects: &Redirects) -> String {
     instant_of(&changed_day(entry), second(entry, redirects))
 }
 
-/// The correction count is seconds from the last change day, carrying into
-/// later days if a record has more corrections than seconds in a day.
+/// The correction count is seconds from the last change day.
 fn study_updated(study: &Study) -> String {
-    let date = study.record.last_change().date.expect("checked study date");
-    let (mut year, mut month, mut date_day) = (
-        u32::from(date.year),
-        u32::from(date.month),
-        u32::from(date.day),
-    );
-    let count = study.record.corrections.len();
-    for _ in 0..count / 86_400 {
-        let leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
-        let days = match month {
-            2 if leap => 29,
-            2 => 28,
-            4 | 6 | 9 | 11 => 30,
-            _ => 31,
-        };
-        date_day += 1;
-        if date_day > days {
-            date_day = 1;
-            month += 1;
-        }
-        if month > 12 {
-            month = 1;
-            year += 1;
-        }
-    }
     instant_of(
-        &format!("{year:04}-{month:02}-{date_day:02}"),
-        (count % 86_400) as u32,
+        &day(study.record.last_change()),
+        u32::try_from(study.record.corrections.len()).unwrap_or(u32::MAX),
     )
 }
 
