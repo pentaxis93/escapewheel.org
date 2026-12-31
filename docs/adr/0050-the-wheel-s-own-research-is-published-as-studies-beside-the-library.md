@@ -4,7 +4,7 @@ Date: 2026-12-28
 
 ## Status
 
-Accepted, amended 2026-12-28.
+Accepted, amended 2026-12-28, 2026-12-30, and 2026-12-31.
 
 Amended 2026-12-28 by the operator: the section is called **Research**, at
 `/research/`. This supersedes the specification's Studies, at `/studies/`,
@@ -13,6 +13,26 @@ colleagues too, with studies, results on the method, and open tests. It is the
 one section for writing addressed to them, with no separate blog. What a single
 page is called is open again, since a result or an open test may not be a
 study. Until that is decided, a page is a study.
+
+
+Amended 2026-12-30 by [the Research for colleagues design](../superpowers/specs/2026-12-30-research-for-colleagues-design.md),
+which carries out the operator's 28 December decision that Research serves
+fellow researchers. It replaces the first specification's choices that a study
+is in no feed, is one file of words without images or tables, and shows only its
+last correction day. Pieces have their own feed so readers can follow them,
+the faces, or both. A piece may have files beside it, of kinds a reader can
+inspect whole before publication. The site publishes files named in its text
+at addresses carrying their byte hashes, so a page and its evidence arrive
+together. `site check` refuses other files in that tree, and the routine runs it
+before the commit because every committed file is public. Each correction gives
+its day and what changed, so a reader can see what has changed since reading it.
+By the liaison's reading, open to the operator's correction, the operator's
+approval of a piece covers its files as well as its text.
+
+Amended 2026-12-31 by the operator: one page is an **inquiry** for now. This
+replaces the interim name study above, because the site does not qualify for
+“study” or “paper” in a strict sense. The source folder and code retain the
+name `studies`.
 
 ## Context
 

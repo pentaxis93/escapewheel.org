@@ -1130,6 +1130,8 @@ hand, the key's line, and "Coming soon" stood. Reason: once a return to an
 earlier station is an ordinary casting, the last cast is what a reader can
 follow, and the highest station says nothing of it.
 
+The separate [Research feed](#corrections-and-the-feed) follows its own inquiries.
+
 A feed item follows its own entry, and nothing else moves it. Its `id` and
 its `<published>` never change: `<published>` is the face's published day
 with the entry's `thread` counted as seconds from midnight, or, for an entry
@@ -1796,18 +1798,19 @@ broken link of the site does.
 
 ## Research
 
-The Wheel's own research is published as studies at `/research/`, beside the
-Library
+The Wheel's own inquiries are published at `/research/`, beside the Library
 ([ADR 0050](adr/0050-the-wheel-s-own-research-is-published-as-studies-beside-the-library.md)).
-`site/studies/<name>.toml` holds a study whole, and its name, of lowercase
-letters, digits, and hyphens, gives its address, `/research/<name>/`. This one
-is made up:
+The operator chose “inquiry” on 2026-12-31 for now because the site does not
+qualify for “study” or “paper” in a strict sense. The source folder and code
+retain the name `studies`. `site/studies/<name>.toml` holds each inquiry; its
+name uses lowercase letters, digits, and hyphens and gives its address,
+`/research/<name>/`. This example is made up:
 
 ```toml
 title = "Where the lamp list comes from"
 passes = ["/wheel/hub/#pass-1-the-vayus"]
 published = 2027-01-10
-# corrected = 2027-02-01
+corrections = [{ day = 2027-02-01, changed = "The second list was reordered. The finding stands." }]
 text = '''
 Four old books name the seven lamps, and no two in the same order. …
 
@@ -1819,62 +1822,126 @@ Four old books name the seven lamps, and no two in the same order. …
 
 | Key | What it holds |
 | --- | --- |
-| `title` | The study's name. |
-| `passes` | The address of each pass it is about, on its domain's page. Empty where it is about none. |
-| `published` | The day it went up. |
-| `corrected` | Optional: the day its words last changed, the key an entry has for the same. |
-| `text` | The study, in Markdown, as the operator approved it. Its first paragraph stands for it in the list and in a search result, so it opens with what it found. Its headings begin at level 2 and may give an address, as a library text's do. |
+| `title` | The inquiry's name. |
+| `passes` | The addresses of the passes it is about, on their domains' pages; empty if it is about none. |
+| `published` | The day it went up, as a date without a time. |
+| `corrections` | Optional, omitted until needed: an ordered list of `{ day, changed }` records. |
+| `text` | The approved Markdown. Its first paragraph opens with what was found and represents it in the list, search, feed, page description, and `llms.txt`. Headings begin at level 2 and may give an address as a library text's do. |
 
-The text takes what the site's Markdown takes: no raw HTML, no image, and no
-table. Who made the study, what it rests on, what could not be verified, and
-the decision it led to are said in the text, where each serves the argument.
-No term is linked for the writer, who links one where the study means it, and
-links each passage that the Library holds. A link to the site begins with
-`/`, which the render holds to a page that is there. `site check` refuses a file that is
-not of this form, or that names no pass of the Wheel, and the voice's check
-reads its title and text. A link to a page or a passage that is not there
-fails the render.
+The text says who made the inquiry, people and models, what it rests on, what
+could not be verified, and the decision it led to where there is one. No term
+is linked for the writer; link a term where it is meant and each passage the
+Library holds. A site link starts with `/`, and the render checks that its page
+and passage exist. A note gives its edition and exact place, linking the
+passage where the Library holds it. Use `[^note]` at the claim and
+`[^note]: …` under a heading at the end. The first paragraph's note marks are
+omitted from its summaries; search includes the words of notes and table cells.
 
-### Publishing a study
+The inquiry's Markdown also takes pipe tables, described PNG pictures, and
+footnotes. A wide table scrolls within its own box by touch and keyboard, with
+its first column in view. Make its questions and columns legible at phone width;
+offer a larger table as a file, with the rows needed for the argument in the
+text. A picture fits the text width and its description says what it shows.
+Raw HTML is not accepted. The site's other copy and Library texts have their
+own Markdown rules.
 
-What is committed is public, so a study's text enters the repository only
-after the operator has approved it.
+### Evidence files
 
-1. The writer puts the file in a local checkout, uncommitted, and reads the
-   page in [the preview](#the-preview) at a phone's width, coming to it from
-   the footer and from its pass.
-2. A second reader, who did not write it, checks it from the working tree
-   before any commit, as an import to the Library is checked:
-   - It says who made it, people and models, what it rests on, what could not
-     be verified, and the decision it led to where there is one.
-   - Each quotation, with its edition, translation, and place, is as its
-     source has it.
-   - A link to the Library stands only where the Library holds the edition and
-     translation cited, the rule a station's account follows
-     ([ADR 0044](adr/0044-the-wheel-keeps-a-library-of-its-source-texts.md)).
-     Of any other text the study names the edition and the place.
-   - A passage of a text that the Library may not hold is no longer than the
-     argument needs, stands as a quotation, names its author, work, and place,
-     and never stands in for the text itself. Where the reader doubts it, the
-     study gives the place and says in its own words what stands there.
-   - Nothing of the private workshop, its research, or a private field note is
-     in it.
-3. The operator approves the text. The liaison keeps the approval, and
-   compares the file with what the operator read before the first public
-   commit.
-4. One commit adds the file. Its message gives the day of the approval, which
-   points to the liaison's record and does not stand for it.
-5. Whoever carries the change merges it, [publishes](#publishing) from the
-   canonical `main`, and looks at the live page. The liaison tells the
-   operator that it is live.
+An inquiry may have a folder `site/studies/<name>/` beside its TOML file. Link
+evidence where its claim stands, for example
+`[the answers](/assets/research/<name>/answers.csv)`, or show a picture with
+`![What it shows.](/assets/research/<name>/figure.png)`. Describe what each
+file holds: what a row represents, what each column asks, how the answers were
+made, and what cannot be verified. Files are UTF-8 `.csv`, `.json`, or `.txt`
+for download, or whole `.png` pictures. Each filename uses lowercase letters,
+digits, and hyphens before its extension. Spreadsheets, archives, and PDFs are
+not accepted.
 
-A change of a study's words goes the same way, and sets `corrected`. So does a
-change of the edition or passage that a citation leads to, since it changes
-what the reader is asked to trust. An address mended so that it leads to the
-same passage of the same source needs no approval and sets no day. The text is
-corrected where it stands
-([ADR 0014](adr/0014-the-site-keeps-nothing-that-is-no-longer-true.md)), and
-Git keeps what it said before.
+The folder holds only files its inquiry's text names. `target/bin/site check`
+walks the working tree, including uncommitted and hidden files, and rejects
+orphan or nested paths, symbolic links, missing or foreign evidence, unsupported
+names or kinds, malformed UTF-8 or PNG, remote or undescribed pictures, and
+other unaccounted files. The check cannot tell whether a named file contains
+private or licensed material; the second reader must read it. Rendered pages
+and twins link copies whose addresses carry their bytes' hashes. Their bytes
+are those committed; the earlier address is retained for the normal publication
+retention period after a correction. Cite the inquiry's lasting address to find
+its current evidence.
+
+### Corrections and the feed
+
+Append a record to `corrections` for each correction; keep earlier records.
+`day` is a date no earlier than publication or the preceding correction; equal
+days are allowed, and the total must be less than 86,400. `changed` is one
+nonblank paragraph of inline Markdown,
+without pictures or footnote references. The page and twin show each dated
+paragraph in order; the sitemap takes the last day. Correct the text where it
+stands, too ([ADR 0014](adr/0014-the-site-keeps-nothing-that-is-no-longer-true.md)).
+A change of words, a different cited edition or passage, and replaced or removed
+evidence are corrections and follow the publication routine below. An address
+mended to the same passage of the same source is not a correction.
+
+When inquiries exist, `/research/feed.xml` is their independent Atom feed. The
+index and each inquiry advertise it, the index and its twin link it, and
+`llms.txt` names it. The footer's Feed link remains `/feed.xml`, the feed for
+faces and songs. No inquiry means no Research feed or discovery link. The
+Research feed orders items by publication, newest first; a correction never
+moves an item or changes its ID. Each item links the inquiry and its Markdown
+twin and summarizes its opening paragraph without note marks. Publication is
+midnight UTC; an item's update is that instant until corrected, then the last
+correction day plus the total correction count in seconds. The feed's update is
+the latest item instant, including a correction to an older inquiry.
+
+### Publishing an inquiry
+
+What is committed is public. Carry a new inquiry and each correction through
+the same routine:
+
+1. The writer prepares the uncommitted text and files and previews them at
+   phone width in both themes. Read tables and pictures, follow each note and
+   the browser's way back, and approach the page from its pass and footer.
+   An open test states what to do and what counts for and against. Results go
+   to the contact address in the colophon; the site receives no results. A
+   stranger's words or results require an operator decision before publication.
+   The lattice program is withheld until the factory's Rust version exists.
+2. A second reader who did not write it reads every proposed byte before any
+   commit, including each file and picture. They check what each shows or
+   contains, whether anything is private or licensed, and where each citation
+   lands. Each quotation, edition, translation, and place must agree with its
+   source. Link the Library only where it holds the cited edition and translation;
+   otherwise name the edition and place. A quotation from a text the Library
+   may not hold is no longer than the argument needs, names its author, work,
+   and place, and does not stand in for the text. If in doubt, give the place
+   and say in the inquiry's own words what stands there. Nothing of the private
+   workshop, its research, or a private field note may enter the commit.
+3. The operator approves the inquiry with its files and corrections. The
+   liaison keeps the approval and compares the final bytes with what the operator
+   read before the first public commit.
+4. After the last change, run `target/bin/site check` on the working tree; run
+   it again after any further change. Only when it passes, commit the inquiry's
+   text and evidence alone. The message gives the approval day, which points
+   to the liaison's record and does not replace it.
+5. Whoever carries the change merges it, [publishes](#publishing) from canonical
+   `main`, and inspects the live page and each download, comparing its bytes
+   with the committed file and checking its served type. The liaison tells the
+   operator it is live. With the first publication, check feed discovery in a
+   feed reader and both links from the method page and the colophon.
+
+The first piece normally carries the approved method and colophon copy in a
+separate copy commit published with it. At the end of “What is exact and what
+is chosen” in `site/copy/method.md`, add “The Wheel's own
+[research](/research/) is published with what it rests on and what could not be
+verified.” In `site/copy/colophon.md`, the license sentence reads “The faces,
+the entries, the [research](/research/) with its files, and the craft are
+anyone's to use, share, and adapt under [Creative Commons Attribution 4.0
+International](https://creativecommons.org/licenses/by/4.0/).” When carrying
+this copy, keep empty Research fixtures valid by stripping the links in their
+setup and render the unstripped copy with made-up inquiries to check both HTML
+links and their twins. If the piece is already live without those links, carry
+the approved copy separately; if it uses the old correction
+key, the liaison gets replacement wording approved before a piece-only
+correction commit. Bring an authority or timing collision to the Mayor before
+merge.
 
 ## The voice
 
@@ -1903,7 +1970,7 @@ copy, including the operator's welcome at the door
 tellings, its domains' text and groups, its layers, the faces set apart, the
 site's description and summary, the facets' notes in the program, the
 glossary's definitions, each lens's line, each claim of a term or a
-destination, each gap's candidate, each study's title and text, and each
+destination, each gap's candidate, each inquiry's title, text, table cells, notes, and corrections, and each
 entry's section files but its Morphology, which no page shows. Of an entry's song it reads the credit,
 the style, and the title. A title is the song's own words, so only the
 check's rules that name that place hold there. Clauses 1 and 3 of the
@@ -1918,7 +1985,9 @@ A single mark opens a quotation only where no letter or digit precedes
 it, and closes one only where none follows it. A possessive outside a
 quotation opens none; inside a single quotation a plural possessive
 closes it, so a quotation holding one is set in double marks. A quotation
-left open runs to its block's end.
+left open runs to its block's end. Research table cells, notes, and each
+correction are separate blocks, so a quotation left open in one does not hide
+the next.
 
 A problem names the place, the word, and the clause:
 

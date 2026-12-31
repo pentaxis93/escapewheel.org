@@ -19,11 +19,11 @@ use crate::source::{Part, Pass, one_line};
 pub const LIST: (&str, &str) = ("/research/", "Research");
 
 /// The line over the list, which is also the list page's description.
-pub const DESCRIPTION: &str = "The Wheel's own research: what each study found, what it rests \
-     on, and what it could not verify. The Library holds the source texts of others.";
+pub const DESCRIPTION: &str = "The Wheel's own inquiries: what was found, what each rests on, and what is still open. \
+     The Library holds the source texts of others.";
 
 /// What stands before a study's title at a pass it is about.
-pub const AT_PASS: &str = "Study";
+pub const AT_PASS: &str = "Inquiry";
 
 /// `site/studies/<name>.toml`.
 #[derive(Debug, Deserialize)]

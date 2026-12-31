@@ -62,6 +62,24 @@ fn atom_entries<'a, 'input>(feed: roxmltree::Node<'a, 'input>) -> Vec<roxmltree:
 }
 
 #[test]
+fn research_description_and_pass_links_follow_the_site_labels() {
+    let site = wheel();
+    let read = rendered(site.path());
+    let description = site::study::DESCRIPTION;
+    assert!(read("research/index.html").contains(description));
+    let xml = read("research/feed.xml");
+    let doc = roxmltree::Document::parse(&xml).unwrap();
+    assert_eq!(atom_text(doc.root_element(), "subtitle"), description);
+    let label = site::study::AT_PASS;
+    assert!(read("wheel/hub/index.html").contains(&format!(
+        "{label}: <a href=\"/research/lamp-list/\">Where the made-up lamp list comes from</a>"
+    )));
+    assert!(read("wheel/hub/index.md").contains(&format!(
+        "{label}: [Where the made-up lamp list comes from](/research/lamp-list/index.md)"
+    )));
+}
+
+#[test]
 fn research_feed_items_and_discovery_follow_corrections() {
     let site = wheel();
     let root = site.path();
