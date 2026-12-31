@@ -3,7 +3,7 @@
 Date: 2026-12-31
 Slug: film-sigils
 Home: escapewheel.org
-Status: Draft derived in-city from the film-sigils brief of December 31 on gpt-6.3-astra. Revised on December 31 after two reviews by gemini-4-neon-high and the liaison’s four corrections. Awaiting liaison approval.
+Status: Draft derived in-city from the film-sigils brief of December 31 on gpt-6.3-astra. Revised on December 31 after two reviews by gemini-4-neon-high and the liaison’s four corrections. Approved by the liaison on 2026-12-31 at a541cb9fb07c46d329797e9c232bcf9ebf6d19da
 
 Read escapewheel.org at `df5754ad`, the neighboring palate-and-atlases
 design at `c4e87e75` with the liaison’s December 31 corrections,
