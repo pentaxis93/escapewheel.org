@@ -367,14 +367,26 @@ Use the merged `song-map` and the exact release and package revisions for
 the native Bloodshot build. The December 31 proof used Bloodshot 0.1.1 at
 `ff7732d4d40683674059ffa9d87e336167136947`, Blood 0.0.23 and the package
 snapshot `f3fc22cb0beab5bef698feaf274a7d472deb61af`, wgpu-native 29.0.1.1,
-and Clang 21.1.8. The liaison kept 0.1.1 on December 31 after Mani's processor
-outperformed its graphics on 0.1.2 and drew the reduced-sample picture faster
-on 0.1.1. Keep the release, compiler, package, and guide pins together in one
-place. Pin the compiler, store of standard packages, native
+and Clang 21.1.8. Keep the release, compiler, package, and guide pins together
+in one place. Pin the compiler, store of standard packages, native
 headers and libraries including GLU and libexif, software Vulkan driver,
 Bubblewrap, and fonts. Native linking used FFmpeg 8 libraries. The keeper
 uses the FFmpeg and ffprobe delivered by `tools/song-release/ffmpeg-pin`,
 which resolves to 8.1.2 at planning.
+
+On December 31 the liaison kept 0.1.1 after Mani's processor beat its graphics
+in separate runs. At 16:44 UTC the Mayor replaced that decision with a rule
+for the sustained trial of both together. Start part 2 with 0.1.2 if that
+trial shows a useful speed gain. Use 0.1.1 if it does not. The Mayor checks
+with the liaison before starting this part if the trial result is pending.
+Choosing the version here lets all casting paths use the same release and
+avoids rebuilding the tool after Banishing.
+
+If the pin advances, repeat the Babbie source build, numeric-unit,
+scene-inspection, and single-picture proofs on the authorized sample before
+relying on them. Check the generated unit against the selected compiler.
+Use the same checked release to build, inspect, and draw the film on every
+chosen path. A later change of pin needs a fresh check of the work that used it.
 
 In the proof, Clang needed explicit WebGPU include and link paths through
 the native compiler wrapper. Clang 23 reports the upstream elementwise
@@ -455,14 +467,14 @@ verifies its chat opening before it starts the casting.
 
 **Covers:** 3
 
-This is the only task held for the operator's choice of host and sample count
-through the liaison. The options on December 31 were Mani at full quality,
-Mani at 16 samples, and Babbie at 16 samples. The Mayor removed full-quality
-Babbie because the sample projected several days of drawing. Mani's 0.1.1
-sample ran on its CPU with the carried FFmpeg 8 runtime. It projected about
-eight hours at 16 samples and 21 hours at full quality for three minutes of
-picture, before encoding and transfer. Build the route and setting the
-operator chooses. The maker and its single-picture checks stay on Babbie.
+This is the only task held for the operator's choice of where the full film
+will draw, through the liaison. Build only the chosen path. The options are
+Babbie, Mani's processor, or Mani's processor and graphics together if the
+sustained trial establishes the benefit. The maker and its single-picture
+checks stay on Babbie. The liaison clarified on December 31 that the operator
+will choose the sample count on Banishing's own pictures during the casting.
+Take that setting when drawing starts and bind it to the checked render
+inputs. Planning and the January 3 choice need no sample count.
 
 The Mayor's December 31 schedule asks for the choice by January 3 at
 12:00 UTC and sets the city's readiness target late on January 4 after
@@ -489,8 +501,20 @@ machine's managed configuration for any approved permanent change. Verify
 that the isolated CPU render can open a Vulkan adapter. A software Vulkan
 driver served on Mani without exposing its graphics device. Verify
 the checked silent result on return to Babbie before joining the master.
-The city starts no render on Mani. For either chosen path, the keeper
-checks count, format, identity, and cover selection before the act gathers.
+The city starts no render on Mani.
+
+If both the processor and graphics on Mani are chosen, use the proved 0.1.2
+pin and the sustained trial as evidence for the route. Before combining
+frames, check scene history, visible measures, and picture agreement across
+the two processes against a continuous sample reference. Keep one ordered
+set of complete numbered frames. A stopped graphics run must leave its
+unfinished frames identifiable so the processor can finish them with the
+same pinned release. Check that recovery without mixing incomplete frames.
+If the paths cannot agree with the continuous reference, take the cost of a
+single-process route back to the liaison before casting.
+
+On the chosen path the keeper checks count, format, identity, and cover
+selection before the act gathers.
 
 Verify: Complete the selected route's allowed preflight and the regular
 checks that apply to this part. During the authorized casting verify the
