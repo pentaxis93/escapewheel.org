@@ -63,12 +63,67 @@ fn research_feed_has_its_own_atom_identity() {
     };
     assert_eq!(child("title"), Some("Research · escapewheel.org"));
     assert_eq!(child("id"), Some("https://escapewheel.org/research/"));
+    assert_eq!(child("subtitle"), Some(site::study::DESCRIPTION));
+    let author = feed
+        .children()
+        .find(|n| n.has_tag_name((atom, "author")))
+        .unwrap();
+    assert_eq!(
+        author
+            .children()
+            .find(|n| n.has_tag_name((atom, "name")))
+            .and_then(|n| n.text()),
+        Some("escapewheel.org")
+    );
+    for (rel, href) in [
+        ("alternate", "https://escapewheel.org/research/"),
+        ("self", "https://escapewheel.org/research/feed.xml"),
+    ] {
+        assert!(feed.children().any(|n| n.has_tag_name((atom, "link"))
+            && n.attribute("rel") == Some(rel)
+            && n.attribute("href") == Some(href)));
+    }
 }
 
 #[test]
 fn research_feed_items_and_discovery_follow_corrections() {
     let site = wheel();
     let root = site.path();
+    change(
+        root,
+        "site/studies/lamp-oil.toml",
+        "corrections = [{ day = 2027-02-01, changed = \"The oil was corrected.\" }]\n",
+        "",
+    );
+    let read = rendered(root);
+    let xml = read("research/feed.xml");
+    let doc = roxmltree::Document::parse(&xml).unwrap();
+    let atom = "http://www.w3.org/2005/Atom";
+    let feed = doc.root_element();
+    let entries: Vec<_> = feed
+        .children()
+        .filter(|n| n.has_tag_name((atom, "entry")))
+        .collect();
+    let text = |node: roxmltree::Node<'_, '_>, name| {
+        node.children()
+            .find(|n| n.has_tag_name((atom, name)))
+            .and_then(|n| n.text())
+            .unwrap()
+            .to_owned()
+    };
+    assert_eq!(
+        text(entries[2], "id"),
+        "https://escapewheel.org/research/lamp-oil/"
+    );
+    assert_eq!(text(entries[2], "published"), "2027-01-05T00:00:00Z");
+    assert_eq!(text(entries[2], "updated"), "2027-01-05T00:00:00Z");
+    assert_eq!(text(feed, "updated"), "2027-01-20T00:00:00Z");
+    change(
+        root,
+        "site/studies/lamp-oil.toml",
+        "published = 2027-01-05\n",
+        "published = 2027-01-05\ncorrections = [{ day = 2027-02-01, changed = \"The oil was corrected.\" }]\n",
+    );
     let read = rendered(root);
     let site_feed = read("feed.xml");
     let xml = read("research/feed.xml");
@@ -96,18 +151,27 @@ fn research_feed_items_and_discovery_follow_corrections() {
     );
     assert_eq!(value(entries[0], "published"), "2027-01-20T00:00:00Z");
     assert_eq!(value(entries[0], "updated"), "2027-01-20T00:00:00Z");
+    assert_eq!(value(entries[2], "published"), "2027-01-05T00:00:00Z");
     assert_eq!(value(entries[2], "updated"), "2027-02-01T00:00:01Z");
+    assert_eq!(
+        value(entries[1], "title"),
+        "Where the made-up lamp list comes from"
+    );
+    assert!(entries[1].children().any(|n| n.has_tag_name((atom, "link"))
+        && n.attribute("rel") == Some("alternate")
+        && n.attribute("href") == Some("https://escapewheel.org/research/lamp-list/")));
     assert_eq!(value(feed, "updated"), "2027-02-01T00:00:01Z");
     assert!(value(entries[1], "summary").starts_with("Two made-up books name"));
     assert!(entries[1].children().any(|n| n.has_tag_name((atom, "link"))
+        && n.attribute("rel") == Some("alternate")
         && n.attribute("type") == Some("text/markdown")
         && n.attribute("href") == Some("https://escapewheel.org/research/lamp-list/index.md")));
     for file in ["research/index.html", "research/lamp-list/index.html"] {
         holds(
             file,
             &read(file),
-            "title=\"Research · escapewheel.org\" href=\"/research/feed.xml\"
-title=\"escapewheel.org\" href=\"/feed.xml\"
+            "<link rel=\"alternate\" type=\"application/atom+xml\" title=\"Research · escapewheel.org\" href=\"/research/feed.xml\">
+<link rel=\"alternate\" type=\"application/atom+xml\" title=\"escapewheel.org\" href=\"/feed.xml\">
 class=\"feed\" href=\"/feed.xml\"",
         );
     }
@@ -119,7 +183,16 @@ class=\"feed\" href=\"/feed.xml\"",
         read("research/index.md")
             .contains("Follow new research by [its own feed](/research/feed.xml).")
     );
-    assert!(read("llms.txt").contains("https://escapewheel.org/research/feed.xml"));
+    assert!(!read("index.html").contains("Research · escapewheel.org"));
+    let llms = read("llms.txt");
+    let research = llms
+        .split_once("## Research\n")
+        .unwrap()
+        .1
+        .split("\n## ")
+        .next()
+        .unwrap();
+    assert!(research.contains("[Research feed](https://escapewheel.org/research/feed.xml)"));
     change(
         root,
         "site/studies/lamp-oil.toml",
@@ -127,7 +200,24 @@ class=\"feed\" href=\"/feed.xml\"",
         "corrections = [{ day = 2027-02-01, changed = \"First.\" }, { day = 2027-02-01, changed = \"Second.\" }]",
     );
     let read = rendered(root);
-    assert!(read("research/feed.xml").contains("<updated>2027-02-01T00:00:02Z</updated>"));
+    let xml = read("research/feed.xml");
+    let doc = roxmltree::Document::parse(&xml).unwrap();
+    let feed = doc.root_element();
+    let entries: Vec<_> = feed
+        .children()
+        .filter(|n| n.has_tag_name((atom, "entry")))
+        .collect();
+    assert_eq!(
+        entries.iter().map(|n| value(*n, "id")).collect::<Vec<_>>(),
+        [
+            "https://escapewheel.org/research/wicks/",
+            "https://escapewheel.org/research/lamp-list/",
+            "https://escapewheel.org/research/lamp-oil/",
+        ]
+    );
+    assert_eq!(value(entries[2], "published"), "2027-01-05T00:00:00Z");
+    assert_eq!(value(entries[2], "updated"), "2027-02-01T00:00:02Z");
+    assert_eq!(value(feed, "updated"), "2027-02-01T00:00:02Z");
     assert_eq!(site_feed, read("feed.xml"));
     fs::remove_dir_all(root.join("site/studies")).unwrap();
     let read = rendered(root);
@@ -273,6 +363,7 @@ fn a_site_with_no_study_leads_to_none() {
     common::chords(site.path());
     let read = rendered(site.path());
     assert!(!site.path().join("out/research").exists());
+    assert!(!site.path().join("out/research/feed.xml").exists());
     for file in [
         "index.html",
         "wheel/hub/index.html",
@@ -282,7 +373,10 @@ fn a_site_with_no_study_leads_to_none() {
         "llms.txt",
         "sitemap.xml",
     ] {
-        assert!(!read(file).contains("/research/"), "{file}");
+        let page = read(file);
+        assert!(!page.contains("/research/"), "{file}");
+        assert!(!page.contains("research/feed.xml"), "{file}");
+        assert!(!page.contains("Research · escapewheel.org"), "{file}");
     }
 }
 

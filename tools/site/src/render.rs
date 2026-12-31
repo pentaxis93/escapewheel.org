@@ -7042,7 +7042,7 @@ mod tests {
     #[test]
     fn footer_maps_every_standalone_page_in_groups_by_what_a_reader_is_after() {
         let frame = Frame {
-            template: "{{title}}{{shared}}{{description}}{{card_alt}}{{canonical}}{{card}}{{twin}}{{og}}{{mark}}{{nav}}{{content}}{{foot}}".to_owned(),
+            template: "{{title}}{{shared}}{{description}}{{card_alt}}{{canonical}}{{card}}{{twin}}{{og}}{{research_feed}}{{mark}}{{nav}}{{content}}{{foot}}".to_owned(),
             settings: settings(),
             mark: String::new(),
             card_alt: String::new(),
