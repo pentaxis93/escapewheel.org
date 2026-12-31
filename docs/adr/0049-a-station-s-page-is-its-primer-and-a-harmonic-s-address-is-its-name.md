@@ -4,7 +4,7 @@ Date: 2026-12-27
 
 ## Status
 
-Accepted.
+Accepted, amended 2026-12-30.
 
 ## Context
 
@@ -72,3 +72,7 @@ text has two harmonics, at `#cleared-within-for-the-good` and
 text locked on 2026-12-27. Once the new text is published, the four earlier
 addresses, `#a-fortified-circle` among them, lead to no section, the loss the
 consequences above foresee for a harmonic renamed after publication.
+
+## Amendment of 2026-12-30: the first sequence
+
+Amended 2026-12-30. The operator limited the former workings at the two primers to a closing line, keeping the rest of each primer and its Sources. Current workings retain their ordinary listing. See [ADR 0051](0051-the-first-sequence-keeps-its-places-while-stations-open.md).

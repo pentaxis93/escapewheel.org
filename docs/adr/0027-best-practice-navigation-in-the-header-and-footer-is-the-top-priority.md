@@ -4,7 +4,7 @@ Date: 2026-12-14
 
 ## Status
 
-Accepted, amended 2026-12-15, 2026-12-16, and three times on 2026-12-19.
+Accepted, amended 2026-12-15, 2026-12-16, and three times on 2026-12-19, 2026-12-30.
 
 Amended 2026-12-19 by the project, on an observation of the operator's: the
 footer's map has five groups, named by what a reader is after, as the last
@@ -151,3 +151,7 @@ them, now in the group its page belongs to. Above a width of 900px the
 groups stand five across, where the longest link fits its column. From
 721px to 900px they stand three to a row, and below that two, as before. The
 footer's last line is unchanged.
+
+## Amendment of 2026-12-30: the first sequence
+
+Amended 2026-12-30. The first sequence receives navigation beside the Wheel, consistent with the December 15 reason that readers learn the structure by moving through it. See [ADR 0051](0051-the-first-sequence-keeps-its-places-while-stations-open.md).

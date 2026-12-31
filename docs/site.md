@@ -49,7 +49,8 @@ its lead claim where it has one, composed as
 [Destination metadata](#destination-metadata) gives. A domain shows its
 theme once, leaving out a compact phrase that only repeats it, and gives
 its seeds, or its station and published-face counts when it has none.
-Stations name all their published faces in casting order. The card adds up
+Stations name their current faces in casting order. Before the archive is active,
+all published faces at a station are current. The card adds up
 to three touchstones, as plain text joined by middots: the texts of its
 `figures` claims in authored order, then the names of its concepts, passing
 over a name the card already says, as a word or words of its title or of a
@@ -102,6 +103,17 @@ the Thread, and the faces with no station.
 cast, each as `#<k> <Face>` with its station, or the heading of the faces
 with none, and its published day. It lists published entries alone, so a
 number left out is a working still being worn.
+
+When the checked `site/copy/first-sequence.md` is present, `/wheel/first-sequence/`
+collects Thread numbers 1 through 30 in casting order, with their faces, songs,
+and the insights raised by those castings. The introduction must be nonempty
+and all thirty numbers must be present. Its absence keeps the ordinary Wheel;
+`main` may publish other changes while the archive waits for its content patch.
+The archive has its own header and footer links, twin, search record, and routes
+back to the Wheel and onward to the Thread. Its station lines retain historical
+places; current station ledgers, cards, and dial omit the old faces. A new face
+returns its station to present occupancy. The old and new walks and entry chords
+stay within their sequence. See [ADR 0051](adr/0051-the-first-sequence-keeps-its-places-while-stations-open.md).
 
 ## The Philosophy page
 
@@ -163,6 +175,8 @@ working's name must hold as the Map moves.
 
 A station that holds more than one face holds a chord: its faces, taken
 together in the order they were cast, with no root and no rank among them.
+When the archive is active, each entry and feed chord uses the faces of its
+own sequence; historical membership remains in the station record.
 [The Wheel's domains](#the-wheels-domains) gives how a station lists its
 faces. A working may also be a song cast later for a face
 that is closed, with no face of its own;

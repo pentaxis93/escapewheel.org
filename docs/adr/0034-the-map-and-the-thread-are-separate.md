@@ -4,7 +4,7 @@ Date: 2026-12-16
 
 ## Status
 
-Accepted, amended 2026-12-23.
+Accepted, amended 2026-12-23, 2026-12-30.
 
 Amended 2026-12-23 by
 [ADR 0047](0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md):
@@ -130,3 +130,7 @@ discernment may choose another casting at any time.
 `craft/skills/circle-opening/SKILL.md` holds the rule as the circle follows
 it. The Thread keeps its place in every other point: it numbers a casting,
 and it has no part in naming the next.
+
+## Amendment of 2026-12-30: the first sequence
+
+Amended 2026-12-30. The permanent Thread retains the first thirty and starts the next sequence at 31. Entry walks remain within their sequence, while the dial shows present station occupancy. See [ADR 0051](0051-the-first-sequence-keeps-its-places-while-stations-open.md).

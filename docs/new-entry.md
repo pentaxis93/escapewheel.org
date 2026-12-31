@@ -496,6 +496,14 @@ change.
    after the lines of its station's earlier castings; either goes before
    the lines of the faces with no station, which stand last.
 
+Keep all historical names in the station list when the first sequence is
+active. Present occupancy is derived from the permanent Thread number, not
+from deleting old faces. A new working keeps its own number, beginning at
+#31 for the next sequence; never reuse an earlier number. For #31, bring the
+last sentence of the archive introduction back to the liaison for approval
+before it becomes stale. [ADR 0051](adr/0051-the-first-sequence-keeps-its-places-while-stations-open.md)
+records the distinction.
+
 At a return, the line numbers of the prayers after the one placed move by
 one. Nothing reads those numbers but Prayer Wheel's own log.
 
@@ -720,6 +728,11 @@ sh tools/check-field-notes-close.sh "$scratch/draft/$w" "$entry" || exit 1
 The draft taken again gives the placement that goes live. A newer placement file that keeps its shape replaces what
 the earlier intake or the fallback gave. Carry it through steps 5 to 8,
 with a new reading of any `takes` claim whose text or terms changed.
+
+If publishing the first sequence, follow its [publication procedure](superpowers/plans/2026-12-30-first-sequence-archive-plan.md),
+including the real-data and live before-and-after comparisons. The machinery
+can merge without its introduction; the introduction and approved editorial
+changes go together in the later content patch.
 
 Merge the patch into `main`, then publish from a clean checkout of the
 seed's canonical `main` ([site.md](site.md#publishing)). Where the entry

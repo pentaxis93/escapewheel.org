@@ -4,7 +4,7 @@ Date: 2026-12-02
 
 ## Status
 
-Accepted, amended 2026-12-05, 2026-12-06, 2026-12-16, and 2026-12-23.
+Accepted, amended 2026-12-05, 2026-12-06, 2026-12-16, and 2026-12-23, 2026-12-30.
 
 Amended 2026-12-23 by
 [ADR 0047](0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md):
@@ -148,3 +148,7 @@ whose number an entry of a face with no station keeps without standing at
 it, and [ADR 0008](0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md),
 whose decision stands for siblings and whose first instance did not.
 [docs/site.md](../site.md#a-face-with-no-station) is the reference.
+
+## Amendment of 2026-12-30: the first sequence
+
+Amended 2026-12-30. The operator kept the first sequence together and opened the stations to the next sequence. Station records continue to hold the historical faces, while present occupancy excludes the first sequence after the archive appears. See [ADR 0051](0051-the-first-sequence-keeps-its-places-while-stations-open.md).

@@ -4,7 +4,7 @@ Date: 2026-12-23
 
 ## Status
 
-Accepted, amended 2026-12-27.
+Accepted, amended 2026-12-27, 2026-12-30.
 
 Amended 2026-12-27 by the liaison's decision: an insight's texts are prose in
 paragraphs, with emphasis and with links written as `[words](address)`, to a
@@ -89,3 +89,7 @@ survives a move of the Map, since its keys hold no path and no number, and an
 outside link to its old place lands on that page without its fragment. A link
 in its text to a page that moves is mended as any link of the site is. The site
 gains a routine that follows each published entry and each correction of one.
+
+## Amendment of 2026-12-30: the first sequence
+
+Amended 2026-12-30. The operator moved first-sequence insights to the archive when the stations open. This supersedes their placement here alone; later insights keep this decision’s placement. See [ADR 0051](0051-the-first-sequence-keeps-its-places-while-stations-open.md).

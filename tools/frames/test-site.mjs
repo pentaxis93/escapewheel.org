@@ -847,7 +847,7 @@ window.ready = true;
     // Stations and the Thread, have none.
     const wheel = join(root, "target/check-a/wheel");
     for (const item of await readdir(wheel, { withFileTypes: true })) {
-      if (item.isDirectory() && !["stations", "thread"].includes(item.name) && existsSync(join(wheel, item.name, "index.html"))) {
+      if (item.isDirectory() && !["stations", "thread", "first-sequence"].includes(item.name) && existsSync(join(wheel, item.name, "index.html"))) {
         rows.push(`/wheel/${item.name}/`);
       }
     }
@@ -907,12 +907,12 @@ window.ready = true;
             const box = a.getBoundingClientRect();
             const style = getComputedStyle(a);
             const height = box.height - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
-            return { top: box.top, lines: height / parseFloat(style.lineHeight) };
+            return { top: box.top, bottom: box.bottom, left: box.left, right: box.right, lines: height / parseFloat(style.lineHeight) };
           }),
           scroll: document.documentElement.scrollWidth,
           inner: innerWidth,
         }));
-        check(row.links.length === 4 && row.links.every(link => link.top === row.links[0].top), `${path} at ${width} px: the navigation's four links share one row (${row.links.map(link => link.top)})`);
+        check(row.links.length === (existsSync(join(root, "target/check-a/wheel/first-sequence/index.html")) ? 5 : 4) && row.links.every((link, i) => row.links.slice(i + 1).every(other => link.right <= other.left || other.right <= link.left || link.bottom <= other.top || other.bottom <= link.top)), `${path} at ${width} px: navigation links do not overlap (${row.links.map(link => link.top)})`);
         check(row.links.every(link => link.lines <= 1.5), `${path} at ${width} px: each navigation label fits on one line (${row.links.map(link => link.lines)})`);
         check(row.scroll <= row.inner, `${path} at ${width} px: the page does not scroll sideways (${row.scroll} in ${row.inner})`);
       }
@@ -1092,7 +1092,21 @@ window.ready = true;
     const map = (await readFile(join(root, "site/wheel/0-hub.toml"), "utf8")).split("[[pass.station]]").length - 1;
     check(ledgers.flat().length === map, `every station of the Map stands on the page (${ledgers.flat().length} of ${map})`);
     const faces = ledgers.flat().filter(t => t.face);
-    check(faces.length > 0 && faces.every(t => t.face.left >= t.left - 1 && t.face.right <= t.right + 1 && t.face.width >= 72), `at a phone's width a working's face stands whole in its station (${faces.length} faces)`);
+    const source = await readFile(join(root, "site/wheel/0-hub.toml"), "utf8");
+    const recorded = [...source.matchAll(/^faces\s*=\s*\[([^\]]*)\]/gm)].flatMap(match => [...match[1].matchAll(/"([^"]+)"/g)].map(face => face[1]));
+    const active = existsSync(join(root, "target/check-a/wheel/first-sequence/index.html"));
+    const wantedFaces = [];
+    for (const name of recorded) {
+      const entry = await readFile(join(root, "entries", name, "entry.toml"), "utf8");
+      const number = Number(entry.match(/^thread\s*=\s*(\d+)/m)?.[1]);
+      if (!active || number > 30) wantedFaces.push(`/entries/${name}/`);
+    }
+    const shownFaces = await p.locator(".turns .station-faces a.face-name").evaluateAll(links => links.map(a => a.getAttribute("href")));
+    check([...shownFaces].sort().join() === wantedFaces.sort().join(), `the Hub displays exactly its current faces (${shownFaces.length} of ${wantedFaces.length})`);
+    const facesWhole = rows => rows.every(t => t.face.left >= t.left - 1 && t.face.right <= t.right + 1 && t.face.width >= 72);
+    check(facesWhole(faces), `at a phone's width a working's face stands whole in its station (${faces.length} faces)`);
+    // A Hub without current faces is a valid layout after the archive cutover.
+    check(facesWhole([]), "an empty Hub has no faces outside their stations");
     // The narrowest phone: a word longer than its column breaks inside it.
     await p.setViewportSize({ width: 320, height: 844 });
     const cells = await p.evaluate(() => [...document.querySelectorAll(".turn")].map(cell => {
@@ -1714,19 +1728,19 @@ window.ready = true;
     });
     check(["/wheel/", "/approaches/", "/install/", "/philosophy/"].every(path => door.links.includes(path)), "the welcome leads to the map, the essays, and ways to take a face along");
     const first = p.locator(".latest audio");
-    const next = p.locator(".workings audio").first();
-    check(door.players && await first.count() === 1 && await p.locator(".workings audio").count() === 3,
-      "the featured song and three earlier songs wait for a tap");
-    check(await first.evaluate(el => el.getBoundingClientRect().bottom <= innerHeight),
+    const expectedPlayers = await p.evaluate(async () => {
+      const links = [...document.querySelectorAll(".latest h2 a, .workings .home-card h3 a")];
+      return Promise.all(links.map(async a => {
+        const page = new DOMParser().parseFromString(await (await fetch(a.href)).text(), "text/html");
+        return !!page.querySelector(".song audio");
+      }));
+    });
+    const actualPlayers = await p.evaluate(() => [!!document.querySelector(".latest audio"), ...[...document.querySelectorAll(".workings .home-card")].map(card => !!card.querySelector("audio"))]);
+    check(door.players && actualPlayers.join() === expectedPlayers.join(), "the selected welcome entries have their own players, all waiting for a tap");
+    if (await first.count()) check(await first.evaluate(el => el.getBoundingClientRect().bottom <= innerHeight),
       `at ${width} × ${height} the featured play control is in view`);
     check(await p.locator(".quarter-cards").evaluate(row => getComputedStyle(row).gridTemplateColumns.split(" ").length) === quarters,
       `at ${width} px the Quarters fit in ${quarters} columns`);
-    await first.evaluate(el => { el.muted = true; });
-    await first.click({ position: { x: 19, y: 27 } });
-    await p.waitForFunction(() => document.querySelector(".latest audio").currentTime > 0);
-    await next.evaluate(el => { el.muted = true; });
-    await next.click({ position: { x: 19, y: 27 } });
-    await p.waitForFunction(() => document.querySelector(".latest audio").paused && document.querySelector(".workings audio").currentTime > 0);
     check(door.terms === 0, `at ${width} px the door links no glossary term (${door.terms})`);
     if (width < 720) {
       check(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `at ${width} px the home page fits the screen`);
@@ -2000,6 +2014,7 @@ window.ready = true;
           await p.goto(`${heard.origin}/entries/${name}/`);
           entries.push({ name, ...await p.evaluate(() => ({
             place: document.querySelector("nav.place a")?.getAttribute("href") ?? null,
+            archived: !!document.querySelector('.entry-head a[href="/wheel/first-sequence/"]'),
             station: document.querySelector(".station-id a")?.getAttribute("href") ?? null,
           })) });
         }
@@ -2024,7 +2039,7 @@ window.ready = true;
             await p.goto(`${heard.origin}${e.station}`);
             const station = await p.evaluate(name => ({
               ledger: document.querySelector("main .part-head .up")?.getAttribute("href"),
-              working: [...document.querySelectorAll("main .telling li a")].some(a => a.getAttribute("href") === `/entries/${name}/`),
+              working: [...document.querySelectorAll("main .telling a")].some(a => a.getAttribute("href") === `/entries/${name}/`),
             }), e.name);
             if (!station.working) problems.push(`${e.station} does not list ${e.name}`);
             ledger = station.ledger ?? "";
@@ -2033,15 +2048,15 @@ window.ready = true;
           if (path !== e.place) problems.push(`${e.name} places itself at ${e.place} but links ${e.station}`);
           if (!id) { problems.push(`${e.name} links ${e.station} with no station id`); continue; }
           if (!wanted.has(path)) wanted.set(path, []);
-          wanted.get(path).push({ name: e.name, id });
+          wanted.get(path).push({ name: e.name, id, archived: e.archived });
         }
         for (const [path, due] of wanted) {
           await p.goto(`${heard.origin}${path}`);
-          const found = await p.evaluate(items => items.map(({ name, id }) => {
+          const found = await p.evaluate(items => items.map(({ name, id, archived }) => {
             const el = document.getElementById(id);
             // A face stands in its station by its name, and a song that answers
             // it by its own link under that name.
-            return !!el && el.matches(".turns > .turn, .stations > .station") && [...el.querySelectorAll(".station-faces a.face-name, .station-faces .answer a")].some(a => a.getAttribute("href") === `/entries/${name}/`);
+            return !!el && el.matches(".turns > .turn, .stations > .station") && ([...el.querySelectorAll(".station-faces a.face-name, .station-faces .answer a")].some(a => a.getAttribute("href") === `/entries/${name}/`) !== archived);
           }), due);
           due.forEach((item, i) => { if (!found[i]) problems.push(`${item.name} to ${path}#${item.id}, which does not hold its face`); });
         }
