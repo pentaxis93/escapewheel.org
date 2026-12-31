@@ -3,6 +3,7 @@ use std::io::Cursor;
 #[derive(Debug)]
 pub struct Window {
     pub start_s: f64,
+    pub start_frame: u64,
     pub value: f64,
 }
 #[derive(Debug)]
@@ -52,6 +53,7 @@ pub fn measure(bytes: &[u8]) -> Result<Measurement, String> {
         let value = (slice.iter().map(|x| x * x).sum::<f64>() / slice.len() as f64).sqrt();
         swell.push(Window {
             start_s: start as f64 / f64::from(spec.sample_rate),
+            start_frame: start as u64,
             value,
         });
         start = end;

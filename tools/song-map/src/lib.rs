@@ -335,9 +335,13 @@ pub fn write_map(
     let measured = measurement::measure(wav)?;
     if !valid_number(hearing.heard_ms)
         || !valid_number(hearing.precision_ms)
-        || (hearing.heard_ms / 1000.0 - measured.length_s).abs() > seconds(hearing.precision_ms)
+        || (hearing.heard_ms - measured.length_s * 1000.0).abs()
+            > hearing.precision_ms + f64::EPSILON * hearing.heard_ms.max(measured.length_s * 1000.0)
     {
         return Err("hearing duration does not match recording".into());
+    }
+    if hearing.parts.is_empty() {
+        return Err("hearing has no parts".into());
     }
     let length = measured.length_s * 1000.0;
     let mut ids = BTreeSet::new();
@@ -463,22 +467,20 @@ pub fn write_map(
         .transpose()?;
     // A candidate is only supporting evidence for a maker's observation.
     let mut quiet = Vec::new();
-    let mut quiet_start = None;
+    let mut quiet_start: Option<u64> = None;
     for (i, w) in measured.swell.iter().enumerate() {
         if w.value <= 0.01 {
-            if quiet_start.is_none() {
-                quiet_start = Some(w.start_s);
-            }
+            quiet_start.get_or_insert(w.start_frame);
         } else if let Some(start) = quiet_start.take()
-            && w.start_s - start >= 0.1
+            && u128::from(w.start_frame - start) * 10 >= u128::from(measured.rate)
         {
-            quiet.push((start, w.start_s));
+            quiet.push((start as f64 / f64::from(measured.rate), w.start_s));
         }
         if i + 1 == measured.swell.len()
             && let Some(start) = quiet_start.take()
-            && measured.length_s - start >= 0.1
+            && u128::from(measured.frames - start) * 10 >= u128::from(measured.rate)
         {
-            quiet.push((start, measured.length_s));
+            quiet.push((start as f64 / f64::from(measured.rate), measured.length_s));
         }
     }
     let mut rises = Vec::new();
