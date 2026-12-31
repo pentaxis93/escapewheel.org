@@ -14,7 +14,6 @@ one section for writing addressed to them, with no separate blog. What a single
 page is called is open again, since a result or an open test may not be a
 study. Until that is decided, a page is a study.
 
-
 Amended 2026-12-30 by [the Research for colleagues design](../superpowers/specs/2026-12-30-research-for-colleagues-design.md),
 which carries out the operator's 28 December decision that Research serves
 fellow researchers. It replaces the first specification's choices that a study
