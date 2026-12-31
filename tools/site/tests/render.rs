@@ -9341,6 +9341,18 @@ fn first_sequence_station_lists_current_then_former_workings() {
             &format!("Filler {number}"),
         );
     }
+    let inactive = root.join("inactive-station");
+    rendered(root, &inactive, true);
+    let inactive_html =
+        fs::read_to_string(inactive.join("wheel/stations/banishing/index.html")).unwrap();
+    let inactive_md =
+        fs::read_to_string(inactive.join("wheel/stations/banishing/index.md")).unwrap();
+    assert!(inactive_html.contains("<h2>Workings</h2>"));
+    assert!(!inactive_html.contains("id=\"workings\""));
+    assert!(!inactive_html.contains("From <a href=\"/wheel/first-sequence/"));
+    assert!(inactive_md.contains("## Workings"));
+    assert!(!inactive_md.contains("id=\"workings\""));
+    assert!(!inactive_md.contains("From [the first sequence]"));
     common::write(
         root,
         "site/copy/first-sequence.md",
@@ -9355,6 +9367,13 @@ fn first_sequence_station_lists_current_then_former_workings() {
         let page = fs::read_to_string(empty.join(path)).unwrap();
         assert_eq!(page.matches("id=\"workings\"").count(), 1, "{page}");
         assert!(page.contains("From "), "{page}");
+        assert!(!page.contains("<h2>Workings</h2>"));
+        assert!(!page.contains("## Workings"));
+        if path.ends_with(".html") {
+            assert!(page.contains("<p id=\"workings\">From "), "{page}");
+        } else {
+            assert!(page.contains("<a id=\"workings\"></a>\n\nFrom "), "{page}");
+        }
     }
     common::unkept_entry(root, 0, "new-one", "New One");
     common::write(
@@ -9368,10 +9387,17 @@ fn first_sequence_station_lists_current_then_former_workings() {
     let html = fs::read_to_string(out.join("wheel/stations/banishing/index.html")).unwrap();
     let md = fs::read_to_string(out.join("wheel/stations/banishing/index.md")).unwrap();
     for page in [&html, &md] {
+        let body = page
+            .find("An account of this ")
+            .unwrap_or_else(|| panic!("missing body: {page}"));
         let current = page.find("New One").expect("current working");
+        let insight = page.find("A current statement.").unwrap();
         let history = page.find("From ").expect("historical line");
-        assert!(current < history, "{page}");
-        assert!(page.contains("A current statement."), "{page}");
+        let navigation = page[history..].find("/wheel/stations/").unwrap() + history;
+        assert!(
+            body < current && current < insight && insight < history && history < navigation,
+            "{page}"
+        );
         assert!(page[history..].contains("/wheel/first-sequence/"), "{page}");
         assert!(
             page[history..].contains("/entries/salt-and-void/"),
@@ -9380,10 +9406,79 @@ fn first_sequence_station_lists_current_then_former_workings() {
     }
     assert_eq!(html.matches("id=\"workings\"").count(), 1);
     assert_eq!(md.matches("id=\"workings\"").count(), 1);
+    assert!(html.contains("<h2 id=\"workings\">Workings</h2>"));
+    assert!(md.contains("<a id=\"workings\"></a>\n\n## Workings"));
+    assert!(html.contains("<p>From <a href=\"/wheel/first-sequence/\">the first sequence</a>: <a href=\"/entries/salt-and-void/\">Salt &amp; Void</a>, <a href=\"/entries/panthera/\">Panthera</a>.</p>"));
+    assert!(md.contains("From [the first sequence](/wheel/first-sequence/index.md): [Salt \\& Void](/entries/salt-and-void/index.md), [Panthera](/entries/panthera/index.md)."), "{md}");
+    for path in [
+        "wheel/first-sequence/index.html",
+        "wheel/first-sequence/index.md",
+    ] {
+        assert!(
+            !fs::read_to_string(out.join(path))
+                .unwrap()
+                .contains("A current statement.")
+        );
+    }
     let mut rendered_md = String::new();
     pulldown_cmark::html::push_html(&mut rendered_md, pulldown_cmark::Parser::new(&md));
     assert!(rendered_md.contains("href=\"/wheel/first-sequence/index.md\""));
     assert!(rendered_md.contains("href=\"/entries/salt-and-void/index.md\""));
+    assert!(rendered_md.contains("id=\"workings\""));
+    assert!(rendered_md.contains("Salt &amp; Void"));
+    assert!(rendered_md.contains("Panthera"));
+    let body = rendered_md.find("An account of this ").unwrap();
+    let current = rendered_md.find("New One").unwrap();
+    let insight = rendered_md.find("A current statement.").unwrap();
+    let history = rendered_md
+        .find("From <a href=\"/wheel/first-sequence/index.md\"")
+        .unwrap();
+    let navigation = rendered_md[history..]
+        .find("/wheel/stations/index.md")
+        .unwrap()
+        + history;
+    assert!(body < current && current < insight && insight < history && history < navigation);
+    assert!(
+        rendered_md[history..].find("Salt &amp; Void").unwrap()
+            < rendered_md[history..].find("Panthera").unwrap()
+    );
+}
+
+#[test]
+fn first_sequence_level_four_workings_does_not_claim_anchor() {
+    let s = site();
+    let root = s.path();
+    common::chords(root);
+    let path = root.join("site/wheel/0-hub.toml");
+    let hub = fs::read_to_string(&path).unwrap();
+    fs::write(
+        &path,
+        hub.replacen(
+            "name = \"Banishing\"",
+            "name = \"Banishing\"\ntext = \"#### Workings\"",
+            1,
+        ),
+    )
+    .unwrap();
+    for number in 9..=30 {
+        common::unkept_entry(
+            root,
+            4,
+            &format!("filler-{number}"),
+            &format!("Filler {number}"),
+        );
+    }
+    common::write(
+        root,
+        "site/copy/first-sequence.md",
+        "An earlier sequence.\n",
+    );
+    let out = root.join("out");
+    rendered(root, &out, true);
+    let html = fs::read_to_string(out.join("wheel/stations/banishing/index.html")).unwrap();
+    let md = fs::read_to_string(out.join("wheel/stations/banishing/index.md")).unwrap();
+    assert!(html.contains("<p id=\"workings\">From "), "{html}");
+    assert!(md.contains("<a id=\"workings\"></a>\n\nFrom "), "{md}");
 }
 
 #[test]
@@ -9413,6 +9508,15 @@ fn first_sequence_primer_keeps_its_workings_anchor() {
         let page = fs::read_to_string(out.join(path)).unwrap();
         assert_eq!(page.matches("id=\"workings\"").count(), 1, "{page}");
         assert!(page.contains("New One"));
+        if path.ends_with(".html") {
+            assert!(page.contains("<h2 id=\"workings\">Workings</h2>"));
+            assert!(page.contains("<h2>Workings</h2>"));
+            assert!(page.contains("<p>From "));
+        } else {
+            assert!(page.contains("id=\"workings\" href="));
+            assert!(page.contains("## Workings"));
+            assert!(!page.contains("<a id=\"workings\"></a>\n\nFrom "));
+        }
         let history = page.find("From ").unwrap();
         assert!(!page[history..].contains("/entries/salt-and-void/"));
         assert!(page[history..].contains("/entries/panthera/"));
@@ -9469,7 +9573,7 @@ fn first_sequence_renders_only_current_faces_at_historical_stations() {
 raised = \"salt-and-void\"
 on = 2027-01-10
 statement = \"A made-up statement.\"
-text = \"Its evidence.\"
+text = \"Its evidence at the station.\"
 rests = [\"salt-and-void\"]
 test = \"A face that differs would go against it.\"
 ",
@@ -9539,6 +9643,14 @@ test = \"A face that differs would go against it.\"
     let station_twin = fs::read_to_string(out.join("wheel/stations/banishing/index.md")).unwrap();
     assert!(station_twin.contains("New One") && station_twin.contains("New Two"));
     assert!(!station_twin.contains("A made-up statement."));
+    for page in [&station, &station_twin] {
+        assert!(!page.contains("A wider old statement."));
+        assert!(!page.contains("<h2>Insights</h2>"));
+        assert!(!page.contains("## Insights"));
+    }
+    for page in [&hub, &twin] {
+        assert!(!page.contains("A wider old statement."));
+    }
     for path in [
         "wheel/first-sequence/index.html",
         "wheel/first-sequence/index.md",
@@ -9547,8 +9659,42 @@ test = \"A face that differs would go against it.\"
         assert!(archive.contains("A made-up statement."));
         assert!(archive.contains("A wider old statement."));
         assert!(archive.contains("id=\"old-insight\""));
+        assert!(archive.contains("id=\"old-beyond\""));
+        assert!(
+            archive.find("id=\"old-insight\"").unwrap()
+                < archive.find("id=\"old-beyond\"").unwrap()
+        );
         assert!(archive.contains("What would test it:"));
+        assert!(archive.contains("Rests on:"));
+        assert!(archive.contains("Untested."));
+        assert!(archive.contains("/entries/salt-and-void/"));
     }
+    let archive_html = fs::read_to_string(out.join("wheel/first-sequence/index.html")).unwrap();
+    let archived_record = &archive_html[archive_html.find("id=\"old-insight\"").unwrap()..];
+    assert!(archived_record.contains("href=\"/glossary/#station\""));
+    let glossary = fs::read_to_string(out.join("glossary/index.html")).unwrap();
+    assert!(glossary.contains("href=\"/wheel/first-sequence/\""));
+    let search: serde_json::Value =
+        serde_json::from_slice(&fs::read(common::asset(&out, "assets/search.json")).unwrap())
+            .unwrap();
+    let archive_record = search
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|row| row["path"] == "/wheel/first-sequence/")
+        .unwrap();
+    assert!(
+        archive_record["text"]
+            .as_str()
+            .unwrap()
+            .contains("A made-up statement.")
+    );
+    assert!(
+        archive_record["text"]
+            .as_str()
+            .unwrap()
+            .contains("Its evidence at the station.")
+    );
     let old_page = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
     assert!(entry_head(&old_page).contains("Banishing"));
 }

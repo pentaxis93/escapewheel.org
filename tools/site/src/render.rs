@@ -3604,9 +3604,9 @@ fn station_page(
         !told(entry) || !answer_to(entries, entry.pictured()).is_none_or(told)
     });
     let active = checked.first_sequence.is_some();
-    let authored_workings = markdown::headings(text)
-        .iter()
-        .any(|(_, words)| source::harmonic_anchor(words) == "workings");
+    let authored_workings = markdown::headings(text).iter().any(|(level, words)| {
+        matches!(level, 2 | 3) && source::harmonic_anchor(words) == "workings"
+    });
     let has_workings = !workings.is_empty();
     if has_workings {
         if active && !authored_workings {
