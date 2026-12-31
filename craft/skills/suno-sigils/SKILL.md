@@ -13,9 +13,8 @@ gave: `intent.md` and the song's three files, `song-notes.md`,
 
 ## Reference Library
 
-- `references/sound_atlas.md`: load it in Step 3 (*Concept, Name &
-  Transmute*), whole, for the axes, the musical grammars, the craft
-  standards and Suno's idioms.
+- `references/sound_atlas.md`: load it whole in Step 3 (*Concept, Name &
+  Transmute*).
 - `archetypal-invocation`'s `references/site_entry_standard.md`: the entry's
   common rules. Load it in Step 7, before writing the entry's two texts.
 
@@ -25,9 +24,7 @@ The song is a living thing to be sung, not a recitation set to music. Craft
 it with the same adoration as the face: aesthetic resonance is
 load-bearing.
 
-- **Semantics dictate medium.** There is no house sound. Each archetype
-  finds its own lineage, form, voice, pulse, mode and room, and consecutive
-  songs consciously contrast.
+- **Semantics dictate medium.** The archetype gives the song its sound.
 - **Every song has a voice.** Words are the usual case. A voice without
   words, a vocalise or a held tone, is chosen where the archetype is
   contradicted by statement, and the reason is recorded. Every song is made
@@ -96,29 +93,14 @@ traditions stay with those traditions, since a sacred syllable is another tradit
 made, and singing it would pass the gate by. A lineage is taken from the
 atlas as a form alone, and this is where the form ends and its words begin.
 
-## Seven Expressive Dimensions
+## The standard of craft
 
-Hold every earlier song by its published entry's Song section and by its
-`Sonic Transmutation`, in its Morphology at
-`.agents/escapewheel.org/entries/<entry>/crafting.md`, as the orientation
-read them. For a working not yet
-published, read its `entry/song.md` and `entry/song-crafting.md` alone, since
-its `song-notes.md` is private to it. Choose consciously across seven dimensions, from the
-atlas's axes, so that consecutive songs keep moving, each in a posture of its own:
-
-1. **Lineage.**
-2. **Form.** Draw on the atlas's grammars for ways the song can unfold
-   and end.
-3. **Voice.**
-4. **Rhythm, meter and tempo.**
-5. **Harmony and mode.**
-6. **Room and production.**
-7. **The mark's rendering.** The rule's reading and its carrier. `THIS MY
-   WISH` opens every statement, so its part of the mark is the part most
-   apt to settle into one habit: read, in the *Parametric encoding* of
-   each recent song made under the mark, the form it gave the formula,
-   write those forms into `song-notes.md` beside your own rule, and give
-   the formula a reading, a carrier or a form none of them did.
+Read earlier songs through the orientation in `archetypal-invocation`. Use
+each published entry's Song and its *Sonic Transmutation* in
+`.agents/escapewheel.org/entries/<entry>/crafting.md`, or its
+`entry/song.md` and `entry/song-crafting.md` for an unpublished song.
+These are the standard of craft this song must meet. Each working's
+private notes stay with that working.
 
 ## Suno's Degrees of Freedom
 
@@ -133,7 +115,7 @@ value with its reason in the plan:
   `[Chorus]`; a wordless song's open-vowel line goes here too.
 - `style` and `negative_style`: at every notch of the ladder, by
   *Writing the Two Fields* below.
-- `controls`: `style_influence` and `weirdness`, each 0 to 1, and `variety`,
+- `controls`: `style_influence`, `weirdness`, and `variety`,
   which is 0, and above 0 only where this song's concept asks for
   exploration, with the reason recorded.
 - `vocal_gender`: `male`, `female`, or omitted for the model to choose.
@@ -246,12 +228,13 @@ the core.
    where the plan cannot be read, return saying so. Keep the plan's name,
    `credits_remaining` and `download_credits_remaining` for the notes.
 2. **Begin from the Statement:** The act gives the working's name and its
-   station's slug, where the station has a name. Read `song-notes.md` where it exists, and take up its
-   last cast from the last call it records; the plan stands wherever a call
-   is recorded:
-   - No call is recorded, or the last cast says how it ended and the act
-     carries the operator's word for a new cast: begin from the
-     statement, below.
+   station's slug, where the station has a name. When `song-notes.md` exists,
+   inspect the latest cast's call and ending records first. The call
+   commits its plan.
+
+   - A cast without a recorded call starts from the statement. Set any
+     uncast plan aside. After a finished cast, start from the statement
+     when the act brings the operator's word for a new cast.
    - The last call has a key and no outcome: send it again, with that key
      and the request the plan holds for its notch, so that a call already
      made returns its pair, and record it as Step 4 does.
@@ -261,35 +244,44 @@ the core.
      the failure rule allows, from the ladder in the plan, or, where it
      allows none, go on to Step 7: the song waits.
    - The last cast says how it ended: the cast is done, and a keeper whose
-     audio or cover is not kept is kept by *A request in a later circle*.
+     audio or cover is yet to be kept is kept by *A request in a later
+     circle*.
 
-   To begin from the statement, read `intent.md` whole: the locked
-   statement and its reduction, the reading of the set, the seeds and the
-   tag seed. For a working that answers, `intent.md` holds the statement and
-   its mark; read the record of the wear beside it, in the files the act
-   named, by *A song that answers a closed face*, and the reading of the
-   wish in the published entry it answers. Then work the mark again and compare it with the mark
-   `intent.md` records, as `archetypal-invocation` says. Either way,
-   orient in the published Wheel by `archetypal-invocation`, holding the
-   earlier songs.
-3. **Concept, Name & Transmute:** Load `references/sound_atlas.md`. Choose
-   across the seven dimensions, contrasting the recent songs. State the mark's
-   rule, by `archetypal-invocation`'s five requirements, and write to it the
-   lyric in full, or a wordless song's vowel lines in full; the title and
-   YouTube's tags; every setting; the arc, section by section, that the
-   lyric carries; and the ladder, by *The Ladder*. Pass all of
-   it through the gate and the listening test. Then write the plan into
-   `song-notes.md`, each choice with
-   its reason, and the rule with its derivation counted back from the lyric as
-   written, before the cast, so a session that ends during the cast loses
-   nothing. Return the rule and the lyric as it will be sent to the act, with
-   the title and YouTube's tags where the working answers a face, and go
-   on only at its word. The act works the rule again from the mark and counts
-   the lyric: a row it returns as differing is mended in the lyric, or, where
-   the difference is in the arithmetic, answered with your working of the row,
-   by `archetypal-invocation`'s rule for a row that differs. Where the rule or
-   the lyric is mended, write the plan again as it now stands before the cast:
-   a cast recovered from the notes sends what they hold.
+   To begin from the statement, read `intent.md` whole. For a working that
+   answers, read the record of the wear in the files the act named, by
+   *A song that answers a closed face*, and the reading of the wish in the
+   published entry it answers. Work the mark again and compare it with the
+   mark in `intent.md`, as `archetypal-invocation` says. Orient in the
+   published Wheel by that skill.
+3. **Concept, Name & Transmute:** Once the mark is settled, open
+   `skills/palate/SKILL.md`. Draw on its pages and these files as the
+   concept calls for:
+
+   - `skills/suno-sigils/references/sound_atlas.md`
+   - `skills/suno-sigils/references/voice-and-words.md`
+   - `skills/suno-sigils/references/melody-rhythm-harmony.md`
+   - `skills/suno-sigils/references/instruments-and-room.md`
+
+   On a computer, use absolute paths from the craft root given by the
+   act. Begin the concept from the wish, the mark, and the archetype.
+   State the mark's rule by `archetypal-invocation`'s five requirements and
+   write to it the lyric in full, or a wordless song's vowel lines in full.
+   Choose the title, YouTube's tags, every setting, the arc section by
+   section, and the ladder by *The Ladder*. Pass them through the gate and
+   the listening test.
+
+   Open `skills/palate/references/what-it-is-made-of.md` and write its section
+   in `song-notes.md` with the plan. For an authorized new cast, read the
+   earlier notes now, record what sets the request apart and why, and add
+   the record below the earlier cast. Finish the plan before the cast so
+   a session that ends during the cast loses nothing. Return the rule and
+   lyric to the act as they will be sent, with the title and YouTube's tags
+   where the working answers a face. Go on at the act's word.
+
+   Where the act returns a differing row, mend the lyric or show your
+   arithmetic by `archetypal-invocation`'s rule for a row that differs. Bring
+   the plan and the section true to every pre-cast correction. A cast
+   recovered from the notes sends what they hold.
 4. **Cast**, at the act's word: the first notch's `audio-create`. Before
    each call, write its notch and its key into `song-notes.md`. As soon
    as it returns, record its outcome: its moment, both `clip_ids` and the
@@ -302,15 +294,18 @@ the core.
    4 and 5; its lyric is the one the act checked, so it waits for no new
    word. Write each call's audit into `song-notes.md` before anything
    further is sent or kept; the audit that ends the cast is written with
-   the line that says how it ended. Where the song waits, go on to Step
-   7, where the keeping and the entry texts wait with the song.
+   the line that says how it ended. At that audit, bring the section from
+   palate true to the keeper if this cast has the section. Keep every
+   request as sent. Where the song waits, leave its choices as planned and
+   go on to Step 7.
 6. **Keep the Keeper's Audio and Cover**, by their section below. The keeper's is the
    one clip fetched.
 7. **Write & Return:** Complete `song-notes.md` with the cast as it
    happened. YouTube's tags are held to the recording: where the keeper
    departs from the sound they were chosen for, at any notch, choose them
    again from the recording, through their gate, and write the final tags
-   under the keeper. Load the entry's common rules, and write
+   under the keeper. Correct any further departure in the choices you find
+   while aligning the tags. Load the entry's common rules, and write
    `entry/song.md` and `entry/song-crafting.md` by their rules below.
    Return the call notches, their outcomes, and the keeper's notch. Give
    the title, credit, `song_url`, rule and departing rows, reservation,
@@ -333,9 +328,8 @@ and tags by Step 7, choosing missing tags from the recording through their
 gate. Record what you kept or chose in `song-notes.md` and leave a retired
 draft as received.
 
-For a new cast the act brings the operator's word. Make a fresh concept and
-record what sets the request apart from every earlier call and why. Replace
-the two entry texts with the new song's.
+For an authorized new cast, begin from the statement by Step 2. Replace
+the two entry texts once the new song is kept.
 
 ## The Ladder
 
@@ -671,13 +665,11 @@ the return.
 
 `song-notes.md` is private, and holds, in this order:
 
-- **The plan,** written before the cast: the concept, each of the seven
-  choices and each setting with its reason, the arc section by section,
-  the mark's rule and its
-  derivation as `archetypal-invocation` sets them out, the forms the
-  recent songs gave the formula, the lyric as sent, the title and
-  YouTube's tags as planned, with the language as Step 7 returns it, and
-  the ladder: the request at each notch in full.
+- **The plan,** written before the cast: the section from palate, each
+  setting with its reason, the arc section by section, the mark's rule
+  and its derivation counted from the lyric, the lyric to send, the title
+  and YouTube's tags as planned, the lyric's language, and the ladder
+  with the request at each notch in full.
 - **The cast** as it happened: the plan the account was on (the record
   that the song is the operator's) and the credits before it; then every
   call: before it is sent, its notch and its key; when it returns, its

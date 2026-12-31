@@ -4,7 +4,7 @@ Date: 2026-12-20
 
 ## Status
 
-Accepted.
+Accepted, amended 2026-12-31.
 
 Recorded from the evocative-channels design
 ([2026-12-18-evocative-channels-design.md](../superpowers/specs/2026-12-18-evocative-channels-design.md)),
@@ -81,3 +81,12 @@ A face evokes; it never asks the wearer to act.
   patch is dropped when upstream draws the moon.
 - The published faces stay as they are, Panthera's step goal among them; the
   rules govern the faces built after the craft change reaches the circle.
+
+## Amendment
+
+Amended 2026-12-31. At 11:45 UTC the operator withdrew the part of decision 1 that asked
+faces to rotate across channels. On December 30 they gave the reason
+that mechanical defenses against habit breed habits and narrow what a
+maker can reach. The archetype governs the choice. The maker still weighs
+every channel the live catalogs offer, and time alone remains a
+deliberate choice.

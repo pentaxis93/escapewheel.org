@@ -37,10 +37,10 @@ reason names that root alone. So the two are made apart, each by a renderer
 in a context of its own, and the structure is the guard: any rule of
 conduct is only a check on top of it.
 
-By the operator's decision of 16 December 2026, choose each rendering's
-form from the possibilities its atlas opens. Draw on its lineages and the
-full range of the medium to evoke this working's archetype and give its
-form room to emerge.
+By the operator's decision of 16 December 2026, give each rendering room
+to find the form that evokes its archetype. Each renderer takes up
+`palate` after working the mark and before making anything, as its own
+skill directs.
 
 A seed in `intent.md` is root material for both renderings: images,
 sensations and the archetype's physics. It holds root material alone, since
@@ -333,12 +333,14 @@ the renderings, since both renderers read the mark. It is what both work from.
 
 Each rendering carries the mark by a rule its renderer chooses, as freely
 as it chooses its form. A rule is a reading and a carrier. The reading
-says what number is drawn from the positions: a position itself, the step
-forward from one to the next, a position's rank among its clause's own, a
-remainder. The carrier says what in the rendering holds each number. A
-rule is stated with its origin, its sense and its scale, fully enough that
-a person holding only the mark and the rule arrives at the same values. It
-need not be reversible: nobody has to read the letters back out of a
+says what is drawn from the positions. Take a position as a place on the
+wheel's scale of 26, a step forward from one position to the next (1 to
+25), a path joining stations in their order, the order in time or depth,
+the rank of a position from lowest to highest within its clause, or a
+remainder that fits the carrier's range. The carrier says what in the
+rendering holds each value. State the rule's origin, sense, and scale so
+a person holding only the mark and the rule arrives at the same values.
+The rule need not be reversible: nobody has to read the letters back out of a
 rendering. What makes the working is the chain from statement to mark to
 rendering, each step by a rule anyone can follow, and that is why the act
 works every rule again.
@@ -368,6 +370,12 @@ Five things are asked of a rule:
 - **Exact, and read back.** The built thing holds each value the rule
   gives, at the rule's precision, where its renderer can read it back.
   Each renderer's skill says from what.
+
+On 2026-12-31 at 11:45 UTC the operator ended the 2026-12-07 requirement
+that each rendering give the formula a form no recent work gave it.
+Mechanical defenses against habit breed habits and narrow what a maker
+can reach. The formula stays in the mark, and its form follows the
+evocation.
 
 A rule that makes a size (a length, a count, a duration) has a floor above
 zero by its form, a base and then the value times a step, for every zero a
@@ -405,10 +413,13 @@ Pujie's, Suno's, and the keeper's tools for the two renderings. The act
 calls the keeper for the song's send, the moment the song is ready.
 
 A renderer reads a file by its absolute path alone, and cannot list a
-folder. So the act hands a renderer the absolute path of the working's
-folder, its name and its station's slug, or that its station has no name yet,
-and the absolute path of every other working's folder whose `stage` is not `published`, from the `working.toml`
-files the opening read, and these alone. A folder whose `working.toml` holds
+folder. The act gives a computer renderer the absolute path of
+`.agents/escapewheel.org/craft/` under the root of `sigil-workings` for the files its
+skill names. It also gives the absolute path of the working's folder, its
+name and its station's slug, or that its station has no name yet, and the
+absolute path of every other working's folder whose `stage` is not
+`published`, from the `working.toml` files the opening read, and these
+alone. A folder whose `working.toml` holds
 `answers` goes to the song's renderer alone. Keep `placement-notes.md` in
 the act's reads alone.
 
@@ -643,8 +654,8 @@ step the folder shows it reached.
      hyphens, as the site's addresses do. Any other title goes back to the
      renderer.
 
-   Whatever goes back is mended in the plan `song-notes.md` holds as well,
-   whole, since a cast taken up later sends what the notes hold. Read the
+   The renderer follows Step 3 of its skill to mend whatever goes back,
+   since a cast taken up later sends what the notes hold. Read the
    plan there once it is mended, and give the word on it once the rule
    stands, every row agrees, and both checks are clear.
 
@@ -731,9 +742,9 @@ Where the working's draft is retired, read the published entry with the
 and the lyrics under `## Lyrics`. Those are the credit and lyrics the
 package takes where the draft's song file is gone.
 
-Only a renderer loads `pujie-sigils` or `suno-sigils`: a rendering's skill
-is followed by its renderer alone, so each rendering is written by a
-session that has held that rendering alone.
+Each renderer alone loads its own skill and takes up `palate` at the
+point that skill directs. Each rendering is written in the context that
+has held that rendering alone.
 
 ## Read the wear back
 

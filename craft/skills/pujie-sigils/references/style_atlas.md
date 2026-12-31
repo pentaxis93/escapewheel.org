@@ -4,57 +4,52 @@ A living palette of horology: the clocks and watches of every era, culture, and 
 
 ---
 
-## The Five Orthogonal Axes
+## Ways of telling time
 
-Any face is a point in a five-dimensional space. Mix freely across axes, pairing each lineage with whichever layout serves the archetype:
+The visual lineage gives the form, line, and color. The timekeeping
+topology gives the arrangement of time on the dial.
 
-1. **Visual Lineage** — The horological tradition governing form, line, and color: an era, a culture, a workshop's craft, or an instrument school of clocks and watches.
-2. **Timekeeping Topology** — How time is structured on the dial:
-   - *Central Classic* (hour/minute/second hands from `(0, 0)`)
-   - *Wandering Hours* (hour numerals that travel along a minute arc, the current hour marking the minutes)
-   - *Regulator / Off-Center* (separated hour, minute, and seconds sub-zones)
-   - *Typographic / Jump Digital* (oversized numerals, stacked grids, word-clocks, or rolling apertures)
-   - *Orbital / Planetary* (floating discs, moons, or satellites tracking invisible paths)
-   - *Linear / Horizon* (horizontal or vertical bars, tides, meridians, or sliding vernier scales)
-   - *Cryptic / Minimal* (single hand, shadow-casting marker, or bare alignment cues)
-   - *Seasonal Hours* (temporal hours that stretch and shrink with the day's length, after the Japanese wadokei; hour plates or sundial lines that bunch and spread through the year)
-   - *Retrograde Fan* (a hand sweeps a bounded arc and snaps home at the wrap; the reset is the dial's one discontinuity)
-   - *Burning Trail* (time as a path consumed, after the incense-seal clock, the candle, and the clepsydra: a live front, spent trail behind, fresh trail ahead)
-3. **Surface & Polarity** — *Light-mode matte* (porcelain, white enamel, paper, grained silver, e-ink), *glossy craft* (grand feu enamel, lacquer, glass), *flat graphic* (pad-printed dial, engraved print, painted tin), *machined/mineral* (stone, raw brass, blued steel, brushed titanium), *luminous/electronic* (lume, Nixie, LED, retro-LCD, backlit cockpit glass), or *translucent/veiled* (opal glass, plique-à-jour, smoked or frosted sapphire, translucent enamel over guilloché: value by dilution and transmission, structure seen through a veil).
-4. **Density & Temperament** — From *ultra-spare emptiness* (one hand in vast negative space) to *ornate astronomical richness*; from *austere* to *playful, surreal, or electric*; and in tempo, from *still* through *stepped* to *flowing*.
-5. **The Mark's Rendering** — How the dial carries the mark the reduction gives: by a rule, a reading and a carrier, as `archetypal-invocation` asks of one. A reading draws a number from the mark's positions. These are material to work from, open to every combination:
-   - *Places* (each position as a place on a scale of 26: a station on a ring, a height, a distance along a line)
-   - *Moves* (the step forward from each position to the next; a clause holds a letter once, so a move is 1 to 25 and never 0)
-   - *Path* (the line through the positions in order, each leg joining two stations)
-   - *Order* (the positions as a sequence in time or in depth: which comes first, a phase or a period for each)
-   - *Rank* (where each position stands among its clause's own, lowest to highest)
+- *Central Classic* (hour/minute/second hands from `(0, 0)`)
+- *Wandering Hours* (hour numerals that travel along a minute arc, the current hour marking the minutes)
+- *Regulator / Off-Center* (separated hour, minute, and seconds sub-zones)
+- *Typographic / Jump Digital* (oversized numerals, stacked grids, word-clocks, or rolling apertures)
+- *Orbital / Planetary* (floating discs, moons, or satellites tracking invisible paths)
+- *Linear / Horizon* (horizontal or vertical bars, tides, meridians, or sliding vernier scales)
+- *Cryptic / Minimal* (single hand, shadow-casting marker, or bare alignment cues)
+- *Seasonal Hours* (temporal hours that stretch and shrink with the day's length, after the Japanese wadokei; hour plates or sundial lines that bunch and spread through the year)
+- *Retrograde Fan* (a hand sweeps a bounded arc and snaps home at the wrap; the reset is the dial's one discontinuity)
+- *Burning Trail* (time as a path consumed, after the incense-seal clock, the candle, and the clepsydra: a live front, spent trail behind, fresh trail ahead)
 
-   The 26 stations of a full ring, each position with its angle forward from the rule's origin, in degrees to one decimal place, so that the commonest reading is a lookup and not a division:
+## The mark's carriers
 
-   ```text
-    0   0.0    1  13.8    2  27.7    3  41.5    4  55.4    5  69.2    6  83.1
-    7  96.9    8 110.8    9 124.6   10 138.5   11 152.3   12 166.2   13 180.0
-   14 193.8   15 207.7   16 221.5   17 235.4   18 249.2   19 263.1   20 276.9
-   21 290.8   22 304.6   23 318.5   24 332.3   25 346.2
-   ```
+Read *A rendering's rule* in [Archetypal Invocation](../../archetypal-invocation/SKILL.md#a-renderings-rule).
 
-   A carrier is the property of the dial that holds a number. The order of the wish's positions is itself carried: by place round the dial, by depth, or in time. Six carriers hold a run of numbers in order, and so can carry the wish:
-   - *Proportion* (the numbers as a ratio of lengths, widths, radii, areas, angles, line weights, or sizes of type)
-   - *Strata* (a number for each layer, nested or stacked: chapter rings, the tiers of a stepped dial, coats of enamel, a movement's stacked bridges, the steps of one tone)
-   - *Station* (the number as a place on a scale, as a single mark sits there: a pip's station on a chapter ring, a jewel's height on a bridge, the hour at which the hands complete a form)
-   - *Rhythm* (the numbers as a pattern of intervals: the lengths of the gaps in a sequence, the beat at which an escapement's tick breaks)
-   - *Notation* (the number written in a code: the lit segments of a display, the lit cells of a word grid, a numeral set on a jump disc)
-   - *Period & Phase* (the number as time: a loop's seconds, two motions in the ratio of two numbers, the lag between echoes)
+The 26 stations of a full ring, each position with its angle forward from the rule's origin, in degrees to one decimal place, so that the commonest reading is a lookup and not a division:
 
-   Four hold one number each. They suit the formula's count, and carry the wish only where each position has a form of its own:
-   - *Symmetry* (the number as an order of turning or a number of sides: a guilloché rosette's lobes, a bezel's facets, the petals of a flinqué field)
-   - *Winding* (the number as a frequency in space: the turns of a hairspring, the lobes of a rose-engine curve, the waves of a Côtes de Genève band, the pitch of an engine-turned pattern or a moiré)
-   - *Line Topology* (the number as what a connected line does: its crossings, its closed loops, its branches)
-   - *Tally* (the number as that many separate like marks, in a row, a ring, or a field)
+```text
+ 0   0.0    1  13.8    2  27.7    3  41.5    4  55.4    5  69.2    6  83.1
+ 7  96.9    8 110.8    9 124.6   10 138.5   11 152.3   12 166.2   13 180.0
+14 193.8   15 207.7   16 221.5   17 235.4   18 249.2   19 263.1   20 276.9
+21 290.8   22 304.6   23 318.5   24 332.3   25 346.2
+```
 
-On the fifth axis, the carrier belongs to the lineage's grammar as much as its line and color do, so ask first how the lineage itself would hold the mark. One form may carry several parts of the mark, and a part can live inside another's form. *Tally* along the rim, and *Station* as bare ticks round it, are what a dial offers first, since a dial is already a ring of marks: take them where the archetype's own medium marks that way, and reach further into the lineage's grammar everywhere else.
+A carrier is the property of the dial that holds a number. The order of the wish's positions is itself carried: by place round the dial, by depth, or in time. Six carriers hold a run of numbers in order, and so can carry the wish:
+- *Proportion* (the numbers as a ratio of lengths, widths, radii, areas, angles, line weights, or sizes of type)
+- *Strata* (a number for each layer, nested or stacked: chapter rings, the tiers of a stepped dial, coats of enamel, a movement's stacked bridges, the steps of one tone)
+- *Station* (the number as a place on a scale, as a single mark sits there: a pip's station on a chapter ring, a jewel's height on a bridge, the hour at which the hands complete a form)
+- *Rhythm* (the numbers as a pattern of intervals: the lengths of the gaps in a sequence, the beat at which an escapement's tick breaks)
+- *Notation* (the number written in a code: the lit segments of a display, the lit cells of a word grid, a numeral set on a jump disc)
+- *Period & Phase* (the number as time: a loop's seconds, two motions in the ratio of two numbers, the lag between echoes)
 
-Evocative channels, the sixth dimension in `SKILL.md`, are orthogonal to all five axes here, and `SKILL.md`'s *Evocative Channels: The Face Receives* says how each is found and judged. Every bracketed tag a recipe or idiom below names, a time tag such as `[day_in_year]`, `[h24]`, or `[unix_ms]` and a received one alike, is an example: confirm its name, units, and range in `listDataTags` at build time.
+Four hold one number each. They suit the formula's count, and carry the wish only where each position has a form of its own:
+- *Symmetry* (the number as an order of turning or a number of sides: a guilloché rosette's lobes, a bezel's facets, the petals of a flinqué field)
+- *Winding* (the number as a frequency in space: the turns of a hairspring, the lobes of a rose-engine curve, the waves of a Côtes de Genève band, the pitch of an engine-turned pattern or a moiré)
+- *Line Topology* (the number as what a connected line does: its crossings, its closed loops, its branches)
+- *Tally* (the number as that many separate like marks, in a row, a ring, or a field)
+
+The carrier belongs to the lineage's grammar as much as its line and color do, so ask first how the lineage itself would hold the mark. One form may carry several parts of the mark, and a part can live inside another's form. *Tally* along the rim, and *Station* as bare ticks round it, are what a dial offers first, since a dial is already a ring of marks: take them where the archetype's own medium marks that way, and reach further into the lineage's grammar everywhere else.
+
+Every bracketed tag a recipe or idiom below names, a time tag such as `[day_in_year]`, `[h24]`, or `[unix_ms]` and a received one alike, is an example. Confirm its name, units, and range in `listDataTags` at build time.
 
 ---
 

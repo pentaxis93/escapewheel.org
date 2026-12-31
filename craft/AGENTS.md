@@ -16,8 +16,11 @@ A circle reads them, and the city changes them.
   `description` says what the skill is for and what calls it, such as a
   phrase that begins a prompt, since a harness reads only the description to
   decide when to load the skill.
-- A file a skill draws on is in its `references/` directory and is named in
-  its text by that path. The skills name each other by name.
+- A file a skill draws on lives in a skill's `references/` directory and
+  has a path from a skill's text, directly or through its references.
+  Qualify a path in prose to another skill's reference with the skill
+  that holds it. Resolve Markdown links from the document with the link.
+  The skills name each other by name.
 - The skills are written in American English.
 - A skill never names the operator's own record. The Wheel's Architecture
   is read from `escapewheel.org`, and a working's notes are written in its
@@ -69,6 +72,11 @@ The repository's `bin/check` also runs the quota meter's tests.
   placement, is in `archetypal-invocation`'s `references/placement.md`.
   Two copies of a rule drift apart, and a model follows whichever it
   reads.
+- **Each part speaks for itself.** On 2026-12-31 the operator extended one
+  home for each rule to descriptions, so the parts can evolve without
+  breaking how they join. A file, atlas, skill, or tool says what it holds.
+  Where another part needs it, give its name or path and the moment to go
+  there.
 - **A skill encourages.** Each line names the act or the quality it means
   to call up, and a line that would forbid an act states the quality
   wanted in its place: in magic, as in hypnotism, there are really no

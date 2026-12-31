@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Checks the repository's tracked tree, from its root, against the rules its
 documents state that a program can read: each skill's frontmatter, and that it
-parses as YAML; the files its references/ hold, each named by its own skill and
-each one named present; both again for a skill kept outside skills/; every
+parses as YAML; the files reachable from the skills through their references,
+including skills kept outside skills/; every
 skill listed in the README;
 the plugin manifests the README describes; the relative links of the documents;
 American spelling in the skills; the letter wheel as the skills print it; and
@@ -302,15 +302,14 @@ def frontmatter(path, text):
 apart = sorted(os.path.dirname(p) for p in FILES
                if p.endswith("/SKILL.md") and not p.startswith("skills/"))
 
-skill_texts = {}
-for skill, path in ([(s, f"skills/{s}/SKILL.md") for s in skills]
-                    + [(os.path.basename(d), f"{d}/SKILL.md") for d in apart]):
+skill_dirs = [f"skills/{skill}" for skill in skills] + apart
+for directory in skill_dirs:
+    skill = os.path.basename(directory)
+    path = f"{directory}/SKILL.md"
     if path not in FILES:
         fail(f"skills/{skill}", "has no tracked SKILL.md")
         continue
     text = read(path)
-    if path.startswith("skills/"):
-        skill_texts[skill] = text
     fields = frontmatter(path, text)
     if fields is None:
         continue
@@ -323,55 +322,6 @@ for skill, path in ([(s, f"skills/{s}/SKILL.md") for s in skills]
         fail(path, "has no description")
     elif len(description) > 1024:
         fail(path, f"its description is {len(description)} characters, more than 1024")
-
-# The references: each mention names a file that is there, in the skill the
-# mention names or else in the skill whose text it is, and each file is named
-# in its own skill's text by its path.
-MENTION = re.compile(
-    r"(?:`([a-z0-9-]+)`'s\s+)?`?(?<![\w/.-])(?:\./|skills/([a-z0-9-]+)/)?"
-    r"references/([A-Za-z0-9_./-]*[A-Za-z0-9_-])"
-)
-references = {skill: sorted(p[len(f"skills/{skill}/references/"):] for p in FILES
-                            if p.startswith(f"skills/{skill}/references/"))
-              for skill in skills}
-# A skill kept outside skills/: its own mentions of references/ name its own
-# directory's, and each of those files is named in its SKILL.md.
-apart_references = {d: sorted(p[len(f"{d}/references/"):] for p in FILES
-                              if p.startswith(f"{d}/references/"))
-                    for d in apart}
-
-checked = sorted(p for p in FILES
-                 if p.endswith(".md") and not p.startswith("docs/superpowers/"))
-for path in checked:
-    text = read(path)
-    home = path.split("/")[1] if path.startswith("skills/") else None
-    own = next((d for d in apart if path.startswith(f"{d}/")), None)
-    for m in MENTION.finditer(text):
-        owner, ref = m.group(2) or m.group(1) or home, m.group(3)
-        where = f"{path}:{line_of(text, m.start())}"
-        if owner is None and own is not None:
-            if ref not in apart_references[own]:
-                fail(where, f"names references/{ref}, which {own} does not hold")
-        elif owner is None:
-            fail(where, f"names references/{ref} without the skill that holds it")
-        elif owner not in skills:
-            fail(where, f"names references/{ref} of '{owner}', which is no skill")
-        elif ref not in references[owner]:
-            fail(where, f"names references/{ref}, which {owner} does not hold")
-
-for skill, refs in references.items():
-    named = {m.group(3) for m in MENTION.finditer(skill_texts.get(skill, ""))
-             if (m.group(2) or m.group(1) or skill) == skill}
-    for ref in refs:
-        if ref not in named:
-            fail(f"skills/{skill}/references/{ref}",
-                 f"is not named in {skill}'s SKILL.md by its path")
-for d, refs in apart_references.items():
-    named = {m.group(3) for m in MENTION.finditer(read(f"{d}/SKILL.md"))
-             if not (m.group(2) or m.group(1))}
-    for ref in refs:
-        if ref not in named:
-            fail(f"{d}/references/{ref}", f"is not named in {d}/SKILL.md by its path")
 
 # The README's skill tables enumerate the tracked skills.
 listed = set()
@@ -432,15 +382,57 @@ LINK = re.compile(
     r"|^ {0,3}\[[^\]]+\]:[ \t]*(<[^>]*>|\S+)",
     re.MULTILINE,
 )
+# Resolve Markdown destinations from the document and paths in prose from
+# the owning skill. Read each destination once, as a link.
+MENTION = (
+    r"(?:`(?P<possessor>[a-z0-9-]+)`'s\s+)?`?(?<![\w/.-])"
+    r"(?:\./|skills/(?P<qualified_skill>[a-z0-9-]+)/)?"
+    r"references/(?P<reference>[A-Za-z0-9_./-]*[A-Za-z0-9_-])"
+)
+LINK_OR_MENTION = re.compile(f"{LINK.pattern}|{MENTION}", re.MULTILINE)
+checked = sorted(p for p in FILES
+                 if p.endswith(".md") and not p.startswith("docs/superpowers/"))
+reference_prefixes = tuple(f"{directory}/references/" for directory in skill_dirs)
+references = {p for p in FILES if p.startswith(reference_prefixes)}
+linked_references = {}
 for path in checked:
     text = read(path)
-    for m in LINK.finditer(text):
-        target = (m.group(1) or m.group(2)).strip("<>")
-        if re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target) or target.startswith("#"):
+    home = next((directory for directory in skill_dirs if path.startswith(f"{directory}/")), None)
+    links = linked_references[path] = set()
+    for m in LINK_OR_MENTION.finditer(text):
+        where = f"{path}:{line_of(text, m.start())}"
+        link = m.group(1) or m.group(2)
+        if link:
+            target = link.strip("<>")
+            if re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target) or target.startswith("#"):
+                continue
+            resolved = os.path.normpath(os.path.join(os.path.dirname(path), target.split("#")[0]))
+            if resolved not in FILES and resolved not in DIRS:
+                fail(where, f"links to {target}, which is not in the repository")
+            if resolved in references:
+                links.add(resolved)
             continue
-        resolved = os.path.normpath(os.path.join(os.path.dirname(path), target.split("#")[0]))
-        if resolved not in FILES and resolved not in DIRS:
-            fail(f"{path}:{line_of(text, m.start())}", f"links to {target}, which is not in the repository")
+        skill = m.group("qualified_skill") or m.group("possessor")
+        owner = f"skills/{skill}" if skill else home
+        ref = f"references/{m.group('reference')}"
+        if owner is None:
+            fail(where, f"names {ref} without the skill that holds it")
+            continue
+        target = os.path.normpath(f"{owner}/{ref}")
+        if target not in references:
+            fail(where, f"names {target}, which is not a tracked skill reference")
+        else:
+            links.add(target)
+
+reachable = set()
+pending = [f"{directory}/SKILL.md" for directory in skill_dirs]
+while pending:
+    path = pending.pop()
+    targets = linked_references.get(path, set()) - reachable
+    reachable.update(targets)
+    pending.extend(targets)
+for path in sorted(references - reachable):
+    fail(path, "is not reachable from a tracked SKILL.md")
 
 # The skills are written in American English: a list of spellings that are
 # British and not American.
@@ -461,12 +453,18 @@ BRITISH = re.compile(
     r"|practis(?:e|ed|es|ing)|sceptic\w*|mould\w*|smoulder\w*)\b",
     re.IGNORECASE,
 )
+WITNESS_QUOTE = re.compile(r'“[^”]*”|"[^"]*"')
+WITNESS_NAMES = re.compile(r"\b(?:Theory of Colours|Poetry Translation Centre)\b")
 for path in checked:
-    if not path.startswith("skills/"):
-        continue
-    text = read(path)
-    for m in BRITISH.finditer(text):
-        fail(f"{path}:{line_of(text, m.start())}", f"'{m.group(0)}' is not American spelling")
+    if path.startswith("skills/") or "/references/" in path:
+        for n, line in enumerate(read(path).splitlines(), start=1):
+            if line.startswith("- **Witness:**"):
+                line = WITNESS_QUOTE.sub("", line)
+                line = LINK.sub(lambda m: m.group().replace(m.group(1), "") if m.group(1)
+                                else m.group(), line)
+                line = WITNESS_NAMES.sub("", line)
+            for m in BRITISH.finditer(line):
+                fail(f"{path}:{n}", f"'{m.group(0)}' is not American spelling")
 
 # The letter wheel, as the craft prints it. A circle works every mark from
 # these by hand, so a slip here is a slip in every working after it: the table
@@ -546,7 +544,7 @@ for m in RUN.finditer(wheel):
 atlas = read(ATLAS) if ATLAS in FILES else ""
 stations = fenced(atlas, "text", "The 26 stations of a full ring")
 if stations is None:
-    fail(ATLAS, "prints no stations of the ring under its fifth axis")
+    fail(ATLAS, "prints no stations of the ring under the mark's carriers")
 elif stations.split() != [t for i in range(26) for t in (str(i), f"{i * 360 / 26:.1f}")]:
     fail(ATLAS, "its 26 stations are not each position's 26th of a turn, in "
                 "degrees to one decimal place")
