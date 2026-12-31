@@ -187,36 +187,6 @@ Write each reason once. Keep the wish and mark in `intent.md`, the rule
 where each maker writes it, and the section private. Nothing changes the
 entry, a finished casting, or what a maker may read of another working.
 
-### The copy for the circle
-
-Plan first for an ordinary Gemini chat and second for a Gemini Task if
-available. The liaison reads the December decisions as requiring both
-makers in one chat with separate contexts. A second chat splits the act.
-Playing two roles in one context gives the first work to the second maker.
-
-Cut one installable skill from the built tree. Under its single root put
-`SKILL.md`, `skills/`, and `voice/`, as follows.
-
-- The root `SKILL.md` names the skill and directs the act to
-  `skills/circle-opening/SKILL.md` for opening and
-  `skills/archetypal-invocation/SKILL.md` for the build. Open files on
-  demand. In chat, resolve craft paths from this root. Reading the
-  installed copy needs neither a checkout nor a local command.
-- From `craft/skills/` take the complete directories
-  `circle-opening`, `archetypal-correspondences`, `archetypal-invocation`,
-  `pujie-sigils`, `suno-sigils`, `palate`, `field-notes`,
-  `field-notes-voice`, `working-note`, and `circle-closing`. This includes
-  both old atlases, the ten new face and song pages, both drawings, and
-  `skills/palate/references/what-it-is-made-of.md`.
-- Take only `voice/voice.md` and `voice/voice-passages.md` from the voice
-  directory. Leave film, maintainer material, and working files out.
-
-Install the skill. The project reports a ten-file limit for an attached
-zip. Check the installed copy against the project’s limits of at most
-100 files, under 100 MB total, and under 10 MB for the opening skill file.
-Give each renderer only its own inputs and access to the pages it uses.
-Preserve the start order and the act’s check before the cast.
-
 ## Tests
 
 - Compare imports byte for byte with the updated files. The project
@@ -258,15 +228,6 @@ inputs each run received.
 Neither test showed two independent makers in an ordinary chat, rendered
 drawings, or a full build.
 
-Before casting, repeat the no-wish trial with the built pack. Inspect
-the two runs and their inputs where visible. Check each maker’s seven
-last lines, both drawings, and a concrete sketch against the brief and
-pages. If interrupted, check that each resumes in place. The liaison
-has requested the ordinary chat trial. If the chat cannot keep makers
-apart, report the limit to the liaison for the operator. A Task can
-serve when available under the same conditions. Only the operator can
-relax either condition.
-
 ## The records
 
 Put the December 31 principle beside “One home for each rule” in
@@ -287,10 +248,13 @@ is separate. Reading by path lets this part stand alone.
 
 ## Completion
 
-The checked craft lands on main outside circle hours. The face and song
-pack is ready before Banishing and the film page before its maker starts.
-The ordinary chat trial remains open with the liaison. A failure holds
-that use of the pack for the operator’s answer.
+The checked craft lands on main outside circle hours, before Banishing's
+makers begin. On 2026-12-31 at 14:12 UTC the liaison withdrew the design's
+section on assembling a chat pack. The Escape Wheel project already
+assembles its own from the merged craft and starts from the wish's
+address on its station page, as the operator decided on 2026-12-27. The
+build ends at the checked merge. Tell the liaison which commit merged
+so the project can take it up.
 
 ## The outside review
 
@@ -323,15 +287,12 @@ I chose the following as designer.
   cost of one move. Follow actual file links in the check so the shared
   pages and drawings need no duplicate list.
 - Give computer makers the craft root once. It lets them read the same
-  files as the pack without a dependency on harness registration.
+  files without a dependency on harness registration.
 - Keep the form separate and its late pointers inline. This leaves
   recovery instructions available throughout. Read prior casts after a
   fresh choice so they inform the comparison alone.
 - Reconcile at the final audit because a stop before Step 7 could lose
   the correction. With no keeper the plan is the only work to describe.
-- Install the whole face and song circle under one opening file. A
-  build-only subset would save space but omit steps of the same act.
-  Test a small pack first to distinguish reading from making.
 - Limit spelling exceptions to the cited spans so the check still
   catches mistakes in the surrounding prose and on the waiting page.
 - I proposed the ranges and common readings above to leave one place
@@ -350,7 +311,7 @@ Name the act or quality wanted so the line calls it to mind.
 Keep every answer, witness, and link as supplied.
 A changed answer needs the operator’s approval. Return a flaw in the
 section to the project. Keep sacred words, beings, images, and ceremonies
-out of additions. Keep private sources out of the craft and the pack.
+out of additions. Keep private sources out of the craft.
 
 ## Library
 

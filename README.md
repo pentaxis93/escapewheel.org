@@ -429,7 +429,7 @@ numbers.
 | [0049](docs/adr/0049-a-station-s-page-is-its-primer-and-a-harmonic-s-address-is-its-name.md) | A station's page is its primer, and a harmonic's address is its name | 2026-12-27; amended 2026-12-30 | Accepted, amended |
 | [0048](docs/adr/0048-an-insight-of-the-wheel-s-workings-is-a-record-of-its-own-shown-where-its-stations-stand.md) | An insight of the Wheel's workings is a record of its own, shown where its stations stand | 2026-12-23; amended 2026-12-27 and 2026-12-30 | Accepted, amended |
 | [0047](docs/adr/0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md) | A song may answer a closed face, as a working of its own | 2026-12-23 | Accepted |
-| [0046](docs/adr/0046-a-face-evokes-and-never-asks-the-wearer-to-act.md) | A face evokes and never asks the wearer to act | 2026-12-20 | Accepted |
+| [0046](docs/adr/0046-a-face-evokes-and-never-asks-the-wearer-to-act.md) | A face evokes and never asks the wearer to act | 2026-12-20; amended 2026-12-31 | Accepted, amended |
 | [0045](docs/adr/0045-a-correspondence-table-enters-by-admission-after-its-back-test.md) | A correspondence table enters by admission after its back test | 2026-12-19 and 2026-12-22 | Accepted |
 | [0044](docs/adr/0044-the-wheel-keeps-a-library-of-its-source-texts.md) | The Wheel keeps a library of its source texts | 2026-12-19, 2026-12-20, and 2026-12-22; amended 2026-12-23 | Accepted, amended |
 | [0043](docs/adr/0043-the-faces-packages-are-not-published.md) | The faces' packages are not published | 2026-12-20 | Accepted |

@@ -1,46 +1,14 @@
 # Sound Atlas
 
-A palette that widens a song's reach, the style atlas's twin for the song:
-an open range to draw from, as wide as the song calls for. Loaded whole in
-`suno-sigils`' Step 3. Breadth is the distance between grammars, not their
-number.
+Draw on the grammars, recipes, and idioms as the song calls for.
 
-## The Axes
+## The mark's carriers
 
-The seven dimensions of `suno-sigils`, each with the range a song may take
-along it. A song stands at one point on each, chosen for its archetype and
-in contrast to the songs before it.
-
-1. **Lineage:** the grammars below, grouped by how the voice stands in
-   them: a voice alone, a leader and many, voices woven, a voice inside a
-   cycle, time unfolding, and music made in the mix.
-2. **Form:** strophic, the same tune for each verse; a refrain that returns;
-   call and response; a round or canon; a litany, one line returning with
-   its changes; a cycle the voice rides; through-composed, nothing
-   returning. The grammars also offer ways to unfold and end a form.
-3. **Voice:** one voice or many; in unison, in harmony, or interlocking;
-   sung, chanted, spoken, or between; close to the ear or far off; low to
-   high; plain to ornamented; with words, or wordless on open vowels or a
-   held tone.
-4. **Rhythm, meter and tempo:** from free and unmetered, through a slow
-   walking pulse, to a driving groove; duple, triple, compound, or additive
-   and uneven meters; slow, moderate or fast, as felt.
-5. **Harmony and mode:** a drone alone; a mode and its final; major or
-   minor; open fifths and seconds; a short cycle of chords; a harmony that
-   moves away and returns home.
-6. **Room and production:** dry and close; a small wooden room; a stone
-   hall; open air with its echo; an electric wash; the voice near or far in
-   the mix; and how much is left silent.
-7. **The mark's rendering:** the rule by which the lyric carries the mark,
-   a reading and a carrier, as `archetypal-invocation` asks of one.
-   Readings, as material to work from: the positions as places on a scale
-   of 26; the steps forward from each to the next, 1 to
-   25; their order in time; each one's rank among its clause's own; a
-   remainder that folds them into a singable range. Carriers, each a
-   hypothesis until a cast has used it: sections (a clause as a section or
-   a group of them); lines (their number in a section, and their order);
-   words (how many a line holds); returns (which line or word comes back,
-   and when); and syllables, where `suno-sigils`' gate admits them.
+Read *A rendering's rule* in [Archetypal Invocation](../../archetypal-invocation/SKILL.md#a-renderings-rule).
+Carriers, each a hypothesis until a cast has used it: sections (a clause
+as a section or a group of them), lines (their number in a section and
+their order), words (how many a line holds), returns (which line or word
+comes back and when), and syllables, where `suno-sigils`' gate admits them.
 
 ## The Grammars
 
@@ -62,8 +30,7 @@ gives the cast's settings in the terms of Suno's live tool:
 - A grammar whose voices are alone, or have percussion alone under them,
   names on a line of its own, **Bed**, the instrument its third notch puts
   under the voices, in six words at most.
-- `style_influence` and `weirdness` go inside `controls`, each a fraction
-  from 0 to 1.
+- `style_influence` and `weirdness` go inside `controls`.
 - `vocal_gender` is `male` or `female`. A recipe that names neither omits it,
   and the model chooses.
 - A recipe leaves `duration` unset: the song's length is the lyric's, by

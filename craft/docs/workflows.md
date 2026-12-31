@@ -8,8 +8,8 @@ it](../skills/archetypal-invocation/SKILL.md#the-workings-number-on-the-thread).
 | Act | Entry point | Result |
 | --- | --- | --- |
 | Formulate a wish | [`archetypal-correspondences`](../skills/archetypal-correspondences/SKILL.md), with `archetypal-invocation` | `intent.md`, the placement ground, and the first three entry sections at the lock |
-| Build from the lock, resume a lift, or gather a late rendering | [`archetypal-invocation`](../skills/archetypal-invocation/SKILL.md#a-build), with `pujie-sigils` and `suno-sigils` in the renderers | Marks, face and song, and placement. A validated face brings the working to `built`. |
-| Build a song that answers a closed face | [The answering build](../skills/archetypal-invocation/SKILL.md#an-answering-build), with `suno-sigils` | A working of its own. Its kept song brings it to `built`. |
+| Build from the lock, resume a lift, or gather a late rendering | [`archetypal-invocation`](../skills/archetypal-invocation/SKILL.md#a-build), with `pujie-sigils` and `suno-sigils` in the renderers | Each renderer takes up `palate` after working the mark. The face, song, and placement are gathered as they stand. A validated face brings the working to `built`. |
+| Build a song that answers a closed face | [The answering build](../skills/archetypal-invocation/SKILL.md#an-answering-build), with `suno-sigils` | The renderer takes up `palate` after working the mark. The kept song brings the answering working to `built`. |
 | Repair a placement or take a later request about a song | [`archetypal-invocation`](../skills/archetypal-invocation/SKILL.md#a-build) | The act gathers the changed parts and keeps the existing stage. |
 | Keep or read an observation | [`working-note`](../skills/working-note/SKILL.md) and, for a reading, [`archetypal-invocation`](../skills/archetypal-invocation/SKILL.md#read-the-wear-back) | The observation and any requested reading. A first observation brings a built working to `wearing`. |
 | Close Field Notes or take a published wear's notes up again | [`field-notes`](../skills/field-notes/SKILL.md), with `field-notes-voice` | The act shows the public text. Its record governs the close and the later re-pass. |
@@ -20,6 +20,10 @@ reads its quota, and finds the act and working. [`circle-closing`](../skills/cir
 keeps what was said in the circle, records its reading and what waits, and
 pushes the work. The entry routine in escapewheel.org's `docs/new-entry.md`
 carries the draft to the site and records `published` in its working folder.
+
+The face's Step 7 keeps its choices in `crafting-notes.md` after validation.
+The song's Step 3 keeps its choices in `song-notes.md` before the cast,
+and Step 5 brings them true to the keeper.
 
 ## The entry's sections
 

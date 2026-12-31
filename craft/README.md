@@ -1,60 +1,10 @@
 # The craft
 
-The [style atlas](skills/pujie-sigils/references/style_atlas.md) gives
-recipes for watch faces drawn from 47 traditions of clocks and watches.
-The [sound atlas](skills/suno-sigils/references/sound_atlas.md) gives
-recipes for songs in 40 musical grammars. Each atlas stands on its own.
-A designer or an agent can read and adapt either, with or without a
-*sigil*, a mark made from the letters of a wish.
-
-## The style atlas
-
-In the ship's watch, № 6 in the atlas, the sand runs through the glass
-in half an hour. At each turn of the glass the bell is struck. Eight
-bells mark the end of the four-hour watch.
-
-The recipe for Pujie, the watch-face design app, draws the two bulbs
-of the glass. Each cuts a rectangle of sand to the shape of the bulb.
-As the upper rectangle shrinks, the lower one grows. A fine line draws
-the falling thread of sand. Eight circles down the side of the dial
-count the bells.
-
-The atlas runs in eight parts from time told by shadow, water, fire,
-and sand to the digital watch. Five choices vary independently in a
-face. They are the tradition that gives the dial its forms, the
-arrangement of time on the dial, the surface and its light and dark,
-the density and temper of the design, and the way it carries the mark.
-Five standards of craft and twelve ways of working in Watch Face Format,
-the watch's own language for drawing a face, follow the recipes.
-
-The atlas borrows a tradition's forms and ornament. Sacred scripts
-and texts stay in sacred use, and deities, sacred figures, and named
-sacred diagrams stay with their traditions.
-
-Building from the recipes takes Pujie. An agent building a face needs
-Pujie's Model Context Protocol (MCP) connection, through which it
-operates the app, a phone with AI assistants enabled in Pujie, and a
-Wear OS watch. The last section of [Pujie Sigils](skills/pujie-sigils/SKILL.md)
-records the limits of the hardware, the connection, and Watch Face
-Format.
-
-## The sound atlas
-
-In a sea shanty, one of the work songs in the atlas, the leader
-varies the call. The crew sings the same answer each time. The pull
-falls on the answer.
-
-The atlas groups 40 musical grammars in six families by the place of
-the voice in the music. Each grammar gives the form of a song, how it
-may unfold and end, and a recipe for Suno, the app that generates the
-music. Each recipe is a hypothesis. A flag marks a point to listen
-for. In the work song the crew's answer stands in parentheses after
-each line. The atlas has only one report of how Suno reads those
-parentheses.
-
-Generating a song takes a Suno account. The advanced controls in the
-recipes need a plan that grants them. [Suno Sigils](skills/suno-sigils/SKILL.md)
-gives the listening tests by which a recording is kept.
+The [style atlas](skills/pujie-sigils/references/style_atlas.md) and
+[sound atlas](skills/suno-sigils/references/sound_atlas.md) can be read
+and adapted with or without a *sigil*, a mark made from the letters of a
+wish. The [film atlas](film-sigils/references/film_atlas.md) is here for
+the film's maker.
 
 ## A working
 
@@ -97,7 +47,7 @@ working's page on escapewheel.org.
 
 ## The skills
 
-The nine skills are best read and adapted for use outside the circle.
+The skills can be read and adapted outside the circle.
 Running them as written takes access to private working folders, a
 Git submodule, and private tools. The [map of the circle](docs/workflows.md)
 gives the skills, files, and order of work for each act.
@@ -111,6 +61,7 @@ Each skill has a directory under [`skills/`](skills/) in the
 | --- | --- |
 | `archetypal-correspondences` | [Formulates the wish](skills/archetypal-correspondences/SKILL.md) from the archetype, the state the working names, to the locked statement beginning `THIS MY WISH`, and writes the entry's first three sections. |
 | `archetypal-invocation` | [Holds the rules](skills/archetypal-invocation/SKILL.md) the formulation, the build, and the two rendering agents share. It reduces the locked statement to its mark, gathers both renderings, or the one song of a working that answers a closed face, places the working in the graph, and reads the wear back when asked. |
+| `palate` | [Gives each maker a stage for choosing](skills/palate/SKILL.md) after working the mark and before making anything. |
 | `pujie-sigils` | [Builds the face](skills/pujie-sigils/SKILL.md) in Pujie's phone app, from which the operator sends it to the watch, and writes the face's notes, the entry's Morphology (the account of its making), and its Reflections where the craft changed. |
 | `suno-sigils` | [Renders the statement as a song](skills/suno-sigils/SKILL.md) through Suno, keeps the audio, and writes the song's notes and the entry's Song and Sonic Transmutation (the song's part of the Morphology). |
 
@@ -184,7 +135,7 @@ keeps the recording and sends it to the operator's phone.
 The circle uses a checkout of this repository as a Git submodule
 at `.agents/escapewheel.org`. A link for each skill under its
 `craft/skills/` goes in the project's `.agents/skills/`. Only
-Antigravity sessions started there have the nine skills. On Babbie
+Antigravity sessions started there load the skills. On Babbie
 the skills are the circle's alone, with no global links or
 installations. The opening brings the submodule to this repository's
 `main`, so a change here is live in the next circle.
@@ -192,7 +143,7 @@ installations. The opening brings the submodule to this repository's
 ### The plugin manifests
 
 For other harnesses and hosts the manifests describe the whole
-circle as one plugin, `sigil-craft`. It covers the nine skills under
+circle as one plugin, `sigil-craft`. It covers the skills under
 `skills/`. The glossary pass and the prose editor stand outside it.
 
 - Claude has [a plugin manifest](.claude-plugin/plugin.json) and
