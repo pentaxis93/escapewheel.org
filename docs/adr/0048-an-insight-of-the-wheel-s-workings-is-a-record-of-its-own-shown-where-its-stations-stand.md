@@ -4,7 +4,7 @@ Date: 2026-12-23
 
 ## Status
 
-Accepted, amended 2026-12-27, and 2026-12-30.
+Accepted, amended 2026-12-27 and 2026-12-30.
 
 Amended 2026-12-27 by the liaison's decision: an insight's texts are prose in
 paragraphs, with emphasis and with links written as `[words](address)`, to a

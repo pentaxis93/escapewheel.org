@@ -4,7 +4,7 @@ Date: 2026-12-02
 
 ## Status
 
-Accepted, amended 2026-12-05, 2026-12-06, 2026-12-16,, 2026-12-23, and 2026-12-30.
+Accepted, amended 2026-12-05, 2026-12-06, 2026-12-16, 2026-12-23, and 2026-12-30.
 
 Amended 2026-12-23 by
 [ADR 0047](0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md):

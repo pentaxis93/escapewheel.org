@@ -1174,15 +1174,17 @@ if (existsSync(join(root, "target/check-a/wheel/first-sequence/index.html"))) {
       const p = await context.newPage();
       await p.route("**/audio/*.mp3", route => route.fulfill({ path: join(root, "tools/test/song/silence.mp3"), contentType: "audio/mpeg" }));
       await p.goto(`${site.origin}/wheel/first-sequence/`);
+      await p.evaluate(() => document.fonts.ready);
       const nav = await p.evaluate(() => {
         const head = document.querySelector(".frame-head nav");
+        const foot = document.querySelector(".foot-path");
         const links = [...head.querySelectorAll("a")];
         const boxes = links.map(a => a.getBoundingClientRect());
         return {
           fits: document.documentElement.scrollWidth <= innerWidth,
           separated: boxes.every((a, i) => boxes.slice(i + 1).every(b => a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top)),
-          current: head.querySelectorAll('[aria-current="page"]').length === 1 && head.querySelector('[aria-current="page"]')?.getAttribute("href") === "/wheel/first-sequence/" && !head.querySelector('a[href="/wheel/"]').hasAttribute("aria-current"),
-          footer: !!document.querySelector('.foot-path a[href="/wheel/first-sequence/"][aria-current="page"]'),
+          current: head.querySelectorAll('[aria-current]').length === 1 && head.querySelector('[aria-current="page"]')?.getAttribute("href") === "/wheel/first-sequence/" && !head.querySelector('a[href="/wheel/"]').hasAttribute("aria-current"),
+          footer: foot.querySelectorAll("[aria-current]").length === 1 && !!foot.querySelector('a[href="/wheel/first-sequence/"][aria-current="page"]') && !foot.querySelector('a[href="/wheel/"]').hasAttribute("aria-current"),
         };
       });
       check(nav.fits && nav.separated && nav.current && nav.footer, `archive at ${width} px in ${colorScheme}: page and navigation fit and identify the current page`);
@@ -1197,7 +1199,10 @@ if (existsSync(join(root, "target/check-a/wheel/first-sequence/index.html"))) {
       const destinations = await links.evaluateAll(els => els.map(el => el.getAttribute("href")));
       let touch = true;
       for (const [index, destination] of destinations.entries()) {
-        await links.nth(index).tap();
+        await Promise.all([
+          p.waitForEvent("framenavigated", { predicate: frame => frame === p.mainFrame() && new URL(frame.url()).pathname === destination, timeout: SETTLE_MS }),
+          links.nth(index).tap(),
+        ]);
         touch &&= new URL(p.url()).pathname === destination;
         await p.goto(`${site.origin}/wheel/first-sequence/`);
       }

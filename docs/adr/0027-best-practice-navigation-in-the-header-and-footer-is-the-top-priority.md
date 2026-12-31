@@ -4,7 +4,7 @@ Date: 2026-12-14
 
 ## Status
 
-Accepted, amended 2026-12-15, 2026-12-16,, three times on 2026-12-19, and 2026-12-30.
+Accepted, amended 2026-12-15, 2026-12-16, three times on 2026-12-19, and 2026-12-30.
 
 Amended 2026-12-19 by the project, on an observation of the operator's: the
 footer's map has five groups, named by what a reader is after, as the last
