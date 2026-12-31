@@ -2384,7 +2384,7 @@ fn home_count(n: usize, noun: &str) -> String {
 }
 
 impl<'a> HomeCards<'a> {
-    fn card(&self, id: &DestinationId, mixed: bool) -> HomeCard<'a> {
+    fn card(&self, id: &DestinationId, mixed: bool, mark_archived: bool) -> HomeCard<'a> {
         let pages = &self.destinations.pages;
         let page = &pages[id];
         let mut card = HomeCard {
@@ -2409,6 +2409,7 @@ impl<'a> HomeCards<'a> {
                     ..
                 },
             ) => {
+                card.archived = mark_archived && thread_in_first_sequence(*thread);
                 card.dial = self.faces.get(slug.as_str()).copied();
                 let mut kicker = Vec::new();
                 if mixed {
@@ -2522,17 +2523,14 @@ impl<'a> HomeCards<'a> {
         ids: impl IntoIterator<Item = &'id DestinationId>,
         class: &str,
         mixed: bool,
-        active: bool,
+        mark_archived: bool,
         html: &mut String,
         md: &mut String,
     ) -> bool {
         let mut has_audio = false;
         let _ = writeln!(html, "<ul class=\"card-row {class}\">");
         for id in ids {
-            let mut card = self.card(id, mixed);
-            card.archived = active
-                && class == "workings"
-                && matches!(&self.destinations.pages[id].kind, DestinationKind::Working { thread, .. } if *thread <= crate::check::FIRST_SEQUENCE_END);
+            let card = self.card(id, mixed, mark_archived);
             has_audio |= card.song.is_some();
             card.write(matches!(id, DestinationId::Working(_)), html, md);
         }
@@ -2728,7 +2726,7 @@ fn door(
                             row.ids(),
                             &format!("{}-cards", row.kind.name()),
                             row.kind == RowKind::Mix,
-                            active,
+                            false,
                             &mut html,
                             &mut md,
                         )
@@ -3373,9 +3371,12 @@ fn part_page(
     Ok((out, md))
 }
 
+fn thread_in_first_sequence(thread: u32) -> bool {
+    thread > 0 && !crate::check::current_thread(thread, Some(crate::check::FIRST_SEQUENCE_END))
+}
+
 fn in_first_sequence(entry: &Entry) -> bool {
-    entry.facts.thread > 0
-        && !crate::check::current_thread(entry.facts.thread, Some(crate::check::FIRST_SEQUENCE_END))
+    thread_in_first_sequence(entry.facts.thread)
 }
 
 fn sequence_insights(checked: &Checked, archived: bool) -> Vec<crate::insight::Insight> {
@@ -3945,11 +3946,10 @@ fn entry_page(
     entry: &Entry,
     face: Option<&Face>,
     settings: &Settings,
-    (parts, chord, apart): (&[Part], &[&Kept], Option<&Apart>),
+    (parts, chord, apart, archived): (&[Part], &[&Kept], Option<&Apart>, bool),
     (before, after, next_song): EntryPath,
     links: &Links,
     words: &Words,
-    archived: bool,
 ) -> Result<String, String> {
     let place = place(parts, entry.pictured());
     // The head says where the station stands and links to its page;
@@ -6373,11 +6373,15 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             entry,
             face,
             settings,
-            (parts, &chord, checked.apart.as_ref()),
+            (
+                parts,
+                &chord,
+                checked.apart.as_ref(),
+                active && in_first_sequence(entry),
+            ),
             (before, after, next_song),
             &entry_links,
             words,
-            active && in_first_sequence(entry),
         )
         .map_err(one)?;
         let path = entry_path(entry);

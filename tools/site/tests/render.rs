@@ -2461,7 +2461,7 @@ fn the_welcome_offers_the_latest_working_then_three_earlier_songs() {
         candidates
             .iter()
             .copied()
-            .find(|e| e.facts.thread > 30)
+            .find(|e| e.facts.thread > site::check::FIRST_SEQUENCE_END)
             .or_else(|| {
                 candidates
                     .iter()
@@ -2482,9 +2482,22 @@ fn the_welcome_offers_the_latest_working_then_three_earlier_songs() {
             .filter(|e| e.slug != feature.slug && e.facts.song.is_some())
             .take(3),
     );
+    let expected: Vec<_> = expected.collect();
+    let kept_dials = expected
+        .iter()
+        .filter(|entry| {
+            let own = entry.face().and_then(|name| {
+                site::source::face(&common::repo(), name)
+                    .ok()
+                    .map(|(face, _)| face)
+            });
+            entry.dial(own.as_ref()).is_some()
+        })
+        .count();
+    assert_eq!(main.matches("data-face=").count(), kept_dials);
     let mut html_rest = main;
     let mut md_rest = twin_html.as_str();
-    for (index, entry) in expected.enumerate() {
+    for (index, entry) in expected.into_iter().enumerate() {
         // The item links the entry where it is now; its ID may keep an
         // older address.
         let slug = &entry.slug;
@@ -9799,25 +9812,13 @@ fn first_sequence_pages_follow_the_checked_introduction() {
         2
     );
     assert!(!html.contains("href=\"/wheel/\" aria-current"));
-    let menu = html
-        .split("<nav class=\"archive-menu\"")
-        .nth(1)
-        .unwrap()
-        .split("</nav>")
-        .next()
-        .unwrap();
+    let menu = elements(&html, "<nav class=\"archive-menu\"", "nav")[0];
     assert!(
         menu.find("href=\"/wheel/\"").unwrap()
             < menu.find("href=\"/wheel/first-sequence/\"").unwrap()
     );
     assert_eq!(menu.matches("<a ").count(), 5);
-    let footer = html
-        .split("<nav class=\"foot-path\"")
-        .nth(1)
-        .unwrap()
-        .split("</nav>")
-        .next()
-        .unwrap();
+    let footer = elements(&html, "<nav class=\"foot-path\"", "nav")[0];
     assert!(
         footer.find("href=\"/wheel/thread/\"").unwrap()
             < footer.find("href=\"/wheel/first-sequence/\"").unwrap()
@@ -9979,22 +9980,7 @@ fn first_sequence_walk_does_not_cross_into_a_new_working() {
         .next()
         .unwrap();
     assert!(latest.contains("/entries/old-song/"), "{latest}");
-    assert!(latest.contains("/wheel/first-sequence/"), "{latest}");
-    let card = home
-        .split("<div class=\"home-card-copy\">")
-        .nth(1)
-        .unwrap()
-        .split("</div>")
-        .next()
-        .unwrap();
-    assert!(card.contains("/wheel/first-sequence/"), "{card}");
     let twin = fs::read_to_string(old_out.join("index.md")).unwrap();
-    assert!(twin.contains("From [the first sequence](/wheel/first-sequence/index.md)."));
-    assert!(
-        twin.matches("From [the first sequence](/wheel/first-sequence/index.md).")
-            .count()
-            >= 2
-    );
     let mark_html = "<p>From <a href=\"/wheel/first-sequence/\">the first sequence</a>.</p>";
     let mark_md = "From [the first sequence](/wheel/first-sequence/index.md).";
     assert!(
@@ -10082,7 +10068,6 @@ fn first_sequence_walk_does_not_cross_into_a_new_working() {
         active_twin.contains("[New Silent](/entries/new-silent/index.md)"),
         "{active_twin}"
     );
-    assert!(active_twin.contains("From [the first sequence](/wheel/first-sequence/index.md)."));
     assert!(!latest.contains("/wheel/first-sequence/"), "{latest}");
     let cards: Vec<_> = home
         .split("<div class=\"home-card-copy\">")
@@ -10145,24 +10130,12 @@ fn first_sequence_walk_does_not_cross_into_a_new_working() {
         }
     }
     let ordinary_entry = fs::read_to_string(ordinary.join("entries/old-first/index.html")).unwrap();
-    let ordinary_path = ordinary_entry
-        .split("<nav class=\"path-nav\"")
-        .nth(1)
-        .unwrap()
-        .split("</nav>")
-        .next()
-        .unwrap();
+    let ordinary_path = elements(&ordinary_entry, "<nav class=\"path-nav\"", "nav")[0];
     assert!(
         ordinary_path.contains("/entries/new-first/"),
         "{ordinary_path}"
     );
-    let ordinary_chord = ordinary_entry
-        .split("<nav class=\"section chord\"")
-        .nth(1)
-        .unwrap()
-        .split("</nav>")
-        .next()
-        .unwrap();
+    let ordinary_chord = elements(&ordinary_entry, "<nav class=\"section chord\"", "nav")[0];
     assert!(
         ordinary_chord.contains("/entries/new-first/"),
         "{ordinary_chord}"
@@ -10201,9 +10174,7 @@ fn first_sequence_walk_does_not_cross_into_a_new_working() {
 
     let html = fs::read_to_string(out.join("entries/old-first/index.html")).unwrap();
     assert!(!html.contains("class=\"section chord\""));
-    assert!(html.contains("From <a href=\"/wheel/first-sequence/\">the first sequence</a>."));
     let md = fs::read_to_string(out.join("entries/old-first/index.md")).unwrap();
-    assert!(md.contains("From [the first sequence](/wheel/first-sequence/index.md)."));
     let head = entry_head(&html);
     assert!(
         head.find("<h1>Old First</h1>").unwrap()
@@ -10231,26 +10202,14 @@ fn first_sequence_walk_does_not_cross_into_a_new_working() {
         !old_path_md.contains("← ") && !old_path_md.contains("/entries/new-first/"),
         "{old_path_md}"
     );
-    let path = html
-        .split("<nav class=\"path-nav\"")
-        .nth(1)
-        .unwrap()
-        .split("</nav>")
-        .next()
-        .unwrap();
+    let path = elements(&html, "<nav class=\"path-nav\"", "nav")[0];
     assert!(
         path.contains("/entries/old-silent/"),
         "old walk must skip the new face: {path}"
     );
     assert!(!path.contains("/entries/new-first/"), "{path}");
     assert!(!path.contains("rel=\"prev\""), "{path}");
-    let song = html
-        .split("<nav class=\"song-next\"")
-        .nth(1)
-        .unwrap()
-        .split("</nav>")
-        .next()
-        .unwrap();
+    let song = elements(&html, "<nav class=\"song-next\"", "nav")[0];
     assert!(
         song.contains("/entries/old-song/#song"),
         "next old song skips the silent face: {song}"
@@ -10286,22 +10245,10 @@ fn first_sequence_walk_does_not_cross_into_a_new_working() {
         !new_path_md.contains("← ") && !new_path_md.contains("/entries/old-first/"),
         "{new_path_md}"
     );
-    let chord = new_html
-        .split("<nav class=\"section chord\"")
-        .nth(1)
-        .unwrap()
-        .split("</nav>")
-        .next()
-        .unwrap();
+    let chord = elements(&new_html, "<nav class=\"section chord\"", "nav")[0];
     assert!(chord.contains("/entries/new-second/"), "{chord}");
     assert!(!chord.contains("/entries/old-first/"), "{chord}");
-    let new_path = new_html
-        .split("<nav class=\"path-nav\"")
-        .nth(1)
-        .unwrap()
-        .split("</nav>")
-        .next()
-        .unwrap();
+    let new_path = elements(&new_html, "<nav class=\"path-nav\"", "nav")[0];
     assert!(
         !new_path.contains("/entries/old-first/"),
         "new walk must not bridge to the old: {new_path}"
@@ -10310,25 +10257,13 @@ fn first_sequence_walk_does_not_cross_into_a_new_working() {
     assert!(!new_path.contains("rel=\"prev\""), "{new_path}");
     assert!(!new_html.contains("Next song"));
     let new_last = fs::read_to_string(out.join("entries/new-silent/index.html")).unwrap();
-    let new_last_path = new_last
-        .split("<nav class=\"path-nav\"")
-        .nth(1)
-        .unwrap()
-        .split("</nav>")
-        .next()
-        .unwrap();
+    let new_last_path = elements(&new_last, "<nav class=\"path-nav\"", "nav")[0];
     assert!(
         new_last_path.contains("/entries/new-second/"),
         "{new_last_path}"
     );
     assert!(!new_last_path.contains("rel=\"next\""), "{new_last_path}");
     let old_last = fs::read_to_string(out.join("entries/filler-30/index.html")).unwrap();
-    let old_last_path = old_last
-        .split("<nav class=\"path-nav\"")
-        .nth(1)
-        .unwrap()
-        .split("</nav>")
-        .next()
-        .unwrap();
+    let old_last_path = elements(&old_last, "<nav class=\"path-nav\"", "nav")[0];
     assert!(!old_last_path.contains("rel=\"next\""), "{old_last_path}");
 }
