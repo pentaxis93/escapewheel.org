@@ -75,4 +75,8 @@ consequences above foresee for a harmonic renamed after publication.
 
 ## Amendment of 2026-12-30: the first sequence
 
+On December 30 the operator gave priority to keeping the completed sequence
+together and making room for the next casting; they gave no separate reasons
+for the individual choices.
+
 Amended 2026-12-30. The operator limited the former workings at the two primers to a closing line, keeping the rest of each primer and its Sources. Current workings retain their ordinary listing. See [ADR 0051](0051-the-first-sequence-keeps-its-places-while-stations-open.md).

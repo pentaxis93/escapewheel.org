@@ -4,7 +4,7 @@ Date: 2026-12-06
 
 ## Status
 
-Accepted, amended 2026-12-06, 2026-12-07, 2026-12-08, 2026-12-13, 2026-12-14, 2026-12-15, and 2026-12-16, 2026-12-30.
+Accepted, amended 2026-12-06, 2026-12-07, 2026-12-08, 2026-12-13, 2026-12-14, 2026-12-15,, 2026-12-16, and 2026-12-30.
 
 Amended 2026-12-16 by [ADR 0034](0034-the-map-and-the-thread-are-separate.md). Stations use slug addresses and the Wheel links to its chronological Thread.
 
@@ -216,5 +216,10 @@ The original consequences below precede the split of Philosophy on December 13, 
   page, the Wheel's page, and the Philosophy page.
 
 ## Amendment of 2026-12-30: the first sequence
+
+On December 30 the operator gave priority to keeping the completed sequence
+together and making room for the next casting; they gave no separate reasons
+for the individual choices. The design chooses the eligible songs and retains
+the December 20 Libation exclusion, for which no reason was recorded.
 
 Amended 2026-12-30. The operator kept an eligible first-sequence face and song on the welcome until a new working appears, and asked that old cards be marked. The welcome exclusion continues. See [ADR 0051](0051-the-first-sequence-keeps-its-places-while-stations-open.md).

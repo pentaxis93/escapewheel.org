@@ -4,7 +4,7 @@ Date: 2026-12-14
 
 ## Status
 
-Accepted, amended 2026-12-15, 2026-12-16, and three times on 2026-12-19, 2026-12-30.
+Accepted, amended 2026-12-15, 2026-12-16,, three times on 2026-12-19, and 2026-12-30.
 
 Amended 2026-12-19 by the project, on an observation of the operator's: the
 footer's map has five groups, named by what a reader is after, as the last
@@ -153,5 +153,10 @@ groups stand five across, where the longest link fits its column. From
 footer's last line is unchanged.
 
 ## Amendment of 2026-12-30: the first sequence
+
+On December 30 the operator gave priority to keeping the completed sequence
+together and making room for the next casting; they gave no separate reasons
+for the individual choices. The December 15 navigation reason was that readers
+learn the structure by moving through it.
 
 Amended 2026-12-30. The first sequence receives navigation beside the Wheel, consistent with the December 15 reason that readers learn the structure by moving through it. See [ADR 0051](0051-the-first-sequence-keeps-its-places-while-stations-open.md).

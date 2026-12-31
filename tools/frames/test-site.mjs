@@ -912,7 +912,9 @@ window.ready = true;
           scroll: document.documentElement.scrollWidth,
           inner: innerWidth,
         }));
-        check(row.links.length === (existsSync(join(root, "target/check-a/wheel/first-sequence/index.html")) ? 5 : 4) && row.links.every((link, i) => row.links.slice(i + 1).every(other => link.right <= other.left || other.right <= link.left || link.bottom <= other.top || other.bottom <= link.top)), `${path} at ${width} px: navigation links do not overlap (${row.links.map(link => link.top)})`);
+        const activeArchive = existsSync(join(root, "target/check-a/wheel/first-sequence/index.html"));
+        const separated = row.links.every((link, i) => row.links.slice(i + 1).every(other => link.right <= other.left || other.right <= link.left || link.bottom <= other.top || other.bottom <= link.top));
+        check(row.links.length === (activeArchive ? 5 : 4) && separated && (activeArchive || row.links.every(link => link.top === row.links[0].top)), `${path} at ${width} px: navigation links do not overlap and the ordinary header stays on one row (${row.links.map(link => link.top)})`);
         check(row.links.every(link => link.lines <= 1.5), `${path} at ${width} px: each navigation label fits on one line (${row.links.map(link => link.lines)})`);
         check(row.scroll <= row.inner, `${path} at ${width} px: the page does not scroll sideways (${row.scroll} in ${row.inner})`);
       }
@@ -1164,6 +1166,61 @@ window.ready = true;
   }
   site.close();
 }
+if (existsSync(join(root, "target/check-a/wheel/first-sequence/index.html"))) {
+  const site = await serve(join(root, "target/check-a"));
+  for (const colorScheme of ["light", "dark"]) {
+    for (const [width, height] of [[390, 844], [360, 640]]) {
+      const context = await full.newContext({ viewport: { width, height }, colorScheme, hasTouch: true });
+      const p = await context.newPage();
+      await p.route("**/audio/*.mp3", route => route.fulfill({ path: join(root, "tools/test/song/silence.mp3"), contentType: "audio/mpeg" }));
+      await p.goto(`${site.origin}/wheel/first-sequence/`);
+      const nav = await p.evaluate(() => {
+        const head = document.querySelector(".frame-head nav");
+        const links = [...head.querySelectorAll("a")];
+        const boxes = links.map(a => a.getBoundingClientRect());
+        return {
+          fits: document.documentElement.scrollWidth <= innerWidth,
+          separated: boxes.every((a, i) => boxes.slice(i + 1).every(b => a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top)),
+          current: head.querySelectorAll('[aria-current="page"]').length === 1 && head.querySelector('[aria-current="page"]')?.getAttribute("href") === "/wheel/first-sequence/" && !head.querySelector('a[href="/wheel/"]').hasAttribute("aria-current"),
+          footer: !!document.querySelector('.foot-path a[href="/wheel/first-sequence/"][aria-current="page"]'),
+        };
+      });
+      check(nav.fits && nav.separated && nav.current && nav.footer, `archive at ${width} px in ${colorScheme}: page and navigation fit and identify the current page`);
+      const links = p.locator(".frame-head nav a");
+      await links.first().focus();
+      let keyboard = true;
+      for (let i = 1; i < await links.count(); i++) {
+        await p.keyboard.press("Tab");
+        keyboard &&= await links.nth(i).evaluate(el => el === document.activeElement);
+      }
+      check(keyboard, `archive at ${width} px in ${colorScheme}: keyboard reaches every header link`);
+      const destinations = await links.evaluateAll(els => els.map(el => el.getAttribute("href")));
+      let touch = true;
+      for (const [index, destination] of destinations.entries()) {
+        await links.nth(index).tap();
+        touch &&= new URL(p.url()).pathname === destination;
+        await p.goto(`${site.origin}/wheel/first-sequence/`);
+      }
+      check(touch, `archive at ${width} px in ${colorScheme}: every header link responds to touch`);
+      const players = p.locator(".archive-list audio");
+      check(await players.count() >= 2, `archive at ${width} px in ${colorScheme}: at least two songs are available`);
+      if (await players.count() >= 2) {
+        await players.evaluateAll(els => els.forEach(el => { el.muted = true; el.loop = true; }));
+        await players.nth(0).click({ position: { x: 19, y: 27 } });
+        await p.waitForFunction(() => !document.querySelectorAll('.archive-list audio')[0].paused);
+        await players.nth(1).click({ position: { x: 19, y: 27 } });
+        await p.waitForFunction(() => document.querySelectorAll('.archive-list audio')[0].paused && !document.querySelectorAll('.archive-list audio')[1].paused);
+        check(true, `archive at ${width} px in ${colorScheme}: playing another song pauses the first`);
+      }
+      const lastWell = p.locator(".archive-row .well").last();
+      await lastWell.scrollIntoViewIfNeeded();
+      await p.waitForFunction(() => document.querySelector('.archive-row:last-child .well')?.dataset.state === "drawn", null, { timeout: SETTLE_MS });
+      check(await lastWell.getAttribute("data-state") === "drawn", `archive at ${width} px in ${colorScheme}: the last face draws when reached`);
+      await context.close();
+    }
+  }
+  site.close();
+}
 {
   // A chord, in the made-up Wheel with chords bin/check rendered to
   // target/check-chord (tools/test/chord/): a station's faces stand
@@ -1221,6 +1278,15 @@ window.ready = true;
     await settle(p);
     const rows = await chords(p);
     check(rows.length > 0 && rows.every(even) && rows.every(ordered), `at 390 px, in ${colorScheme}, a chord's faces keep one size, in casting order (${rows.map(r => r.map(w => w.width.toFixed(0)).join("/")).join(", ")})`);
+    const occupied = await p.evaluate(() => [...document.querySelectorAll(".turn .station-faces .well")].map(face => {
+      const cell = face.closest(".turn").getBoundingClientRect();
+      const box = face.getBoundingClientRect();
+      return box.left >= cell.left - 1 && box.right <= cell.right + 1 && box.width >= 72;
+    }));
+    check(occupied.length > 0 && occupied.every(Boolean), `at 390 px, in ${colorScheme}, occupied faces fit their stations (${occupied.length})`);
+    await p.setViewportSize({ width: 360, height: 640 });
+    const threes = (await chords(p)).filter(row => row.length === 3);
+    check(threes.length > 0 && threes.every(row => row.every(face => Math.abs(face.top - row[0].top) < 1)), `at 360 px, in ${colorScheme}, three faces stand in one row`);
     const [apex] = rows;
     check(apex.length === 2 && Math.abs(apex[0].top - apex[1].top) < 1, `at 390 px, in ${colorScheme}, a chord of two stands in one row (tops ${apex.map(w => w.top.toFixed(0))})`);
     await context.close();
@@ -1691,13 +1757,7 @@ window.ready = true;
   await p.route("**/audio/*.mp3", route => route.fulfill({
     path: join(root, "tools/test/song/silence.mp3"), contentType: "audio/mpeg",
   }));
-  // On a phone of 360 px a station's three faces stand in one row, and at
-  // every width the method's rows of letters stay inside their block.
-  await p.setViewportSize({ width: 360, height: 800 });
-  await p.goto(`${site.origin}/wheel/hub/`);
-  const threes = await p.evaluate(() => [...document.querySelectorAll(".station-faces")].filter(row => row.children.length === 3)
-    .map(row => new Set([...row.children].map(li => Math.round(li.getBoundingClientRect().top))).size));
-  check(threes.length > 0 && threes.every(rows => rows === 1), `at 360 px a station's three faces stand in one row (${threes})`);
+  // At every width the method's rows of letters stay inside their block.
   for (const width of [320, 360, 768, 1280]) {
     await p.setViewportSize({ width, height: 800 });
     await p.goto(`${site.origin}/method/`);
@@ -2037,11 +2097,14 @@ window.ready = true;
             }
           } else {
             await p.goto(`${heard.origin}${e.station}`);
-            const station = await p.evaluate(name => ({
-              ledger: document.querySelector("main .part-head .up")?.getAttribute("href"),
-              working: [...document.querySelectorAll("main .telling a")].some(a => a.getAttribute("href") === `/entries/${name}/`),
-            }), e.name);
-            if (!station.working) problems.push(`${e.station} does not list ${e.name}`);
+            const station = await p.evaluate(({ name, archived }) => {
+              const href = `/entries/${name}/`;
+              const listed = [...document.querySelectorAll("main .telling li a")].some(a => a.getAttribute("href") === href);
+              const paragraphs = [...document.querySelectorAll("main article.part-page > p.telling")];
+              const closing = [...(paragraphs.at(-1)?.querySelectorAll("a") ?? [])].some(a => a.getAttribute("href") === href);
+              return { ledger: document.querySelector("main .part-head .up")?.getAttribute("href"), working: archived ? closing && !listed : listed };
+            }, e);
+            if (!station.working) problems.push(`${e.station} does not list ${e.name} in its ${e.archived ? "closing paragraph" : "Workings list"}`);
             ledger = station.ledger ?? "";
           }
           const [path, id] = ledger.split("#");

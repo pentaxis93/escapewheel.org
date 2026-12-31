@@ -17,6 +17,16 @@ records the decisions and their exact scope.
 
 ## Decision
 
+The operator decided on December 30 to keep numbers 1–30 together, begin
+again at 31, clear the former stations, retain an old face and song on the
+welcome until a new working appears, and move the old insights. The priority
+and absence of separate reasons are recorded above. Their December 15
+navigation decision serves readers learning the Wheel by moving through it;
+the December 20 Libation exclusion has no recorded reason. The details
+below include choices derived by the design: historical lists and derived
+occupancy, sequence-scoped chords and walks, placement by raising casting,
+and selection of eligible welcome publications, including silent new ones.
+
 The first sequence holds Thread numbers 1 through 30. The Thread keeps every
 working's number; the next sequence starts at 31. Historical station lists
 and the apart record remain the record of where castings were made. Once the

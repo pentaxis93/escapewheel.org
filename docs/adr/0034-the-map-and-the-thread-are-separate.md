@@ -4,7 +4,7 @@ Date: 2026-12-16
 
 ## Status
 
-Accepted, amended 2026-12-23, 2026-12-30.
+Accepted, amended 2026-12-23, and 2026-12-30.
 
 Amended 2026-12-23 by
 [ADR 0047](0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md):
@@ -132,5 +132,10 @@ it. The Thread keeps its place in every other point: it numbers a casting,
 and it has no part in naming the next.
 
 ## Amendment of 2026-12-30: the first sequence
+
+On December 30 the operator gave priority to keeping the completed sequence
+together and making room for the next casting; they gave no separate reasons
+for the individual choices. The operator chose the permanent numbering and
+clearing; the two sequence-scoped walks are a design choice.
 
 Amended 2026-12-30. The permanent Thread retains the first thirty and starts the next sequence at 31. Entry walks remain within their sequence, while the dial shows present station occupancy. See [ADR 0051](0051-the-first-sequence-keeps-its-places-while-stations-open.md).

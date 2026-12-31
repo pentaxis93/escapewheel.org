@@ -637,6 +637,12 @@ had a column to each of three tracks
 
 ### Station pages and card data
 
+When the first sequence is present, a station lists current workings in its
+Workings section and links its archived workings in a closing line. The
+domain ledger and dial show current occupancy, while each entry keeps its
+historical station link.
+
+
 When the Wheel has station pages, its own page and the footer lead to
 Stations at `/wheel/stations/`.
 The index reserves `/wheel/stations/` among the Wheel's routes and lists
@@ -656,8 +662,8 @@ station name to its page.
 The browser title and search result include the number so stations
 with the same name can be told apart. The page heading and card keep
 the name from the record, and the caption gives it context.
-Each station's published workings are linked in casting order, and a
-working links back to its station. Both editions follow these routes.
+Each station's current published workings are linked in casting order, and a
+working links back to its historical station. Both editions follow these routes.
 A record without a `caption` uses its `line` for the station page and card.
 A record without an account has its place in the domain ledger. The
 station path follows the pages that exist, and a working at a station
@@ -881,6 +887,11 @@ the glossary step.
 
 ### A station's faces
 
+The source list records historical membership. Once the archive is active,
+the renderer derives current occupancy from the Thread: numbers 1–30 remain
+in the record but no longer occupy the station.
+
+
 A station's `faces` lists the faces cast there by their directories under
 `faces/`, first cast first; a station that holds none has no `faces`. A
 face joins the list in the change that publishes its entry, and never
@@ -930,6 +941,12 @@ of its own, which the key names while the figure holds one.
 records the decision.
 
 ### The insights
+
+With the archive active, the casting that raised an insight determines its
+place: first-sequence insights move to the archive, with their IDs and
+evidence; later insights remain at their Map homes. Old page bookmarks still
+open those pages, but displaced fragments no longer land on the insight.
+
 
 An insight tells how faces, stations, or passes stand to each other, which no
 one working shows. Each is one record, `site/insights/<id>.toml`
@@ -1075,8 +1092,15 @@ stay, since neither holds a station.
 
 ### The two orders
 
-The site sets faces in two orders, and each serves its own pages. A third,
-the Thread, orders its own page alone, `/wheel/thread/`.
+When the archive is active, the stationed previous/next and next-song walks
+are partitioned by sequence; neither crosses the boundary. The Thread keeps
+all numbers. Until a new stationed working appears, the dial hand and latest
+lines are absent; thereafter they describe current castings.
+
+
+The Wheel's order and publication order serve different pages. The permanent
+Thread numbers castings and orders `/wheel/thread/`; it also identifies the
+first sequence when the archive is active.
 
 - **The Wheel's order** is the station's number, then casting order, and
   after every face that has a station, the faces with none, in the order
@@ -1969,6 +1993,14 @@ pixel. For the seven faces the home page held, when the map stood on it,
 this serves 1.8 MB where 2.9 MB is kept.
 
 ## Publishing
+
+The archive machinery can be on `main` while `site/copy/first-sequence.md`
+is absent: the ordinary Wheel continues to render and publish. The later
+content patch supplies that introduction and the approved editorial changes
+together. At cutover, compare the live site with the immediately preceding
+served site and record the before and after evidence using the
+[publication procedure](superpowers/plans/2026-12-30-first-sequence-archive-plan.md).
+
 
 From a clean checkout of the seed's canonical `main`:
 
