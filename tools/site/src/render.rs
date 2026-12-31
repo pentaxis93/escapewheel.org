@@ -370,6 +370,8 @@ struct Page<'a> {
     card_alt: Option<&'a str>,
     /// Whether it has a Markdown twin, `index.md`, beside it.
     twin: bool,
+    /// Whether this Research page offers its own feed.
+    research_feed: bool,
     /// The path of the part it is, or is in: a part's page, or an entry's.
     part: Option<&'a str>,
     /// The day it was published, when it is an entry.
@@ -1213,6 +1215,14 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
             ("canonical", &escape(&canonical)),
             ("card", &escape(&card)),
             ("twin", &twin),
+            (
+                "research_feed",
+                if meta.research_feed {
+                    "<link rel=\"alternate\" type=\"application/atom+xml\" title=\"Research · escapewheel.org\" href=\"/research/feed.xml\">\n"
+                } else {
+                    ""
+                },
+            ),
             ("og", &og),
             ("mark", &frame.mark),
             ("nav", &nav),
@@ -4112,6 +4122,10 @@ fn study_list(studies: &[Study]) -> (String, String) {
         study::DESCRIPTION
     );
     let mut md = twin::page(name, study::DESCRIPTION);
+    html.push_str(
+        "<p>Follow new research by <a href=\"/research/feed.xml\">its own feed</a>.</p>\n",
+    );
+    md.push_str("\nFollow new research by [its own feed](/research/feed.xml).\n");
     for study in studies {
         let (path, title) = (study.path(), &study.record.title);
         let _ = writeln!(
@@ -4956,6 +4970,10 @@ mod twin {
                 "\n## {name}\n\n- [{name}]({origin}{path}index.md): {}",
                 study::DESCRIPTION
             );
+            let _ = writeln!(
+                out,
+                "- [Research feed]({origin}/research/feed.xml): new research, as an Atom feed"
+            );
         }
         for study in studies {
             let link = station_md(
@@ -5035,6 +5053,67 @@ fn changed_day(entry: &Entry) -> String {
 
 fn updated(entry: &Entry, redirects: &Redirects) -> String {
     instant_of(&changed_day(entry), second(entry, redirects))
+}
+
+/// The correction count is seconds from the last change day, carrying into
+/// later days if a record has more corrections than seconds in a day.
+fn study_updated(study: &Study) -> String {
+    let date = study.record.last_change().date.expect("checked study date");
+    let (mut year, mut month, mut date_day) = (
+        u32::from(date.year),
+        u32::from(date.month),
+        u32::from(date.day),
+    );
+    let count = study.record.corrections.len();
+    for _ in 0..count / 86_400 {
+        let leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
+        let days = match month {
+            2 if leap => 29,
+            2 => 28,
+            4 | 6 | 9 | 11 => 30,
+            _ => 31,
+        };
+        date_day += 1;
+        if date_day > days {
+            date_day = 1;
+            month += 1;
+        }
+        if month > 12 {
+            month = 1;
+            year += 1;
+        }
+    }
+    instant_of(
+        &format!("{year:04}-{month:02}-{date_day:02}"),
+        (count % 86_400) as u32,
+    )
+}
+
+/// The Research feed is separate from the feed of the Wheel's entries.
+fn research_feed(settings: &Settings, studies: &[Study]) -> String {
+    let origin = escape(&settings.origin);
+    let latest = studies
+        .iter()
+        .map(study_updated)
+        .max()
+        .expect("nonempty studies");
+    let mut out = format!(
+        "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\">\n<title>Research · escapewheel.org</title>\n<subtitle>{}</subtitle>\n<id>{origin}/research/</id>\n<link rel=\"alternate\" href=\"{origin}/research/\"/>\n<link rel=\"self\" href=\"{origin}/research/feed.xml\"/>\n<updated>{latest}</updated>\n<author><name>escapewheel.org</name></author>\n",
+        escape(study::DESCRIPTION)
+    );
+    for study in studies {
+        let url = escape(&format!("{}{}", settings.origin, study.path()));
+        let published = instant_of(&day(&study.record.published), 0);
+        let updated = study_updated(study);
+        let _ = writeln!(
+            out,
+            "<entry>\n<title>{}</title>\n<id>{url}</id>\n<link rel=\"alternate\" href=\"{url}\"/>\n<link rel=\"alternate\" type=\"text/markdown\" href=\"{url}index.md\"/>\n<published>{published}</published>\n<updated>{updated}</updated>\n<summary>{}</summary>\n</entry>",
+            escape(&study.record.title),
+            escape(&study.opening)
+        );
+    }
+    out.push_str("</feed>\n");
+    out
 }
 
 /// An entry as the feed carries it: its statement, then its sections in the
@@ -6618,6 +6697,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 path,
                 title: &format!("{name} · escapewheel.org"),
                 description: study::DESCRIPTION,
+                research_feed: true,
                 card: home_card,
                 twin: true,
                 ..Page::default()
@@ -6634,6 +6714,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 path: &study.path(),
                 title: &format!("{} · escapewheel.org", study.record.title),
                 description: &study.opening,
+                research_feed: true,
                 card: home_card,
                 twin: true,
                 ..Page::default()
@@ -6853,6 +6934,14 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             .as_bytes(),
     )
     .map_err(one)?;
+    if !studies.is_empty() {
+        write(
+            out,
+            "research/feed.xml",
+            research_feed(settings, studies).as_bytes(),
+        )
+        .map_err(one)?;
+    }
     write(
         out,
         "llms.txt",
