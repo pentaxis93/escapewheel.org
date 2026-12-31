@@ -157,7 +157,7 @@ fn corrections_appear_in_order_and_set_the_last_change_day() {
         site.path(),
         "site/studies/lamp-oil.toml",
         "corrections = [{ day = 2027-02-01, changed = \"The oil was corrected.\" }]",
-        "corrections = [\n  { day = 2027-02-02, changed = \"First *detail* corrected.\" },\n  { day = 2027-02-02, changed = \"Second detail corrected.\" },\n]",
+        "corrections = [\n  { day = 2027-02-02, changed = \"First *detail* corrected.\" },\n  { day = 2027-02-02, changed = \"Second detail corrected.\\n\" },\n]",
     );
     let read = rendered(site.path());
     holds(
@@ -173,6 +173,8 @@ fn corrections_appear_in_order_and_set_the_last_change_day() {
 
 Corrected 2027-02-02: Second detail corrected.",
     );
+    assert!(read("research/lamp-oil/index.md").contains("Second detail corrected.\n\n"));
+    assert!(!read("research/lamp-oil/index.md").contains("Second detail corrected.\n\n\n"));
     assert!(read("sitemap.xml").contains("/research/lamp-oil/</loc><lastmod>2027-02-02</lastmod>"));
 }
 

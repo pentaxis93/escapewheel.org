@@ -469,11 +469,13 @@ pub(crate) fn inline(text: &str) -> Result<Vec<Event<'_>>, String> {
 
 pub(crate) fn opening(events: &[Event<'_>]) -> String {
     let mut out = String::new();
-    for event in events.iter().skip(1) {
+    let mut inside = false;
+    for event in events {
         match event {
-            Event::End(TagEnd::Paragraph) => break,
-            Event::Text(t) | Event::Code(t) => out.push_str(t),
-            Event::SoftBreak | Event::HardBreak => out.push(' '),
+            Event::Start(Tag::Paragraph) => inside = true,
+            Event::End(TagEnd::Paragraph) if inside => break,
+            Event::Text(t) | Event::Code(t) if inside => out.push_str(t),
+            Event::SoftBreak | Event::HardBreak if inside => out.push(' '),
             _ => {}
         }
     }
@@ -495,18 +497,7 @@ pub fn links(text: &str) -> Vec<String> {
 /// left out and its lines joined.
 #[must_use]
 pub fn first_paragraph(text: &str) -> String {
-    let mut out = String::new();
-    let mut inside = false;
-    for event in Parser::new_ext(text, Options::empty()) {
-        match event {
-            Event::Start(Tag::Paragraph) => inside = true,
-            Event::End(TagEnd::Paragraph) => break,
-            Event::Text(t) | Event::Code(t) if inside => out.push_str(&t),
-            Event::SoftBreak | Event::HardBreak if inside => out.push(' '),
-            _ => {}
-        }
-    }
-    out
+    opening(&Parser::new_ext(text, Options::empty()).collect::<Vec<_>>())
 }
 
 /// The words of each block quote in `text`, a soft break as a space.
@@ -621,6 +612,12 @@ fn allowed<'a>(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn opening_ignores_content_before_the_first_paragraph() {
+        let events = research("## Heading\n\nFirst *paragraph*.\n").unwrap();
+        assert_eq!(opening(&events), "First paragraph.");
+    }
 
     #[test]
     fn a_reading_heading_takes_only_its_id() {

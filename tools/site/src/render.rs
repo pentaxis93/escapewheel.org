@@ -4168,12 +4168,8 @@ fn study_page(
         .record
         .corrections
         .iter()
-        .map(|correction| {
-            let text = markdown::event_html(
-                markdown::inline(&correction.changed).expect("correction was checked"),
-            );
-            format!("<p>Corrected {}: {}</p>\n", time(&correction.day), text)
-        })
+        .zip(&study.corrections_html)
+        .map(|(correction, text)| format!("<p>Corrected {}: {}</p>\n", time(&correction.day), text))
         .collect();
     let html = format!(
         "<article class=\"method library\">\n<h1>{}</h1>\n<div class=\"published\">{}</div>\n{}{}</article>\n{}",
@@ -4202,7 +4198,7 @@ fn study_page(
             format!(
                 "Corrected {}: {}\n\n",
                 day(&correction.day),
-                correction.changed
+                correction.changed.trim()
             )
         })
         .collect();
