@@ -33,8 +33,25 @@ pub struct Record {
     /// The address of each pass it is about, on its domain's page.
     pub passes: Vec<String>,
     pub published: Datetime,
-    pub corrected: Option<Datetime>,
+    #[serde(default)]
+    pub corrections: Vec<Correction>,
     pub text: String,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Correction {
+    pub day: Datetime,
+    pub changed: String,
+}
+
+impl Record {
+    #[must_use]
+    pub fn last_change(&self) -> &Datetime {
+        self.corrections
+            .last()
+            .map_or(&self.published, |correction| &correction.day)
+    }
 }
 
 #[derive(Debug)]
@@ -126,12 +143,7 @@ pub fn check(
         if record.title.trim().is_empty() {
             problems.push(format!("{at}: title is blank"));
         }
-        check::days(
-            &at,
-            &record.published,
-            record.corrected.as_ref(),
-            &mut problems,
-        );
+        check::days(&at, &record.published, None, &mut problems);
         let mut about = Vec::new();
         for address in &record.passes {
             match passes.get(address) {

@@ -89,11 +89,13 @@ fn a_study_has_its_page_and_its_place() {
         ),
         (
             "research/lamp-oil/index.html",
-            r#"Published <time datetime="2027-01-05">2027-01-05</time> · Corrected <time datetime="2027-02-01">2027-02-01</time>"#,
+            r#"Published <time datetime="2027-01-05">2027-01-05</time> · About
+               <p>Corrected <time datetime="2027-02-01">2027-02-01</time>: The oil was corrected.</p>"#,
         ),
         (
             "research/lamp-oil/index.md",
-            "Published 2027-01-05 · Corrected 2027-02-01 · About [Pass 1",
+            "Published 2027-01-05 · About [Pass 1
+             Corrected 2027-02-01: The oil was corrected.",
         ),
         (
             "wheel/hub/index.html",
@@ -147,6 +149,32 @@ fn a_study_has_its_page_and_its_place() {
     ] {
         assert!(index.contains(held), "the search index holds no {held}");
     }
+}
+
+#[test]
+fn corrections_appear_in_order_and_set_the_last_change_day() {
+    let site = wheel();
+    change(
+        site.path(),
+        "site/studies/lamp-oil.toml",
+        "corrections = [{ day = 2027-02-01, changed = \"The oil was corrected.\" }]",
+        "corrections = [\n  { day = 2027-02-02, changed = \"First *detail* corrected.\" },\n  { day = 2027-02-02, changed = \"Second detail corrected.\" },\n]",
+    );
+    let read = rendered(site.path());
+    holds(
+        "research/lamp-oil/index.html",
+        &read("research/lamp-oil/index.html"),
+        r#"<p>Corrected <time datetime="2027-02-02">2027-02-02</time>: First <em>detail</em> corrected.</p>
+           <p>Corrected <time datetime="2027-02-02">2027-02-02</time>: Second detail corrected.</p>"#,
+    );
+    holds(
+        "research/lamp-oil/index.md",
+        &read("research/lamp-oil/index.md"),
+        "Corrected 2027-02-02: First *detail* corrected.
+
+Corrected 2027-02-02: Second detail corrected.",
+    );
+    assert!(read("sitemap.xml").contains("/research/lamp-oil/</loc><lastmod>2027-02-02</lastmod>"));
 }
 
 #[test]

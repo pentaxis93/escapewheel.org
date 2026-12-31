@@ -2,7 +2,7 @@
 title = "What the made-up lamps burn"
 passes = ["/wheel/hub/#pass-1-the-body"]
 published = 2027-01-05
-corrected = 2027-02-01
+corrections = [{ day = 2027-02-01, changed = "The oil was corrected." }]
 text = '''
 Every made-up lamp burns the same oil, and the books differ only in the wick.
 '''

@@ -4122,8 +4122,7 @@ fn study_list(studies: &[Study]) -> (String, String) {
     (html, md)
 }
 
-/// A study's line of facts: the day it was published, the day it was
-/// corrected where it has been, and the passes it is about. `time` sets a day,
+/// A study's line of facts: the day it was published and its passes. `time` sets a day,
 /// and `link` a pass's address and name.
 fn study_facts(
     study: &Study,
@@ -4131,9 +4130,6 @@ fn study_facts(
     link: impl Fn(&str, &str) -> String,
 ) -> String {
     let mut out = format!("Published {}", time(&study.record.published));
-    if let Some(corrected) = &study.record.corrected {
-        let _ = write!(out, " · Corrected {}", time(corrected));
-    }
     let about: Vec<String> = study
         .passes
         .iter()
@@ -4157,13 +4153,29 @@ fn study_page(
         href: study.path(),
         name: escape(&study.record.title),
     };
+    let corrections_html: String = study
+        .record
+        .corrections
+        .iter()
+        .map(|correction| {
+            let text = markdown::render(&correction.changed).unwrap_or_default();
+            format!(
+                "<p>Corrected {}: {}</p>\n",
+                time(&correction.day),
+                text.trim()
+                    .trim_start_matches("<p>")
+                    .trim_end_matches("</p>")
+            )
+        })
+        .collect();
     let html = format!(
-        "<article class=\"method library\">\n<h1>{}</h1>\n<div class=\"published\">{}</div>\n{}</article>\n{}",
+        "<article class=\"method library\">\n<h1>{}</h1>\n<div class=\"published\">{}</div>\n{}{}</article>\n{}",
         escape(title),
         study_facts(study, time, |path, name| format!(
             "<a href=\"{path}\">{}</a>",
             escape(name)
         )),
+        corrections_html,
         study.html,
         path_nav(
             before.map(step),
@@ -4175,11 +4187,24 @@ fn study_page(
         )
     );
     let link = |study: &Study| station_md(&study.record.title, &study.path());
+    let corrections_md: String = study
+        .record
+        .corrections
+        .iter()
+        .map(|correction| {
+            format!(
+                "Corrected {}: {}\n\n",
+                day(&correction.day),
+                correction.changed
+            )
+        })
+        .collect();
     let md = twin::page(
         title,
         &format!(
-            "{}\n\n{}\n{}",
+            "{}\n\n{}{}\n{}",
             study_facts(study, day, |path, name| station_md(name, path)),
+            corrections_md,
             study.record.text.trim_end(),
             twin::path_line(
                 before.map(link),
@@ -6725,8 +6750,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         sitemap_pages.push((study::LIST.0.to_owned(), None));
     }
     sitemap_pages.extend(studies.iter().map(|study| {
-        let record = &study.record;
-        let changed = day(record.corrected.as_ref().unwrap_or(&record.published));
+        let changed = day(study.record.last_change());
         (study.path(), Some(changed))
     }));
     let sitemap_order: BTreeMap<_, _> = sitemap_pages
