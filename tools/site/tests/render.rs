@@ -2405,8 +2405,6 @@ fn the_welcome_offers_the_latest_working_then_three_earlier_songs() {
     assert!(main.contains("<h1>A wish you can wear</h1>"));
     assert!(!main.contains("class=\"term\""));
     assert_eq!(main.matches("href=\"/feed.xml\"").count(), 2);
-    assert_eq!(main.matches("data-face=").count(), 4);
-    assert_eq!(main.matches("Press play for <cite>").count(), 1);
     let twin = fs::read_to_string(out.join("index.md")).unwrap();
     assert!(twin.starts_with("# A wish you can wear\n"));
     let twin_html = site::markdown::render(&twin).unwrap();
@@ -2454,28 +2452,56 @@ fn the_welcome_offers_the_latest_working_then_three_earlier_songs() {
     )));
     let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
     let items = feed_items(&feed);
-    let songs = items
-        .iter()
-        .skip(1)
-        .filter(|item| item.contains("rel=\"enclosure\""));
-    let expected = items.iter().take(1).chain(songs.take(3));
     let entries = site::source::entries(&common::repo()).0;
+    let active = common::repo().join("site/copy/first-sequence.md").exists();
+    let mut candidates: Vec<_> = entries.iter().collect();
+    candidates.sort_by_key(|e| (e.facts.published.date, e.facts.thread));
+    candidates.reverse();
+    let feature = if active {
+        candidates
+            .iter()
+            .copied()
+            .find(|e| e.facts.thread > 30)
+            .or_else(|| {
+                candidates
+                    .iter()
+                    .copied()
+                    .find(|e| e.face().is_some() && e.facts.song.is_some())
+            })
+    } else {
+        candidates.first().copied()
+    }
+    .unwrap();
+    assert_eq!(
+        main.matches("Press play for <cite>").count(),
+        usize::from(feature.facts.song.is_some())
+    );
+    let expected = std::iter::once(feature).chain(
+        candidates
+            .into_iter()
+            .filter(|e| e.slug != feature.slug && e.facts.song.is_some())
+            .take(3),
+    );
     let mut html_rest = main;
     let mut md_rest = twin_html.as_str();
-    for (index, item) in expected.enumerate() {
+    for (index, entry) in expected.enumerate() {
         // The item links the entry where it is now; its ID may keep an
         // older address.
-        let (_, link) = item
-            .split_once("rel=\"alternate\" href=\"https://escapewheel.org")
+        let slug = &entry.slug;
+        let item = items
+            .iter()
+            .find(|item| {
+                item.contains(&format!(
+                    "rel=\"alternate\" href=\"https://escapewheel.org/entries/{slug}/\""
+                ))
+            })
             .unwrap();
-        let slug = &entry_order(link)[0];
         let path = format!("/entries/{slug}/");
         html_rest = html_rest.split_once(&format!("href=\"{path}\"")).unwrap().1;
         md_rest = md_rest
             .split_once(&format!("href=\"{path}index.md\""))
             .unwrap()
             .1;
-        let entry = entries.iter().find(|e| e.slug == *slug).unwrap();
         // The opening keeps the line alone, and a card's body begins with
         // it, whatever claim the working comes to hold.
         let line = &entry.facts.line;
@@ -9909,4 +9935,207 @@ fn first_sequence_pages_follow_the_checked_introduction() {
             .unwrap()
             .contains("A different made-up introduction.")
     );
+}
+
+#[test]
+fn first_sequence_walk_does_not_cross_into_a_new_working() {
+    let s = site();
+    let root = s.path();
+    common::two_parts(root);
+    common::unkept_entry(root, 0, "old-first", "Old First");
+    common::published(root, "old-first", "2026-11-25");
+    common::unkept_entry(root, 1, "old-silent", "Old Silent");
+    common::unkept_entry(root, 2, "old-song", "Old Song");
+    common::answering_entry(root, "old-silent", "Old Answer");
+    common::unkept_entry(root, 2, "old-other", "Old Other");
+    for number in 6..=30 {
+        common::unkept_entry(
+            root,
+            2,
+            &format!("filler-{number}"),
+            &format!("Filler {number}"),
+        );
+    }
+    common::song(root, "old-first", None);
+    common::song(root, "old-song", None);
+    common::write(
+        root,
+        "site/copy/first-sequence.md",
+        "An earlier sequence.\n",
+    );
+    common::write(
+        root,
+        "site/copy/door.md",
+        "# Welcome\n\n[The Wheel](/wheel/)\n\n---\n\nMore workings\n\n---\n\n{{cards: domain hub}}\n",
+    );
+    let old_out = root.join("old-out");
+    rendered(root, &old_out, true);
+    let home = fs::read_to_string(old_out.join("index.html")).unwrap();
+    let latest = home
+        .split("<section class=\"latest\"")
+        .nth(1)
+        .unwrap()
+        .split("</section>")
+        .next()
+        .unwrap();
+    assert!(latest.contains("/entries/old-song/"), "{latest}");
+    assert!(latest.contains("/wheel/first-sequence/"), "{latest}");
+    let card = home
+        .split("<div class=\"home-card-copy\">")
+        .nth(1)
+        .unwrap()
+        .split("</div>")
+        .next()
+        .unwrap();
+    assert!(card.contains("/wheel/first-sequence/"), "{card}");
+    let twin = fs::read_to_string(old_out.join("index.md")).unwrap();
+    assert!(twin.contains("From [the first sequence](/wheel/first-sequence/index.md)."));
+    assert!(
+        twin.matches("From [the first sequence](/wheel/first-sequence/index.md).")
+            .count()
+            >= 2
+    );
+    common::unkept_entry(root, 0, "new-first", "New First");
+    common::song(root, "new-first", None);
+    common::unkept_entry(root, 0, "new-second", "New Second");
+    common::published(root, "new-second", "2026-11-25");
+    common::unkept_entry(root, 1, "new-silent", "New Silent");
+    common::published(root, "new-silent", "2026-12-01");
+    common::answering_entry(root, "old-other", "New Answer");
+    fs::remove_file(root.join("site/copy/first-sequence.md")).unwrap();
+    let ordinary = root.join("ordinary");
+    rendered(root, &ordinary, true);
+    common::write(
+        root,
+        "site/copy/first-sequence.md",
+        "An earlier sequence.\n",
+    );
+    let out = root.join("out");
+    rendered(root, &out, true);
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    let latest = home
+        .split("<section class=\"latest\"")
+        .nth(1)
+        .unwrap()
+        .split("</section>")
+        .next()
+        .unwrap();
+    assert!(latest.contains("/entries/new-silent/"), "{latest}");
+    let active_twin = fs::read_to_string(out.join("index.md")).unwrap();
+    assert!(
+        active_twin.contains("[New Silent](/entries/new-silent/index.md)"),
+        "{active_twin}"
+    );
+    assert!(active_twin.contains("From [the first sequence](/wheel/first-sequence/index.md)."));
+    let ordinary_feed = feed_items(&fs::read_to_string(ordinary.join("feed.xml")).unwrap());
+    let archive_feed = feed_items(&fs::read_to_string(out.join("feed.xml")).unwrap());
+    assert_eq!(ordinary_feed.len(), archive_feed.len());
+    for (before, after) in ordinary_feed.iter().zip(&archive_feed) {
+        for prefix in [
+            "<title>",
+            "<id>",
+            "<published>",
+            "<updated>",
+            "<link rel=\"enclosure\"",
+        ] {
+            let line = |item: &str| {
+                item.lines()
+                    .find(|line| line.starts_with(prefix))
+                    .map(str::to_owned)
+            };
+            assert_eq!(line(before), line(after), "feed identity changed: {prefix}");
+        }
+    }
+    let before_new = ordinary_feed
+        .iter()
+        .find(|item| item.contains("/entries/new-first/"))
+        .unwrap();
+    let after_new = archive_feed
+        .iter()
+        .find(|item| item.contains("/entries/new-first/"))
+        .unwrap();
+    assert!(before_new.contains("Chord at"), "{before_new}");
+    assert!(after_new.contains("Chord at"), "{after_new}");
+    assert!(after_new.contains("/entries/new-second/"), "{after_new}");
+    assert!(!after_new.contains("/entries/old-first/"), "{after_new}");
+
+    let html = fs::read_to_string(out.join("entries/old-first/index.html")).unwrap();
+    assert!(!html.contains("class=\"section chord\""));
+    assert!(html.contains("From <a href=\"/wheel/first-sequence/\">the first sequence</a>."));
+    let md = fs::read_to_string(out.join("entries/old-first/index.md")).unwrap();
+    assert!(md.contains("From [the first sequence](/wheel/first-sequence/index.md)."));
+    let path = html
+        .split("<nav class=\"path-nav\"")
+        .nth(1)
+        .unwrap()
+        .split("</nav>")
+        .next()
+        .unwrap();
+    assert!(
+        path.contains("/entries/old-silent/"),
+        "old walk must skip the new face: {path}"
+    );
+    assert!(!path.contains("/entries/new-first/"), "{path}");
+    let song = html
+        .split("<nav class=\"song-next\"")
+        .nth(1)
+        .unwrap()
+        .split("</nav>")
+        .next()
+        .unwrap();
+    assert!(
+        song.contains("/entries/old-song/#song"),
+        "next old song skips the silent face: {song}"
+    );
+    assert!(!song.contains("/entries/new-first/"), "{song}");
+    let old_answer = fs::read_to_string(out.join("entries/old-answer/index.html")).unwrap();
+    assert!(old_answer.contains("/entries/old-song/#song"));
+    let new_answer = fs::read_to_string(out.join("entries/new-answer/index.html")).unwrap();
+    assert!(!new_answer.contains("Next song"));
+
+    let new_html = fs::read_to_string(out.join("entries/new-first/index.html")).unwrap();
+    let chord = new_html
+        .split("<nav class=\"section chord\"")
+        .nth(1)
+        .unwrap()
+        .split("</nav>")
+        .next()
+        .unwrap();
+    assert!(chord.contains("/entries/new-second/"), "{chord}");
+    assert!(!chord.contains("/entries/old-first/"), "{chord}");
+    let new_path = new_html
+        .split("<nav class=\"path-nav\"")
+        .nth(1)
+        .unwrap()
+        .split("</nav>")
+        .next()
+        .unwrap();
+    assert!(
+        !new_path.contains("/entries/old-first/"),
+        "new walk must not bridge to the old: {new_path}"
+    );
+    assert!(new_path.contains("/entries/new-second/"), "{new_path}");
+    assert!(!new_html.contains("Next song"));
+    let new_last = fs::read_to_string(out.join("entries/new-silent/index.html")).unwrap();
+    let new_last_path = new_last
+        .split("<nav class=\"path-nav\"")
+        .nth(1)
+        .unwrap()
+        .split("</nav>")
+        .next()
+        .unwrap();
+    assert!(
+        new_last_path.contains("/entries/new-second/"),
+        "{new_last_path}"
+    );
+    assert!(!new_last_path.contains("rel=\"next\""), "{new_last_path}");
+    let old_last = fs::read_to_string(out.join("entries/filler-30/index.html")).unwrap();
+    let old_last_path = old_last
+        .split("<nav class=\"path-nav\"")
+        .nth(1)
+        .unwrap()
+        .split("</nav>")
+        .next()
+        .unwrap();
+    assert!(!old_last_path.contains("rel=\"next\""), "{old_last_path}");
 }

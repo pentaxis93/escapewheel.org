@@ -2326,6 +2326,7 @@ struct HomeCard<'a> {
     body: Option<String>,
     footing: Vec<String>,
     song: Option<HomeCardSong>,
+    archived: bool,
 }
 
 struct HomeCardSong {
@@ -2395,6 +2396,7 @@ impl<'a> HomeCards<'a> {
             body: Some(page.description()).filter(|body| !body.is_empty()),
             footing: Vec::new(),
             song: None,
+            archived: false,
         };
         let touchstones = home_touchstones(page);
         match (id, &page.kind) {
@@ -2520,13 +2522,17 @@ impl<'a> HomeCards<'a> {
         ids: impl IntoIterator<Item = &'id DestinationId>,
         class: &str,
         mixed: bool,
+        active: bool,
         html: &mut String,
         md: &mut String,
     ) -> bool {
         let mut has_audio = false;
         let _ = writeln!(html, "<ul class=\"card-row {class}\">");
         for id in ids {
-            let card = self.card(id, mixed);
+            let mut card = self.card(id, mixed);
+            card.archived = active
+                && class == "workings"
+                && matches!(&self.destinations.pages[id].kind, DestinationKind::Working { thread, .. } if *thread <= crate::check::FIRST_SEQUENCE_END);
             has_audio |= card.song.is_some();
             card.write(matches!(id, DestinationId::Working(_)), html, md);
         }
@@ -2573,6 +2579,12 @@ impl HomeCard<'_> {
             let _ = writeln!(html, "<p class=\"home-card-summary\">{}</p>", escape(body));
             lines.push(door_line(body));
         }
+        if self.archived {
+            html.push_str(
+                "<p>From <a href=\"/wheel/first-sequence/\">the first sequence</a>.</p>\n",
+            );
+            lines.push("From [the first sequence](/wheel/first-sequence/index.md).".to_owned());
+        }
         if working {
             html.push_str("</div>\n");
         }
@@ -2606,14 +2618,29 @@ fn door(
     settings: &Settings,
     entries: &[Kept],
     destinations: &Destinations,
+    active: bool,
 ) -> Result<(String, String), String> {
     let greeting = door_links(copy.source[copy.greeting.clone()].trim(), essays);
     let welcome = markdown::render(&greeting)?;
     let mut html = format!("<div class=\"door\">\n<div class=\"door-copy\">\n{welcome}</div>\n");
     let mut md = format!("{greeting}\n");
-    let mut recent = publication_order(entries);
+    let candidates: Vec<_> = publication_order(entries).collect();
+    let feature = if active {
+        candidates
+            .iter()
+            .copied()
+            .find(|(e, _)| !in_first_sequence(e))
+            .or_else(|| {
+                candidates
+                    .iter()
+                    .copied()
+                    .find(|(e, _)| e.face().is_some() && e.facts.song.is_some())
+            })
+    } else {
+        candidates.first().copied()
+    };
     let mut has_audio = false;
-    if let Some((entry, face)) = recent.next() {
+    if let Some((entry, face)) = feature {
         let page = door_destination(destinations, DestinationId::Working(entry.slug.clone()))?;
         let path = &page.path;
         let name = &page.title;
@@ -2649,6 +2676,12 @@ fn door(
                 song_path(settings, song)
             );
         }
+        if active && in_first_sequence(entry) {
+            html.push_str(
+                "<p>From <a href=\"/wheel/first-sequence/\">the first sequence</a>.</p>\n",
+            );
+            md.push_str("\nFrom [the first sequence](/wheel/first-sequence/index.md).\n");
+        }
         html.push_str("</section>\n");
     }
     html.push_str("</div>\n");
@@ -2670,14 +2703,18 @@ fn door(
                     })
                     .collect(),
             };
-            let earlier: Vec<_> = recent
+            let earlier: Vec<_> = candidates
+                .into_iter()
+                .filter(|(entry, _)| {
+                    feature.is_none_or(|(featured, _)| entry.slug != featured.slug)
+                })
                 .filter(|(entry, _)| entry.facts.song.is_some())
                 .take(3)
                 .map(|(entry, _)| DestinationId::Working(entry.slug.clone()))
                 .collect();
             if !earlier.is_empty() {
                 md.push('\n');
-                has_audio |= cards.row(&earlier, "workings", false, &mut html, &mut md);
+                has_audio |= cards.row(&earlier, "workings", false, active, &mut html, &mut md);
             }
             for block in directory {
                 match block {
@@ -2691,6 +2728,7 @@ fn door(
                             row.ids(),
                             &format!("{}-cards", row.kind.name()),
                             row.kind == RowKind::Mix,
+                            active,
                             &mut html,
                             &mut md,
                         )
@@ -3911,6 +3949,7 @@ fn entry_page(
     (before, after, next_song): EntryPath,
     links: &Links,
     words: &Words,
+    archived: bool,
 ) -> Result<String, String> {
     let place = place(parts, entry.pictured());
     // The head says where the station stands and links to its page;
@@ -3950,6 +3989,9 @@ fn entry_page(
     }
     let _ = write!(head, "<div class=\"working-id\">{}</div>", casting(entry));
     let _ = writeln!(head, "<h1>{}</h1>", escape(&entry.facts.name));
+    if archived {
+        head.push_str("<p>From <a href=\"/wheel/first-sequence/\">the first sequence</a>.</p>\n");
+    }
     // What the station is: its line, from the site's own telling of its part;
     // or, for a face with no station, its own line.
     let line = match entry.apart_line() {
@@ -4455,9 +4497,13 @@ mod twin {
         (parts, chord, apart): (&[Part], &[&Kept], Option<&Apart>),
         (before, after, next_song): EntryPath,
         words: &Words,
+        archived: bool,
     ) -> String {
         let place = place(parts, entry.pictured());
         let mut out = format!("# {}\n", entry.facts.name);
+        if archived {
+            out.push_str("\nFrom [the first sequence](/wheel/first-sequence/index.md).\n");
+        }
         // A face with no station's own line and note, as its page's head
         // gives them, and its place: the Wheel's section of such faces.
         if let (Some(a), Some(line)) = (&entry.apart, entry.apart_line()) {
@@ -5032,7 +5078,13 @@ fn feed_content(entry: &Entry, settings: &Settings, links: &Links) -> Result<Str
 /// order, each linked to its entry. A face published later is never added,
 /// so an item, once it has gone out, does not change; the item of a
 /// station's first face has no line.
-fn chord_line(entry: &Entry, parts: &[Part], entries: &[Kept], origin: &str) -> String {
+fn chord_line(
+    entry: &Entry,
+    parts: &[Part],
+    entries: &[Kept],
+    origin: &str,
+    active: bool,
+) -> String {
     if let Some(answered) = &entry.answered {
         return format!(
             "<p>Answers <a href=\"{}{}\">{}</a></p>\n",
@@ -5047,6 +5099,7 @@ fn chord_line(entry: &Entry, parts: &[Part], entries: &[Kept], origin: &str) -> 
     let published = day(&entry.facts.published);
     let of: Vec<&Kept> = entries_of(place.station, entries)
         .into_iter()
+        .filter(|(e, _)| !active || in_first_sequence(e) == in_first_sequence(entry))
         .filter(|(e, _)| e.slug == entry.slug || day(&e.facts.published) < published)
         .collect();
     if of.len() < 2 {
@@ -5082,6 +5135,7 @@ fn feed(
     entries: &[(Entry, Option<Face>)],
     links: &Links,
     words: &Words,
+    active: bool,
 ) -> Result<String, String> {
     let latest = entries
         .iter()
@@ -5138,7 +5192,7 @@ fn feed(
         );
         let content = format!(
             "{}{}",
-            chord_line(entry, parts, entries, &settings.origin),
+            chord_line(entry, parts, entries, &settings.origin, active),
             feed_content(entry, settings, &section_links(links, &names, parts, entry),)?
         );
         if !content.is_empty() {
@@ -5738,7 +5792,8 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
 
     let title = "<h1 class=\"label\">escapewheel.org</h1>\n";
     let (home, home_md) = if let Some(copy) = &checked.welcome {
-        let (mut html, md) = door(copy, essays, settings, entries, destinations).map_err(one)?;
+        let (mut html, md) =
+            door(copy, essays, settings, entries, destinations, active).map_err(one)?;
         if !copy.source.trim_start().starts_with("# ") {
             html.insert_str(0, title);
         }
@@ -6276,6 +6331,13 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     // no neighbor on it.
     let walk = walked(entries);
     for (entry, face) in entries {
+        let walk: Vec<_> = walk
+            .iter()
+            .copied()
+            .filter(|(candidate, _)| {
+                !active || in_first_sequence(candidate) == in_first_sequence(entry)
+            })
+            .collect();
         // Where the face that pictures it stands on the path.
         let at = walk
             .iter()
@@ -6300,7 +6362,12 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         let chord: Vec<&Kept> = entry
             .face()
             .and_then(|face| place(parts, face))
-            .map(|p| entries_of(p.station, entries))
+            .map(|p| {
+                entries_of(p.station, entries)
+                    .into_iter()
+                    .filter(|(e, _)| !active || in_first_sequence(e) == in_first_sequence(entry))
+                    .collect()
+            })
             .unwrap_or_default();
         let content = entry_page(
             entry,
@@ -6310,6 +6377,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             (before, after, next_song),
             &entry_links,
             words,
+            active && in_first_sequence(entry),
         )
         .map_err(one)?;
         let path = entry_path(entry);
@@ -6350,6 +6418,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 (parts, &chord, checked.apart.as_ref()),
                 (before, after, next_song),
                 words,
+                active && in_first_sequence(entry),
             )),
         )?;
         // A face kept has a page of its own, beside its tree: the face alone,
@@ -6738,7 +6807,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     write(
         out,
         "feed.xml",
-        feed(settings, redirects, parts, entries, &links, words)
+        feed(settings, redirects, parts, entries, &links, words, active)
             .map_err(one)?
             .as_bytes(),
     )
