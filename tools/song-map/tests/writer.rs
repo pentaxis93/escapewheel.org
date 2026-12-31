@@ -3,6 +3,22 @@ use sha2::{Digest, Sha256};
 use song_map::write_map;
 use std::fs;
 
+fn sha256_hex(bytes: &[u8]) -> String {
+    Sha256::digest(bytes)
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect()
+}
+
+fn extract_json(text: &str) -> &str {
+    text.split("```json\n")
+        .nth(1)
+        .unwrap()
+        .split("\n```")
+        .next()
+        .unwrap()
+}
+
 fn fixture() -> (tempfile::TempDir, String, String, Vec<u8>, Vec<u8>) {
     let dir = tempfile::tempdir().unwrap();
     let mut wav = Vec::new();
@@ -21,13 +37,7 @@ fn fixture() -> (tempfile::TempDir, String, String, Vec<u8>, Vec<u8>) {
     wav.extend((samples * 2).to_le_bytes());
     wav.extend(vec![0; samples as usize * 2]);
     let mp3 = b"made-up bytes".to_vec();
-    let digest = |v: &[u8]| {
-        Sha256::digest(v)
-            .iter()
-            .map(|b| format!("{b:02x}"))
-            .collect::<String>()
-    };
-    let receipt = json!([{ "clip_id": "clip", "wav": {"sha256": digest(&wav), "bytes": wav.len()}, "mp3": {"sha256": digest(&mp3), "bytes": mp3.len()} }]).to_string();
+    let receipt = json!([{ "clip_id": "clip", "wav": {"sha256": sha256_hex(&wav), "bytes": wav.len()}, "mp3": {"sha256": sha256_hex(&mp3), "bytes": mp3.len()} }]).to_string();
     let hearing = json!({"clip_id":"clip", "heard_ms":100, "precision_ms":2, "parts":[{"id":"p1","letter":"A","start_ms":0,"end_ms":100,"precision_ms":2,"mood":"Still"}], "voice":[], "instruments":[], "beat":[{"time_ms":17,"downbeat":null},{"time_ms":73,"downbeat":true}]}).to_string();
     (
         dir,
@@ -45,13 +55,7 @@ fn writes_key_and_ordered_map_for_verified_take() {
     write_map(&notes, &receipts, &wav, &mp3, &out).unwrap();
     let text = fs::read_to_string(out).unwrap();
     assert!(text.starts_with(include_str!("../key.md")));
-    let body = text
-        .split("```json\n")
-        .nth(1)
-        .unwrap()
-        .split("\n```")
-        .next()
-        .unwrap();
+    let body = extract_json(&text);
     let map: Value = serde_json::from_str(body).unwrap();
     assert_eq!(map["recording"]["frames"], 100);
     assert_eq!(map["recording"]["length_s"], 0.1);
@@ -131,13 +135,7 @@ fn malformed_observations_and_unordered_spans_are_refused() {
 #[test]
 fn repeated_parts_and_approximate_voice_preserve_observations() {
     let (dir, notes, receipts, wav, mp3) = fixture();
-    let raw = notes
-        .split("```json\n")
-        .nth(1)
-        .unwrap()
-        .split("\n```")
-        .next()
-        .unwrap();
+    let raw = extract_json(&notes);
     let mut hearing: Value = serde_json::from_str(raw).unwrap();
     hearing["parts"] = json!([
         {"id":"p1", "letter":"A", "start_ms":0, "end_ms":50, "precision_ms":3, "mood":"Still"},
@@ -150,13 +148,7 @@ fn repeated_parts_and_approximate_voice_preserve_observations() {
     let out = dir.path().join("map.md");
     write_map(&notes, &receipts, &wav, &mp3, &out).unwrap();
     let text = fs::read_to_string(out).unwrap();
-    let body = text
-        .split("```json\n")
-        .nth(1)
-        .unwrap()
-        .split("\n```")
-        .next()
-        .unwrap();
+    let body = extract_json(&text);
     let map: Value = serde_json::from_str(body).unwrap();
     assert_eq!(map["parts"]["values"][0]["letter"], "A");
     assert_eq!(map["parts"]["values"][1]["letter"], "A");
@@ -214,26 +206,14 @@ fn eighty_seconds_is_independent_of_sample_rate() {
         wav.extend(size.to_le_bytes());
         wav.resize(wav.len() + size as usize, 0);
         let mp3 = b"made-up bytes";
-        let digest = |v: &[u8]| {
-            Sha256::digest(v)
-                .iter()
-                .map(|b| format!("{b:02x}"))
-                .collect::<String>()
-        };
-        let receipt = json!([{"clip_id":"x", "wav":{"sha256":digest(&wav),"bytes":wav.len()}, "mp3":{"sha256":digest(mp3),"bytes":mp3.len()}}]).to_string();
+        let receipt = json!([{"clip_id":"x", "wav":{"sha256":sha256_hex(&wav),"bytes":wav.len()}, "mp3":{"sha256":sha256_hex(mp3),"bytes":mp3.len()}}]).to_string();
         let hearing = json!({"clip_id":"x", "heard_ms":81000, "precision_ms":2, "parts":[{"id":"p2", "letter":"A", "start_ms":80000, "end_ms":81000, "precision_ms":5, "mood":"Still"}], "voice":[{"start_ms":0,"end_ms":100,"precision_ms":2,"count":1,"contour":"level"}], "instruments":[{"start_ms":0,"end_ms":100,"precision_ms":2,"name":"piano"}], "silences":[{"start_ms":0,"end_ms":100,"precision_ms":0}], "struck_notes":[{"time_ms":50,"precision_ms":0}], "beat":[{"time_ms":17,"downbeat":true}]});
         let notes = format!("## Hearing\n```json\n{hearing}\n```\n");
         let dir = tempfile::tempdir().unwrap();
         let out = dir.path().join("map.md");
         write_map(&notes, &receipt, &wav, mp3, &out).unwrap();
         let text = fs::read_to_string(out).unwrap();
-        let body = text
-            .split("```json\n")
-            .nth(1)
-            .unwrap()
-            .split("\n```")
-            .next()
-            .unwrap();
+        let body = extract_json(&text);
         assert!(text.starts_with(&format!("{}\n```json\n", include_str!("../key.md"))));
         let fields = [
             "recording",
@@ -264,13 +244,7 @@ fn eighty_seconds_is_independent_of_sample_rate() {
 fn out_of_order_observations_are_rejected() {
     let (dir, notes, receipts, wav, mp3) = fixture();
     let out = dir.path().join("map.md");
-    let raw = notes
-        .split("```json\n")
-        .nth(1)
-        .unwrap()
-        .split("\n```")
-        .next()
-        .unwrap();
+    let raw = extract_json(&notes);
     for (field, values) in [
         (
             "voice",
@@ -302,13 +276,7 @@ fn out_of_order_observations_are_rejected() {
 #[test]
 fn free_form_labels_cannot_enter_the_map() {
     let (dir, notes, receipts, wav, mp3) = fixture();
-    let raw = notes
-        .split("```json\n")
-        .nth(1)
-        .unwrap()
-        .split("\n```")
-        .next()
-        .unwrap();
+    let raw = extract_json(&notes);
     let out = dir.path().join("map.md");
     let mut hearing: Value = serde_json::from_str(raw).unwrap();
     hearing["instruments"] =
@@ -357,13 +325,7 @@ fn duplicate_ids_and_multiple_hearings_fail() {
     let (dir, notes, receipts, wav, mp3) = fixture();
     let out = dir.path().join("map");
     assert!(write_map(&(notes.clone() + &notes), &receipts, &wav, &mp3, &out).is_err());
-    let raw = notes
-        .split("```json\n")
-        .nth(1)
-        .unwrap()
-        .split("\n```")
-        .next()
-        .unwrap();
+    let raw = extract_json(&notes);
     let mut hearing: Value = serde_json::from_str(raw).unwrap();
     hearing["parts"] = json!([
         {"id":"p1","letter":"A","start_ms":0,"end_ms":50,"precision_ms":2,"mood":"Still"},
@@ -385,13 +347,7 @@ fn key_is_the_approved_bytes_and_unrecognized_fields_stay_out() {
         key_hash,
         "a639da48ce5cf12faa5c7c6d8addf7948570dc691f8208f9b2611c4fabb0ccde"
     );
-    let raw = notes
-        .split("```json\n")
-        .nth(1)
-        .unwrap()
-        .split("\n```")
-        .next()
-        .unwrap();
+    let raw = extract_json(&notes);
     let mut hearing: Value = serde_json::from_str(raw).unwrap();
     hearing["lyrics"] = json!("made-up-secret-words");
     hearing["parts"][0]["comment"] = json!("made-up-secret-comment");
@@ -407,13 +363,7 @@ fn key_is_the_approved_bytes_and_unrecognized_fields_stay_out() {
 #[test]
 fn required_unknowns_must_be_explicit() {
     let (dir, notes, receipts, wav, mp3) = fixture();
-    let raw = notes
-        .split("```json\n")
-        .nth(1)
-        .unwrap()
-        .split("\n```")
-        .next()
-        .unwrap();
+    let raw = extract_json(&notes);
     let hearing: Value = serde_json::from_str(raw).unwrap();
     let out = dir.path().join("map");
     for key in ["letter", "downbeat"] {
@@ -440,13 +390,7 @@ fn rejects_empty_parts_and_invalid_take_or_mood_without_replacement() {
     let (dir, notes, receipts, wav, mp3) = fixture();
     let out = dir.path().join("map");
     fs::write(&out, "previous").unwrap();
-    let raw = notes
-        .split("```json\n")
-        .nth(1)
-        .unwrap()
-        .split("\n```")
-        .next()
-        .unwrap();
+    let raw = extract_json(&notes);
     let hearing: Value = serde_json::from_str(raw).unwrap();
     for (field, value) in [("parts", json!([])), ("mood", json!("Not a mood"))] {
         let mut h = hearing.clone();
@@ -501,13 +445,7 @@ fn qualifies_observations_and_preserves_irregular_beats() {
         wav.extend(sample.to_le_bytes());
     }
     let mp3 = b"synthetic";
-    let digest = |v: &[u8]| {
-        Sha256::digest(v)
-            .iter()
-            .map(|b| format!("{b:02x}"))
-            .collect::<String>()
-    };
-    let receipt = json!([{"clip_id":"x","wav":{"sha256":digest(&wav),"bytes":wav.len()},"mp3":{"sha256":digest(mp3),"bytes":mp3.len()}}]).to_string();
+    let receipt = json!([{"clip_id":"x","wav":{"sha256":sha256_hex(&wav),"bytes":wav.len()},"mp3":{"sha256":sha256_hex(mp3),"bytes":mp3.len()}}]).to_string();
     let hearing = json!({"clip_id":"x","heard_ms":375,"precision_ms":0,
       "parts":[{"id":"p1","letter":"A","start_ms":0,"end_ms":375,"precision_ms":0,"mood":"Still"}],
       "silences":[{"start_ms":50,"end_ms":150,"precision_ms":0},{"start_ms":200,"end_ms":300,"precision_ms":0}],
@@ -517,13 +455,7 @@ fn qualifies_observations_and_preserves_irregular_beats() {
     let out = dir.path().join("map");
     write_map(&notes, &receipt, &wav, mp3, &out).unwrap();
     let text = fs::read_to_string(out).unwrap();
-    let body = text
-        .split("```json\n")
-        .nth(1)
-        .unwrap()
-        .split("\n```")
-        .next()
-        .unwrap();
+    let body = extract_json(&text);
     let map: Value = serde_json::from_str(body).unwrap();
     assert_eq!(map["silences"]["values"][0]["measurement_support"], false);
     assert_eq!(map["silences"]["values"][1]["measurement_support"], true);
@@ -552,4 +484,68 @@ fn qualifies_observations_and_preserves_irregular_beats() {
         vec![json!(true), json!(false), Value::Null]
     );
     assert_eq!(map["swell"]["values"].as_array().unwrap().len(), 8);
+}
+
+#[test]
+fn exact_recording_end_does_not_create_or_reject_a_part() {
+    for ms in [1001u32, 2007] {
+        let (_, notes, _, _, mp3) = fixture();
+        let mut cursor = std::io::Cursor::new(Vec::new());
+        let mut writer = hound::WavWriter::new(
+            &mut cursor,
+            hound::WavSpec {
+                channels: 1,
+                sample_rate: 48_000,
+                bits_per_sample: 16,
+                sample_format: hound::SampleFormat::Int,
+            },
+        )
+        .unwrap();
+        for _ in 0..ms * 48 {
+            writer.write_sample(0i16).unwrap();
+        }
+        writer.finalize().unwrap();
+        let wav = cursor.into_inner();
+        let receipts = json!([{ "clip_id":"clip", "wav":{"sha256":sha256_hex(&wav),"bytes":wav.len()}, "mp3":{"sha256":sha256_hex(&mp3),"bytes":mp3.len()} }]).to_string();
+        let notes = notes
+            .replace("\"heard_ms\":100", &format!("\"heard_ms\":{ms}"))
+            .replace("\"end_ms\":100", &format!("\"end_ms\":{ms}"));
+        let dir = tempfile::tempdir().unwrap();
+        let out = dir.path().join("map");
+        write_map(&notes, &receipts, &wav, &mp3, &out).unwrap();
+        let text = fs::read_to_string(out).unwrap();
+        let body = extract_json(&text);
+        let map: Value = serde_json::from_str(body).unwrap();
+        assert_eq!(map["parts"]["values"].as_array().unwrap().len(), 1);
+    }
+}
+
+#[test]
+fn hearing_headings_obey_fenced_blocks_and_section_boundaries() {
+    let (dir, notes, receipts, wav, mp3) = fixture();
+    let out = dir.path().join("map");
+    let prefixed = format!("```text\n## Hearing\n```\n{notes}");
+    write_map(&prefixed, &receipts, &wav, &mp3, &out).unwrap();
+    let outside = notes
+        .replace("## Hearing", "## Other")
+        .replace("```json", "# New section\n```json");
+    assert!(
+        write_map(
+            &outside.replace("## Other", "## Hearing"),
+            &receipts,
+            &wav,
+            &mp3,
+            &out
+        )
+        .is_err()
+    );
+}
+
+#[test]
+fn negative_zero_is_printed_as_zero() {
+    let (dir, notes, receipts, wav, mp3) = fixture();
+    let notes = notes.replace("\"start_ms\":0", "\"start_ms\":-0.0");
+    let out = dir.path().join("map");
+    write_map(&notes, &receipts, &wav, &mp3, &out).unwrap();
+    assert!(!fs::read_to_string(out).unwrap().contains("-0.000"));
 }
