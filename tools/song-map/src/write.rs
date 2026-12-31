@@ -97,14 +97,14 @@ fn seconds(ms: f64) -> f64 {
 fn line<T>(values: Option<Vec<T>>, basis: &'static str, method: &'static str) -> Line<T> {
     if values.is_some() {
         Line {
-            basis,
-            method,
+            basis: basis.into(),
+            method: method.into(),
             values,
         }
     } else {
         Line {
-            basis: "unknown",
-            method: "not supplied",
+            basis: "unknown".into(),
+            method: "not supplied".into(),
             values,
         }
     }
@@ -228,7 +228,7 @@ pub fn write_map(
                 start_s: cursor,
                 end_s: seconds(p.start_ms),
                 precision_s: None,
-                basis: "unknown",
+                basis: "unknown".into(),
             });
         }
         parts.push(Part {
@@ -237,7 +237,7 @@ pub fn write_map(
             start_s: seconds(p.start_ms),
             end_s: seconds(p.end_ms),
             precision_s: Some(seconds(p.precision_ms)),
-            basis: "heard",
+            basis: "heard".into(),
         });
         moods.push(Mood {
             part_id: p.id.clone(),
@@ -252,7 +252,7 @@ pub fn write_map(
             start_s: cursor,
             end_s: measured.length_s,
             precision_s: None,
-            basis: "unknown",
+            basis: "unknown".into(),
         });
     }
     let voice = hearing
@@ -431,7 +431,7 @@ pub fn write_map(
                     .into_iter()
                     .map(|w| Swell {
                         start_s: w.start_s,
-                        value: w.value,
+                        value: Some(w.value),
                     })
                     .collect(),
             ),

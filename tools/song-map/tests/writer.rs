@@ -549,3 +549,142 @@ fn negative_zero_is_printed_as_zero() {
     write_map(&notes, &receipts, &wav, &mp3, &out).unwrap();
     assert!(!fs::read_to_string(out).unwrap().contains("-0.000"));
 }
+
+#[test]
+fn clock_accepts_a_writer_map_with_an_optional_measure() {
+    let (dir, notes, receipts, wav, mp3) = fixture();
+    let map_path = dir.path().join("map.md");
+    write_map(&notes, &receipts, &wav, &mp3, &map_path).unwrap();
+    let emitted = fs::read_to_string(&map_path).unwrap();
+    let mut map: Value = serde_json::from_str(extract_json(&emitted)).unwrap();
+    map["optional_measure"] = json!({"basis":"measured", "values":[]});
+    fs::write(
+        &map_path,
+        format!(
+            "{}\n```json\n{}\n```\n",
+            include_str!("../key.md"),
+            serde_json::to_string_pretty(&map).unwrap()
+        ),
+    )
+    .unwrap();
+    let receipt_path = dir.path().join("receipts.json");
+    let wav_path = dir.path().join("take.wav");
+    let clock_path = dir.path().join("clock.blood");
+    fs::write(&receipt_path, receipts).unwrap();
+    fs::write(&wav_path, wav).unwrap();
+    let result = std::process::Command::new(env!("CARGO_BIN_EXE_song-map"))
+        .arg("clock")
+        .args([&map_path, &receipt_path, &wav_path, &clock_path])
+        .output()
+        .unwrap();
+    assert!(
+        result.status.success(),
+        "{}",
+        String::from_utf8_lossy(&result.stderr)
+    );
+    let clock = fs::read_to_string(clock_path).unwrap();
+    assert!(clock.contains("0.017"), "{clock}");
+    assert!(clock.contains("0.073"), "{clock}");
+}
+
+fn map_text(value: &Value) -> String {
+    format!(
+        "{}\n```json\n{}\n```\n",
+        include_str!("../key.md"),
+        serde_json::to_string_pretty(value).unwrap()
+    )
+}
+
+#[test]
+fn reader_rejects_bad_core_and_wav_and_tracks_whole_map_identity() {
+    let (dir, notes, receipts, wav, mp3) = fixture();
+    let path = dir.path().join("map");
+    write_map(&notes, &receipts, &wav, &mp3, &path).unwrap();
+    let text = fs::read_to_string(path).unwrap();
+    let original: Value = serde_json::from_str(extract_json(&text)).unwrap();
+    let checked = song_map::check_map(&text, &receipts, &wav).unwrap();
+    assert_eq!(checked.sha256, sha256_hex(text.as_bytes()));
+    assert_eq!(checked.length_s, 0.1);
+    assert_eq!(checked.beat_s.as_deref(), Some(&[0.017, 0.073][..]));
+    let mut changed = original.clone();
+    changed["mood"]["values"][0]["name"] = json!("Warm");
+    let new = song_map::check_map(&map_text(&changed), &receipts, &wav).unwrap();
+    assert_ne!(checked.sha256, new.sha256);
+    let mut bad_wav = wav.clone();
+    *bad_wav.last_mut().unwrap() ^= 1;
+    assert!(song_map::check_map(&text, &receipts, &bad_wav).is_err());
+    for case in 0..6 {
+        let mut bad = original.clone();
+        match case {
+            0 => bad["version"] = json!(2),
+            1 => {
+                bad["recording"].as_object_mut().unwrap().remove("length_s");
+                bad["recording"]["length_ms"] = json!(100);
+            }
+            2 => {
+                bad.as_object_mut().unwrap().remove("beat");
+            }
+            3 => bad["mood"]["values"][0]["part_id"] = json!("p999"),
+            4 => bad["beat"]["values"][0]["time_s"] = json!("bad"),
+            _ => {
+                bad["beat"]["values"][0]
+                    .as_object_mut()
+                    .unwrap()
+                    .remove("downbeat");
+            }
+        }
+        assert!(
+            song_map::check_map(&map_text(&bad), &receipts, &wav).is_err(),
+            "case {case}"
+        );
+    }
+    let nonfinite = text.replacen("\"length_s\": 0.100", "\"length_s\": 1e999", 1);
+    assert_ne!(text, nonfinite);
+    assert!(song_map::check_map(&nonfinite, &receipts, &wav).is_err());
+}
+
+#[test]
+fn clock_preserves_zero_unknown_and_empty_and_failed_check_keeps_output() {
+    let (dir, notes, receipts, wav, mp3) = fixture();
+    let path = dir.path().join("map");
+    write_map(&notes, &receipts, &wav, &mp3, &path).unwrap();
+    let text = fs::read_to_string(&path).unwrap();
+    let mut map: Value = serde_json::from_str(extract_json(&text)).unwrap();
+    map["beat"]["values"] = json!([]);
+    map["swell"]["values"][0]["value"] = json!(0.0);
+    map["swell"]["values"][1]["value"] = Value::Null;
+    let checked = song_map::check_map(&map_text(&map), &receipts, &wav).unwrap();
+    assert_eq!(checked.beat_s, Some(vec![]));
+    assert_eq!(
+        checked.swell.as_ref().unwrap()[..2],
+        [(0.0, Some(0.0)), (0.05, None)]
+    );
+    let clock = dir.path().join("clock.blood");
+    song_map::write_clock(&checked, &clock).unwrap();
+    let known = fs::read_to_string(&clock).unwrap();
+    assert!(known.contains("BEAT_KNOWN: bool = true"));
+    assert!(known.contains(".Some(0.0), .None"));
+    map["beat"]["basis"] = json!("unknown");
+    map["beat"]["method"] = json!("not supplied");
+    map["beat"]["values"] = Value::Null;
+    let unknown = song_map::check_map(&map_text(&map), &receipts, &wav).unwrap();
+    song_map::write_clock(&unknown, &clock).unwrap();
+    assert!(
+        fs::read_to_string(&clock)
+            .unwrap()
+            .contains("BEAT_KNOWN: bool = false")
+    );
+    let before = fs::read(&clock).unwrap();
+    fs::write(&path, map_text(&map)).unwrap();
+    let receipt_path = dir.path().join("receipts");
+    let wav_path = dir.path().join("wav");
+    fs::write(&receipt_path, receipts).unwrap();
+    fs::write(&wav_path, b"bad").unwrap();
+    let result = std::process::Command::new(env!("CARGO_BIN_EXE_song-map"))
+        .arg("clock")
+        .args([&path, &receipt_path, &wav_path, &clock])
+        .output()
+        .unwrap();
+    assert!(!result.status.success());
+    assert_eq!(fs::read(clock).unwrap(), before);
+}
