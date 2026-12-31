@@ -6,7 +6,7 @@ description: "The craft of the Wheel's archetypal invocation. Loaded by circle-o
 
 Archetypal invocation is calling a force into oneself by a worn face and a
 sung song. This skill holds what a formulation, a build, and its renderers
-share. The build's act gathers the two renderings and places the working
+share. The build's act gathers the renderings and places the working
 in the Wheel's graph. The same skill reads the wear back.
 
 ## Reference
@@ -25,10 +25,10 @@ Be technically exact, in the plain words of material and bodily
 experience. Hold the work with adoration and an
 open hand: love the craft completely, and hold the outcome lightly.
 
-## One sigil, two renderings
+## One sigil and its renderings
 
-A working's statement is one sigil, rendered twice: as a face, worn, and as
-a song, sung. The face and the song are not two sigils: both point to the
+A working's statement is one sigil, rendered as a face, worn, and as
+a song, sung, and, when chosen, as a film. The face and the song are not two sigils: both point to the
 same idea, as two pointers name one place in memory (the operator's
 decision of 6 December 2026). Each is rendered from the statement, its mark
 and the archetype, and each describes and refers to that root alone. Every
@@ -42,10 +42,15 @@ to find the form that evokes its archetype. Each renderer takes up
 `palate` after working the mark and before making anything, as its own
 skill directs.
 
-A seed in `intent.md` is root material for both renderings: images,
-sensations and the archetype's physics. It holds root material alone, since
-`intent.md` is the one file both renderers read, and a plan for a dial or
-for a song would reach the other rendering's renderer through it.
+The song hands the film one thing, its map. Everything else in the film comes from the root.
+
+For the film, the maker opens `skills/palate/SKILL.md` and its links,
+`skills/palate/references/matter-light-color.md`, and
+`skills/palate/references/space-and-what-moves-it.md` at choosing.
+
+A seed in `intent.md` is root material for the renderings: images,
+sensations, and the archetype's physics. It holds root material alone, since
+a plan for one rendering would reach another maker through it.
 
 ### A song that answers a closed face
 
@@ -327,7 +332,7 @@ form:
 The mark is these two runs of positions, set down bare, and they are the
 whole of what stands there: each renderer works any count or total its
 rule needs in its own notes, and the words of a dial or a song belong to
-the renderings, since both renderers read the mark. It is what both work from.
+the renderings, since each renderer reads the mark. It is what each works from.
 
 ## A rendering's rule
 
@@ -404,16 +409,17 @@ casts anything, and goes on from the mark as the act settles it.
 
 ## A build
 
-A build is one act with two renderers. The act is the session the operator
-is in; each renderer is a subagent of it, in a context of its own:
-`face-renderer`, which follows `pujie-sigils`, and `song-renderer`, which
-follows `suno-sigils`. Every line of both renderings is its renderer's. The
-act alone writes `working.toml`, and it alone commits. The renderers call
-Pujie's, Suno's, and the keeper's tools for the two renderings. The act
+A build is one act with a face and song renderer and, when chosen, a film
+renderer. The act is the session the operator is in; each renderer is a
+subagent in a context of its own: `face-renderer` follows `pujie-sigils`,
+`song-renderer` follows `suno-sigils`, and `film-renderer` follows
+`film-sigils`. Every rendering is its renderer's. The act alone writes
+`working.toml` and commits. The renderers use their own tools. The act
 calls the keeper for the song's send, the moment the song is ready.
 
-A renderer reads a file by its absolute path alone, and cannot list a
-folder. The act gives a computer renderer the absolute path of
+The face and song renderers read files by absolute path alone and cannot
+list a folder. The film maker receives the narrower handoff below. The act gives the face
+and song renderers the absolute path of
 `.agents/escapewheel.org/craft/` under the root of `sigil-workings` for the files its
 skill names. It also gives the absolute path of the working's folder, its
 name and its station's slug, or that its station has no name yet, and the
@@ -422,6 +428,13 @@ absolute path of every other working's folder whose `stage` is not
 alone. A folder whose `working.toml` holds
 `answers` goes to the song's renderer alone. Keep `placement-notes.md` in
 the act's reads alone.
+
+At opening choose whether this build includes a film. For a film build,
+write an empty top-level `[film]` table in `working.toml` before the song
+can be gathered. Keep every top-level scalar, including later additions,
+above every table. Preserve `[film]` on every return and repair; a replaced
+master invalidates the film and leaves the marker in place. Answering songs
+keep their one rendering and need a map too.
 
 When the opening resumes a build after a lift or a late rendering
 return, take up step 8.
@@ -458,6 +471,66 @@ return, take up step 8.
    **Checking a rule** and **A row that differs**: a renderer's difference
    on the mark, the song's return before its cast, and a row that differs.
    Each concerns the mark and a rule's arithmetic alone.
+
+**Make the map.** For every kept song, including an answer, the act has
+the keeper use `tools/song-map` as its README directs. In chat the song
+maker returns the recording reference immediately for keeping, and its
+text files separately. The keeper pairs the clip ID with the WAV and MP3
+receipts; the maker needs no digests in chat. Wait for both the kept take
+and the notes, and use the same map writer as a local build. Missing or
+incomplete hearing returns to its maker, even after chat; retries use the
+kept take. A mismatch or ambiguous receipt waits for reconciliation.
+
+**Make the film.** As soon as the song has a current checked map, start
+`film-renderer` in a fresh context even while the face is outstanding.
+Give it `film-sigils`, this skill, the absolute craft root, only the locked
+wish and root material needed to work its mark, the checked mark, and the
+checked map, with neutral names. Keep inherited conversation, folder listings,
+other renderings, their notes, and the recording out of the handoff. The
+maker works the mark again and returns any difference before choosing; settle
+it by step 3. Give it the absolute local path to Bloodshot's guide for the
+exact pinned revision when it begins building. Its skill and palate guide
+choosing. Give the maker build, inspection, and measurement operations for its
+own work only. Run the compiler and Bloodshot in Bubblewrap with a disposable
+home, no network, the pinned tools and runtime, the film source, generated
+numbers, and a fresh output directory. In Antigravity the maker uses its
+file tools and named connections with command execution off. In Codex it
+reads named files with `cat` or `sed -n` and edits with `apply_patch`, leaving
+other inherited connections unused. These are the maker's rules, not a
+filesystem jail. Keep checkout, store, keys, and
+sign-ins outside, and reject links out of inputs or results. Never run a
+film's command in the keeper's environment.
+
+Before dispatch, on resume, before joining sound, and at gathering, check the
+map against the actual kept WAV and its receipt with `song-map check`, as
+`tools/song-map/README.md` directs. A mismatch withholds the stale map and
+returns to the song maker; withdraw the old map while replacing a recording.
+Generate the clock from the checked map for each build. Keep the map digest
+with the source. A changed mark or map sends affected work back for a fresh
+check, even when the recording is unchanged. At 1920 × 1080 and 24 constant
+frames per second, make exactly `ceil(24 × sample_frames / sample_rate)`
+pictures, beginning at zero; use the map's sample clock. Check silent and
+finished media with `song-map film-check` as its README directs. The keeper
+encodes the silent picture as H.264 yuv420p at CRF 18, copies it into the
+fast-start MP4, and encodes the whole master as 48 kHz stereo AAC-LC targeting
+384 kb/s. The finished film is at most 1 GiB.
+
+The maker returns its rule and rows with each measure, unit, precision, and
+visible moment. Work the expected values independently by **Checking a rule**,
+then compare each with the assembled scene's realized transforms, counts, or
+intervals and with the visible frame. Settle differences by **A row that
+differs**, repair the picture, and check affected work again. Once the
+picture and rows stand, hand the silent picture, input identities, master
+reference, and maker's nominated visible frame to the keeper. The keeper alone
+rechecks the take, joins sound, checks the finished media, and extracts and
+keeps the nominated still. Keep a recoverable silent picture while the join
+waits, and retire it once the checked result stands. Keep the source,
+inputs, revisions, settings, map digest, and build invocation in `film/`.
+
+**Film notes.** After the picture is finished and before gathering, give the
+film maker `skills/palate/references/what-it-is-made-of.md` for the separate
+step of writing `film-notes.md`, beside `film/`.
+
 7. **Gather** each rendering as it returns.
    - Check the face's rule by **Checking a rule** below, against the mark
      and each row read back from the validated face. For a song cast under
@@ -497,10 +570,18 @@ return, take up step 8.
      language = "…"  # the lyric's language; absent for a wordless song
      ```
 
+   - For a film, after checking the map, take, picture, and keeper's result,
+     fill `[film]` with `sha256`, `bytes`, `master_sha256`, and
+     `map_sha256`, using plain quoted strings and decimal integers. Keep
+     the nominated still under `[song.cover]`. Skip Suno's cover fetch on
+     this path, including repairs. Preserve the marker even while incomplete.
    - Once `face`, `[song]`, `[song.cover]`, and `[song.youtube]` all stand,
-     load `references/youtube-package.md` and write `release/youtube.json`
-     by its rule, whole or not at all. Every value in it is one the
-     renderers returned or the package's form fixes.
+     load `references/youtube-package.md` and write the package whole or
+     not at all. Use `release/film.json` for a film and
+     `release/youtube.json` for an ordinary song, preserving that choice on
+     every retry and repair. An existing package under the other name needs
+     investigation. Before a film song goes live check that only its film
+     package exists. The missing old package makes the installed job wait.
    - Once both renderings stand, read each once for the other. The lyric,
      the title, and YouTube's tags take their words of a watch or of
      telling time from the statement alone. The face's name and cues come
@@ -527,8 +608,9 @@ return, take up step 8.
      ```
 
 8. **Gather again** after every lift and on a late return. Check the
-   face against the mark again after a lift. Bring the placement true by
-   `references/placement.md`, and gather the changes by step 7. Preserve a
+   face against the mark again after a lift. For a film, recheck the map
+   and take and preserve `[film]` and the film package name. Bring the
+   placement true by `references/placement.md`, and gather the changes by step 7. Preserve a
    wear's stage. Regather the package when the face's name, song's title,
    credit, lyrics, tags, or language changes.
 
@@ -670,8 +752,9 @@ stands before the cast of every plan that has yet to be given it; a call
 recorded under a plan shows that it was. Then do
 each of these that is due, and leave what already stands.
 
-- **The song's return** is checked as in a build. A row in which the kept
-  recording departs from its rule is the song's reservation, and the
+- **The song's return** is checked as in a build. Make and check its map
+  as in a build; an answering song needs no additional rendering. A row in
+  which the kept recording departs from its rule is the song's reservation, and the
   gathering goes on with it.
 - **The privacy of the wear, again.** Read the record of the wear where
   this circle has yet to read it, with what `intent.md` keeps of the
@@ -728,7 +811,8 @@ earlier reduction intact, since the face was built from it.
 The act starts the song's renderer alone, with what a build hands it
 and the request as the operator said it. Check a song before its cast
 as in a build. Check the song's return and gather `[song]`,
-`[song.cover]`, `[song.youtube]`, and `release/youtube.json` by step 7.
+`[song.cover]`, `[song.youtube]`, and the appropriate release package by
+step 7, preserving any film declaration and package name.
 Read each rendering for the other. For an unpublished casting whose
 face stands, bring the placement true by **Bring it true later** in
 `references/placement.md`, with the voice reference the opening read.

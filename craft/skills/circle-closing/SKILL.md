@@ -20,6 +20,13 @@ no working's folder. Its one act is to commit `.agents/escapewheel.org` where th
 opening moved it; where nothing is staged, the circle is closed as it
 stands.
 
+For a build that includes film, follow `archetypal-invocation`'s
+[one-sigil rule](../archetypal-invocation/SKILL.md#one-sigil-and-its-renderings)
+and its gathering: close the completed film build after the face, song,
+and film have each been checked and gathered. If the circle stops while any
+waits, log the outstanding work and its last checked inputs for resumption;
+the song send stays at its readiness point.
+
 ## 1. Write what exists only here
 
 Everything the circle made is in the working's folder, and a
@@ -122,7 +129,7 @@ only moment the log is written.
 ```
 
 The next circle's opening reads `Waits:`. Name each part still due on
-that line, whether face, song, audio, cover, or placement.
+that line, whether face, song, map, film, audio, cover, or placement.
 The log holds only the circle's act, what it left, what waits, the
 craft's commit and the circle's quota; the statement, the observations and
 whatever is private to a person stay in the working's own files.

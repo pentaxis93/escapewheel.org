@@ -288,7 +288,9 @@ the core.
    credits `account-usage` gives after it, or that it returned none. Then
    call `audio-wait` with both in `ids` and `until: complete`, again while
    either is pending.
-5. **Audit Both Clips** by the audit below, and choose the keeper. Where
+5. **Audit Both Clips** by the audit below, and choose the keeper. If the
+   listening tools cannot be reached, leave the audit open as the audit says.
+   Where
    both clips misfired, the failure rule says what is sent next, from the
    ladder in the plan, and each further call is made and audited by Steps
    4 and 5; its lyric is the one the act checked, so it waits for no new
@@ -299,7 +301,8 @@ the core.
    request as sent. Where the song waits, leave its choices as planned and
    go on to Step 7.
 6. **Keep the Keeper's Audio and Cover**, by their section below. The keeper's is the
-   one clip fetched.
+   one clip fetched. For a film build the nominated film still is the cover;
+   skip Suno's cover fetch, including on a later repair.
 7. **Write & Return:** Complete `song-notes.md` with the cast as it
    happened. YouTube's tags are held to the recording: where the keeper
    departs from the sound they were chosen for, at any notch, choose them
@@ -310,8 +313,13 @@ the core.
    Return the call notches, their outcomes, and the keeper's notch. Give
    the title, credit, `song_url`, rule and departing rows, reservation,
    what carries the statement, and any watched habits or work that waits.
-   Include the kept MP3, master, and cover hashes and sizes, final YouTube
-   tags, and the lyric's BCP-47 language code or that it is wordless.
+   Include the kept MP3, master, and cover hashes and sizes when kept, final
+   YouTube tags, and the lyric's BCP-47 language code or that it is wordless.
+   In chat return the selected recording reference as soon as the keeper is
+   chosen for the act to keep while its address works; return the text files separately. The act
+   pairs the clip ID with the keeper's receipt, so the maker needs no digests
+   in chat. A missing hearing returns to its maker, even after chat; use the
+   already kept take on retry.
 
    The reservation is one plain line, and holds every one that applies:
    each row in which the keeper departs from its rule, a listening test it
@@ -379,6 +387,12 @@ failure.
 Two of Suno's tools hear for you, and neither spends a credit:
 `audio-analysis`, which measures a clip, and `audio-listen`, which answers
 a question about it, read with `audio-listen-wait`.
+
+**When listening is unavailable.** If Suno's listening tools cannot be
+reached, the audit is unfinished and neither clip counts as misfired. Choose
+no keeper, send no further call, and fetch no recording. Return both clip IDs
+with the audit open; Step 2 resumes it when the tools return. An ending the
+tools answered about but did not confirm remains a misfire.
 
 **Stage one, what the analysis measures.** For each clip, call
 `audio-analysis` until it leaves `processing`, and read: its duration,
@@ -477,6 +491,19 @@ the operator's alone: the departure is its reservation, by Step 7, and the
 notes name the row. The operator set this rule on December 24, 2026: the
 mark is already whole in the lyric as it is sent, and the ear that counts a
 row off a recording is unreliable.
+
+**The hearing.** Once the selected take has been heard, before leaving,
+write exactly one `## Hearing` in `song-notes.md` with one fenced JSON object
+for the current kept take, replacing an earlier hearing when a new take is kept.
+Give `clip_id`, `heard_ms`, `precision_ms`, and ordered `parts`. Each part
+has `id`, `letter`, `start_ms`, `end_ms`, `precision_ms`, and `mood`; use a
+unique ID for each span, the same letter for recurring music, `null` for an
+unknown letter, and a mood from `palate`'s `references/mood.md` for each
+known part. Times start at zero and precision is uncertainty on either side.
+Include other timed observations as available, with their uncertainty, using
+the hearing fields in `tools/song-map/README.md`. Unknown and observed absence
+are distinct. Ask for this hearing once in the recording audit, after the
+keeper is heard and before the maker leaves.
 
 **The failure rule.** It is read after each call's audit, where both clips
 misfired:
@@ -595,7 +622,9 @@ instructions for their server names).
    the master, makes the MP3 from it, and stores both in the keepers' store,
    each under its SHA-256. It answers the MP3's hash and size, then the
    master's under `[song.master]`.
-3. **The cover.** Once the audio is kept, call Suno's `audio-retrieve`
+3. **The cover.** For a film build, leave this step to the film
+   keeper, which keeps the maker's nominated still, even on repair. For an
+   ordinary song, once the audio is kept, call Suno's `audio-retrieve`
    with the keeper's `id`. It is read-only and spends no credit. Hand its
    `cover_image_large_url` at once, as `address`, to the keeper's
    `keep_cover`, reached as `keep_song` is. It fetches from Suno's own
@@ -683,6 +712,7 @@ the return.
   last line it sang and whether it broke off inside a line, or that its
   ending was not confirmed, or, for a wordless song, the last section it
   reached and whether its voice was cut off there.
+- **The hearing,** under exactly `## Hearing`, as the audit specifies.
 - **How the cast ended,** in one line: the keeper and the notch it came
   from, or that the song waits.
 - **The keeper:** its identifier, where the operator hears it, YouTube's

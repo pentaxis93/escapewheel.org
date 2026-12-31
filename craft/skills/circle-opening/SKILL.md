@@ -29,7 +29,8 @@ These hold from the first step to the closing.
   keeps the opening's reading in the repository's git directory, for the
   closing.
 - Keep reads of `formulation-insights.md`, `crafting-notes.md`, `song-notes.md`,
-  `placement-notes.md`, `notes/`, `interviews/`, and
+  `placement-notes.md`, `film-notes.md`, `film/`, `song-map.md`,
+  `notes/`, `interviews/`, and
   `private-field-notes.md` to this working. For other workings' files,
   follow steps 2 and 4 and the skills they load. A song cast for a working
   that answers opens one further read, the record of the wear it answers,
@@ -304,7 +305,7 @@ it. Leave their send to the operator's word.
 | a send | `circle-closing`, whose step 4 is the act |
 | a return | whichever the request calls for; for a request about a song, `archetypal-invocation` |
 
-`pujie-sigils`, `suno-sigils`, `palate`, and `circle-closing` for the song's send
+`pujie-sigils`, `suno-sigils`, `film-sigils`, `palate`, and `circle-closing` for the song's send
 at readiness are loaded as `archetypal-invocation` says.
 
 **The working's own files.**

@@ -1,7 +1,9 @@
 # The song's package for YouTube
 
-The act gathers `release/youtube.json` in the working's folder, outside
-`entry/`, so that retiring the draft leaves it. The package is YouTube's
+The act gathers `release/youtube.json` for an ordinary song, or
+`release/film.json` for a film, in the working's folder outside `entry/`,
+so that retiring the draft leaves it. Keep the chosen name on every retry
+and repair, as `archetypal-invocation` directs. The package is YouTube's
 video resource, in the parts an upload sends:
 
 ```json
@@ -46,8 +48,11 @@ in this order:
 3. The closing line:
 
    ```text
-   How this song was made, and the working it belongs to: https://escapewheel.org/entries/<the face's directory>/
+   The working this song belongs to: https://escapewheel.org/entries/<the face's directory>/
    ```
+
+The release reader recognizes this line and the earlier line, “How this song
+was made, and the working it belongs to:”, as `docs/song-release.md` records.
 
 The closing line's address is the one the entry's item in the site's feed
 bears as its ID. For a working not yet published, it is the address shown,

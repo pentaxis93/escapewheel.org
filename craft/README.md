@@ -3,7 +3,7 @@
 The [style atlas](skills/pujie-sigils/references/style_atlas.md) and
 [sound atlas](skills/suno-sigils/references/sound_atlas.md) can be read
 and adapted with or without a *sigil*, a mark made from the letters of a
-wish. The [film atlas](film-sigils/references/film_atlas.md) is here for
+wish. The [film atlas](skills/film-sigils/references/film_atlas.md) is here for
 the film's maker.
 
 ## A working
@@ -28,7 +28,8 @@ out, the circle gathers the face, completes the placement, saves it
 in `entry/placement.toml`, and passes it on with the parts that are
 ready.
 
-The face alone decides when a working made with one is `built`. The recording
+The center's [one-sigil rule](skills/archetypal-invocation/SKILL.md#one-sigil-and-its-renderings)
+also governs a film made for the song. The face alone decides when a working made with one is `built`. The recording
 chosen for the song may be kept before or after the face is ready.
 Once both are ready, step 4 of `circle-closing` sends the song and its
 lyrics to the operator's phone within the circle. A request to send
@@ -60,7 +61,8 @@ Each skill has a directory under [`skills/`](skills/) in the
 | Skill | Its act |
 | --- | --- |
 | `archetypal-correspondences` | [Formulates the wish](skills/archetypal-correspondences/SKILL.md) from the archetype, the state the working names, to the locked statement beginning `THIS MY WISH`, and writes the entry's first three sections. |
-| `archetypal-invocation` | [Holds the rules](skills/archetypal-invocation/SKILL.md) the formulation, the build, and the two rendering agents share. It reduces the locked statement to its mark, gathers both renderings, or the one song of a working that answers a closed face, places the working in the graph, and reads the wear back when asked. |
+| `archetypal-invocation` | [Holds the rules](skills/archetypal-invocation/SKILL.md) the formulation, the build, and the rendering agents share. It reduces the locked statement to its mark, gathers the renderings, or the one song of a working that answers a closed face, places the working in the graph, and reads the wear back when asked. |
+| `film-sigils` | [Makes the film](skills/film-sigils/SKILL.md) from the mark and the checked song map. |
 | `palate` | [Gives each maker a stage for choosing](skills/palate/SKILL.md) after working the mark and before making anything. |
 | `pujie-sigils` | [Builds the face](skills/pujie-sigils/SKILL.md) in Pujie's phone app, from which the operator sends it to the watch, and writes the face's notes, the entry's Morphology (the account of its making), and its Reflections where the craft changed. |
 | `suno-sigils` | [Renders the statement as a song](skills/suno-sigils/SKILL.md) through Suno, keeps the audio, and writes the song's notes and the entry's Song and Sonic Transmutation (the song's part of the Morphology). |
