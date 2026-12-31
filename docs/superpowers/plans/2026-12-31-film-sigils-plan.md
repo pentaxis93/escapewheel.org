@@ -150,8 +150,10 @@ keeper and maker can call from the pinned compiler. Expose CLI arguments
 and failure status in usage. The approved key describes the map's lines.
 
 The December 31 proof compiled this source-unit shape with Blood 0.0.23.
-The writer substitutes the checked map values and lengths. It preserves
-the distinction between `Some(0.0)` and `None`.
+Its namespace is the example's. The writer substitutes the checked values
+and lengths. It preserves `Some(0.0)` as a measured value and `None` as
+unknown. Carry a separate known flag or equivalent for the beat line so an
+unknown beat line and a known empty beat series remain distinct.
 
 ```text
 namespace bloodshot.celadon_proof_clock
@@ -167,7 +169,8 @@ Verify: `cargo test -p song-map`. Read a previously emitted valid map with
 an added optional field, then refuse bad versions, bad units, missing fields,
 bad references, and a same-size replacement WAV. Compare the independent
 consumer's numeric seconds and the generated unit to the writer's map,
-including known zero and unknown. Check that changing a mood changes the
+including known zero, unknown, and a known empty beat series. Check that
+changing a mood changes the
 whole-map identity. A failed check cannot replace a valid generated unit.
 Commit the reader and numeric handoff.
 
@@ -214,14 +217,21 @@ variable pacing, too-large files, duration edges, and frame counts on
 both sides of a sample boundary. Use a made-up sparse Git tree with a
 valid film package name, missing and double packages, wrong modes, and a
 late change. Prove the intake obtains only the authorized paths.
+Use the same sparse fixture to exercise `target/bin/song-map` in `bin/check`
+after `tools/build-tool.sh` fetches it. Keep the standalone shell test
+independent of that build.
 Commit the library and entry guard with their callers.
 
 #### Task 1.4: Give the film maker its place in the circle
 
 **Covers:** 2, 3, 4
 
-Read [What crosses to the film maker](../specs/2026-12-31-film-sigils-design.md#what-crosses-to-the-film-maker)
-through [A hold the installed job observes](../specs/2026-12-31-film-sigils-design.md#a-hold-the-installed-job-observes).
+Read `craft/AGENTS.md` and the design's sections on the hearing, the film
+handoff through gathering and the hold, and the affected craft records.
+[The song's finisher writes one map](../specs/2026-12-31-film-sigils-design.md#the-songs-finisher-writes-one-map),
+[What crosses to the film maker](../specs/2026-12-31-film-sigils-design.md#what-crosses-to-the-film-maker),
+[A hold the installed job observes](../specs/2026-12-31-film-sigils-design.md#a-hold-the-installed-job-observes),
+[The records](../specs/2026-12-31-film-sigils-design.md#the-records)
 Move `docs/superpowers/plans/2026-12-31-film-sigils-inputs/film-sigils.md`
 to `craft/skills/film-sigils/SKILL.md` and
 `craft/film-sigils/references/film_atlas.md` to
@@ -237,7 +247,8 @@ with the approved wording or the approved skill back to the liaison.
 Update `craft/skills/archetypal-invocation/SKILL.md`. Keep the roster
 and its one-sigil rule there. At choosing send the film maker to `palate`
 and its links and to `matter-light-color.md` and
-`space-and-what-moves-it.md` under `craft/skills/palate/references/`.
+`space-and-what-moves-it.md`. Use paths under `skills/palate/references/`
+relative to the craft root in the skill's text.
 Give the separate notes step the pointer to `what-it-is-made-of.md`
 only when the film's maker writes `film-notes.md`. At build time give
 the maker the local guide for the exact pinned Bloodshot revision.
@@ -252,10 +263,12 @@ maker leaves. In `song-notes.md` keep an exact `## Hearing` containing
 one fenced JSON object. Give `clip_id`, `heard_ms`, `precision_ms`,
 and ordered parts with `id`, `letter`, `start_ms`, `end_ms`,
 `precision_ms`, and `mood`. A known part has a mood from the atlas.
-Include other timed observations as available, with their uncertainty.
+Times begin at zero and an unknown letter is `null`. Include other timed
+observations as available, with their uncertainty.
 The chat returns the recording reference for keeping right away and
-its text files separately. The act waits for both and uses the same
-map writer as a local build. A retry uses the kept take.
+its text files separately. The maker needs no digests in chat. The act waits
+for both and uses the same map writer as a local build. A missing hearing
+returns to its maker even after chat. A retry uses the kept take.
 
 In the build and gathering steps, give the maker a fresh context with the
 root, checked mark, and current map. Keep names neutral and other renditions,
@@ -274,11 +287,12 @@ on retries and repairs, and skip the Suno cover fetch for this path.
 Update `craft/skills/archetypal-invocation/references/youtube-package.md`
 with the current closing line from `docs/song-release.md`. Preserve
 recognition of both lines. Update `craft/skills/circle-opening/SKILL.md`
-to confine the new private files to the current working and
+to confine `film-notes.md`, `film/`, and `song-map.md` to the current working and
 `craft/skills/circle-closing/SKILL.md` to close a film build after all
 three checked results are gathered. Answering songs need a map and keep
 their existing rendering count. Refer back to the center for the shared
-rule and leave placement, sealing, and publication at their existing steps.
+rule and leave placement, numbering, sealing, and publication at their
+existing steps.
 
 Verify: `python3 craft/bin/check`. Compare the skill and the center sentence
 with the approved bytes. Walk the choosing and notes paths using the public
@@ -286,11 +300,15 @@ center without a private role. Commit the craft and its registrations.
 
 #### Task 1.5: Prove the release hold and record why it is there
 
-**Covers:** 3, 4, 6
+**Covers:** 3, 6
 
-Read [A hold the installed job observes](../specs/2026-12-31-film-sigils-design.md#a-hold-the-installed-job-observes),
-[ADR 0023](../../adr/0023-a-song-goes-up-on-youtube-by-a-job-that-reads-the-live-site.md),
-and `tools/song-release/src/{working,run,settings}.rs`. The installed release
+Read `README.md`, `docs/adr/`, and `tools/song-release/src/{main,working,run,settings}.rs`.
+Take the hold and architecture rationale from the approved design.
+[A hold the installed job observes](../specs/2026-12-31-film-sigils-design.md#a-hold-the-installed-job-observes),
+[Decided and proposed](../specs/2026-12-31-film-sigils-design.md#decided-and-proposed),
+[The records](../specs/2026-12-31-film-sigils-design.md#the-records)
+
+The installed release
 at planning is pinned to `d9e7c646` by `weforge-infra` and its ledger is
 version 2. The installed reader checks for `release/youtube.json` before
 reading the cover or framing. Run the proof away from the live service and
@@ -309,8 +327,10 @@ pending attempt for its feed identity. The stand-in run takes no live
 credentials or uploads.
 
 Record the operator's December 31 cover choice, its reason and limited
-supersession, and the early-upload hold in ADR 0023 and the README index.
-Add one indexed ADR for the checked map, maker boundary, and gathering.
+supersession, the early-upload hold, and delivery from kept bytes in
+[ADR 0023](../../adr/0023-a-song-goes-up-on-youtube-by-a-job-that-reads-the-live-site.md)
+and the README index. Add one indexed ADR for the checked map, maker boundary,
+and gathering and their rationale.
 
 Verify: run the installed-reader stand-in proof and
 `sh tools/test/test-take-release.sh`. Also run
@@ -347,11 +367,21 @@ Use the merged `song-map` and the exact release and package revisions for
 the native Bloodshot build. The December 31 proof used Bloodshot 0.1.1 at
 `ff7732d4d40683674059ffa9d87e336167136947`, Blood 0.0.23 and the package
 snapshot `f3fc22cb0beab5bef698feaf274a7d472deb61af`, wgpu-native 29.0.1.1,
-and Clang 21.1.8. Pin the compiler, store of standard packages, native
+and Clang 21.1.8. Treat those versions as the proved starting point. Keep
+the release, compiler, package, and guide pins together in one place. Pin the
+compiler, store of standard packages, native
 headers and libraries including GLU and libexif, software Vulkan driver,
 Bubblewrap, and fonts. Native linking used FFmpeg 8 libraries. The keeper
 uses the FFmpeg and ffprobe delivered by `tools/song-release/ffmpeg-pin`,
 which resolves to 8.1.2 at planning.
+
+On December 31 the liaison reported that the operator's project is testing
+Bloodshot 0.1.2 on Mani after the earlier graphics failure. The Mayor checks
+that result before part 2 starts. If the selected route needs a new revision,
+use the same revision for building, single-picture checks, and final drawing.
+Repeat the isolated source build, numeric unit, scene inspection, and still
+proof at that revision. Recheck work that used the earlier pin. The 0.1.1
+timings and pictures describe that release. [Bloodshot 0.1.2 release](https://github.com/anomalyco/bloodshot/releases/tag/v0.1.2)
 
 In the proof, Clang needed explicit WebGPU include and link paths through
 the native compiler wrapper. Clang 23 reports the upstream elementwise
@@ -402,8 +432,10 @@ Verify: With stand-ins, exercise both arrival orders, stale map, a wrong
 receipt, failed keep, partial join, and a repeated gather. Check that the
 retry uses the existing take. Run the public library checks against the
 keeper's arguments and results. Prove that the song can be sent while the
-film waits. Leave a successful handoff and a paused handoff readable at
-the point where they resume.
+film waits. Give both the phone sender and the entry sweep a growing
+`working.toml` with an empty and then a populated `[film]` and the top-level
+scalars above every table. Leave a successful handoff and a paused handoff
+readable at the point where they resume.
 
 #### Task 2.3: Register the maker and walk the circle
 
@@ -433,9 +465,10 @@ verifies its chat opening before it starts the casting.
 This is the only task held for the operator's choice of host and sample count
 through the liaison. The options on December 31 were Mani at full quality,
 Mani at 16 samples, and Babbie at 16 samples. The Mayor removed full-quality
-Babbie because the sample projected several days of drawing. Mani's sample
-ran on its CPU with the carried FFmpeg 8 runtime. The liaison ended the
-graphics trials after a crash. Build the route and setting the operator
+Babbie because the sample projected several days of drawing. Mani's 0.1.1
+sample ran on its CPU with the carried FFmpeg 8 runtime. Its graphics trial
+failed on that release. The project's 0.1.2 result can inform the revised
+tool pin and the operator's choice. Build the route and setting the operator
 chooses. The maker and its single-picture checks stay on Babbie.
 
 The Mayor's December 31 schedule asks for the choice by January 3 at
