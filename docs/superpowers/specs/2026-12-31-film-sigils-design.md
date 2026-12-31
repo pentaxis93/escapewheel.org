@@ -3,7 +3,7 @@
 Date: 2026-12-31
 Slug: film-sigils
 Home: escapewheel.org
-Status: Draft derived in-city from the film-sigils brief of December 31 on gpt-6.3-astra. Revised after two reviews by gemini-4-neon-high on December 31. Awaiting liaison approval.
+Status: Draft derived in-city from the film-sigils brief of December 31 on gpt-6.3-astra. Revised on December 31 after two reviews by gemini-4-neon-high and the liaison’s four corrections. Awaiting liaison approval.
 
 Read escapewheel.org at `df5754ad`, the neighboring palate-and-atlases
 design at `c4e87e75` with the liaison’s December 31 corrections,
@@ -130,9 +130,9 @@ Times count from zero. Precision gives the uncertainty on either side.
 Use null for an unknown letter. Add timed observations under their
 map line names where available, with the same millisecond convention.
 The Rust reader takes that block directly, checks the mood names
-against the current atlas, and converts times to the nearest sample
-frame, rounding ties up and uncertainty outward. Missing parts of the
-return, including a missing mood for a known part, go back to the
+against the current atlas, and expresses the hearing’s milliseconds
+as decimal seconds in the map. Missing parts of the return,
+including a missing mood for a known part, go back to the
 song maker even after the chat ends. An explicit unknown observation
 is different from a missing return.
 
@@ -149,25 +149,31 @@ waits for reconciliation. A different take needs its own hearing.
 The keeper then runs the same writer in either case. The WAV gives
 the exact length. No second download or copying arrays through chat.
 
-Use this first format. Keep times as integer sample-frame offsets from
-zero, one tick for all channels together. Give the rate in ticks per
-second. Intervals include their start and exclude their end. This keeps
-the final partial second and avoids cumulative rounding.
+Write the JSON with indented, named fields in the order below.
+A reader opening the file sees the song’s length, parts, voice,
+instruments, and moods before the long rows of numbers. Use decimal
+seconds for every time, duration, and precision in the map. Mark
+these fields with the suffix `_s`. A part
+starting one minute and twenty seconds in reads `"start_s": 80.000`
+at any sample rate. Each time counts from the start of the recording,
+so rounding one observation never shifts the next. Intervals include
+their start and exclude their end. People, models, and programs read
+the same numbers.
 
 | Field | What the writer puts there |
 | --- | --- |
-| `version`, `recording` | Version 1 and the master’s SHA-256, byte count, sample rate, and decoded frame count. The last two give length exactly. |
+| `version`, `recording` | Version 1, `length_s` from the WAV, the master’s SHA-256, byte count, sample rate, and decoded frame count. The last two preserve the exact length for encoding. |
 | `parts` | Ordered spans with stable local IDs and letters for recurring music. Record gaps as unknown. |
 | `voice`, `instruments` | Heard spans, with voice count and contour where heard, and instrument names. Overlap is possible. |
-| `swell` | Linear RMS relative to full scale across channels in successive 50 ms windows, with start ticks and numeric values. Include the short last window. |
-| `beat` | Actual onset ticks with a separate true, false, or unknown measure-start indication. |
-| `struck_notes`, `silences` | Salient attacks as ticks and quiet spans with the measurement criterion. |
 | `mood` | The song maker’s choices by part ID, using names from the mood atlas after hearing the kept take. |
+| `silences`, `struck_notes` | Quiet spans with the measurement criterion and the times of salient attacks. |
+| `beat` | Actual onset times with a separate true, false, or unknown measure-start indication. |
+| `swell` | Linear RMS relative to full scale across channels in successive 0.050 s windows, with start times and numeric values. Include the short last window. |
 
 Length is measured. For each other line give the basis (measured,
 heard, chosen, or unknown), the method or listener role, and the values.
 Where evidence varies, qualify the individual value too. Give rough
-boundaries a precision in ticks. Use null for an unknown value and
+boundaries a precision in seconds. Use null for an unknown value and
 an empty list only for an observed absence. For a partly known line
 identify the unknown stretch or attribute. Missing evidence can never
 mean a zero, an exact boundary, a regular pulse, or silence.
@@ -177,7 +183,7 @@ candidates and sustained low energy for candidate silences. Record
 window, threshold, and minimum span where used. Check candidates
 against the hearing. The song maker can use a listener’s timed analysis
 for parts, voice, instruments, strokes, and beats. Accept a beat at an
-observed tick, never fill a grid from tempo. Where a downbeat cannot be
+observed time, never fill a grid from tempo. Where a downbeat cannot be
 told, keep the beat. When no beats can be established, say so. Where
 parts are known, require the maker’s mood for each. A map with honestly
 unknown lines can serve the first casting.
@@ -190,13 +196,13 @@ required (library record, 1 and 2). The writer projects only allowed
 fields, including controlled labels for musical observations. Leave
 out filenames, free-form commentary, lyrics, title, and service IDs.
 
-At gathering, on resume, before dispatch, and before joining sound,
-compare the map’s identity with the actual kept WAV and its record.
-On a mismatch report the map as stale to the act, withhold it, and
-return to the song maker. If a replacement is underway, withdraw the
-old map from the working path until the new one stands. Keep the
-digest of the map used with the film source. A changed map also sends
-the picture back for a fresh check, even for the same recording.
+During making, compare the map’s identity with the actual kept WAV
+and its record before dispatch, on resume, before joining sound,
+and at gathering. A mismatch makes the map stale. Withhold it and
+return to the song maker. While replacing the recording, withdraw
+the old map until the new one stands. Keep the digest of the map
+used with the film source. Until gathering, a changed map sends the
+picture back for a fresh check even for the same recording.
 
 ### What the sample establishes
 
@@ -231,33 +237,36 @@ from `tools/song-release/ffmpeg-pin`. Resolve these before opening
 the circle. Prove a clean build and inspection on the authorized
 upstream sample. The demo executable alone proves neither.
 
-At the measured rate one uninterrupted run could keep the shared
-lock for days. Render at idle priority in bounded ranges, releasing
-the lock between ranges. Address each picture by absolute frame
-number. The scene must give the same picture at that time after a
-restart, including camera motion and any simulation. Keep numbered
-lossless frames in private temporary storage. Check free space
-before starting. Resume only complete frames made from the same
-source, map, tool versions, settings, and clock. Encode the ordered
-sequence once. Discard frames after verifying the silent result.
+### Where the whole film is rendered
 
-As part of the upstream timing check before Banishing, compare
-frames 22 and 23 of Celadon in one range
-with the same frames in two separate ranges under the same settings.
-Compare decoded pixels before lossy encoding. Range output and
-continuity remain **[unverified]**. If the example fails, or the
-actual scene depends on unrecoverable history, stop and bring the
-cost of a continuous render to the liaison for the operator. Keep
-the circle open during a render wait.
-
-The approved comparison on Mani measures two successive frames in
+The last step of part 2 waits for the operator to choose where to
+render the full film. The liaison will bring them the comparison
+when Mani’s timing arrives. It measures two successive frames in
 one process to distinguish startup from the cost of another frame.
-It confers no permission to render a working there. A faster result
-could justify a separate proposal for the operator to start only the
-final render there. That would need a private transfer of the checked
-scene, its numeric inputs, and the silent result with their digests.
-Mani’s runtime and that transfer are **[unverified]**. No part of
-this design requires access to Mani.
+The measurement gives no permission to render a working on Mani.
+
+Build only the path the operator chooses. Everything earlier in
+part 2, including building the scene and inspecting single pictures
+on Babbie, goes ahead independently. The circle stays open through
+the final render.
+
+- If they choose Babbie, one uninterrupted run at the measured rate
+  could hold the shared lock for days. Render at idle priority in
+  bounded ranges, releasing the lock between ranges. Keep numbered
+  lossless frames in private temporary storage after checking space.
+  Resume only complete frames from the same source, map, tool
+  versions, settings, and clock. Encode the ordered sequence once.
+  Discard frames after verifying the silent result.
+- On that path alone, check that camera motion and simulation agree
+  after a restart. Compare decoded pixels before lossy encoding for
+  Celadon frames 22 and 23 together and in two separate ranges
+  with identical settings. Continuity remains **[unverified]**.
+  If ranges fail or the scene requires unrecoverable history,
+  bring the cost of a continuous render back through the liaison.
+- If they choose Mani, the operator starts the render there. That
+  requires private transfer of the checked scene, numeric inputs,
+  and silent result with their digests. Mani’s runtime and that
+  transfer are **[unverified]**.
 
 ### What crosses to the film maker
 
@@ -313,6 +322,14 @@ its own links, and the two shared pages
 `skills/palate/references/matter-light-color.md` and
 `skills/palate/references/space-and-what-moves-it.md`.
 
+When the maker begins to build, the act gives it the absolute
+local path to Bloodshot’s own guide. Part 2 makes the guide and
+its linked references readable offline on Babbie from the exact
+revision pinned for the tool. In [Bloodshot 0.1.1](https://github.com/anomalyco/bloodshot/blob/v0.1.1/skills/bloodshot/SKILL.md)
+the guide starts at `skills/bloodshot/SKILL.md`. Use it for how
+to build and inspect the chosen place. The choice of place stays
+with the maker, palate, and the atlases.
+
 In **A build**, give the film maker a separate notes step before
 **Gather**. Only there, when the picture is finished and the maker
 writes `film-notes.md`, point to
@@ -323,9 +340,10 @@ The working keeps `film/` with the Blood source, local inputs needed
 to rebuild it, the tool and dependency revisions, settings, map digest,
 and build invocation. Keep the notes beside that directory. On each build
 have the map reader generate a `.blood` source unit with numeric
-constants for the rate, length, beat ticks, and swell ticks and
-values. Represent unknowns separately from numbers. Compile it with
-the scene. This needs no file access from a running scene and leaves
+constants for the rate, length, beat times, and swell times and
+values. Carry the map’s seconds through unchanged. Represent
+unknowns separately from numbers. Compile the unit with the scene.
+This needs no file access from a running scene and leaves
 no second set of timings to edit. The compiler’s support for this
 unit is **[unverified]**.
 
@@ -354,8 +372,9 @@ CRF 18. Copy that video stream into the final fast-start MP4 and
 encode the WAV as stereo AAC-LC at 48 kHz, targeting 384 kb/s.
 Put the map, film record, and film stream checks in the Rust
 library of `tools/song-map` in part 1. The keeper calls its CLI in
-part 2. In part 3, `song-release` links the library directly.
-Its package builds only the release executable.
+part 2. In part 3, `song-release` links the library directly for
+film record and stream checks alone. Its package builds only the
+release executable.
 
 For a film, require exactly these two streams, both starting at zero,
 the stated cadence and frame count, and audio and container lengths
@@ -412,8 +431,10 @@ Use only plain quoted strings and decimal integers inside `[film]`
 so the phone sender can read it. At gathering add the final file’s
 `sha256` and `bytes`, its `master_sha256`, and `map_sha256`.
 The act checks the source against the map and record at render and
-gathering. A changed input clears the result but leaves the table.
-Leave the site’s song fields unchanged.
+gathering. Keep `map_sha256` as the identity of the map used for
+that build. A later correction to the map leaves the gathered film
+and its record intact. A replacement master invalidates the film
+and leaves the table in place. Leave the site’s song fields unchanged.
 
 For a film casting gather the same YouTube resource under
 `release/film.json` only. From the first gathering onward,
@@ -447,11 +468,9 @@ before admitting a casting to this path.
 
 ### Release the film through the same job
 
-Have `tools/take-release.sh` take `/workings/*/song-map.md` alongside
-the existing metadata and release directories in the temporary
-private clone. Remove it with the take. Exclude notes, source, and
-media. In `working.rs` retain the raw film value until the MP3 has
-matched exactly one record. A malformed table must report a film
+Keep `tools/take-release.sh` unchanged. It takes only `working.toml`
+and `release/`. In `working.rs` retain the raw film value until the
+MP3 has matched exactly one record. A malformed table must report a film
 error for that song. Dropping the document during deserialization
 could make another match look unique. Report unreadable metadata
 instead of treating an incomplete search as unique.
@@ -459,12 +478,11 @@ instead of treating an incomplete search as unique.
 Require exactly the package for the recorded path. A film package
 without a film record, both package names, a missing package, or
 an incomplete result waits. Check the package against the live
-twin, then the kept master against the song. Before upload verify
-the actual map bytes against `map_sha256` and its recording identity
-against the master and `master_sha256`. A later edit to the map for
-the same recording must hold the film too. Check the MP4’s digest,
-size, streams, and duration. Send the verified file directly. Only
-an ordinary song needs the JPEG check and still framer.
+twin, then the kept master against the song and `master_sha256`.
+Check the gathered film’s digest and size against its record and
+its streams and duration against the delivery settings and master.
+Send the verified file directly. Only an ordinary song needs the
+JPEG check and still framer.
 
 Keep the feed identity, channel lookup, ledger lock, pending write
 before sending, reconciliation, and notices. A wait for one identified song
@@ -517,13 +535,19 @@ rollback. Older readers ignore the permission and leave films held.
   role to find the pages. If the maker misses a page, tell the liaison
   before changing any approved word. Keep the approved copy as the
   only maintained text.
+  At the start of building, have the maker open the pinned guide
+  and follow its references offline. Check that the guide belongs
+  to the tool revision and enters only after choosing.
   Test behavior and file boundaries without freezing the rest of the
   craft’s prose.
 - Feed the writer synthetic PCM with known impulses, overlapping
   channels, a rest, and a final partial window. Check length and RMS
   independently. Exercise irregular beats, unknown downbeats, approximate
   voice, absent instruments, repeated parts, heard moods, and bad
-  references. Read the resulting ticks from a separate consumer.
+  references. Open a long map and find the first part, its mood,
+  voice, and instruments before the beat and swell arrays. Check that
+  a passage at 80 seconds reads as 80 seconds at both 44.1 and 48 kHz.
+  Read the same numeric times with an independent consumer.
   Exercise a previous map, an added optional field, malformed data,
   unsupported units, and a replacement WAV of the same size. Try both
   arrival orders, a wrong clip, conflicting receipts, a duration outside
@@ -534,25 +558,23 @@ rollback. Older readers ignore the permission and leave films held.
   corrected mark. Inspect the actual maker inputs. A title, a lyric,
   another draft, an inherited conversation, or a read of the master
   fails the check. Test compiler and renderer isolation separately.
-  Show that changing the map invalidates the picture, a hidden
-  measure fails, and a wait costs no second download.
+  Show that a map change during making calls for a fresh check,
+  a hidden measure fails, and a wait costs no second download.
 - Check frame counts on both sides of a sample boundary at 24 fps.
-  Exercise stream, duration, and size limits with stand-ins. Compare
-  the two measured Celadon frames split and together before casting.
+  Exercise stream, duration, and size limits with stand-ins. Only
+  if Babbie is chosen for the full render, compare the two measured
+  Celadon frames split and together before casting.
   Make no other test film. Check visible measures, the complete
   picture, cover, and sound on the authorized casting.
 - Run `tools/test/test-take-entry.sh` without prebuilt tools. After
   building `song-map` in `bin/check`, test the separate entry check
   with missing and conflicting packages and a late change. Confirm
-  that the clone fetches no map or release content. Extend
-  `tools/test/test-take-release.sh` to check map intake and excluded
-  blobs. Keep the release script’s repository default readable by
-  the infrastructure login test.
+  that the clone fetches no map or release content.
   Read a growing record with the phone sender and the entry sweep.
 - With fake site, channel, and store, run the old reader on the new
   layout and the new reader on both. No film may reach the still
   framer. Exercise missing and double packages, rollback to both readers,
-  malformed tables, invalid permissions, a changed map, bad hashes,
+  malformed tables, invalid permissions, bad hashes,
   expired input bindings, the wrong first film, and a following
   ordinary song. Count media sends. Lose the first reply, change the
   feed, then restart. Reconcile the original identity once and send
@@ -586,16 +608,18 @@ for the casting. The latter two can follow it.
 | Part | Repository | Result and dependency |
 | --- | --- | --- |
 | 1 | escapewheel.org | Merge after palate-and-atlases reaches `main` so every shared reference resolves. Move the waiting atlas. Supply the Rust library and CLI, film skill, build, gathering, and entry guard. Register the tool in `Cargo.toml`, `tools/build-tool.sh`, `bin/check`, and the README. A bare invocation gives usage and exits 2. Integrate with the atlas paths and prove the installed reader waits. |
-| 2 | sigil-workings | After part 1, register both harness roles and the project’s skill link, pin and provision the tools on Babbie, connect the keeper operations, and update `AGENTS.md` and `README.md` outside the operator’s own text. Verify the handoff, waits, and return against the merged craft. |
-| 3 | escapewheel.org | Using part 1’s record, extend the release take, reader, recovery tests, and guide for held and enabled film packages. Keep the ordinary path working. |
+| 2 | sigil-workings | After part 1, register both harness roles and the project’s skill link, pin and provision the tools on Babbie, connect the keeper operations, and update `AGENTS.md` and `README.md` outside the operator’s own text. Verify the handoff, waits, and single pictures against the merged craft. Last, after the operator chooses the render host, build and verify the full render only there. |
+| 3 | escapewheel.org | Using part 1’s record, extend the release reader, recovery tests, and guide for held and enabled film packages. Keep the ordinary path working. |
 | 4 | weforge-infra | After part 3, update the deployment pin and lock together. Leave the standalone configuration pin independent. Check the package and login test, then follow the restart deployment procedure with films held. Run `song-release prove` and verify the installed reader and ledger before restoring the timer. |
 
 ## Completion
 
-Banishing can start once the first two parts and the required atlas
-work have landed, the computer can build Blood films, the selected
-circle can pass the actual files between separated makers, and the
-old job has been shown to hold. The sample timing alone cannot establish
+Banishing needs the operator’s choice of where the full film will
+render. The first two parts and the required atlas work must have
+landed, including the final render path for that choice. Babbie must
+support building and inspecting the scene, the selected circle must
+pass the actual files between separated makers, and the installed
+job must be shown to hold. The sample timing alone cannot establish
 these prerequisites.
 
 Delivery is ready when the deployed reader can send the checked film
@@ -612,8 +636,10 @@ checkout at `10f2608e`, WeForge Method at `4f7d2b70`, and the circle
 and deployment sources. I checked the deployment against
 `weforge-infra` at `2eecd9a2` and the reader at `d9e7c646`.
 
-1. Split intake by reader. The act checks source, the entry hand
-   checks tree names, and the uploader checks the current map.
+1. Split intake by reader. The act checks source and the entry
+   hand checks tree names. The liaison’s December 31 correction
+   supersedes the first revision’s check of the map at upload.
+   A later map edit leaves the gathered film unchanged.
 2. Took another route on the links. The liaison kept all three
    pointers in the public center at their moments. Adding the two
    new paths to the approved skill exceeds the pointer exception.
@@ -621,8 +647,9 @@ and deployment sources. I checked the deployment against
    target of the deployment change because the outer flake overrides
    the standalone pin. The installed reader already uses version 2.
 4. Used the existing maker roles and confined the executable tools.
-   Made part 2 responsible for provisioning and proving resumable
-   ranges before casting. A failed comparison goes to the liaison.
+   Assigned provisioning to part 2. On December 31 the liaison
+   limited the range proof to a choice of Babbie for the full
+   render because only that path needs to yield the shared lock.
 5. Removed fractional frame machinery. Specified constant cadence,
    encoding, and bounds for both keeper and uploader.
 6. Kept the chosen still at gathering. Removed the unused JPEG
@@ -668,8 +695,13 @@ These are the designer’s choices except where the liaison is named.
 
 - Keep `song-map.md` beside the notes. One JSON object after the
   key keeps them together. A separate data file could lose the key.
-  Use sample frames for exact timing and generate a Blood source
-  unit so the scene needs no parser or second editable clock.
+  Generate a Blood source unit so the scene needs no parser or
+  second editable clock.
+- On December 31 the liaison chose decimal seconds and placed parts,
+  voice, instruments, and moods ahead of the long numeric rows.
+  Sample offsets gave exact positions but required every reader to
+  convert them. The master’s frame count and rate still give the
+  exact length.
 - Join one fenced hearing in the notes to the local receipt by clip
   ID. Milliseconds and a stated precision let the maker report what
   was heard without knowing the sample rate. Return an incomplete
@@ -680,7 +712,7 @@ These are the designer’s choices except where the liaison is named.
   map to that cadence. Energy changes give candidates for the hearing
   to check. Automatic transcription alone could give unjustified
   precision. Hashing only timings would save rerenders but miss
-  changes to mood. Hash the whole map.
+  changes to mood. Hash the whole map when making the film.
 - Continue the casting on Babbie when both returns arrive. Keep
   `film/` for rebuildable source and settings. Reuse the two harness
   roles’ conventions and isolate Bloodshot itself, where code runs.
@@ -688,26 +720,33 @@ These are the designer’s choices except where the liaison is named.
   them available to every session but tie casting to a host upgrade.
 - The liaison chose the public center for the shared pointers to
   preserve the approved skill. Keep the notes pointer out of choosing.
-- Keep the maker and full render on Babbie. Yield the lock between
-  ranges. Numbered lossless frames cost space but avoid joining
-  compressed segments. Compare two frames per process on Mani to
-  separate startup from the cost of another frame.
+- The liaison required the pinned guide offline at the start of
+  building. A current online guide could describe a different tool.
+- Keep the maker and single pictures on Babbie. The liaison put
+  the full render last in part 2 so only the chosen path is built.
+  If Babbie is chosen, numbered lossless frames cost space but
+  let the render yield the lock without joining compressed segments.
+  Compare two frames per process on Mani to distinguish startup
+  from the cost of another frame.
 - Let the keeper join sound, extract the nominated still, and keep
   the film by digest. Joining sound in Bloodshot could save a pass
   but would bring the recording into the render. Skip the unused
   Suno fetch. Leave thumbnail selection to YouTube under ADR 0023.
-  Reuse the 1080p, 24 fps
-  profile for motion. A final frame can outlast the master by less
-  than 42 ms. This avoids custom track timing. CRF 18 favors detail,
+  Reuse the 1080p, 24 fps profile for motion.
+  A final frame can outlast the master by less than 42 ms.
+  This avoids custom track timing. CRF 18 favors detail,
   and a 1 GiB limit bounds storage and transfer. Check the actual
   upload rate before relying on that budget.
 - Use `[film]` from the start and `release/film.json` for its package.
   A distinct name holds even on rollback. Check tree names during
-  entry intake to keep the clone narrow. Taking the map at release
-  costs a small private file per song and catches late edits.
+  entry intake to keep the clone narrow.
   A separate Rust command preserves standalone intake. Keeping the
   check inside the shell script would spare the entry hand a step
   but make every caller depend on a build.
+- On December 31 the liaison ended map checks at gathering. The
+  recorded digest identifies the map for a rebuild. A check at
+  upload would block an approved film after an edit that changed
+  neither its bytes nor the master.
 - Share validation in the map library. A second executable in the
   release package would let both callers use the CLI but would
   change the service packaging. Keep separate duration limits so
@@ -741,20 +780,21 @@ The record lists no corrections.
 
 ## For the operator
 
-No decision is waiting now. When the Mani measurement returns, the
-liaison will bring the expected time the circle would stay open to
-the operator. At the sample’s cost, three minutes on Babbie could
-take more than two days. The comparison can inform a later decision
-about where to render. It gives no authority to move the work.
+No decision holds this design. Before the last step of part 2 and
+before Banishing, the operator chooses where the full film renders.
+The liaison will bring the comparison when Mani’s timing returns.
+At the sample’s cost, three minutes on Babbie could keep the circle
+open for more than two days. The measurement alone authorizes no
+render on Mani.
 
 ## Unverified repository claims (for the plan)
 
 - Whether Mani has the necessary graphics driver and runtime libraries,
   and which private transfer can carry a silent picture of this size.
 - Whether Babbie can compile and run original Blood source with the
-  required inspection operations in isolation and resume a frame range
-  with the correct scene history, including generation and use of
-  the numeric Blood source unit.
+  required inspection operations in isolation, including generation
+  and use of the numeric Blood source unit. Only if chosen for the
+  full render, whether it can resume with correct scene history.
 - Whether the selected chat opening preserves the separate maker
   contexts in practice.
 
@@ -774,7 +814,9 @@ about where to render. It gives no authority to move the work.
 ## Left to the plan
 
 Recheck the deployment pin and ledger, craft and circle registrations,
-keeper, and package readers. Resolve exact tool revisions, frame
-storage, safe range sizes, and the upload budget on the live host.
+keeper, and package readers. Resolve exact tool and guide revisions
+and the upload budget on the live host. Leave the final render step
+until the operator’s answer. Size frame storage and ranges only if
+they choose Babbie.
 Check the service’s one-hour limit and the client’s per-write timeout
 against the transfer rate. Keep the first live upload out of the checks.
