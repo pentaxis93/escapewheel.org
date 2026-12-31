@@ -20,6 +20,11 @@ deployed system. The project takes the pack after the making has merged. Merge
 craft changes outside circle hours and keep the craft stable from the pack cut
 until the circle closes. [Approved design](../specs/2026-12-31-film-sigils-design.md)
 
+Run the full `bin/check` before each escapewheel.org landing. The Mayor
+confirmed on December 31 that its existing synthetic still-to-video check
+is routine repository verification. Keep new Bloodshot tests within the
+operator's sample permission.
+
 ## Library
 
 What must a restart checkpoint bind together so completed picture ranges can
@@ -109,8 +114,7 @@ mood, silences, struck notes, beats, and swell. Use decimal seconds from
 time zero, with `_s` fields and half-open intervals. Keep frame count and
 rate for the exact clock. Validate times, order, bounds, part coverage,
 references, units, and finite values. Write a whole validated replacement
-atomically. Before it can be used, a stale map must fail identity checks
-even if the replacement WAV has the same size.
+atomically.
 
 Verify: `cargo test -p song-map`, `sh tools/build-tool.sh song-map`, and
 usage exit 2. Use synthetic PCM with two channels, known impulses, a rest,
@@ -118,7 +122,7 @@ and a short final window. Compare RMS with an independent calculation. At
 44.1 and 48 kHz find the same part start at 80 seconds. Exercise both
 arrival orders, a wrong clip, conflicting receipts, a duration outside
 precision, missing mood, repeated parts, approximate voice, no instruments,
-irregular beats, unknown downbeats, and a same-size replacement. Check the
+irregular beats, and unknown downbeats. Check the
 key bytes and reading order in a long output. Commit the writer and its
 contract.
 
@@ -142,10 +146,22 @@ Generate a `.blood` unit with constants for recording rate, length, beat
 times, and swell times and values, with unknown states distinct from numbers.
 Use the reader's seconds and no second hand-edited timeline. Give the
 generated module and qualified constants a stable name that the private
-keeper and maker can call from the pinned compiler. Document actual CLI
-arguments, result, and failure status for the keeper in
-`tools/song-map/README.md`. The approved key remains the only reader-facing
-description of a map's lines.
+keeper and maker can call from the pinned compiler. Expose CLI arguments
+and failure status in usage. The approved key describes the map's lines.
+
+The December 31 proof compiled this source-unit shape with Blood 0.0.23.
+The writer substitutes the checked map values and lengths. It preserves
+the distinction between `Some(0.0)` and `None`.
+
+```text
+namespace bloodshot.celadon_proof_clock
+
+pub const RATE_HZ: u64 = 48000
+pub const LENGTH_S: f64 = 2.000
+pub const BEAT_S: [f64; 3] = [0.000, 0.950, 1.700]
+pub const SWELL_S: [f64; 2] = [0.000, 0.050]
+pub const SWELL_RMS: [Option<f64>; 2] = [.Some(0.0), .None]
+```
 
 Verify: `cargo test -p song-map`. Read a previously emitted valid map with
 an added optional field, then refuse bad versions, bad units, missing fields,
@@ -176,9 +192,7 @@ stream at 48 kHz, both starting at zero. Verify cadence from frame timing,
 both audio and container length within 50 ms of the master, and at most
 1 GiB for the finished file. The keeper targets CRF 18 and 384 kb/s, copies
 the silent video into a fast-start MP4, and extracts the chosen cover from
-the nominated frame. Keep the existing still proof's one-second tolerance
-in `tools/song-release/src/frame.rs`. Document how the keeper runs the
-checks and hands verified identities to the act in `tools/song-map/README.md`.
+the nominated frame.
 
 Add a separate `song-map` entry check that reads the sparse
 `working.toml` and inspects release tree names and modes at the same exact
@@ -266,26 +280,21 @@ three checked results are gathered. Answering songs need a map and keep
 their existing rendering count. Refer back to the center for the shared
 rule and leave placement, sealing, and publication at their existing steps.
 
-Verify: `python3 craft/bin/check`. Compare the skill and the map key with
-the approved bytes. Walk the choosing and notes paths using the public
-center without a private role. Walk both handoffs with stand-ins, including a
-late face, an answering song, a failed keep, a changed mark or map, and an
-obscured row. Check that ordinary song send still becomes ready before
-film gathering. This traversal uses no new test film. Commit the craft
-and its registrations.
+Verify: `python3 craft/bin/check`. Compare the skill and the center sentence
+with the approved bytes. Walk the choosing and notes paths using the public
+center without a private role. Commit the craft and its registrations.
 
 #### Task 1.5: Prove the release hold and record why it is there
 
 **Covers:** 3, 4, 6
 
 Read [A hold the installed job observes](../specs/2026-12-31-film-sigils-design.md#a-hold-the-installed-job-observes),
-[Deployment and rollback](../specs/2026-12-31-film-sigils-design.md#deployment-and-rollback),
 [ADR 0023](../../adr/0023-a-song-goes-up-on-youtube-by-a-job-that-reads-the-live-site.md),
-and `docs/song-release.md`. The installed release at planning is pinned to
-`d9e7c646` by `weforge-infra`; its ledger is version 2. The installed
-and the version 1 readers check for `release/youtube.json` before reading
-the cover or framing. Keep `tools/take-release.sh`, the installed service,
-live settings, and upload permission as they stand.
+and `tools/song-release/src/{working,run,settings}.rs`. The installed release
+at planning is pinned to `d9e7c646` by `weforge-infra` and its ledger is
+version 2. The installed reader checks for `release/youtube.json` before
+reading the cover or framing. Run the proof away from the live service and
+settings.
 
 Use the installed executable copied or referenced by its release identity,
 with a disposable home, loopback stand-ins for feed and endpoints, a fake
@@ -294,8 +303,7 @@ a valid still and WAV, and only `release/film.json`. Provide a fresh fake
 renewal timestamp or a stand-in token endpoint for the routine renewal.
 Fail if the framer is invoked or the job tries a media send. Require a
 missing-package wait and exercise an ordinary song with the ordinary
-package and stand-in framer. Check the rollback reader at `90699f3c`
-against the same package layout. Give the evidence in the patch report. Before
+package and stand-in framer. Give the evidence in the patch report. Before
 a real film is admitted, the act and release owner also check for an older
 pending attempt for its feed identity. The stand-in run takes no live
 credentials or uploads.
@@ -303,20 +311,11 @@ credentials or uploads.
 Record the operator's December 31 cover choice, its reason and limited
 supersession, and the early-upload hold in ADR 0023 and the README index.
 Add one indexed ADR for the checked map, maker boundary, and gathering.
-Carry the hold, first-release authority, and rollback history into
-`docs/song-release.md`. Distinguish the deployed `weforge-infra` pin
-from the configuration's standalone pin. The service has a one-hour
-limit and the client a 120-second per-write timeout. At a sustained
-4 Mbit/s, 1 GiB takes about 36 minutes before overhead. The live rate
-still needs measurement before part 4 relies on this bound.
 
 Verify: run the installed-reader stand-in proof and
 `sh tools/test/test-take-release.sh`. Also run
-`flock /var/mnt/scratch/heavy-run.lock bin/check` on Babbie. The Mayor
-confirmed on December 31 that its existing synthetic still-to-video check
-is covered as routine repository verification. New Bloodshot test films
-stay within the operator's sample permission. Confirm the final diff is
-limited to the part, then commit the tests and records.
+`flock /var/mnt/scratch/heavy-run.lock bin/check` on Babbie. Confirm the
+final diff is limited to the part and commit the records.
 
 ### Part 2: sigil-workings, connect the keeper and the film maker
 
@@ -418,23 +417,34 @@ Update `AGENTS.md` and `README.md` outside the operator's own text.
 Use the public center's routing for the choosing and notes references.
 Keep the role's command permissions to its own allowed operations.
 
-Verify: Walk both harness registrations and the selected chat opening.
-Inspect what actually reaches the maker. Exercise a late face, resumed
+Verify: Walk both harness registrations and the Babbie side of the chat
+handoff. Inspect what actually reaches the maker. Exercise a late face, resumed
 text transfer, an answering song, a corrected mark, and a held picture.
 Check the rows against assembled scene values and what is in view. Use
 stand-ins for the complete circle and the upstream sample for isolated stills.
-Check the actual files and waiting state the act will reopen. Confirm the
-installed release hold from part 1 and check for an older pending attempt
-before admitting the first real casting.
+Check the actual files and waiting state the act will reopen. Check for an
+older pending attempt before admitting the first real casting. The project
+verifies its chat opening before it starts the casting.
 
 #### Task 2.4: Build and verify the chosen full render
 
 **Covers:** 3
 
-This is the only task held for the operator's render-host choice through the
-liaison. Use the approved host and settings. The maker and its single-picture
-checks stay on Babbie. Keep the rendering inputs and result bound to their
-checked identities and the circle open through gathering.
+This is the only task held for the operator's choice of host and sample count
+through the liaison. The options on December 31 were Mani at full quality,
+Mani at 16 samples, and Babbie at 16 samples. The Mayor removed full-quality
+Babbie because the sample projected several days of drawing. Mani's sample
+ran on its CPU with the carried FFmpeg 8 runtime. The liaison ended the
+graphics trials after a crash. Build the route and setting the operator
+chooses. The maker and its single-picture checks stay on Babbie.
+
+The Mayor's December 31 schedule asks for the choice by January 3 at
+12:00 UTC and sets the city's readiness target late on January 4 after
+building and checking the selected path. Drawing follows the start of the
+casting. Keep the circle open through gathering. Babbie stays up through the close and the
+craft stays fixed from the pack cut through the close. If Mani is chosen, the liaison
+tells the Mayor when its render starts so city builds can stay off Mani
+until the picture is back.
 
 If Babbie is chosen, measure disk space and choose bounded ranges that yield
 the shared heavy-run lock. Keep numbered lossless frames privately. Before
@@ -467,10 +477,16 @@ still holds the song at that point.
 checks, and entry guard from part 1. Extend the existing reader and recovery
 tests to release a checked film once under the same channel and ledger rules.
 Keep films disabled until the separate first-film permission, and preserve
-the ordinary song path.
+the ordinary song path. Exercise both rollback readers. Update
+`docs/song-release.md` for the expected hold, first-film permission, and
+rollback, distinguishing the `weforge-infra` deployment pin from the
+configuration's standalone pin.
 
 **Part 4, weforge-infra.** Plan after part 3 lands. Update the deployed pin
 and lock together and verify the package and login test. Follow the release
 guide for the stopped timer, ledger backup, installation check, existing
 `song-release prove`, and restart with films held. The first public film
-needs the operator's separate word.
+needs the operator's separate word. The service allows one hour and the
+client sets a 120-second per-write timeout. A sustained 4 Mbit/s sends
+1 GiB in about 36 minutes before overhead. Verify the actual rate and
+available time before relying on that bound.
