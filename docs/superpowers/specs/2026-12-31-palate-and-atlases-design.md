@@ -3,7 +3,7 @@
 Date: 2026-12-31
 Slug: palate-and-atlases
 Home: escapewheel.org
-Status: Derived in the city by gpt-6.3-astra from the December 31 palate-and-atlases brief. Reviewed by gemini-4-neon-high and revised December 31 with the project’s updates through 13:54 UTC.
+Status: Derived in the city by gpt-6.3-astra from the December 31 palate-and-atlases brief. Reviewed by gemini-4-neon-high and revised December 31 with the project’s updates through 13:54 UTC. Approved by the liaison on 2026-12-31 at 7327f264bcced6db0311bdc22ca14556ce22630a
 
 Sources in escapewheel.org at `df5754ade44a636e52c6cdbf83b704c80bc2e836`
 include the craft, its check, ADRs 0025 and 0046, and the evocative-channels
