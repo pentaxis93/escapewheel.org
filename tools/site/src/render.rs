@@ -3242,14 +3242,9 @@ fn part_page(
     if let Some(layers) = checked.layers.as_ref().filter(|_| !part.center()) {
         out.push_str(&layers_of(part, layers, links)?);
     }
-    let told = |home: Home| {
-        insight_page::section(
-            &home,
-            &sequence_insights(checked, false),
-            &checked.entries,
-            links,
-        )
-    };
+    let current_insights = sequence_insights(checked, false);
+    let told =
+        |home: Home| insight_page::section(&home, &current_insights, &checked.entries, links);
     let domain = told(Home::Domain(part.slug.clone()))?;
     out.push_str(&domain.html);
     let mut passes = Vec::new();
@@ -3340,6 +3335,11 @@ fn part_page(
     Ok((out, md))
 }
 
+fn in_first_sequence(entry: &Entry) -> bool {
+    entry.facts.thread > 0
+        && !crate::check::current_thread(entry.facts.thread, Some(crate::check::FIRST_SEQUENCE_END))
+}
+
 fn sequence_insights(checked: &Checked, archived: bool) -> Vec<crate::insight::Insight> {
     checked
         .insights
@@ -3347,12 +3347,7 @@ fn sequence_insights(checked: &Checked, archived: bool) -> Vec<crate::insight::I
         .filter(|insight| {
             let old = checked.first_sequence.is_some()
                 && checked.entries.iter().any(|(entry, _)| {
-                    entry.face() == Some(insight.record.raised.as_str())
-                        && entry.facts.thread > 0
-                        && !crate::check::current_thread(
-                            entry.facts.thread,
-                            Some(crate::check::FIRST_SEQUENCE_END),
-                        )
+                    entry.face() == Some(insight.record.raised.as_str()) && in_first_sequence(entry)
                 });
             old == archived
         })
@@ -3380,13 +3375,7 @@ fn first_sequence_page(
     md.push('\n');
     let mut selected: Vec<_> = entries
         .iter()
-        .filter(|(entry, _)| {
-            entry.facts.thread > 0
-                && !crate::check::current_thread(
-                    entry.facts.thread,
-                    Some(crate::check::FIRST_SEQUENCE_END),
-                )
-        })
+        .filter(|(entry, _)| in_first_sequence(entry))
         .collect();
     selected.sort_by_key(|(entry, _)| entry.facts.thread);
     let mut has_audio = false;
@@ -3581,15 +3570,14 @@ fn station_page(
         ),
     };
     let body = body.map_err(wrong)?;
+    let heading_ids: Vec<_> = markdown::headings(text)
+        .iter()
+        .filter(|(level, _)| matches!(level, 2 | 3))
+        .map(|(_, words)| source::harmonic_anchor(words))
+        .collect();
     let mut html = format!(
         "<article class=\"part-page\">\n<header class=\"part-head\">{head}</header>\n<div class=\"telling\">\n{}</div>\n",
-        with_ids(
-            &body,
-            markdown::headings(text)
-                .iter()
-                .filter(|(level, _)| matches!(level, 2 | 3))
-                .map(|(_, words)| source::harmonic_anchor(words)),
-        ),
+        with_ids(&body, heading_ids.iter().cloned()),
     );
     let addressed = markdown::over_headings(text, |words| {
         let id = source::harmonic_anchor(words);
@@ -3604,9 +3592,7 @@ fn station_page(
         !told(entry) || !answer_to(entries, entry.pictured()).is_none_or(told)
     });
     let active = checked.first_sequence.is_some();
-    let authored_workings = markdown::headings(text).iter().any(|(level, words)| {
-        matches!(level, 2 | 3) && source::harmonic_anchor(words) == "workings"
-    });
+    let authored_workings = heading_ids.iter().any(|id| id == "workings");
     let has_workings = !workings.is_empty();
     if has_workings {
         if active && !authored_workings {
@@ -3640,35 +3626,26 @@ fn station_page(
     told.after(&mut md);
     if active {
         let mut former = entries_of(place.station, &checked.entries);
-        former.retain(|(entry, _)| {
-            entry.facts.thread > 0
-                && !crate::check::current_thread(
-                    entry.facts.thread,
-                    Some(crate::check::FIRST_SEQUENCE_END),
-                )
-                && !linked.contains(&entry_path(entry))
-        });
+        former
+            .retain(|(entry, _)| in_first_sequence(entry) && !linked.contains(&entry_path(entry)));
         former.sort_by_key(|(entry, _)| entry.facts.thread);
         if !former.is_empty() {
-            let join = |names: Vec<String>| names.join(", ");
-            let html_names = join(
-                former
-                    .iter()
-                    .map(|(entry, _)| {
-                        format!(
-                            "<a href=\"{}\">{}</a>",
-                            entry_path(entry),
-                            escape(&entry.facts.name)
-                        )
-                    })
-                    .collect(),
-            );
-            let md_names = join(
-                former
-                    .iter()
-                    .map(|(entry, _)| station_md(&entry.facts.name, &entry_path(entry)))
-                    .collect(),
-            );
+            let html_names = former
+                .iter()
+                .map(|(entry, _)| {
+                    format!(
+                        "<a href=\"{}\">{}</a>",
+                        entry_path(entry),
+                        escape(&entry.facts.name)
+                    )
+                })
+                .collect::<Vec<_>>()
+                .join(", ");
+            let md_names = former
+                .iter()
+                .map(|(entry, _)| station_md(&entry.facts.name, &entry_path(entry)))
+                .collect::<Vec<_>>()
+                .join(", ");
             let id = if !authored_workings && !has_workings {
                 " id=\"workings\""
             } else {
@@ -3676,7 +3653,7 @@ fn station_page(
             };
             let _ = writeln!(
                 html,
-                "<p{id}>From <a href=\"{}\">the first sequence</a>: {html_names}.</p>",
+                "<p class=\"telling\"{id}>From <a href=\"{}\">the first sequence</a>: {html_names}.</p>",
                 FIRST_SEQUENCE.0
             );
             if !authored_workings && !has_workings {
@@ -3684,7 +3661,7 @@ fn station_page(
             }
             let _ = writeln!(
                 md,
-                "\nFrom [the first sequence]({}): {md_names}.\n",
+                "\nFrom [the first sequence]({}): {md_names}.",
                 FIRST_SEQUENCE.0
             );
         }

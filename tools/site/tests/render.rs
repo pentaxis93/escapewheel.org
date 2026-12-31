@@ -9370,7 +9370,10 @@ fn first_sequence_station_lists_current_then_former_workings() {
         assert!(!page.contains("<h2>Workings</h2>"));
         assert!(!page.contains("## Workings"));
         if path.ends_with(".html") {
-            assert!(page.contains("<p id=\"workings\">From "), "{page}");
+            assert!(
+                page.contains("<p class=\"telling\" id=\"workings\">From "),
+                "{page}"
+            );
         } else {
             assert!(page.contains("<a id=\"workings\"></a>\n\nFrom "), "{page}");
         }
@@ -9408,7 +9411,7 @@ fn first_sequence_station_lists_current_then_former_workings() {
     assert_eq!(md.matches("id=\"workings\"").count(), 1);
     assert!(html.contains("<h2 id=\"workings\">Workings</h2>"));
     assert!(md.contains("<a id=\"workings\"></a>\n\n## Workings"));
-    assert!(html.contains("<p>From <a href=\"/wheel/first-sequence/\">the first sequence</a>: <a href=\"/entries/salt-and-void/\">Salt &amp; Void</a>, <a href=\"/entries/panthera/\">Panthera</a>.</p>"));
+    assert!(html.contains("<p class=\"telling\">From <a href=\"/wheel/first-sequence/\">the first sequence</a>: <a href=\"/entries/salt-and-void/\">Salt &amp; Void</a>, <a href=\"/entries/panthera/\">Panthera</a>.</p>"));
     assert!(md.contains("From [the first sequence](/wheel/first-sequence/index.md): [Salt \\& Void](/entries/salt-and-void/index.md), [Panthera](/entries/panthera/index.md)."), "{md}");
     for path in [
         "wheel/first-sequence/index.html",
@@ -9477,7 +9480,10 @@ fn first_sequence_level_four_workings_does_not_claim_anchor() {
     rendered(root, &out, true);
     let html = fs::read_to_string(out.join("wheel/stations/banishing/index.html")).unwrap();
     let md = fs::read_to_string(out.join("wheel/stations/banishing/index.md")).unwrap();
-    assert!(html.contains("<p id=\"workings\">From "), "{html}");
+    assert!(
+        html.contains("<p class=\"telling\" id=\"workings\">From "),
+        "{html}"
+    );
     assert!(md.contains("<a id=\"workings\"></a>\n\nFrom "), "{md}");
 }
 
@@ -9511,7 +9517,7 @@ fn first_sequence_primer_keeps_its_workings_anchor() {
         if path.ends_with(".html") {
             assert!(page.contains("<h2 id=\"workings\">Workings</h2>"));
             assert!(page.contains("<h2>Workings</h2>"));
-            assert!(page.contains("<p>From "));
+            assert!(page.contains("<p class=\"telling\">From "));
         } else {
             assert!(page.contains("id=\"workings\" href="));
             assert!(page.contains("## Workings"));
