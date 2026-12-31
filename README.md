@@ -277,7 +277,7 @@ this form serves: “Tincture” by pentaxis93, from
 | `design/` | The design system's tokens, components, fonts, mark, icons, and specimen ([design/README.md](design/README.md)). |
 | `guides/` | The editable HTML source of [The First Turn's listener's guide](guides/the-first-turn.html). |
 | `site/` | The site's settings, page template, copy, glossary, and scripts for the faces, search, sharing, and statistics. `site.toml` names the paths at which the host serves audio and [counts](docs/site.md#statistics). `site/wheel/` gives the Hub and the four Quarters, their anchor seeds, passes, and stations in order. `site/insights/` holds the Wheel's [insights](docs/site.md#the-insights), one file to each. `site/tags.toml` gives the display forms of tags whose wording differs from their names in the source. |
-| `tools/` | The Rust programs `tokens`, `site`, `song-release`, and `starter-kit`, the scripts `take-entry.sh` and `take-release.sh`, the browser driver that draws frames, and the tools that unpack, check, and measure faces. |
+| `tools/` | The Rust programs `tokens`, `site`, `song-release`, `song-map`, and `starter-kit`, the scripts `take-entry.sh` and `take-release.sh`, the browser driver that draws frames, and the tools that unpack, check, and measure faces. |
 | `craft/` | The [style atlas](craft/skills/pujie-sigils/references/style_atlas.md), the [sound atlas](craft/skills/suno-sigils/references/sound_atlas.md), the circle's skills, the voice reference, the skills for editing prose and checking the glossary, and the craft's own rules and check ([craft/README.md](craft/README.md), [ADR 0025](docs/adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md)). |
 | `proof/`, `vendor/wff_web/` | The browser page that draws a kept face without a build, and the [pinned renderer](vendor/wff_web/README.md). |
 
@@ -312,6 +312,7 @@ same script fetches the executable back.
 ```sh
 sh tools/build-tool.sh site            # target/bin/site
 sh tools/build-tool.sh song-release    # target/bin/song-release
+sh tools/build-tool.sh song-map        # target/bin/song-map
 sh tools/build-tool.sh starter-kit     # target/bin/starter-kit
 sh tools/build-tool.sh tokens          # target/bin/tokens
 
@@ -404,6 +405,9 @@ debugging.
 The release programs build locally. Their work for the Wheel needs
 more than the checkout.
 
+- `song-map` writes a timing map from a kept WAV and MP3, their receipt,
+  and the maker’s hearing. Its [input contract](tools/song-map/README.md)
+  describes the local files and command.
 - `song-release` runs on Babbie with the maintainer's recordings,
   private services, and YouTube grant. [docs/song-release.md](docs/song-release.md)
   gives its operation, grant, and recovery.
