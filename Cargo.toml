@@ -20,18 +20,8 @@ toml = "1.2.1"
 ureq = "=3.5.2"
 zip = { version = "=9.9.0", default-features = false }
 
-# The render serves every face's images recompressed and its fonts shaped,
-# and the tests render many sites; unoptimised, the compression alone would
-# make them ten times as slow without testing anything more.
-[profile.dev.package.oxipng]
-opt-level = 2
-[profile.dev.package.libdeflater]
-opt-level = 2
-[profile.dev.package.libdeflate-sys]
-opt-level = 2
-[profile.dev.package.rustybuzz]
-opt-level = 2
-[profile.dev.package.ttf-parser]
-opt-level = 2
-[profile.dev.package.png]
+# Speed up the render's tests.
+[profile.dev]
+opt-level = 1
+[profile.dev.package."*"]
 opt-level = 2
