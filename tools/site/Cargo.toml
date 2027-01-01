@@ -9,8 +9,8 @@ license.workspace = true
 
 [dependencies]
 face-unpack = { path = "../unpack" }
-# What a face's code reads and who signed its package, for the Installation
-# page: face-check's scans of a face's sources and a package's certificates.
+# What a face's code reads, for the Installation page: face-check's scan of a
+# face's sources.
 face-check = { path = "../check" }
 tokens = { path = "../tokens" }
 pulldown-cmark = { version = "0.13.0", default-features = false, features = ["html"] }
@@ -30,8 +30,6 @@ unicode-normalization = "0.1.24"
 url = "2.5.9"
 
 [dev-dependencies]
-# The made-up packages of face-unpack's tests deflate their entries.
-miniz_oxide.workspace = true
 # The reader of an entry's Song section, run on the twin the render builds, so
 # that the two cannot part unseen.
 song-release = { path = "../song-release" }

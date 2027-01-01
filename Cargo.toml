@@ -1,5 +1,5 @@
 [workspace]
-members = ["tools/unpack", "tools/check", "tools/measure", "tools/tokens", "tools/site", "tools/song-release", "tools/song-map", "tools/starter-kit"]
+members = ["tools/unpack", "tools/check", "tools/tokens", "tools/site", "tools/song-release", "tools/song-map", "tools/starter-kit"]
 resolver = "3"
 
 [workspace.package]
@@ -10,7 +10,6 @@ publish = false
 license = "MIT"
 
 [workspace.dependencies]
-miniz_oxide = "0.9.1"
 png = "0.18.1"
 roxmltree = "0.21.2"
 serde = { version = "1.0.229", features = ["derive"] }
@@ -19,12 +18,7 @@ sha2 = "0.11.1"
 tempfile = "3.27"
 toml = "1.2.1"
 ureq = "=3.5.2"
-
-# The measures' fit compares thousands of frames, and the tests make made-up
-# packages; unoptimised pixel arithmetic would make both slow without testing
-# anything more.
-[profile.dev.package.face-measure]
-opt-level = 2
+zip = { version = "=9.9.0", default-features = false }
 
 # The render serves every face's images recompressed and its fonts shaped,
 # and the tests render many sites; unoptimised, the compression alone would

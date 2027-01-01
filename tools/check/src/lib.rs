@@ -1,7 +1,5 @@
-//! face-check: the checks Babbie runs on a sitting folder before anything is
-//! drawn or committed.
+//! face-check: what a session checks of an unpacked face before it is kept:
+//! what in it could be personal, and what wff_web would not draw.
 
-pub mod coverage;
 pub mod gap;
 pub mod personal;
-pub mod roughmap;

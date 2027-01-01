@@ -36,17 +36,11 @@ async function loadTree() {
   return { xml, assets };
 }
 
-// The face's XML with elements taken out, by their place in document order
-// (the root is 0), as the measures number them.
-function strip(xml, remove, onlyAnimation) {
-  if (!remove?.length && onlyAnimation === undefined) return xml;
+// The face's XML with one of its Animations alone, by its place among them.
+function withAnimation(xml, only) {
+  if (only === undefined) return xml;
   const doc = new DOMParser().parseFromString(xml, "text/xml");
-  const all = Array.from(doc.getElementsByTagName("*"));
-  const out = new Set((remove ?? []).map(i => all[i]).filter(Boolean));
-  if (onlyAnimation !== undefined) {
-    for (const [i, el] of all.entries()) if (el.tagName === "Animation" && i !== onlyAnimation) out.add(el);
-  }
-  for (const el of out) el.remove();
+  for (const [i, el] of Array.from(doc.getElementsByTagName("Animation")).entries()) if (i !== only) el.remove();
   return new XMLSerializer().serializeToString(doc);
 }
 
@@ -58,7 +52,7 @@ function json(v) {
 
 function fixedOptions(p, face) {
   return {
-    xml: strip(face.xml, p.remove, p.onlyAnimation),
+    xml: withAnimation(face.xml, p.onlyAnimation),
     assets: face.assets,
     width,
     height,
@@ -100,10 +94,9 @@ async function main() {
       // instant and four points of its timeline: driven when the drawings
       // differ, so that wff_web's elapsedMs moves it.
       async probe(p) {
-        const all = Array.from(new DOMParser().parseFromString(face.xml, "text/xml").getElementsByTagName("*"));
+        const all = Array.from(new DOMParser().parseFromString(face.xml, "text/xml").getElementsByTagName("Animation"));
         const out = [];
         for (const [index, el] of all.entries()) {
-          if (el.tagName !== "Animation") continue;
           const duration = Number(el.getAttribute("duration") ?? 0) * 1000;
           const span = duration > 0 ? duration : 1000;
           const at = async elapsed => this.draw({ ...p, elapsed, onlyAnimation: index });

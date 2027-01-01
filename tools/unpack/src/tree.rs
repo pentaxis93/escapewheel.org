@@ -1,22 +1,19 @@
 //! The kept face's tree and manifest, made from its package.
 
 use std::collections::BTreeMap;
+use std::io::{Cursor, Read as _};
 
 use sha2::{Digest, Sha256};
+use toml::{Table, Value};
 
-use crate::arsc::{Resource, Table, Value};
-use crate::axml::{self, Element};
-use crate::bytes::{Result, err};
-use crate::facts::Facts;
-use crate::watch::Watch;
-use crate::zip::Zip;
-
-pub const WFF_VERSION: &str = "com.google.wear.watchface.format.version";
+use crate::axml::{self, escape};
+use crate::{arsc, facts};
 
 /// The kinds of resource wff_web looks up by bare name.
 const KEYED: [&str; 3] = ["drawable", "font", "mipmap"];
 
-/// Every file of a kept face, by its path inside `faces/<face>/`.
+/// Files by their paths: a kept face's, inside `faces/<face>/`, or a
+/// package's.
 pub type Files = BTreeMap<String, Vec<u8>>;
 
 pub fn sha256_hex(bytes: &[u8]) -> String {
@@ -26,347 +23,223 @@ pub fn sha256_hex(bytes: &[u8]) -> String {
         .collect()
 }
 
-/// What the binary manifest says of the package.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct PackageInfo {
-    pub package: String,
-    pub version_code: String,
-    pub wff_version: String,
-}
-
-fn find_property(e: &Element, name: &str) -> Option<String> {
-    if (e.name == "property" || e.name == "meta-data") && e.attr("android:name") == Some(name) {
-        return e.attr("android:value").map(str::to_string);
+/// Every file a package holds, each whole by its checksum and no longer than
+/// the package says.
+fn held(package: &[u8]) -> Result<Files, String> {
+    let mut zip = zip::ZipArchive::new(Cursor::new(package)).map_err(|e| e.to_string())?;
+    let mut files = Files::new();
+    for i in 0..zip.len() {
+        let file = zip.by_index(i).map_err(|e| e.to_string())?;
+        let name = file.name().map_err(|e| e.to_string())?.into_owned();
+        // A directory's own entry holds nothing.
+        if name.ends_with('/') {
+            continue;
+        }
+        let size = file.size();
+        let mut bytes = Vec::new();
+        file.take(size + 1)
+            .read_to_end(&mut bytes)
+            .map_err(|e| format!("{name}: {e}"))?;
+        if bytes.len() as u64 != size {
+            return Err(format!("{name} has the wrong size"));
+        }
+        files.insert(name, bytes);
     }
-    e.elements().find_map(|c| find_property(c, name))
+    Ok(files)
 }
 
-pub fn package_info(manifest: &Element) -> PackageInfo {
-    PackageInfo {
-        package: manifest.attr("package").unwrap_or("").to_string(),
-        version_code: manifest
-            .attr("android:versionCode")
-            .unwrap_or("")
-            .to_string(),
-        wff_version: find_property(manifest, WFF_VERSION).unwrap_or_default(),
-    }
-}
-
-/// The extension of a file in the package, after its name's first dot
-/// (`9.png` for `seal.9.png`).
-fn extension(path: &str) -> &str {
-    let file = path.rsplit('/').next().unwrap_or(path);
-    file.split_once('.').map(|(_, ext)| ext).unwrap_or("")
-}
-
-fn asset_path(r: &Resource, source: &str) -> String {
-    let ext = extension(source);
-    let dir = r.config.dir(&r.kind);
-    if ext.is_empty() {
-        format!("face/assets/{dir}/{}", r.name)
-    } else {
-        format!("face/assets/{dir}/{}.{ext}", r.name)
-    }
+fn file<'a>(held: &'a Files, name: &str) -> Result<&'a [u8], String> {
+    held.get(name)
+        .map(Vec::as_slice)
+        .ok_or_else(|| format!("the package holds no {name}"))
 }
 
 /// Adds a file of the tree at `path`. The path is built from the package's
 /// own names, so it must stay a plain relative path inside the tree, and no
 /// two of the package's files may land on it.
-fn put(files: &mut Files, path: String, bytes: Vec<u8>) -> Result<()> {
+fn put(files: &mut Files, path: String, bytes: Vec<u8>) -> Result<(), String> {
     if path
         .split('/')
-        .any(|c| c.is_empty() || c == "." || c == ".." || c.contains(['\\', '\0']))
+        .any(|c| matches!(c, "" | "." | "..") || c.contains(['\\', '\0']))
     {
-        return err(format!(
+        return Err(format!(
             "a resource's name makes the path {path:?}, which leaves the tree"
         ));
     }
-    if files.insert(path.clone(), bytes).is_some() {
-        return err(format!(
+    if files.contains_key(&path) {
+        return Err(format!(
             "two of the package's resources would both be {path}"
         ));
     }
+    files.insert(path, bytes);
     Ok(())
 }
 
-/// Text for an XML attribute's value.
-fn attribute(text: &str) -> String {
-    string_xml(text).replace('"', "&quot;")
-}
-
-/// A string resource's text in the form strings.xml holds and wff_web reads.
+/// Text as strings.xml holds it and wff_web reads it.
 fn string_xml(text: &str) -> String {
-    let mut out = String::new();
-    for ch in text.chars() {
-        match ch {
-            '&' => out.push_str("&amp;"),
-            '<' => out.push_str("&lt;"),
-            '>' => out.push_str("&gt;"),
-            '\'' => out.push_str("\\'"),
-            '\n' => out.push_str("\\n"),
-            c => out.push(c),
-        }
-    }
-    out
+    escape(&text.replace('\'', "\\'").replace('\n', "\\n"))
 }
 
-/// A TOML basic string.
+/// A TOML string.
 fn q(s: &str) -> String {
-    let mut out = String::from("\"");
-    for ch in s.chars() {
-        match ch {
-            '"' => out.push_str("\\\""),
-            '\\' => out.push_str("\\\\"),
-            '\n' => out.push_str("\\n"),
-            '\t' => out.push_str("\\t"),
-            c if (c as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", c as u32)),
-            c => out.push(c),
-        }
-    }
-    out.push('"');
-    out
+    Value::from(s).to_string()
+}
+
+/// What the manifest records of the watch: each key, and the words that open
+/// its line in the sitting's log. The log's times and the watch's time zone
+/// stay in the log.
+const WATCH: [(&str, &str); 6] = [
+    ("model", "model: "),
+    ("build", "build: "),
+    ("screen", "screen: "),
+    ("hour_format", "12/24-hour setting: "),
+    ("locale", "locale: "),
+    ("config", "config: "),
+];
+
+/// The watch as the sitting's log records it, for the manifest's `[watch]`.
+pub fn watch(log: &str) -> Table {
+    let lines = || log.lines().filter_map(|l| Some(l.split_once(' ')?.1));
+    WATCH
+        .iter()
+        .map(|(key, opening)| {
+            let text = lines().find_map(|l| l.strip_prefix(opening));
+            ((*key).to_owned(), Value::from(text.unwrap_or("")))
+        })
+        .collect()
 }
 
 /// The fields only a person supplies, as a new face starts them. `thread` is
 /// the casting's number on the Thread. A face kept before the Map and the
 /// Thread were parted (ADR 0034) has its station's old number there instead, as
 /// `number`, and keeps it.
-pub fn default_person() -> toml::Table {
-    let mut t = toml::Table::new();
-    t.insert("name".into(), toml::Value::String(String::new()));
-    t.insert("thread".into(), toml::Value::Integer(-1));
-    t.insert("copy".into(), toml::Value::String(String::new()));
-    t.insert(
-        "configuration".into(),
-        toml::Value::Table(toml::Table::new()),
-    );
-    t.insert("licence_fonts".into(), toml::Value::Array(Vec::new()));
-    t.insert("licence_pujie".into(), toml::Value::String(String::new()));
-    t.insert("licence_clear".into(), toml::Value::Boolean(false));
-    // Neutral sample data for each device data source the face reads, and
-    // the transition into always-on once M6 has measured it (-1 until then).
-    t.insert("sample_data".into(), toml::Value::Table(toml::Table::new()));
-    t.insert("ambient_transition_ms".into(), toml::Value::Integer(-1));
-    t
+pub fn new_person() -> Table {
+    toml::toml! {
+        name = ""
+        thread = -1
+        copy = ""
+        configuration = {}
+        licence_fonts = []
+        licence_pujie = ""
+        licence_clear = false
+        sample_data = {}
+        ambient_transition_ms = -1
+    }
 }
 
 /// Unpacks a package into the kept face's files: its tree and its manifest.
 /// The package itself is not among them: the manifest records its SHA-256
-/// and `facts`, what the Installation page states of it (ADR 0043).
-pub fn unpack(package: &[u8], facts: &Facts, watch: &Watch, person: &toml::Table) -> Result<Files> {
-    let zip = Zip::open(package)?;
-    let table = Table::parse(&zip.read_name("resources.arsc")?)?;
-    let manifest = axml::decode(&zip.read_name("AndroidManifest.xml")?, Some(&table))?;
-    let info = package_info(&manifest);
-    let device = watch.device();
+/// and what the Installation page states of it (ADR 0043).
+pub fn unpack(package: &[u8], watch: &Table, person: &Table) -> Result<Files, String> {
+    let held = held(package)?;
+    let resources = arsc::resources(file(&held, "resources.arsc")?)
+        .map_err(|e| format!("resources.arsc: {e}"))?;
+    let declared = axml::decode(file(&held, "AndroidManifest.xml")?, &resources)
+        .map_err(|e| format!("AndroidManifest.xml: {e}"))?;
+    let facts = facts::read(package, &held, &declared)?;
 
     let mut files = Files::new();
-    let mut records: Vec<(Resource, Option<String>, bool, bool)> = Vec::new();
-    let mut groups: BTreeMap<(String, String), Vec<&Resource>> = BTreeMap::new();
-    for r in &table.resources {
-        groups
-            .entry((r.kind.clone(), r.name.clone()))
-            .or_default()
-            .push(r);
-    }
-
-    let mut watchface: Option<Vec<u8>> = None;
-    let mut keyed: Vec<(String, String)> = Vec::new();
-    let mut strings: BTreeMap<String, Vec<(String, String)>> = BTreeMap::new();
-    for ((kind, name), candidates) in &groups {
-        let (chosen, tied) = device.choose(candidates);
-        for r in candidates {
-            let selected = chosen.is_some_and(|c| std::ptr::eq(c, *r));
-            let mut file = None;
-            if let Value::String(source) = &r.value
-                && source.starts_with("res/")
-            {
-                let bytes = zip.read_name(source)?;
-                let path = asset_path(r, source);
-                if axml::is_binary_xml(&bytes) {
-                    let decoded = axml::to_xml(&axml::decode(&bytes, Some(&table))?);
-                    let xml_path = format!("face/xml/{}/{}.xml", r.config.dir(kind), name);
-                    put(&mut files, xml_path, decoded.into_bytes())?;
-                }
-                if selected && kind == "raw" && name == "watchface" {
-                    watchface = Some(bytes.clone());
-                }
-                if selected && KEYED.contains(&kind.as_str()) {
-                    keyed.push((name.clone(), path.trim_start_matches("face/").to_string()));
-                }
-                put(&mut files, path.clone(), bytes)?;
-                file = Some(path);
+    let mut assets = Vec::new();
+    let mut strings = String::new();
+    let mut records = String::new();
+    for r in &resources {
+        let (kind, name) = (&r.kind, &r.name);
+        let record = if r.value.starts_with("res/") {
+            let bytes = file(&held, &r.value)?;
+            if axml::is_binary_xml(bytes) {
+                let root = axml::decode(bytes, &resources).map_err(|e| format!("{name}: {e}"))?;
+                let path = format!("face/xml/{kind}/{name}.xml");
+                put(&mut files, path, axml::to_xml(&root).into_bytes())?;
             }
-            if kind == "string"
-                && let Value::String(text) = &r.value
-            {
-                strings
-                    .entry(r.config.dir("values"))
-                    .or_default()
-                    .push((name.clone(), text.clone()));
+            // The name's extension starts at its first dot, as `9.png`.
+            let source = r.value.rsplit('/').next().unwrap_or_default();
+            let extension = source.find('.').map_or("", |dot| &source[dot..]);
+            let path = format!("assets/{kind}/{name}{extension}");
+            if KEYED.contains(&kind.as_str()) {
+                assets.push((name, path.clone()));
             }
-            records.push(((*r).clone(), file, selected, selected && tied));
-        }
-    }
-    let Some(watchface) = watchface else {
-        return err("the package holds no res/raw/watchface resource the watch would use");
-    };
-    put(&mut files, "face/watchface.xml".into(), watchface)?;
-
-    let mut string_files = Vec::new();
-    for (dir, entries) in &strings {
-        let mut xml = String::from("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<resources>\n");
-        for (name, text) in entries {
-            xml.push_str(&format!(
-                "  <string name=\"{}\">{}</string>\n",
-                attribute(name),
-                string_xml(text)
-            ));
-        }
-        xml.push_str("</resources>\n");
-        let path = format!("res/{dir}/strings.xml");
-        put(&mut files, format!("face/{path}"), xml.into_bytes())?;
-        string_files.push(path);
-    }
-
-    keyed.sort();
-    let resources = serde_json::json!({
-        "xml": "watchface.xml",
-        "assets": keyed.iter().map(|(k, p)| serde_json::json!({"key": k, "path": p})).collect::<Vec<_>>(),
-        "strings": string_files,
-    });
-    let mut json = serde_json::to_string_pretty(&resources).or_else(|e| err(e.to_string()))?;
-    json.push('\n');
-    files.insert("face/resources.json".into(), json.into_bytes());
-
-    let manifest_text = write_manifest(package, &info, facts, watch, person, &files, &records)?;
-    files.insert("manifest.toml".into(), manifest_text.into_bytes());
-    Ok(files)
-}
-
-/// The comment that opens a manifest: what writes it, and from what.
-const HEADER: &str = "# face-code's kept face. face-unpack writes this file from the face's package\n# and the log of its copy off the watch; [person] is written by hand, and\n# face-unpack keeps it. The package is not kept: [face] records its SHA-256.\n";
-
-fn write_manifest(
-    package: &[u8],
-    info: &PackageInfo,
-    facts: &Facts,
-    watch: &Watch,
-    person: &toml::Table,
-    files: &Files,
-    records: &[(Resource, Option<String>, bool, bool)],
-) -> Result<String> {
-    let mut m = String::new();
-    m.push_str(HEADER);
-    m.push('\n');
-    m.push_str("[face]\n");
-    m.push_str(&format!("package = {}\n", q(&info.package)));
-    m.push_str(&format!("version_code = {}\n", q(&info.version_code)));
-    m.push_str(&format!("wff_version = {}\n", q(&facts.format)));
-    m.push_str(&format!("min_sdk = {}\n", q(&facts.min_sdk.to_string())));
-    m.push_str(&format!("signer = {}\n", q(&facts.signer)));
-    m.push_str("watchface = \"watchface.xml\"\n");
-    m.push_str(&format!("sha256 = {}\n\n", q(&sha256_hex(package))));
-    m.push_str("[watch]\n");
-    for (key, value) in [
-        ("model", &watch.model),
-        ("build", &watch.build),
-        ("screen", &watch.screen),
-        ("hour_format", &watch.hour_format),
-        ("locale", &watch.locale),
-        ("config", &watch.config),
-    ] {
-        m.push_str(&format!("{key} = {}\n", q(value)));
-    }
-    m.push('\n');
-    let mut wrapper = toml::Table::new();
-    wrapper.insert("person".into(), toml::Value::Table(person.clone()));
-    m.push_str(&toml::to_string(&wrapper).or_else(|e| err(e.to_string()))?);
-    for (path, bytes) in files {
-        m.push_str(&format!(
-            "\n[[file]]\npath = {}\nsha256 = {}\n",
-            q(path),
-            q(&sha256_hex(bytes))
-        ));
-    }
-    for (r, file, selected, tied) in records {
-        m.push_str("\n[[resource]]\n");
-        m.push_str(&format!(
-            "type = {}\nname = {}\nconfig = {}\n",
-            q(&r.kind),
-            q(&r.name),
-            q(&r.config.qualifier())
-        ));
-        m.push_str(&format!("id = \"0x{:08x}\"\n", r.id));
-        match file {
-            Some(f) => m.push_str(&format!("file = {}\n", q(f))),
-            None => m.push_str(&format!("value = {}\n", q(&r.value.display(None)))),
-        }
-        m.push_str(&format!("selected = {selected}\n"));
-        if *tied {
-            m.push_str("tied = true\n");
-        }
-    }
-    Ok(m)
-}
-
-/// The [watch] and [person] tables of an existing manifest, for a re-run or
-/// a check.
-pub fn read_manifest(text: &str) -> Result<(Watch, toml::Table)> {
-    let doc: toml::Table = text
-        .parse()
-        .or_else(|e: toml::de::Error| err(format!("manifest.toml: {e}")))?;
-    let field = |table: &toml::Table, key: &str| {
-        table
-            .get(key)
-            .and_then(|v| v.as_str())
-            .unwrap_or("")
-            .to_string()
-    };
-    let w = doc
-        .get("watch")
-        .and_then(|v| v.as_table())
-        .cloned()
-        .unwrap_or_default();
-    let watch = Watch {
-        model: field(&w, "model"),
-        build: field(&w, "build"),
-        screen: field(&w, "screen"),
-        hour_format: field(&w, "hour_format"),
-        locale: field(&w, "locale"),
-        config: field(&w, "config"),
-    };
-    let person = doc
-        .get("person")
-        .and_then(|v| v.as_table())
-        .cloned()
-        .unwrap_or_else(default_person);
-    Ok((watch, person))
-}
-
-/// The hash a manifest records of each file of the tree, by its path.
-pub fn read_hashes(text: &str) -> Result<BTreeMap<String, String>> {
-    let doc: toml::Table = text
-        .parse()
-        .or_else(|e: toml::de::Error| err(format!("manifest.toml: {e}")))?;
-    let Some(files) = doc
-        .get("file")
-        .and_then(|v| v.as_array())
-        .filter(|a| !a.is_empty())
-    else {
-        return err("manifest.toml: it records no [[file]] of the tree");
-    };
-    let mut out = BTreeMap::new();
-    for file in files {
-        let (Some(path), Some(hash)) = (
-            file.get("path").and_then(|v| v.as_str()),
-            file.get("sha256").and_then(|v| v.as_str()),
-        ) else {
-            return err("manifest.toml: a [[file]] without its path and sha256");
+            let path = format!("face/{path}");
+            put(&mut files, path.clone(), bytes.to_vec())?;
+            format!("file = {}", q(&path))
+        } else {
+            if kind == "string" {
+                strings.push_str(&format!(
+                    "  <string name=\"{}\">{}</string>\n",
+                    string_xml(name),
+                    string_xml(&r.value)
+                ));
+            }
+            format!("value = {}", q(&r.value))
         };
-        if out.insert(path.to_owned(), hash.to_owned()).is_some() {
-            return err(format!("manifest.toml: it records {path} twice"));
-        }
+        // Every resource stands in the default configuration, which the watch
+        // selects; the manifests kept before this was the rule say so too.
+        records.push_str(&format!(
+            "\n[[resource]]\ntype = {}\nname = {}\nconfig = \"\"\nid = \"0x{:08x}\"\n{record}\nselected = true\n",
+            q(kind),
+            q(name),
+            r.id
+        ));
     }
-    Ok(out)
+    let xml = files
+        .get("face/assets/raw/watchface.xml")
+        .ok_or("the package holds no res/raw/watchface.xml")?
+        .clone();
+    put(&mut files, "face/watchface.xml".into(), xml)?;
+    let strings =
+        format!("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<resources>\n{strings}</resources>\n");
+    let path = "face/res/values/strings.xml";
+    put(&mut files, path.into(), strings.into_bytes())?;
+    assets.sort();
+    let assets: Vec<_> = assets
+        .iter()
+        .map(|(key, path)| serde_json::json!({"key": key, "path": path}))
+        .collect();
+    let map = serde_json::json!({
+        "xml": "watchface.xml",
+        "assets": assets,
+        "strings": ["res/values/strings.xml"],
+    });
+    let map = format!("{map:#}\n");
+    put(&mut files, "face/resources.json".into(), map.into_bytes())?;
+
+    let mut manifest = format!(
+        "\
+# face-code's kept face. face-unpack writes this file from the face's package
+# and the log of its copy off the watch; [person] is written by hand, and
+# face-unpack keeps it. The package is not kept: [face] records its SHA-256.
+
+[face]
+package = {}
+version_code = {}
+wff_version = {}
+min_sdk = \"{}\"
+signer = {}
+watchface = \"watchface.xml\"
+sha256 = \"{}\"
+
+[watch]
+",
+        q(declared.attr("package").unwrap_or("")),
+        q(declared.attr("android:versionCode").unwrap_or("")),
+        q(&facts.format),
+        facts.min_sdk,
+        q(&facts.signer),
+        sha256_hex(package),
+    );
+    for (key, _) in WATCH {
+        let text = watch.get(key).and_then(Value::as_str).unwrap_or("");
+        manifest.push_str(&format!("{key} = {}\n", q(text)));
+    }
+    let person = Table::from_iter([("person".to_owned(), Value::Table(person.clone()))]);
+    manifest.push_str(&format!("\n{person}"));
+    for (path, bytes) in &files {
+        let hash = sha256_hex(bytes);
+        manifest.push_str(&format!(
+            "\n[[file]]\npath = {}\nsha256 = \"{hash}\"\n",
+            q(path)
+        ));
+    }
+    manifest.push_str(&records);
+    files.insert("manifest.toml".into(), manifest.into_bytes());
+    Ok(files)
 }

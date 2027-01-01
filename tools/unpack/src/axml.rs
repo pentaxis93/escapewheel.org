@@ -1,32 +1,24 @@
 //! Binary XML (`AndroidManifest.xml`, `res/xml/*`), decoded to a tree and
 //! written as plain XML.
 
-use crate::arsc::{Table, Value};
-use crate::bytes::{Result, chunk_at, err, u8_at, u16_at, u32_at};
-use crate::strpool::{STRING_POOL, StringPool};
+use crate::arsc::Resource;
+use crate::bytes::{STRING_POOL, chunks, slice, string, u16_at, u32_at};
 
 const XML: u16 = 0x0003;
 const START_NAMESPACE: u16 = 0x0100;
 const END_NAMESPACE: u16 = 0x0101;
 const START_ELEMENT: u16 = 0x0102;
 const END_ELEMENT: u16 = 0x0103;
-const CDATA: u16 = 0x0104;
 const RESOURCE_MAP: u16 = 0x0180;
 const NONE: u32 = 0xffff_ffff;
 
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub enum Node {
-    Element(Element),
-    Text(String),
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+/// An element. A name in Android's namespace, the one a manifest uses, is
+/// written `android:<name>`.
+#[derive(Debug, Default)]
 pub struct Element {
     pub name: String,
-    /// Namespace declarations made on this element, as (prefix, uri).
-    pub namespaces: Vec<(String, String)>,
     pub attrs: Vec<(String, String)>,
-    pub children: Vec<Node>,
+    pub children: Vec<Element>,
 }
 
 impl Element {
@@ -36,195 +28,108 @@ impl Element {
             .find(|(n, _)| n == name)
             .map(|(_, v)| v.as_str())
     }
-
-    pub fn elements(&self) -> impl Iterator<Item = &Element> {
-        self.children.iter().filter_map(|n| match n {
-            Node::Element(e) => Some(e),
-            Node::Text(_) => None,
-        })
-    }
 }
 
 /// True when the bytes begin as binary XML does.
 pub fn is_binary_xml(data: &[u8]) -> bool {
-    data.len() >= 8 && u16_at(data, 0) == Ok(XML)
+    u16_at(data, 0) == Ok(XML)
 }
 
-pub fn decode(data: &[u8], table: Option<&Table>) -> Result<Element> {
-    let top = chunk_at(data, 0)?;
-    if top.kind != XML {
-        return err("not binary XML");
+/// The document's root. A reference to one of `resources` is written by its
+/// type and name, as `@drawable/preview`.
+pub fn decode(data: &[u8], resources: &[Resource]) -> Result<Element, String> {
+    let [document] = chunks(data)?[..] else {
+        return Err("it is not one XML document".into());
+    };
+    if document.kind != XML {
+        return Err("it is not binary XML".into());
     }
-    let mut strings = StringPool::default();
-    let mut resource_ids: Vec<u32> = Vec::new();
-    let mut prefixes: Vec<(String, String)> = Vec::new();
-    let mut pending: Vec<(String, String)> = Vec::new();
-    let mut stack: Vec<Element> = Vec::new();
-    let mut root: Option<Element> = None;
-    let mut at = top.body();
-    while at + 8 <= top.end() {
-        let c = chunk_at(data, at)?;
-        let body = c.body();
+    let mut strings = Vec::new();
+    // The elements still open, under one that gathers the root.
+    let mut open = vec![Element::default()];
+    for c in document.children()? {
         match c.kind {
-            STRING_POOL => strings = StringPool::parse(data, c)?,
-            RESOURCE_MAP => {
-                resource_ids = (0..(c.size - c.header_size) / 4)
-                    .map(|i| u32_at(data, body + i * 4))
-                    .collect::<Result<_>>()?;
-            }
-            START_NAMESPACE => {
-                let prefix = string(&strings, u32_at(data, body)?)?;
-                let uri = string(&strings, u32_at(data, body + 4)?)?;
-                prefixes.push((uri.clone(), prefix.clone()));
-                pending.push((prefix, uri));
-            }
-            END_NAMESPACE => {
-                prefixes.pop();
-            }
-            START_ELEMENT => {
-                let name = string(&strings, u32_at(data, body + 4)?)?;
-                let attr_start = u16_at(data, body + 8)? as usize;
-                let attr_size = u16_at(data, body + 10)? as usize;
-                let attr_count = u16_at(data, body + 12)? as usize;
-                let mut attrs = Vec::with_capacity(attr_count);
-                for i in 0..attr_count {
-                    let a = body + attr_start + i * attr_size;
-                    let ns = u32_at(data, a)?;
-                    let name_index = u32_at(data, a + 4)?;
-                    let raw = u32_at(data, a + 8)?;
-                    let kind = u8_at(data, a + 15)?;
-                    let value_data = u32_at(data, a + 16)?;
-                    let mut attr_name = string(&strings, name_index)?;
-                    if attr_name.is_empty()
-                        && let Some(id) = resource_ids.get(name_index as usize)
-                    {
-                        attr_name = format!("attr0x{id:08x}");
-                    }
-                    if ns != NONE {
-                        let uri = string(&strings, ns)?;
-                        let prefix = prefixes
-                            .iter()
-                            .rev()
-                            .find(|(u, _)| *u == uri)
-                            .map(|(_, p)| p.clone())
-                            .unwrap_or(uri);
-                        attr_name = format!("{prefix}:{attr_name}");
-                    }
-                    let value = if raw != NONE {
-                        string(&strings, raw)?
-                    } else {
-                        Value::from_res(kind, value_data, &strings).display(table)
-                    };
-                    attrs.push((attr_name, value));
-                }
-                stack.push(Element {
-                    name,
-                    namespaces: std::mem::take(&mut pending),
-                    attrs,
-                    children: Vec::new(),
-                });
-            }
+            STRING_POOL => strings = c.strings()?,
+            RESOURCE_MAP | START_NAMESPACE | END_NAMESPACE => {}
+            START_ELEMENT => open.push(element(c.body(), &strings, resources)?),
             END_ELEMENT => {
-                let done = match stack.pop() {
-                    Some(e) => e,
-                    None => return err("an end element with no start"),
-                };
-                match stack.last_mut() {
-                    Some(parent) => parent.children.push(Node::Element(done)),
-                    None => root = Some(done),
+                let done = open.pop();
+                match (open.last_mut(), done) {
+                    (Some(parent), Some(done)) => parent.children.push(done),
+                    _ => return Err("an end with no start".into()),
                 }
             }
-            CDATA => {
-                let text = string(&strings, u32_at(data, body)?)?;
-                if let Some(parent) = stack.last_mut() {
-                    parent.children.push(Node::Text(text));
-                }
-            }
-            _ => {}
-        }
-        at = c.end();
-    }
-    match root {
-        Some(r) if stack.is_empty() => Ok(r),
-        _ => err("binary XML ends with an element open"),
-    }
-}
-
-fn string(strings: &StringPool, index: u32) -> Result<String> {
-    match strings.get(index) {
-        Some(s) => Ok(s.to_string()),
-        None => err(format!("no string {index} in the pool")),
-    }
-}
-
-fn escape(s: &str, attribute: bool) -> String {
-    let mut out = String::with_capacity(s.len());
-    for ch in s.chars() {
-        match ch {
-            '&' => out.push_str("&amp;"),
-            '<' => out.push_str("&lt;"),
-            '>' => out.push_str("&gt;"),
-            '"' if attribute => out.push_str("&quot;"),
-            '\n' if attribute => out.push_str("&#10;"),
-            c => out.push(c),
+            kind => return Err(format!("a chunk of kind 0x{kind:04x}")),
         }
     }
-    out
+    match (open.pop(), open.is_empty()) {
+        (Some(mut document), true) if document.children.len() == 1 => {
+            Ok(document.children.remove(0))
+        }
+        _ => Err("it does not end as one element".into()),
+    }
 }
 
-/// Plain XML, two spaces to a level, one attribute per line after the first
-/// when an element has several.
+fn element(body: &[u8], strings: &[String], resources: &[Resource]) -> Result<Element, String> {
+    let start = u16_at(body, 8)? as usize;
+    let size = u16_at(body, 10)? as usize;
+    let attrs = (0..u16_at(body, 12)? as usize).map(|i| {
+        let a = slice(body, start + i * size, 20)?;
+        let mut name = string(strings, u32_at(a, 4)?)?;
+        if u32_at(a, 0)? != NONE {
+            name.insert_str(0, "android:");
+        }
+        let (raw, data) = (u32_at(a, 8)?, u32_at(a, 16)?);
+        let value = match (raw, a[15]) {
+            (NONE, 0x01) => resources.iter().find(|r| r.id == data).map_or_else(
+                || format!("@0x{data:08x}"),
+                |r| format!("@{}/{}", r.kind, r.name),
+            ),
+            (NONE, 0x10) => data.cast_signed().to_string(),
+            (NONE, 0x12) => (data != 0).to_string(),
+            (NONE, kind) => return Err(format!("{name} holds a value of type 0x{kind:02x}")),
+            _ => string(strings, raw)?,
+        };
+        Ok((name, value))
+    });
+    Ok(Element {
+        name: string(strings, u32_at(body, 4)?)?,
+        attrs: attrs.collect::<Result<_, String>>()?,
+        children: Vec::new(),
+    })
+}
+
+/// `text` as XML holds it, in an element or between double quotes.
+pub fn escape(text: &str) -> String {
+    text.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
+        .replace('\n', "&#10;")
+}
+
+/// The document as plain XML, two spaces to a level, with each attribute
+/// after an element's first on its own line.
 pub fn to_xml(root: &Element) -> String {
     let mut out = String::from("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n");
-    write_element(root, 0, &mut out);
+    write(root, "", &mut out);
     out
 }
 
-fn write_element(e: &Element, depth: usize, out: &mut String) {
-    let pad = "  ".repeat(depth);
-    out.push_str(&pad);
-    out.push('<');
-    out.push_str(&e.name);
-    let mut attrs: Vec<String> = e
-        .namespaces
+fn write(e: &Element, pad: &str, out: &mut String) {
+    let attrs: Vec<String> = e
+        .attrs
         .iter()
-        .map(|(p, u)| format!("xmlns:{p}=\"{}\"", escape(u, true)))
+        .map(|(n, v)| format!(" {n}=\"{}\"", escape(v)))
         .collect();
-    attrs.extend(
-        e.attrs
-            .iter()
-            .map(|(n, v)| format!("{n}=\"{}\"", escape(v, true))),
-    );
-    for (i, a) in attrs.iter().enumerate() {
-        if i == 0 {
-            out.push(' ');
-        } else {
-            out.push('\n');
-            out.push_str(&pad);
-            out.push_str("    ");
-        }
-        out.push_str(a);
-    }
+    let attrs = attrs.join(&format!("\n{pad}   "));
     if e.children.is_empty() {
-        out.push_str(" />\n");
+        out.push_str(&format!("{pad}<{}{attrs} />\n", e.name));
         return;
     }
-    out.push_str(">\n");
+    out.push_str(&format!("{pad}<{}{attrs}>\n", e.name));
     for child in &e.children {
-        match child {
-            Node::Element(c) => write_element(c, depth + 1, out),
-            Node::Text(t) => {
-                let t = t.trim();
-                if !t.is_empty() {
-                    out.push_str(&"  ".repeat(depth + 1));
-                    out.push_str(&escape(t, false));
-                    out.push('\n');
-                }
-            }
-        }
+        write(child, &format!("{pad}  "), out);
     }
-    out.push_str(&pad);
-    out.push_str("</");
-    out.push_str(&e.name);
-    out.push_str(">\n");
+    out.push_str(&format!("{pad}</{}>\n", e.name));
 }

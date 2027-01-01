@@ -1,179 +1,104 @@
 //! face-check's command line.
 
-use std::collections::BTreeSet;
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use face_check::{coverage::Coverage, gap, personal, roughmap};
+use face_check::{gap, personal};
 
 const USAGE: &str = "usage:
-  face-check coverage <commit> <wff-v4-coverage.md> <wff-v5-coverage.md> <wff_web src dir>
-  face-check gap <tree dir with resources.json> <coverage.json>
-  face-check rough-map <unzipped package dir>
-  face-check log <sitting folder> <kept package name>...
-  face-check face <tree dir with resources.json>
-  face-check unresolved <tree dir with resources.json>
-  face-check certificates <package.apk>";
+  face-check face <the kept face's face/>
+  face-check gap <the kept face's face/> <coverage.json>
+  face-check coverage <commit> <wff_web src dir>";
 
-fn read(p: &Path) -> Result<String, String> {
-    fs::read_to_string(p).map_err(|e| format!("{}: {e}", p.display()))
+fn read(path: &Path) -> Result<String, String> {
+    fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))
 }
 
-fn json(v: &impl serde::Serialize) -> Result<String, String> {
-    serde_json::to_string_pretty(v)
-        .map(|s| s + "\n")
-        .map_err(|e| e.to_string())
-}
-
-/// The tree's face XML and its string files, by its resources.json.
-fn tree(dir: &Path) -> Result<(String, serde_json::Value, Vec<String>), String> {
-    let map: serde_json::Value =
-        serde_json::from_str(&read(&dir.join("resources.json"))?).map_err(|e| e.to_string())?;
-    let xml = read(&dir.join(map["xml"].as_str().unwrap_or("watchface.xml")))?;
-    let mut strings = Vec::new();
-    for s in map["strings"].as_array().into_iter().flatten() {
-        strings.push(read(&dir.join(s.as_str().unwrap_or("")))?);
-    }
-    Ok((xml, map, strings))
-}
-
-/// Every XML file under `dir`, in order.
-fn xml_files(dir: &Path) -> Result<Vec<std::path::PathBuf>, String> {
+/// Every file under `dir`, in order.
+fn files(dir: &Path) -> Result<Vec<PathBuf>, String> {
+    let at = |e: std::io::Error| format!("{}: {e}", dir.display());
     let mut out = Vec::new();
-    let mut entries: Vec<_> = fs::read_dir(dir)
-        .map_err(|e| format!("{}: {e}", dir.display()))?
-        .filter_map(|e| e.ok().map(|e| e.path()))
-        .collect();
-    entries.sort();
-    for p in entries {
-        if p.is_dir() {
-            out.extend(xml_files(&p)?);
-        } else if p.extension().is_some_and(|x| x == "xml") {
-            out.push(p);
+    for entry in fs::read_dir(dir).map_err(at)? {
+        let path = entry.map_err(at)?.path();
+        if path.is_dir() {
+            out.extend(files(&path)?);
+        } else {
+            out.push(path);
         }
     }
+    out.sort();
     Ok(out)
 }
 
-fn run(args: &[String]) -> Result<bool, String> {
-    let a: Vec<&str> = args.iter().map(String::as_str).collect();
-    match a.as_slice() {
-        ["coverage", commit, v4, v5, src] => {
-            let mut c = Coverage {
-                commit: commit.to_string(),
-                ..Coverage::default()
+/// Every image and font the tree carries, by the name its map gives it.
+fn carried(tree: &Path) -> Result<std::collections::BTreeSet<String>, String> {
+    let map: serde_json::Value =
+        serde_json::from_str(&read(&tree.join("resources.json"))?).map_err(|e| e.to_string())?;
+    let assets = map["assets"].as_array().into_iter().flatten();
+    Ok(assets
+        .filter_map(|a| a["key"].as_str().map(str::to_owned))
+        .collect())
+}
+
+/// True when nothing found holds the face back.
+fn run(args: &[&str]) -> Result<bool, String> {
+    match args {
+        ["face", tree] => {
+            let mut report = personal::Report::default();
+            for path in files(Path::new(tree))? {
+                // Binary XML is kept beside its decoded form, in `xml/`.
+                let binary = || fs::read(&path).is_ok_and(|b| b.starts_with(&[3, 0]));
+                if path.extension().is_some_and(|x| x == "xml") && !binary() {
+                    let at = |e| format!("{}: {e}", path.display());
+                    report.read(&read(&path)?).map_err(at)?;
+                }
+            }
+            println!("complication slots: {}", report.complication_slots);
+            for source in &report.sources {
+                println!("personal source: {source}");
+            }
+            for text in &report.texts {
+                println!("text: {text}");
+            }
+            Ok(report.captures_clear())
+        }
+        ["gap", tree, coverage] => {
+            let tree = Path::new(tree);
+            let coverage = serde_json::from_str(&read(Path::new(coverage))?)
+                .map_err(|e| format!("{coverage}: {e}"))?;
+            let xml = read(&tree.join("watchface.xml"))?;
+            let report = gap::check(&xml, &coverage, &carried(tree)?)?;
+            for gap in &report.gaps {
+                println!("gap: {gap}");
+            }
+            for note in &report.notes {
+                println!("{note}");
+            }
+            Ok(report.gaps.is_empty())
+        }
+        ["coverage", commit, source] => {
+            let mut coverage = gap::Coverage {
+                commit: (*commit).to_owned(),
+                ..Default::default()
             };
-            c.add_document(&read(Path::new(v4))?);
-            c.add_document(&read(Path::new(v5))?);
-            let mut files: Vec<_> = fs::read_dir(src)
-                .map_err(|e| e.to_string())?
-                .filter_map(|e| e.ok())
-                .map(|e| e.path())
-                .collect();
-            files.sort();
-            for f in files {
-                let name = f
-                    .file_name()
-                    .unwrap_or_default()
-                    .to_string_lossy()
-                    .to_string();
+            for path in files(Path::new(source))? {
+                let name = path.to_string_lossy();
                 if name.ends_with(".ts") && !name.contains(".test.") {
-                    c.add_source(&read(&f)?);
+                    coverage.add_source(&read(&path)?);
                 }
             }
-            print!("{}", json(&c)?);
+            let json = serde_json::to_string_pretty(&coverage).map_err(|e| e.to_string())?;
+            println!("{json}");
             Ok(true)
         }
-        ["gap", dir, coverage] => {
-            let c: Coverage =
-                serde_json::from_str(&read(Path::new(coverage))?).map_err(|e| e.to_string())?;
-            let (xml, map, _) = tree(Path::new(dir))?;
-            let fonts: BTreeSet<String> = map["assets"]
-                .as_array()
-                .into_iter()
-                .flatten()
-                .filter(|a| a["path"].as_str().is_some_and(|p| p.contains("/font")))
-                .filter_map(|a| a["key"].as_str().map(str::to_string))
-                .collect();
-            let r = gap::check(&xml, &c, &fonts)?;
-            print!("{}", json(&r)?);
-            Ok(r.clear())
-        }
-        ["rough-map", dir] => {
-            let m = roughmap::rough_map(Path::new(dir))?;
-            fs::write(Path::new(dir).join("resources.json"), json(&m)?)
-                .map_err(|e| e.to_string())?;
-            println!("wrote {dir}/resources.json");
-            Ok(true)
-        }
-        ["log", folder, kept @ ..] => {
-            let path = Path::new(folder).join("log.txt");
-            let log = read(&path)?;
-            let kept: Vec<String> = kept.iter().map(|s| s.to_string()).collect();
-            let foreign = personal::foreign_faces(&log, &kept);
-            let masked = personal::mask_log(&log);
-            fs::write(Path::new(folder).join("log.masked.txt"), &masked)
-                .map_err(|e| e.to_string())?;
-            println!("wrote {folder}/log.masked.txt");
-            for f in &foreign {
-                println!("a face the log names that is not kept: {f}");
-            }
-            Ok(foreign.is_empty())
-        }
-        ["face", dir] => {
-            let (xml, map, _) = tree(Path::new(dir))?;
-            let main_xml = map["xml"].as_str().unwrap_or("watchface.xml").to_string();
-            let mut others = Vec::new();
-            for f in xml_files(Path::new(dir))? {
-                if f == Path::new(dir).join(&main_xml) {
-                    continue;
-                }
-                let bytes = fs::read(&f).map_err(|e| format!("{}: {e}", f.display()))?;
-                if personal::is_binary_xml(&bytes) {
-                    println!("binary XML, read after unpacking: {}", f.display());
-                    continue;
-                }
-                others.push(read(&f)?);
-            }
-            let r = personal::face(&xml, &others)?;
-            println!("complication slots: {}", r.complication_slots);
-            for s in &r.personal_sources {
-                println!("personal source: {s}");
-            }
-            for t in &r.texts {
-                println!("text: {t}");
-            }
-            Ok(r.captures_clear())
-        }
-        ["unresolved", dir] => {
-            let (xml, map, _) = tree(Path::new(dir))?;
-            let keys = map["assets"]
-                .as_array()
-                .into_iter()
-                .flatten()
-                .filter_map(|a| a["key"].as_str().map(str::to_string))
-                .collect();
-            let names = roughmap::unresolved(&xml, &keys)?;
-            for n in &names {
-                println!("unresolved: {n}");
-            }
-            Ok(names.is_empty())
-        }
-        ["certificates", package] => {
-            let bytes = fs::read(package).map_err(|e| format!("{package}: {e}"))?;
-            for n in personal::package_certificates(&bytes)? {
-                println!("{n}");
-            }
-            Ok(true)
-        }
-        _ => Err(USAGE.to_string()),
+        _ => Err(USAGE.to_owned()),
     }
 }
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    match run(&args) {
+    match run(&args.iter().map(String::as_str).collect::<Vec<_>>()) {
         Ok(true) => ExitCode::SUCCESS,
         Ok(false) => ExitCode::FAILURE,
         Err(e) => {

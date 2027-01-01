@@ -25,8 +25,11 @@ to find the same watch when its wireless debugging address moves or the
 connection drops.
 
 On Babbie, nothing of a sitting is kept until it is clear of personal
-data. A check reads the log, the package's signing certificates, and every
-XML file and string of the face. Of the data a face reads, it flags a
+data. `face-unpack` keeps six lines of the log, which tell the watch's
+model, build, screen, 12/24-hour setting, locale, and configuration, and
+refuses a log that names another face and a certificate that names anyone
+but Pujie. `face-check face` reads every XML file and string of the face. Of
+the data a face reads, it flags a
 complication's data, unread counts, and notifications, beside every
 complication slot. The body's signals, the weather, the wrist's motion,
 and the watch's sensors it holds not personal, by the operator's decision
@@ -43,10 +46,9 @@ is refused by the served-font check.
 
 - `face/`: the tree unpacked from the package copied off the watch:
   - `watchface.xml`: the WFF XML the watch uses;
-  - `assets/<type>[-<qualifier>]/`: every resource file, one directory per
-    configuration;
+  - `assets/<type>/`: every resource file, one directory for each type;
   - `xml/`: the package's binary XML, decoded;
-  - `res/values*/strings.xml`: the string resources;
+  - `res/values/strings.xml`: the string resources;
   - `resources.json`: the map the proof page reads.
 - `manifest.toml`: holds four kinds of record:
   - the package: its name and version, its SHA-256, and what the
@@ -55,8 +57,7 @@ is refused by the served-font check.
   - the watch it was copied from;
   - the operator's fields (name, Thread number, kind of copy, configuration,
     sample data and license);
-  - a hash of every file, and every resource with the configuration the
-    watch would use.
+  - a hash of every file, and every resource with its file or its value.
 - `evidence/`: for `faces/salt-and-void/`, the named differences of its
   comparison with the watch and the operator's verdict. The rest of what the
   comparison produced stays with the sitting, outside the repository.
@@ -67,7 +68,9 @@ that the repository and the site keep none
 ([ADR 0043](adr/0043-the-faces-packages-are-not-published.md)). The packages
 kept before then are in the history, at the commits before that change. Its
 SHA-256 in the manifest stands for it: the package that hash names is the
-one the tree was unpacked from. `face-unpack unpack` keeps no face whose
+one the tree was unpacked from. Pujie writes each resource once, for every
+watch alike, and the unpacker refuses a package that gives one for some
+watches alone. `face-unpack unpack` keeps no face whose
 package holds anything but a face, declares code or a permission, or bears
 another signer than Pujie, since the Installation page says so of every
 package.
@@ -121,8 +124,7 @@ has three modes:
 - the live mode, the face moving on the browser's clock, with a switch into
   always-on;
 - a fixed mode, for one instant;
-- a driver mode, through which `tools/frames/render.mjs` draws frames for the
-  measures.
+- a driver mode, through which `tools/frames/render.mjs` draws frames.
 
 To draw Salt & Void, serve the repository's root over HTTP and open
 `proof/index.html?tree=../faces/salt-and-void/face&w=426&h=426`.
@@ -137,7 +139,9 @@ Salt & Void is the comparison with the watch.
 comparisons and their limits, and the
 [verdict](../faces/salt-and-void/evidence/verdict.md) gives the operator's
 judgment of the drawing. The captures and browser frames stay with the
-sitting.
+sitting. The program that measured the one against the other, `face-measure`,
+served this comparison alone and is in the history, at the commits before
+January 2027.
 
 ## Open edges
 
@@ -145,8 +149,8 @@ sitting.
   evidence holds no photograph of the always-on screen: the operator's eye
   is the reference there.
 - **The watch dims by itself.** It dims on its own timeout, which the
-  captures' events do not record. So `face-measure` reads each still's look
-  from the still and keeps the events' look beside it.
+  captures' events do not record. So each still's look was read from the
+  still, and the events' look kept beside it.
 - **One Watch Face Push package holds every face.** Pujie keeps every face
   it sends in a single package. A face is therefore told apart by its
   package's content, not its name.
@@ -155,8 +159,8 @@ sitting.
   build also gives the face's images new names: a re-send of Panthera
   matches the original in every image and every element, and differs only
   in those names.
-- **Each face that draws text carries its font.** `face-check gap` reports
-  missing non-system fonts. Test any text that names a system font in
+- **Each face that draws text carries its font.** `face-check gap` refuses
+  a face that lacks a font it names, unless the system supplies it. Test any text that names a system font in
   the browser, since Babbie relies on the face's carried fonts.
   The manifest's `licence_fonts` and `licence_pujie` record the intake
   checks. The [repository's licenses](../README.md#license) give the font

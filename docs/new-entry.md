@@ -160,8 +160,8 @@ steps, and the kit keep the older word, sitting: `tools/sitting.sh`,
 `sitting-<stamp>` inside an archive.
 
 **The kit.** The kit Oreb runs must be the one packed from `main`. It
-holds the sitting script, its test with the test's library, stand-in and
-fixtures, and the sitting steps, and no other file: each new kit is an act
+holds the sitting script, its test with the test's stand-in and fixtures,
+and the sitting steps, and no other file: each new kit is an act
 on the operator's device, so a change to the site's own tests makes none.
 The kit left in `~/face-code/outgoing/` is current when those files are
 `main`'s:
@@ -169,7 +169,7 @@ The kit left in `~/face-code/outgoing/` is current when those files are
 ```sh
 k=$(mktemp -d)
 tar -xf ~/face-code/outgoing/face-code-sitting-kit.tar -C "$k"
-for f in tools/sitting.sh tools/test/test-sitting.sh tools/test/lib.sh \
+for f in tools/sitting.sh tools/test/test-sitting.sh \
   tools/test/stand-in tools/test/fixtures docs/sitting-steps.md; do
   git diff --no-index --stat "$k/$f" "$f"
 done
@@ -184,7 +184,7 @@ Where any differs, pack a new one from `main`'s commit, keeping the old as
 ```sh
 mv ~/face-code/outgoing/face-code-sitting-kit.tar ~/face-code/outgoing/face-code-sitting-kit-previous.tar
 git archive --format=tar <main's commit> tools/sitting.sh tools/test/test-sitting.sh \
-  tools/test/lib.sh tools/test/stand-in tools/test/fixtures docs/sitting-steps.md \
+  tools/test/stand-in tools/test/fixtures docs/sitting-steps.md \
   > ~/face-code/outgoing/face-code-sitting-kit.tar
 sha256sum ~/face-code/outgoing/face-code-sitting-kit.tar
 t=$(mktemp -d); tar -xf ~/face-code/outgoing/face-code-sitting-kit.tar -C "$t"
@@ -257,38 +257,34 @@ set -- "$s"/packages/*.apk
 test "$#" -eq 1 && test -f "$1" && test "$1" = "$s/packages/$face.apk" || exit 1
 ```
 
-The checks follow [face-code.md](face-code.md) and its design: the
-personal-data check first, then the fast gate, then the check that the
-face is the working named, and only then is the face kept. From the
+The checks follow [face-code.md](face-code.md): the face is unpacked outside
+the tree Git tracks and read for personal data, then drawn, then read as the
+working named, and only then is it kept. From the
 repository's root, with the tools built
 (`sh tools/build-tool.sh face-check`, then `face-unpack`):
 
 ```sh
-target/bin/face-check log "$s" <the face's package>
-target/bin/face-check certificates "$s/packages/<face>.apk"
-u=target/gate/<face>; mkdir -p "$u"; (cd "$u" && unzip -q "$s/packages/<face>.apk")
-target/bin/face-check rough-map "$u"
-target/bin/face-check face "$u"
-target/bin/face-check unresolved "$u"
-target/bin/face-check gap "$u" vendor/wff_web/coverage.json
+u=target/gate/<face>
+target/bin/face-unpack unpack "$s/packages/<face>.apk" "$s/log.txt" "$u"
+target/bin/face-check face "$u/face"
+target/bin/face-check gap "$u/face" vendor/wff_web/coverage.json
 ```
 
-- `log` takes the face's Watch Face Push package, the name the log's
-  `first face:` line gives, as `com.pujie.watchfaces.watchfacepush.pujieva`,
-  not the file's name. Pujie keeps every face in one or two packages, so a
-  new face often shares its package with a face already kept. It writes
-  `log.masked.txt`, with the watch's address masked, and names any package
-  in the log that is not the face's.
-- `certificates` lists the names in the package's signing certificates:
-  Pujie's, and nothing of the operator's.
+- `unpack` refuses a package of which the Installation page would say
+  something untrue: one that holds more than a face, declares code or a
+  permission, or bears any name but Pujie's in its certificates. It refuses
+  a log that names another face's package, too. Nothing is kept then; tell
+  the liaison, since the page's design is the operator's.
 - `face` lists each text the face carries: Pujie writes the name of each
   element there, and none may be personal. It names any source of a
   person's own data (a complication's data, unread counts, and
   notifications) and every complication slot. The body's signals, the
   weather, the wrist's motion, and the watch's sensors are not among them
   ([ADR 0046](adr/0046-a-face-evokes-and-never-asks-the-wearer-to-act.md)).
-- `unresolved` names nothing, and `gap` exits 0 with no element, source,
-  or font listed.
+- `gap` exits 0 and lists no gap: an element or a source the renderer does
+  not know, or an image or a font the face names and does not carry. It
+  also lists the data the watch supplies, which the site draws by the
+  manifest's sample data.
 
 A flag goes to the liaison by its file and line, never by its text, and
 the face waits. The first look draws the face awake and always-on at the
@@ -296,7 +292,7 @@ watch's size, and probes its Animations:
 
 ```sh
 t=$(date -d '<a time today>' +%s)000
-cat <<JSON | node tools/frames/render.mjs target/gate/<face> 426 426
+cat <<JSON | node tools/frames/render.mjs target/gate/<face>/face 426 426
 {"out":"<scratch>/awake.png","t":$t,"elapsed":4000,"ambient":0,"tz":"<the log's time zone>","h24":0,"locale":"en-US","atd":-1}
 {"out":"<scratch>/ambient.png","t":$t,"elapsed":4000,"ambient":1,"tz":"<the log's time zone>","h24":0,"locale":"en-US","atd":-1}
 {"out":"<scratch>/probe.json","t":$t,"probe":true}
@@ -309,7 +305,7 @@ as Cupel does).
 
 **The face is the working named.** Before anything is kept, check that the
 face on the watch was the one the due name names. Read its code where the
-gate unzipped it, `target/gate/<face>`, outside the tree git tracks,
+gate unpacked it, `target/gate/<face>/face`, outside the tree git tracks,
 against the working's `entry/` in the directory `take-entry.sh` filled
 (section 2). Compare each color the draft names with
 the colors `watchface.xml` declares and with the images' pixels, each
@@ -324,28 +320,22 @@ the liaison that the face on the watch is not the one named, citing file
 and line and never the face's text. The operator then puts the day's face
 on the watch and runs `seal` again, and its archive is taken as above.
 
-This check comes before `unpack` because the history is public and cannot
-be revised: a face that was never meant to be kept, such as a personal
-face that is no Wheel working, must not reach it. `unpack`'s own refusal
-of a face already kept stays beside it, for yesterday's face still on the
-watch. Section 6 still checks every fact of form, more finely, when the
+This check comes before the face is kept because the history is public and
+cannot be revised: a face that was never meant to be kept, such as a
+personal face that is no Wheel working, must not reach it. Section 6 still checks every fact of form, more finely, when the
 entry is written.
 
 Then keep the face:
 
 ```sh
-target/bin/face-unpack unpack "$s/packages/<face>.apk" "$s/log.masked.txt" faces/<face>
+target/bin/face-unpack unpack "$s/packages/<face>.apk" "$s/log.txt" faces/<face>
 node tools/frames/font-names.mjs faces/<face>/face/assets/font/*
 ```
 
 `unpack` writes the face's tree and manifest and no package: the manifest
 records the package's SHA-256, and the package stays in the sitting, outside
 the repository, which keeps none
-([ADR 0043](adr/0043-the-faces-packages-are-not-published.md)). It refuses a
-package of which the Installation page would say something untrue: one that
-holds more than a face, declares code or a permission, or bears another
-signer than Pujie. Nothing is kept then; tell the liaison, since the page's
-design is the operator's.
+([ADR 0043](adr/0043-the-faces-packages-are-not-published.md)).
 
 `unpack` refuses a face whose code is a kept face's, as it is when the
 watch still wears yesterday's face: it compares the faces' XML with each
@@ -376,14 +366,11 @@ the date and takes no sample value.
 Then the kept face is checked:
 
 ```sh
-target/bin/face-check face faces/<face>/face
 target/bin/face-unpack check faces/<face> "$s/packages/<face>.apk"
-target/bin/face-check gap faces/<face>/face vendor/wff_web/coverage.json
 ```
 
-The first names nothing personal, the second finds the tree and its
-manifest faithful to the package and nothing else in the face's folder, and
-the third finds no font the face names without carrying it.
+It finds the tree and its manifest faithful to the package and nothing else
+in the face's folder. The tree is then the one the gate read.
 Clear the due name once the face is kept, if it still names this face.
 Keep the assigned inward archive through live verification in step 9.
 The hand can take it again if the work is interrupted.

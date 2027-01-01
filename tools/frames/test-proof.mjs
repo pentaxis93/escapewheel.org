@@ -31,7 +31,7 @@ for (const fixture of fixtures) {
   for (const s of scenarios) {
     const name = s.name.replace(/[^A-Za-z0-9-]/g, "-");
     const out = join(scratch, `${fixture}-${name}.png`);
-    const req = { out, t: Date.parse(s.time + "Z"), tz: "UTC", h24: 1, locale: "en-US", ambient: s.ambient ? 1 : 0, elapsed: 0, remove: [] };
+    const req = { out, t: Date.parse(s.time + "Z"), tz: "UTC", h24: 1, locale: "en-US", ambient: s.ambient ? 1 : 0, elapsed: 0 };
     child.stdin.write(JSON.stringify(req) + "\n");
     const answer = JSON.parse((await lines.next()).value);
     if (!answer.ok) throw new Error(`${fixture}/${s.name}: ${answer.error}`);

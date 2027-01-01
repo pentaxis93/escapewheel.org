@@ -1,11 +1,10 @@
-// Draws browser frames of a kept face for face-code's measures. It serves the
-// repository on 127.0.0.1, opens the proof page in driver mode in Playwright's
+// Draws browser frames of a kept face. It serves the repository on
+// 127.0.0.1, opens the proof page in driver mode in Playwright's
 // pinned headless Chromium at a device pixel ratio of 1, and then answers one
 // request per line on stdin with one line on stdout:
 //
 //   request:  {"out": "<png path>", "t": <epoch ms>, "elapsed": <ms>, "ambient": 0|1,
-//              "tz": "...", "h24": 0|1, "locale": "...", "atd": <ms>,
-//              "remove": [<element index>...], "onlyAnimation": <element index>}
+//              "tz": "...", "h24": 0|1, "locale": "...", "atd": <ms>}
 //   answer:   {"ok": true} or {"ok": false, "error": "..."}
 //
 // A request with "probe": true writes, as JSON at "out", whether wff_web's
