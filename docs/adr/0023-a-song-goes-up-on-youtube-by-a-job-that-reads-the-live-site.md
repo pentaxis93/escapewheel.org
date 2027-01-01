@@ -4,7 +4,21 @@ Date: 2026-12-05; further decisions on 2026-12-06
 
 ## Status
 
-Accepted, amended 2026-12-16, 2026-12-25, and 2026-12-30.
+Accepted, amended 2026-12-16, 2026-12-25, 2026-12-30, and 2026-12-31.
+
+Amended 2026-12-31. For a song with a film, the operator chose a
+picture from the film as its cover because of the quality of the supplied
+pictures. This supersedes decision 3 only for those songs; other songs keep
+their Suno covers. The keeper gathers the chosen still and finished film
+from checked bytes. A film's package is kept as `release/film.json`, never
+`release/youtube.json`: the installed job waits for the latter before it
+frames or sends, holding an early still upload while the film awaits release.
+Before admitting a film, the act and release owner check for an older pending
+attempt under its feed identity. The separate package name prevents the
+installed reader from starting a new attempt; it cannot cancel one already
+pending. The entry may go live while
+the film waits. Delivery of the film from kept bytes needs a later release
+reader and the operator's word for the first public film.
 
 Amended 2026-12-30. An upload with a lost answer is checked on the
 channel once before it goes to the liaison. A pending entry preserves
