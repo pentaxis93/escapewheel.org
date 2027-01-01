@@ -19,21 +19,12 @@ struct Member {
 pub struct Kit(Vec<Member>);
 
 impl Kit {
-    /// Read a plain-text guide and the recordings before creating a release candidate.
-    ///
-    /// # Errors
-    ///
-    /// Refuses a bad guide, selection, or recording.
-    pub fn load(root: &Path, audio: &Path, guide: Vec<u8>) -> Result<Self, String> {
-        Self::load_with_pdf(root, audio, guide, None)
-    }
-
     /// Read the text guide, its printable companion, and the recordings.
     ///
     /// # Errors
     ///
     /// Refuses a bad guide, selection, or recording.
-    pub fn load_with_pdf(
+    pub fn load(
         root: &Path,
         audio: &Path,
         guide: Vec<u8>,
@@ -48,6 +39,10 @@ impl Kit {
         {
             return Err("expected a short plain-text guide".into());
         }
+        let member = |name: &str, bytes| Member {
+            name: name.to_owned(),
+            bytes,
+        };
         let mut members = Vec::new();
         if let Some(pdf) = pdf {
             if pdf.len() as u64 > MAX_GUIDE_PDF
@@ -62,33 +57,19 @@ impl Kit {
                         .into(),
                 );
             }
-            members.push(Member {
-                name: "Guide.pdf".into(),
-                bytes: pdf,
-            });
+            members.push(member("Guide.pdf", pdf));
         }
-        members.push(Member {
-            name: "Guide.txt".into(),
-            bytes: guide,
-        });
-        let tracks = album::load(root, audio)?;
-        let songs: Vec<_> = tracks
+        members.push(member("Guide.txt", guide));
+        let songs: Vec<_> = album::load(root, audio)?
             .into_iter()
             .enumerate()
-            .map(|(i, track)| Member {
-                name: format!("{:02} {}.mp3", i + 1, track.title),
-                bytes: track.bytes,
-            })
+            .map(|(i, track)| member(&format!("{:02} {}.mp3", i + 1, track.title), track.bytes))
             .collect();
-        let mut playlist = String::new();
-        for song in &songs {
-            playlist.push_str(&song.name);
-            playlist.push('\n');
-        }
-        members.push(Member {
-            name: "Album.m3u8".into(),
-            bytes: playlist.into_bytes(),
-        });
+        let playlist: String = songs
+            .iter()
+            .map(|song| format!("{}\n", song.name))
+            .collect();
+        members.push(member("Album.m3u8", playlist.into_bytes()));
         members.extend(songs);
         Ok(Self(members))
     }

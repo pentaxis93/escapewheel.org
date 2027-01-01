@@ -1,8 +1,8 @@
-use sha2::{Digest, Sha256};
+use site::source::sha256;
 use starter_kit::archive::{Kit, MAX_GUIDE, MAX_GUIDE_PDF};
 use std::{
     env, fs,
-    io::{ErrorKind, Read},
+    io::{Cursor, ErrorKind, Read},
     path::{Path, PathBuf},
     process::ExitCode,
 };
@@ -28,11 +28,7 @@ fn main() -> ExitCode {
     };
     match build(audio.as_ref(), guide.as_ref(), pdf, out.as_ref()) {
         Ok(digests) => {
-            println!("guide {}", digests.guide);
-            if let Some(pdf) = digests.pdf {
-                println!("guide-pdf {pdf}");
-            }
-            println!("archive {}", digests.archive);
+            print!("{digests}");
             ExitCode::SUCCESS
         }
         Err(why) => {
@@ -89,13 +85,9 @@ fn read_guide(root: &Path, guide: &Path, limit: u64) -> Result<Vec<u8>, String> 
     Ok(bytes)
 }
 
-struct Digests {
-    guide: String,
-    pdf: Option<String>,
-    archive: String,
-}
-
-fn build(audio: &Path, guide: &Path, pdf: Option<&Path>, out: &Path) -> Result<Digests, String> {
+/// Builds the kit, and gives the digest of each guide and of the archive, one
+/// to a line.
+fn build(audio: &Path, guide: &Path, pdf: Option<&Path>, out: &Path) -> Result<String, String> {
     let root = env::current_dir()
         .and_then(fs::canonicalize)
         .map_err(|_| "cannot locate source checkout")?;
@@ -104,39 +96,22 @@ fn build(audio: &Path, guide: &Path, pdf: Option<&Path>, out: &Path) -> Result<D
         return Err("expected an audio directory".into());
     }
     let audio = outside(&root, audio, "audio")?;
-    let bytes = read_guide(&root, guide, MAX_GUIDE)?;
+    let guide = read_guide(&root, guide, MAX_GUIDE)?;
+    let mut digests = format!("guide {}\n", sha256(&guide));
     let pdf = pdf
         .map(|path| read_guide(&root, path, MAX_GUIDE_PDF))
         .transpose()?;
-    let guide_hash = site::source::sha256(&bytes);
-    let pdf_hash = pdf.as_deref().map(site::source::sha256);
-    let kit = Kit::load_with_pdf(&root, &audio, bytes, pdf)?;
+    if let Some(pdf) = &pdf {
+        digests += &format!("guide-pdf {}\n", sha256(pdf));
+    }
+    let kit = Kit::load(&root, &audio, guide, pdf)?;
     let mut candidate =
         NamedTempFile::new_in(dest.parent().unwrap()).map_err(|_| "cannot create temporary ZIP")?;
     kit.write(candidate.as_file_mut())?;
-    let reopen = || {
-        candidate
-            .reopen()
-            .map_err(|_| "cannot reopen temporary ZIP")
-    };
-    kit.verify(reopen()?)?;
-    let mut hash = Sha256::new();
-    let mut file = reopen()?;
-    let mut buf = [0; 16384];
-    loop {
-        let n = file.read(&mut buf).map_err(|_| "cannot hash ZIP")?;
-        if n == 0 {
-            break;
-        }
-        hash.update(&buf[..n]);
-    }
-    let archive_hash = hash.finalize().iter().map(|b| format!("{b:02x}")).collect();
+    let written = fs::read(candidate.path()).map_err(|_| "cannot reopen temporary ZIP")?;
+    kit.verify(Cursor::new(&written))?;
     release(candidate, &dest)?;
-    Ok(Digests {
-        guide: guide_hash,
-        pdf: pdf_hash,
-        archive: archive_hash,
-    })
+    Ok(digests + &format!("archive {}\n", sha256(&written)))
 }
 
 fn release(candidate: NamedTempFile, out: &Path) -> Result<(), String> {

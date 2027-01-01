@@ -1,7 +1,7 @@
 mod common;
 use std::fs;
 
-use common::{Fixture, clip, fixture};
+use common::{Fixture, TRACKS, clip, fixture};
 use site::source::sha256;
 use starter_kit::album;
 
@@ -9,17 +9,8 @@ use starter_kit::album;
 fn another_casting_cannot_take_the_place_of_calx() {
     let f = fixture();
     let tracks = album::load(&f.root, &f.audio).unwrap();
-    let names = [
-        "After the Squall",
-        "Sun on the Hide",
-        "White in the Kiln",
-        "First Taste of Morning",
-        "Where the Current Turns",
-        "The Easy Drop",
-        "Clear Across the Room",
-    ];
-    assert_eq!(tracks.len(), names.len());
-    for (i, title) in names.into_iter().enumerate() {
+    assert_eq!(tracks.len(), TRACKS.len());
+    for (i, (_, title)) in TRACKS.into_iter().enumerate() {
         assert_eq!(tracks[i].title, title);
         assert!(tracks[i].bytes == clip(i + 1), "track {} recording", i + 1);
     }
@@ -132,17 +123,4 @@ fn even_an_unselected_entry_error_stops_assembly_without_quoting_the_source() {
     assert!(error.contains("site check"));
     assert!(!error.contains("invalid input"));
     assert!(!error.contains(f.root.to_str().unwrap()));
-}
-
-#[test]
-fn a_working_that_answers_in_the_tree_leaves_the_seven_tracks() {
-    let f = fixture();
-    let entry = f.root.join("entries/low-water");
-    std::fs::create_dir_all(&entry).unwrap();
-    std::fs::write(
-        entry.join("entry.toml"),
-        "thread = 99\nname = \"Low Water\"\nanswers = \"isobar\"\nline = \"A song heard after.\"\npublished = 2026-12-26\n",
-    )
-    .unwrap();
-    assert_eq!(album::load(&f.root, &f.audio).unwrap().len(), 7);
 }

@@ -8,7 +8,6 @@ publish.workspace = true
 license.workspace = true
 
 [dependencies]
-sha2.workspace = true
 site = { path = "../site" }
 tempfile.workspace = true
 zip.workspace = true

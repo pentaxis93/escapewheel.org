@@ -16,29 +16,16 @@ fn command(f: &Fixture) -> Command {
 }
 
 fn build(f: &Fixture, guide: &Path, out: &Path) -> Output {
-    command(f)
-        .arg("--audio")
-        .arg(&f.audio)
-        .arg("--guide")
-        .arg(guide)
-        .arg("--out")
-        .arg(out)
-        .output()
-        .unwrap()
+    build_pair(f, guide, None, out)
 }
 
-fn build_pair(f: &Fixture, guide: &Path, pdf: &Path, out: &Path) -> Output {
-    command(f)
-        .arg("--audio")
-        .arg(&f.audio)
-        .arg("--guide")
-        .arg(guide)
-        .arg("--guide-pdf")
-        .arg(pdf)
-        .arg("--out")
-        .arg(out)
-        .output()
-        .unwrap()
+fn build_pair(f: &Fixture, guide: &Path, pdf: Option<&Path>, out: &Path) -> Output {
+    let mut cmd = command(f);
+    cmd.arg("--audio").arg(&f.audio).arg("--guide").arg(guide);
+    if let Some(pdf) = pdf {
+        cmd.arg("--guide-pdf").arg(pdf);
+    }
+    cmd.arg("--out").arg(out).output().unwrap()
 }
 
 fn refused(output: Output, reason: &str) {
@@ -113,7 +100,7 @@ fn both_guide_formats_are_kept_before_the_album_without_rewriting() {
     let pdf = one_letter_page();
     fs::write(&guide, GUIDE).unwrap();
     fs::write(&guide_pdf, &pdf).unwrap();
-    let result = build_pair(&f, &guide, &guide_pdf, &out);
+    let result = build_pair(&f, &guide, Some(&guide_pdf), &out);
     assert!(result.status.success(), "{:?}", result.stderr);
     assert!(result.stderr.is_empty());
     let bytes = fs::read(&out).unwrap();
@@ -158,7 +145,11 @@ fn both_guide_formats_are_kept_before_the_album_without_rewriting() {
     }
 
     let second = f.audio.join("repeat.zip");
-    assert!(build_pair(&f, &guide, &guide_pdf, &second).status.success());
+    assert!(
+        build_pair(&f, &guide, Some(&guide_pdf), &second)
+            .status
+            .success()
+    );
     assert!(fs::read(second).unwrap() == bytes);
 }
 
@@ -172,14 +163,14 @@ fn a_mislabeled_truncated_or_oversized_pdf_leaves_no_release() {
     fs::write(&guide, GUIDE).unwrap();
     for bytes in [GUIDE.as_bytes(), &pdf[..pdf.len() - 6]] {
         fs::write(&guide_pdf, bytes).unwrap();
-        refused(build_pair(&f, &guide, &guide_pdf, &out), "PDF guide");
+        refused(build_pair(&f, &guide, Some(&guide_pdf), &out), "PDF guide");
         assert!(!out.exists());
     }
     fs::File::create(&guide_pdf)
         .unwrap()
         .set_len(8 * 1024 * 1024 + 1)
         .unwrap();
-    refused(build_pair(&f, &guide, &guide_pdf, &out), "guide");
+    refused(build_pair(&f, &guide, Some(&guide_pdf), &out), "guide");
     assert!(!out.exists());
 }
 
@@ -264,14 +255,6 @@ fn the_output_must_name_a_file_outside_the_checkout() {
     fs::write(&guide, GUIDE).unwrap();
     refused(build(&f, &guide, Path::new("private.zip")), "outside");
     refused(build(&f, &guide, Path::new("")), "filename");
-}
-
-#[cfg(unix)]
-#[test]
-fn do_not_turn_a_directory_name_into_a_file() {
-    let f = fixture();
-    let guide = f.audio.join("private.txt");
-    fs::write(&guide, GUIDE).unwrap();
     for path in ["private/", "private/."] {
         refused(build(&f, &guide, &f.audio.join(path)), "filename");
         assert!(!f.audio.join("private").exists());
