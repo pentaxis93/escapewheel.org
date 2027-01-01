@@ -220,3 +220,23 @@ fn frame_count_covers_the_last_sample_without_starting_an_extra_frame() {
         assert_eq!(String::from_utf8_lossy(&output.stdout).trim(), expected);
     }
 }
+
+#[test]
+fn master_clock_counts_frames_instead_of_interleaved_samples() {
+    let tmp = tempfile::tempdir().unwrap();
+    let path = tmp.path().join("master.wav");
+    let spec = hound::WavSpec {
+        channels: 2,
+        sample_rate: 48000,
+        bits_per_sample: 16,
+        sample_format: hound::SampleFormat::Int,
+    };
+    let mut wav = hound::WavWriter::create(&path, spec).unwrap();
+    for _ in 0..96 {
+        wav.write_sample(0i16).unwrap();
+    }
+    wav.finalize().unwrap();
+    assert_eq!(song_map::film::master_clock(&path).unwrap(), (48, 48000));
+    std::fs::write(&path, b"not a wave").unwrap();
+    assert!(song_map::film::master_clock(&path).is_err());
+}

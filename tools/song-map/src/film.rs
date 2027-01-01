@@ -6,6 +6,17 @@ use std::{path::Path, process::Command};
 pub const MAX_FILM_BYTES: u64 = 1024 * 1024 * 1024;
 pub const FRAME_RATE: u64 = 24;
 
+/// Read the master clock in sample frames, not interleaved channel samples.
+pub fn master_clock(path: &Path) -> Result<(u64, u64), String> {
+    let wav = hound::WavReader::open(path).map_err(|e| format!("master WAV: {e}"))?;
+    let samples = u64::from(wav.duration());
+    let rate = u64::from(wav.spec().sample_rate);
+    if samples == 0 || rate == 0 {
+        return Err("empty master or zero sample rate".into());
+    }
+    Ok((samples, rate))
+}
+
 #[derive(Debug)]
 pub struct FilmRecord {
     pub sha256: String,
