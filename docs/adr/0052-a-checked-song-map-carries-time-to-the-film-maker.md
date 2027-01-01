@@ -14,7 +14,7 @@ Recorded from the operator's decisions and the approved
 Each maker works from the same wish and mark in a separate context. A film
 needs the song's timing to place changes in a full-length picture, but hearing
 the song would bring another maker's words and images into that context.
-The entry can go live while the film is still being made.
+The entry can go live while the film awaits release.
 
 ## Decision
 
