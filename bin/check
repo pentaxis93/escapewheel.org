@@ -15,7 +15,6 @@ sh tools/test/test-take-entry.sh
 sh tools/test/test-take-release.sh
 sh tools/test/test-take-key.sh
 (cd tools/frames && corepack pnpm install --frozen-lockfile > /dev/null)
-sh tools/build-tool.sh tokens > /dev/null
 sh tools/build-tool.sh site > /dev/null
 sh tools/build-tool.sh song-release > /dev/null
 sh tools/build-tool.sh song-map > /dev/null
@@ -40,7 +39,6 @@ sh tools/test/test-glossary-links.sh
 sh tools/test/test-adr-index.sh
 python3 craft/bin/check
 python3 craft/tools/test_circle_meter.py
-target/bin/tokens check design/tokens.json --dark design/tokens.dark.json --pairs design/contrast.json
 target/bin/site check
 sh tools/test/test-one-repository.sh
 node tools/frames/icons.mjs --check

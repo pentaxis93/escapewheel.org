@@ -12,7 +12,6 @@ face-unpack = { path = "../unpack" }
 # What a face's code reads, for the Installation page: face-check's scan of a
 # face's sources.
 face-check = { path = "../check" }
-tokens = { path = "../tokens" }
 pulldown-cmark = { version = "0.13.0", default-features = false, features = ["html"] }
 roxmltree.workspace = true
 # A face as served: its images recompressed without loss, single-threaded

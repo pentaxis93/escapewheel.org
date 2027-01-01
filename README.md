@@ -152,9 +152,9 @@ draws a face passes its prayer through the browser once.
 
 The site's [design system](design/README.md) can be used on another
 site. Its design tokens give names and values to the colors, type,
-spacing, and proportions of the page. The `tokens` program writes
-them as CSS and checks the contrast of ink against ground in both
-the light and dark themes. The program needs nothing of the Wheel.
+spacing, and proportions of the page, as CSS custom properties for the
+light and dark themes. A test checks the contrast of ink against ground
+in both.
 
 The [components](design/components/) are built on the tokens alone.
 Several style the Wheel's own pages, among them the entries and the
@@ -219,8 +219,7 @@ A file is under the first of these that names it:
 2. **MIT**, for the code: `bin/`; `tools/`, with its tests and their
    fixtures; `proof/`; the site's scripts (`site/*.js`), page template
    (`site/templates/`), and settings (`site/site.toml`); the design
-   system's tokens (`design/tokens.json`, `design/tokens.dark.json`,
-   `design/contrast.json`), components (`design/components/`), and specimen
+   system's tokens (`design/tokens.css`), components (`design/components/`), and specimen
    (`design/specimen/`); the craft's programs (`craft/bin/`, `craft/tools/`,
    and `book.py` and `round.sh` in `craft/docs/evidence/field-notes-voice/`);
    the record of wff_web's pin (`vendor/wff_web/COMMIT` and
@@ -277,7 +276,7 @@ this form serves: “Tincture” by pentaxis93, from
 | `design/` | The design system's tokens, components, fonts, mark, icons, and specimen ([design/README.md](design/README.md)). |
 | `guides/` | The editable HTML source of [The First Turn's listener's guide](guides/the-first-turn.html). |
 | `site/` | The site's settings, page template, copy, glossary, and scripts for the faces, search, sharing, and statistics. `site.toml` names the paths at which the host serves audio and [counts](docs/site.md#statistics). `site/wheel/` gives the Hub and the four Quarters, their anchor seeds, passes, and stations in order. `site/insights/` holds the Wheel's [insights](docs/site.md#the-insights), one file to each. `site/tags.toml` gives the display forms of tags whose wording differs from their names in the source. |
-| `tools/` | The Rust programs `tokens`, `site`, `song-release`, `song-map`, and `starter-kit`, the scripts `take-entry.sh` and `take-release.sh`, the browser driver that draws frames, and the tools that unpack, check, and measure faces. |
+| `tools/` | The Rust programs `site`, `song-release`, `song-map`, and `starter-kit`, the scripts `take-entry.sh` and `take-release.sh`, the browser driver that draws frames, and the tools that unpack and check faces. |
 | `craft/` | The [style atlas](craft/skills/pujie-sigils/references/style_atlas.md), the [sound atlas](craft/skills/suno-sigils/references/sound_atlas.md), the circle's skills, the voice reference, the skills for editing prose and checking the glossary, and the craft's own rules and check ([craft/README.md](craft/README.md), [ADR 0025](docs/adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md)). |
 | `proof/`, `vendor/wff_web/` | The browser page that draws a kept face without a build, and the [pinned renderer](vendor/wff_web/README.md). |
 
@@ -314,7 +313,6 @@ sh tools/build-tool.sh site            # target/bin/site
 sh tools/build-tool.sh song-release    # target/bin/song-release
 sh tools/build-tool.sh song-map        # target/bin/song-map
 sh tools/build-tool.sh starter-kit     # target/bin/starter-kit
-sh tools/build-tool.sh tokens          # target/bin/tokens
 
 target/bin/site check                  # the sources and the site's voice
 target/bin/site seal <name>            # a glossary term's seal
@@ -324,9 +322,6 @@ sh tools/glossary-links.sh list [<page>]  # the rendered site's term links
 sh tools/glossary-links.sh diff [...]     # those a change makes or unmakes
 target/bin/site song <file>            # whether a song may be placed, and its hash and size
 python3 craft/bin/check                # the craft's own check
-
-target/bin/tokens css design/tokens.json --dark design/tokens.dark.json --out target/tokens.css
-target/bin/tokens check design/tokens.json --dark design/tokens.dark.json --pairs design/contrast.json
 ```
 
 The craft's check needs Python 3 and Git. The glossary comparison

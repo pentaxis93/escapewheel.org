@@ -1,0 +1,63 @@
+/* The design system's tokens: design/README.md. The dark theme stands twice,
+   for a reader who prefers dark and for a page that takes it by its class. */
+:root {
+  --color-accent: #2c4f86;
+  --color-bezel: #3a3a3c;
+  --color-dial: #000000;
+  --color-ground: #f4f1ea;
+  --color-hairline: #c9c3b6;
+  --color-ink: #1c1d1f;
+  --color-ink-quiet: #5c5a55;
+  --color-raised: #ece8de;
+  --font-data: "IBM Plex Mono", monospace;
+  --font-text: "Source Serif 4", serif;
+  --font-weight-bold: 600;
+  --font-weight-medium: 500;
+  --font-weight-regular: 400;
+  --geometry-dial: 426px;
+  --geometry-face-least: 75px;
+  --geometry-face-small: 112px;
+  --geometry-figure: 560px;
+  --geometry-hours: 12;
+  --geometry-minutes: 60;
+  --measure-text: 66;
+  --space-1: 4px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-2: 8px;
+  --space-24: 96px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --tempo-beat: 167ms;
+  --type-body: 21px;
+  --type-data: 16px;
+  --type-label: 14px;
+  --type-lead: 26px;
+  --type-note: 15px;
+  --type-number: 17px;
+  --type-opening: 34px;
+  --type-part: 32px;
+  --type-title: 46px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-accent: #7fa3d9;
+    --color-bezel: #2a2b2e;
+    --color-ground: #0e0f11;
+    --color-hairline: #34363a;
+    --color-ink: #e8e3d8;
+    --color-ink-quiet: #9a958b;
+    --color-raised: #16181b;
+  }
+}
+.theme-dark {
+  --color-accent: #7fa3d9;
+  --color-bezel: #2a2b2e;
+  --color-ground: #0e0f11;
+  --color-hairline: #34363a;
+  --color-ink: #e8e3d8;
+  --color-ink-quiet: #9a958b;
+  --color-raised: #16181b;
+}

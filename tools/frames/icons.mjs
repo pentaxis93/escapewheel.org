@@ -2,7 +2,7 @@
 // design/favicon.ico, 32 px, for a browser's tab where the SVG is not read,
 // and design/apple-touch-icon.png, 180 px, for a home screen. Each is the
 // small mark (design/mark-small.svg) in the light theme's ink on its ground,
-// both read from design/tokens.json, drawn by the pinned Chromium. The .ico
+// both read from design/tokens.css, drawn by the pinned Chromium. The .ico
 // holds the one PNG, as the format allows.
 //
 // The images are committed; `site render` copies them. Run this again when
@@ -24,9 +24,11 @@ if (process.argv.length > 3 || (process.argv[2] && !checking)) {
   process.exit(2);
 }
 
-const tokens = JSON.parse(await readFile(join(root, "design/tokens.json"), "utf8"));
-const ground = tokens.color.ground.$value.hex;
-const ink = tokens.color.ink.$value.hex;
+// The light theme's tokens come first.
+const tokens = await readFile(join(root, "design/tokens.css"), "utf8");
+const color = (name) => tokens.match(new RegExp(`--color-${name}: (#[0-9a-f]{6});`))[1];
+const ground = color("ground");
+const ink = color("ink");
 // The mark's paths alone, so that its own ink, which follows the viewer's
 // theme, gives way to the light theme's.
 const mark = (await readFile(join(root, "design/mark-small.svg"), "utf8")).replace(/<style>.*?<\/style>/, "");

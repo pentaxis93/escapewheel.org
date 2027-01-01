@@ -331,20 +331,7 @@ fn prepare(out: &Path) -> Result<(), String> {
 
 /// The site's stylesheet: the tokens, then every component in name order.
 fn stylesheet(root: &Path) -> Result<String, String> {
-    let load = |rel: &str| -> Result<tokens::Tokens, String> {
-        tokens::parse(&read(root, rel)?).map_err(|p| format!("{rel}: {}", p.join("; ")))
-    };
-    let base = load("design/tokens.json")?;
-    let dark = load("design/tokens.dark.json")?;
-    let mut css = tokens::css(
-        &base,
-        &[tokens::Theme {
-            name: "dark",
-            media: "(prefers-color-scheme: dark)",
-            tokens: &dark,
-        }],
-    )
-    .map_err(|p| p.join("; "))?;
+    let mut css = read(root, "design/tokens.css")?;
     for (name, path) in source::listing(&root.join("design/components"))? {
         if name.ends_with(".css") {
             css.push_str(&fs::read_to_string(&path).map_err(|e| format!("{name}: {e}"))?);

@@ -2181,7 +2181,7 @@ The render writes that file, so publishing needs no step for it and
 **The icons.** `design/favicon.ico` and `design/apple-touch-icon.png` are
 the small mark as images, committed, and the render copies them to the
 site's root. When `design/mark-small.svg` or the ink or ground of
-`design/tokens.json` changes, draw them again and commit them:
+`design/tokens.css` changes, draw them again and commit them:
 
 ```sh
 node tools/frames/icons.mjs
