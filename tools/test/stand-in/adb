@@ -1,166 +1,68 @@
 #!/bin/sh
-# A stand-in for adb, for the sitting script's tests. It records every call in
-# $STANDIN/calls.log and answers from the scenario files in $STANDIN:
+# A stand-in for adb and the watch, for the sitting script's tests. It records
+# every call in $STANDIN/calls and answers from the files in $STANDIN:
 #
-#   packages        the packages on the watch, one per line
-#   after-pull      if present, replaces packages after the first pull
-#   apk/<package>   the package file a pull of <package> gives
-#   pm-path-fails   pm path gives nothing
-#   drop-at         the pull at which the connection drops, after writing
-#                   part of the package
-#   drop-at-path    the pm path call at which the connection drops
-#   new-address     the address the watch answers at once it has dropped
-#   mdns            what adb mdns services prints
-#   already-connected  connect answers as adb does when its mDNS has already
-#                   connected the watch
-#   other-device    the address of another paired device, which connects
-#                   and answers to its own serial number, OTHER1, and to
-#                   every other shell command with nothing
-#   other-serial    if present, the other device's serial number instead,
-#                   which may be empty
-#   connect-fails   every connect is refused, as by a device that no longer
-#                   trusts this computer
-#   unreachable     every connect fails on the network, with its reason
-#   other-unauthorized  the other device answers get-state as unauthorized
-#   other-already-connected  connect answers for the other device as adb
-#                   does when its mDNS has already connected it
-#
-# The watch's serial number is ABC123.
-#   hook            a script run with each call's arguments
+#   network      the devices on the network, one to a line: an address, a
+#                serial number, and `paired`, `refuses` or `unauthorized`
+#   mdns         what adb's mDNS lists
+#   packages     the packages on the watch, one to a line
+#   face.apk     what a pull gives; where there is none, the pull is refused
+#   hook         a script run before each call is answered, with its arguments
 
 set -u
 : "${STANDIN:?}"
-printf 'adb %s\n' "$*" >> "$STANDIN/calls.log"
-[ -x "$STANDIN/hook" ] && "$STANDIN/hook" "$@"
+echo "$*" >> "$STANDIN/calls"
+[ ! -e "$STANDIN/hook" ] || sh "$STANDIN/hook" "$@"
 
-count() { # count NAME: increments and prints a counter
-	c=$(cat "$STANDIN/count.$1" 2> /dev/null || echo 0)
-	c=$((c + 1))
-	echo "$c" > "$STANDIN/count.$1"
-	echo "$c"
-}
-
-# drops_at NAME: 0, and the connection drops, when this is the call of kind
-# NAME at which the scenario drops it.
-drops_at() {
-	[ -e "$STANDIN/$1" ] || return 1
-	c=$(count "$1")
-	[ "$c" -eq "$(cat "$STANDIN/$1")" ] || return 1
-	touch "$STANDIN/dropped"
-	rm -f "$STANDIN/$1"
-}
-
-case ${1:-} in
-connect)
-	if [ -e "$STANDIN/other-device" ] && [ "$2" = "$(cat "$STANDIN/other-device")" ]; then
-		echo "$2" > "$STANDIN/other-address"
-		if [ -e "$STANDIN/other-already-connected" ]; then echo "already connected to $2"; else echo "connected to $2"; fi
-		exit 0
-	fi
-	[ -e "$STANDIN/connect-fails" ] && { echo "failed to connect to $2"; exit 1; }
-	[ -e "$STANDIN/unreachable" ] && { echo "failed to connect to '$2': No route to host"; exit 1; }
-	if [ -e "$STANDIN/dropped" ]; then
-		[ "$2" = "$(cat "$STANDIN/new-address")" ] || { echo "failed to connect to $2"; exit 1; }
-		rm -f "$STANDIN/dropped"
-	fi
-	echo "$2" > "$STANDIN/address"
-	if [ -e "$STANDIN/already-connected" ]; then echo "already connected to $2"; else echo "connected to $2"; fi
-	exit 0
-	;;
-disconnect)
-	echo "disconnected $2"
-	exit 0
-	;;
-mdns)
-	cat "$STANDIN/mdns" 2> /dev/null
-	exit 0
-	;;
-kill-server)
-	# Nonzero, as a restart that failed: the script must not depend on it.
-	exit 1
-	;;
--s) ;;
-*)
-	echo "stand-in adb: unexpected call: $*" >&2
-	exit 64
-	;;
-esac
-
-serial=$2
-shift 2
-if [ "$serial" = "$(cat "$STANDIN/other-address" 2> /dev/null)" ]; then
-	case $* in
-	get-state)
-		if [ -e "$STANDIN/other-unauthorized" ]; then echo unauthorized; else echo device; fi
-		;;
-	'shell getprop ro.serialno')
-		cat > /dev/null
-		if [ -e "$STANDIN/other-serial" ]; then cat "$STANDIN/other-serial"; else echo OTHER1; fi
-		;;
-	shell*) cat > /dev/null ;;
-	*) echo "stand-in adb: a call to the other device: $*" >&2; exit 64 ;;
-	esac
-	exit 0
-fi
-if [ -e "$STANDIN/dropped" ] || [ "$serial" != "$(cat "$STANDIN/address" 2> /dev/null)" ]; then
-	echo "error: device '$serial' not found" >&2
-	exit 1
-fi
+# device ADDRESS: the serial number and the manner of the device there.
+device() { sed -n "s/^$1 //p" "$STANDIN/network"; }
 
 case $1 in
-get-state)
-	echo device
+connect)
+	case $(device "$2") in
+	'') echo "failed to connect to '$2': No route to host"; exit 1 ;;
+	*refuses) echo "failed to connect to $2"; exit 1 ;;
+	esac
+	echo "connected to $2"
+	exit
 	;;
-pull)
-	pkg=$(echo "$2" | sed 's|^/data/app/\([^/]*\)/base.apk$|\1|')
-	if drops_at drop-at; then
-		head -c 100 "$STANDIN/apk/$pkg" > "$3"
-		exit 1
-	fi
-	cp "$STANDIN/apk/$pkg" "$3" || exit 1
-	if [ -e "$STANDIN/after-pull" ] && [ ! -e "$STANDIN/pulled" ]; then
-		cp "$STANDIN/after-pull" "$STANDIN/packages"
-		touch "$STANDIN/pulled"
-	fi
-	echo "$2: 1 file pulled"
-	;;
-shell)
-	# adb shell hands the remote command its own input, as adb does
-	# without -n, so a sitting's answers piped to the script would be lost
-	# to it unless the script keeps them from adb.
+disconnect) exit ;;
+mdns) cat "$STANDIN/mdns" 2> /dev/null; exit ;;
+# As a restart that failed: the script must not depend on it.
+kill-server) exit 1 ;;
+-s) ;;
+*) echo "stand-in adb: unexpected call: $*" >&2; exit 64 ;;
+esac
+
+found=$(device "$2")
+shift 2
+case $found in
+*paired) ;;
+*) exit 1 ;;
+esac
+case $* in
+get-state) echo device ;;
+'pull /data/app/base.apk '*) cp "$STANDIN/face.apk" "$3" ;;
+shell*)
+	# adb hands the watch its own input.
 	cat > /dev/null
 	shift
-	cmd=$*
-	case $cmd in
+	case $* in
+	'getprop ro.serialno') echo "${found% *}" ;;
 	'getprop ro.product.model') echo 'Pixel Watch 5' ;;
-	'getprop ro.build.id') echo 'CP3A.260905.002' ;;
-	'getprop ro.build.version.release') echo '17' ;;
-	'getprop persist.sys.timezone') echo 'Etc/UTC' ;;
-	'getprop persist.sys.locale') echo 'en-US' ;;
-	'getprop ro.serialno') echo 'ABC123' ;;
-	getprop*) echo ;;
+	'getprop ro.build.id') echo CP3A.260905.002 ;;
+	'getprop ro.build.version.release') echo 17 ;;
+	'getprop persist.sys.timezone') echo Etc/UTC ;;
+	'getprop persist.sys.locale') echo ;;
+	'getprop ro.product.locale') echo en-US ;;
 	'wm size') echo 'Physical size: 456x456' ;;
 	'wm density') echo 'Physical density: 320' ;;
-	'settings get system time_12_24') echo '24' ;;
-	'am get-config') echo 'config: mcc310-mnc260-en-rUS-ldltr-sw227dp-w227dp-h227dp-small-notlong-round-nowidecg-lowdr-port-watch-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v37' ;;
-	'pm list packages')
-		sed 's/^/package:/' "$STANDIN/packages"
-		echo 'package:com.android.settings'
-		;;
-	'pm path '*)
-		drops_at drop-at-path && exit 1
-		[ -e "$STANDIN/pm-path-fails" ] && exit 1
-		echo "package:/data/app/${cmd#pm path }/base.apk"
-		;;
-	'dumpsys wallpaper') echo 'mWallpaperComponent=ComponentInfo{com.google.wear.watchface.runtime/x}' ;;
-	*)
-		echo "stand-in adb: unexpected shell command: $cmd" >&2
-		exit 64
-		;;
-	esac
+	'settings get system time_12_24') echo 24 ;;
+	'am get-config') echo 'config: mcc310-mnc260-en-rUS-round-watch-v37' ;;
+	'pm list packages') sed 's/^/package:/' "$STANDIN/packages"; echo package:com.android.settings ;;
+	'pm path com.example.watchfacepush.allfaces') echo package:/data/app/base.apk ;;
+	*) echo "stand-in adb: unexpected shell command: $*" >&2; exit 64 ;;
+	esac | awk '{ printf "%s\r\n", $0 }'
 	;;
-*)
-	echo "stand-in adb: unexpected call: $*" >&2
-	exit 64
-	;;
+*) echo "stand-in adb: unexpected call: $*" >&2; exit 64 ;;
 esac
