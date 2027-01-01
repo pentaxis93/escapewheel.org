@@ -16,8 +16,9 @@ const PERSONAL: [&str; 3] = ["COMPLICATION", "UNREAD_", "NOTIFICATION"];
 pub struct Report {
     pub complication_slots: usize,
     pub sources: BTreeSet<String>,
-    /// Every text and comment, and every attribute with a space in it, but for
-    /// an expression on a source where a face keeps its expressions.
+    /// Every text and comment, and every attribute with a space in it but an
+    /// expression: one where a face keeps its expressions, that reads a source
+    /// and quotes no words.
     pub texts: BTreeSet<String>,
 }
 
@@ -44,6 +45,7 @@ impl Report {
             for a in node.attributes() {
                 let sources = sources_in(a.value());
                 let expression = !sources.is_empty()
+                    && !a.value().contains(['\'', '"'])
                     && (a.name() == "expression"
                         || node.has_tag_name("Transform") && a.name() == "value");
                 if !expression && a.value().contains(char::is_whitespace) {
@@ -106,12 +108,14 @@ mod tests {
         let mut r = report(
             r#"<!-- made for R. Q. --><Metadata key="note" value="For Rosa [VIP]"/>
                <Group name="hands"><Transform value="[SECOND] * 6"/></Group>
-               <Transform value="no source"/><Parameter expression="[SECOND] + 1"/>"#,
+               <Transform value="no source"/><Parameter expression="[SECOND] + 1"/>
+               <Parameter expression="'For R. [q]'"/>"#,
         );
         r.read(r#"<resources><!-- a note --><string name="a">Salt</string></resources>"#)
             .unwrap();
         assert!(
             r.texts.iter().eq([
+                "'For R. [q]'",
                 "For Rosa [VIP]",
                 "Salt",
                 "a note",

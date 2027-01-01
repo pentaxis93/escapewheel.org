@@ -272,10 +272,10 @@ target/bin/face-check gap "$u/face" vendor/wff_web/coverage.json
 
 - `unpack` refuses a package of which the Installation page would say
   something untrue: one that holds more than a face, declares code or a
-  permission, or in whose certificates it reads other names than the ones
-  Pujie signs with. It refuses a log that names another face's package, too.
-  Nothing is kept then; tell the liaison, since the page's design is the
-  operator's.
+  permission, or whose certificates, as it reads them, do not give exactly
+  the names Pujie signs with. It refuses a log that names another face's
+  package, too. Nothing is kept then; tell the liaison, since the page's
+  design is the operator's.
 - `face` lists each text the face carries: Pujie writes the name of each
   element there, and none may be personal. It names any source of a
   person's own data (a complication's data, unread counts, and
