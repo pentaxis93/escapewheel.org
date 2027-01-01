@@ -1,4 +1,4 @@
-# Make and keep the first film sigil
+# Make, keep, and release the first film sigil
 
 Date: 2026-12-31
 
@@ -15,10 +15,11 @@ first public film release remains the operator's act through the liaison.
 The operator put this casting first on December 31 and asked for complete work
 even if it takes longer. The Mayor put making and
 the release hold in this plan on December 31 because they suffice for the
-casting. Parts 3 and 4 will be planned against the merged making and the
-deployed system. The project takes the pack after the making has merged. Merge
-craft changes outside circle hours and keep the craft stable from the pack cut
-until the circle closes. [Approved design](../specs/2026-12-31-film-sigils-design.md)
+casting. The January 1 extension plans parts 3 and 4 against the merged making
+and Babbie's deployment. The project takes the pack after the making has
+merged. Merge craft changes outside circle hours and keep the craft stable
+from the pack cut until the circle closes.
+[Approved design](../specs/2026-12-31-film-sigils-design.md)
 
 Run the full `bin/check` before each escapewheel.org landing. The Mayor
 confirmed on December 31 that its existing synthetic still-to-video check
@@ -523,22 +524,296 @@ check creates no separate test film. The act can close after all three
 renderings are checked and the gathered film is kept. The release job
 still holds the song at that point.
 
-## Later landings
+### Part 3: escapewheel.org, release the checked film once
 
-**Part 3, escapewheel.org.** Plan against the merged film record, media
-checks, and entry guard from part 1. Extend the existing reader and recovery
-tests to release a checked film once under the same channel and ledger rules.
-Keep films disabled until the separate first-film permission, and preserve
-the ordinary song path. Exercise both rollback readers. Update
-`docs/song-release.md` for the expected hold, first-film permission, and
-rollback, distinguishing the `weforge-infra` deployment pin from the
-configuration's standalone pin.
+**Waits on:** Part 1 merged
 
-**Part 4, weforge-infra.** Plan after part 3 lands. Update the deployed pin
-and lock together and verify the package and login test. Follow the release
-guide for the stopped timer, ledger backup, installation check, existing
-`song-release prove`, and restart with films held. The first public film
-needs the operator's separate word. The service allows one hour and the
-client sets a 120-second per-write timeout. A sustained 4 Mbit/s sends
-1 GiB in about 36 minutes before overhead. Verify the actual rate and
-available time before relying on that bound.
+Start from canonical `main` containing
+`283663c1e53fde729c3d21d68e4790c820f63230`. The keeper and the release job
+share the gathered contract already on that branch. The release work can be
+built and proved against that contract before part 2 lands or a casting
+finishes. Use stand-ins. The approved design gives the rules for the
+[release](../specs/2026-12-31-film-sigils-design.md#release-the-film-through-the-same-job)
+and [rollback](../specs/2026-12-31-film-sigils-design.md#deployment-and-rollback).
+Each task commits its checked result for the next task.
+
+**Requirements**
+
+1. Establish exactly one working for the live MP3 before interpreting the
+   film declaration. A film with missing, conflicting, or invalid material
+   waits. If the working search cannot establish uniqueness, stop new sends.
+   The ordinary song still uses its existing package, cover, and framer.
+2. Verify a film's package against the live entry and its kept MP4 against
+   the gathered record and verified master. Send the verified MP4 once on
+   the existing feed identity and channel path, with the same pending write
+   and settlement rules. An already uploaded song stays uploaded.
+3. Films start held. The operator's separate word, recorded by the liaison,
+   releases only the first authorized feed ID and MP4 digest. Later films
+   wait until the liaison confirms that exact release on the channel and in
+   the ledger. A film wait leaves the next ordinary song able to go.
+4. The release guide and tests cover installation with films held, rollback
+   to both deployed predecessors, and recovery without forgetting an upload.
+   The film cover is the keeper's still already recorded as `song.cover`.
+   The job leaves thumbnails to YouTube.
+
+#### Task 3.1: Identify the working and hold its film package
+
+**Covers:** 1
+
+Read `tools/song-release/src/{working,run,package}.rs`,
+`tools/take-release.sh`, and the merged
+`tools/song-map/src/{entry,film}.rs`. Leave the sparse take unchanged. It
+already fetches each `working.toml` and `release/`. In the reader, separate
+identity discovery from package and media validation. Retain the raw TOML
+`film` value, including empty, partial, or wrongly typed values. A record
+with a readable song hash remains a candidate even if its film, master,
+cover, or package cannot be read as that kind of record. A readable
+working with no song is already a normal case. If the set of possible
+matches cannot be read, report a stopped run before new uploads. Keep the
+existing pending reconciliation even when fresh intake fails.
+
+After a unique match, choose by declaration and package presence. Film
+intent requires a regular `release/film.json` with no
+`release/youtube.json`. Check with the shared `FilmRecord::checked` from
+`song-map`, adding the local dependency and updating `Cargo.lock`.
+An orphan film package, both names, an unreadable package, or an unfinished
+film waits for that entry. A bad or dangling file at a conflicting name is
+still a conflict. With no film and no film package, keep using
+`release/youtube.json` and its existing validation. In this commit every
+film still waits before framing or sending.
+
+Verify: Update the existing `tests/reading.rs` test that skips unparseable
+metadata. Keep the case for a readable working with no song. In that file
+and the run tests under `tools/song-release/tests/`, exercise a missing and
+a duplicate MP3 match, a duplicate whose film or master is malformed, a
+provably unrelated bad film value, and unreadable working metadata. Try
+the empty marker, absent, unreadable, nonregular, orphan, and double
+packages, and a complete held film followed by an ordinary song. Count
+frames and media sends.
+Run `cargo test --locked -p song-release` and
+`sh tools/test/test-take-release.sh`.
+
+#### Task 3.2: Verify the kept film and use the existing upload transaction
+
+**Covers:** 2, 3, 4
+
+In `tools/song-release` use the existing `run.rs` upload transaction and
+`google.rs` sender. Select the medium before framing. Both media paths
+use `package.rs` and the live twin's title, credit, lyrics, and entry-link
+checks. The ordinary song verifies the JPEG, invokes the still framer,
+and sends the temporary video it makes.
+
+For a complete film, reuse the kept WAV's digest and length verification
+from `working.rs` and require that its record's digest equals the
+canonical lowercase `master_sha256` as in the merged entry check.
+Use Hound's WAV reader for the sample frame count and rate. A small reader
+that returns the clock is sufficient and can live beside the shared film
+checks. Read the `<sha256>.mp4` from the keepers' store. Use
+`FilmRecord::verify_file` and `song_map::film::check_media` with the
+packaged ffprobe and that master clock. Make the probe substitutable in
+the existing run tests through `ports.rs` and `main.rs`. This is the
+merged 1 GiB bound and the finished H.264 and AAC profile, including the
+frame count and duration checks. Stream that same verified kept MP4
+through the existing sender, relying on the keeper's atomic,
+digest-addressed files. The gathered `map_sha256` records which map made
+the film. YouTube still chooses its thumbnail.
+
+Read `film-release.toml` beside `config.toml` under the run lock. Missing,
+unreadable, malformed, wrongly protected, or non-regular permission holds
+films alone. Require a regular file owned by the service account at mode
+0600, excluding symlinks. Until the liaison marks fulfillment, permit
+only the exact Atom ID and checked lowercase MP4 digest recorded there.
+Check permission before probing or performing channel calls for a new
+film send. Keep independent pending reconciliation and routine grant
+renewal. After fulfillment, allow other films under the same live entry
+and package rules. The liaison records the confirmed public video ID for
+the approved pair, and the job checks that ID against the uploaded entry
+in its ledger. Use the existing version 2 ledger format so the previous
+reader can keep writing it.
+
+Keep the pending write before media send, terminal states, notices,
+channel lookup, and lock. A lost reply, changed feed, changed permission,
+or replacement file leaves the pending attempt to reconcile by its
+original feed identity before a new send. Give the liaison journal
+evidence that distinguishes an existing channel match from a film send
+for the approved feed ID and digest, including when a later run settles
+the pending attempt. A pre-existing video settles the feed identity for
+duplicate prevention. Fulfillment requires confirmation of the newly
+authorized film in the channel and ledger. Unpark remains subject to
+the permission file.
+
+Verify: Add cases with the fakes used by `tests/run.rs` and
+`tests/doubt.rs`, and probe stand-ins as in `tools/song-map/tests/film.rs`.
+Exercise missing, invalid, and wrong-mode permissions, a wrong first ID,
+a replacement MP4 under the right ID, and a finished MP4 with mismatched
+bytes, master, or streams. Count calls and assert the path and length
+sent. An eligible film sends once with no framing. A following ordinary
+song still sends its framed video. An already public still is reported
+as an existing match and leaves permission unfulfilled. Reject a
+fulfilled marker with an unrelated, pending, or mismatching ledger row.
+Lose a media reply and restart with the entry changed or removed and
+the permission absent. Settle the original public ID with no second
+send, and test the case where the channel cannot settle it. Prove that
+the liaison's recorded fulfillment after confirmation allows the next
+film. Run `cargo test --locked -p song-release -p song-map` with local
+stand-ins that work in the package build.
+
+#### Task 3.3: Prove both rollbacks and write the release guide
+
+**Covers:** 1, 2, 3, 4
+
+Update `docs/song-release.md` for the held package, the keeper's nominated
+still, and the separate first-film permission and fulfillment. Document
+the exact permission file fields, mode and owner, and how the liaison
+checks the actual feed ID and current digest against any prior channel
+and ledger state before authorizing. After the send, confirm the new
+public video against the approved attempt, its journal evidence, and
+the ledger before marking fulfillment. Leave other films held if that
+confirmation cannot be made. Stop the timer and service while changing the
+permission and replace it atomically at mode 0600. A missing file holds
+films while the timer can still run ordinary songs. Keep `config.toml`
+compatible with the old readers, including the version 1 reader's
+`fill = "black"` requirement. Document that a grant, site publication,
+and unpark leave the permission separate.
+
+Correct the deployment source in the guide. The service definition lives
+in `pentaxis93-nix-config`. Babbie's deployment uses the
+`escapewheel-org` input from `weforge-infra` through the input's
+`follows`. Record the previous revision and the timer's initial state.
+Let an in-flight send finish where possible, then keep the timer and
+service stopped and back up the current ledger privately at mode 0600.
+Use a persistent user timer mask through a restart, since the timer is
+wanted by `timers.target`. Check after boot that it is still held.
+Verify the installed revision, unchanged pre-run ledger, absence of an
+enabling permission at cutover, and installed `song-release prove` before
+restoring the timer. Verify its first completed run and retained upload
+state. Include the same timer hold and proof on a rollback.
+
+Document two rollback paths. The deployed version 2 reader
+(`d9e7c646`) reuses the current ledger. The version 1 reader
+(`90699f3c`) needs the guide's conversion of the current ledger,
+preserving confirmed IDs and notices and parking pending records for
+inspection. Keep the permission file, the distinct package names, and a
+private copy of the pre-rollback ledger. Older readers ignore the
+permission. The current uploaded ID and the liaison's fulfilled
+permission still agree on return to the new reader. If an upload
+cannot be confirmed, keep its existing held or parked state for
+inspection. Carry forward the current ledger and the distinct film
+package throughout.
+
+Verify: Keep crate tests runnable from the Nix package's Git-less source
+with local fixtures and stand-ins. They need no Git, jq, or installed
+ffmpeg or ffprobe. Separately run and record a disposable rollback
+rehearsal with the new reader, the deployed version 2 reader, and
+`90699f3c`. With each older reader, show
+the distinct film package waits while the ordinary song still frames and
+sends. Prove a version 2 read and rewrite and the documented version 1
+conversion using uploaded IDs, notices, parked and pending rows, and a
+confirmed film. Exercise a return to the new reader after rollback,
+including an intervening ordinary upload. Check the media send counts
+and resulting states. Run the full
+`flock /var/mnt/scratch/heavy-run.lock bin/check` on Babbie before proposing
+the part. The existing still proof is the only synthetic video it needs.
+
+### Part 4: weforge-infra, deploy the film-capable release job held
+
+**Waits on:** Part 3 merged
+
+The pin task begins as soon as the release change is on canonical
+escapewheel.org `main`. It can use the completed tests and the release
+guide before a casting finishes. The Mayor files the
+[delivery task](#part-4-delivery-after-merge) under this part with the
+`deploy` label, after the pin task in the chain. Derive puts its numbered
+tasks into the build convoy, which merges the pin. The delivery task
+starts after that merge and remains open until the host is verified.
+
+**Requirements**
+
+1. Babbie's packaged job comes from the merged part 3 through the
+   infrastructure flake and lock. The configuration's standalone pin
+   stays independent. The installed package, still proof, and GitHub
+   login check work with the same sparse take.
+2. Deployment leaves film delivery held and resumes ordinary release
+   after the installed checks. Preserve the current ledger across the
+   restart. Either supported rollback holds film packages and preserves
+   the ordinary release path and confirmed uploads.
+3. Before deployment, verify the upload time budget on Babbie against
+   the size cap, transfer rate, service deadline, and client write
+   timeout. The budget check sends no trial to YouTube.
+
+#### Task 4.1: Pin and prove the release build for Babbie
+
+**Covers:** 1, 3
+
+Read weforge-infra's `AGENTS.md` and `docs/operations.md` sections
+on the restart deploy and the guest's pinned services. Read the merged
+`docs/song-release.md` in escapewheel.org for the ledger, held upgrade,
+and both rollbacks. In weforge-infra's `flake.nix`, set only the
+`escapewheel-org` input to the full merged part 3 commit served by the
+seed. Regenerate `flake.lock` with
+`flock /var/mnt/scratch/heavy-run.lock bin/nix flake lock` on Babbie.
+Inspect the revision and the input followed by
+`pentaxis93-nix-config`, and leave unrelated input revisions alone.
+Commit the pin and lock together. Use the existing
+`modules/song-release/package.nix` build and its pinned ffmpeg tools.
+
+Build the package actually selected by the Babbie unit. On Babbie, with
+`release_check` set to the task's scratch directory, run:
+
+```sh
+flock /var/mnt/scratch/heavy-run.lock bin/nix build --out-link "$release_check/package" \
+  .#nixosConfigurations.metal-1.config.microvm.vms.babbie.config.config.pentaxis93.songRelease.package
+```
+
+The scratch link roots the candidate through its packaged
+`song-release prove`. Remove the link after the proof. Run
+`tests/run --check lock-policy github-login-act` and `tests/run --quick`
+directly. The runner takes its own lock. The login test exercises the
+sparse take with a stand-in executable. The candidate package build and
+its proof check the executable and its ffmpeg closure.
+
+At the start of this task, establish with the Mayor an authorized external
+transfer endpoint for sustained Babbie egress using disposable bytes.
+Proceed with the pin and package checks while that is settled. Measure
+rate and stalls on the outbound path and report what the endpoint can
+establish about the planned transfer. Confirm the live one-hour service
+limit and the client's 120-second per-read and per-write limits. Account
+for master and MP4 reads and hashing, the ffprobe frame decode and memory,
+intake, earlier due songs, and channel calls and the final reply in the
+same run. Bound local costs with available permitted fixtures. A nominal
+4 Mbit/s leaves about 24 minutes before overhead at 1 GiB. If the budget
+cannot be established or sustained, take that collision to the Mayor before
+deployment. A lost reply or service stop after a media send must leave a
+pending record to reconcile. The budget check sends no media to YouTube.
+
+Verify: Confirm the source and lock select the merged release, the
+candidate wrapper passes `song-release prove`, the login and lock
+checks and quick preflight pass, and the measured budget fits one run.
+Give the Mayor the checked commit, candidate and rollback revisions,
+and measured budget for the delivery task.
+
+### Part 4 delivery after merge
+
+The Mayor owns this deploy task. It delivers the merged weforge-infra
+pin, with films held and ordinary release restored after the installed
+checks. Run the full `tests/run` directly from merged `main`. Follow
+weforge-infra's `docs/operations.md` restart procedure and the checklist
+in WeForge Method's `docs/delivery.md` step 2. Schedule this at a later
+seam in the work, separate from the January 3 restart.
+
+Just before activation, record the timer's former state. Persistently
+mask and stop the user timer with
+`systemctl --user mask --now song-release.timer`, verify the hold, and
+let any in-flight service finish where possible. With both stopped,
+save the current ledger privately at mode 0600. Following the restart,
+read the `weforge-restart-confirm` journal and run
+`bin/host-reading --standing` to verify the running guest and
+escapewheel.org input. With the timer still held, check the deployed
+revision, unchanged pre-run ledger, absence of an enabling permission,
+and installed `song-release prove`. Remove the temporary mask, restore
+the timer's former state, and check the first completed run for an intact
+ledger and expected holds. If the candidate fails, follow the applicable
+rollback in the release guide and verify that reader before resuming the
+timer. Close delivery on the confirmation, host reading, and release job
+checks. The liaison brings the first public film to the operator for
+separate permission once the checked film is ready.
