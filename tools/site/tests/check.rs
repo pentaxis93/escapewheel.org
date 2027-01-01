@@ -1664,6 +1664,22 @@ fn a_kept_address_and_a_wishs_are_each_one_of_a_kind_on_their_page() {
         found("> THIS MY WISH STILL WATER\n>\n> A note.\n"),
         Vec::<String>::new()
     );
+    // So in a station's short account.
+    let s = site();
+    common::parts(
+        s.path(),
+        &[(
+            "0-hub",
+            "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"Made up\"\n\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Water\"\ncaption = \"Its caption.\"\ntext = '''\nIts account.\n\n> THIS MY WISH STILL\n> WATER\n'''\n",
+            "",
+        )],
+    );
+    assert_eq!(
+        problems(s.path()),
+        [
+            "site/wheel/0-hub.toml: Water's wish at #still is one line, and what follows it, > WATER, comes after a blank line"
+        ]
+    );
     assert_eq!(
         found("> THIS MY WISH 3 RINGS\n"),
         [

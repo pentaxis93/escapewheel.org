@@ -1894,28 +1894,28 @@ fn told(at: &str, station: &Station, seq: u32, problems: &mut Vec<String>) {
                     ));
                 }
             }
-            let read = markdown::addressed(rest);
-            for (place, address) in source::wishes(&read).into_iter().flatten() {
-                // A wish that ran on would lose its later words from its
-                // address.
-                let below = read.text[place..].lines().nth(1).unwrap_or_default();
-                if !below.trim_matches(['>', ' ', '\t']).is_empty() {
-                    problems.push(format!(
-                        "{at}: {}'s wish at #{address} is one line, and what follows it, {below}, comes after a blank line",
-                        station.name
-                    ));
-                }
-                if !is_address(&address) {
-                    problems.push(format!(
-                        "{at}: a wish of {}'s would stand at #{address}; an address opens with a letter and holds only a to z, digits, and hyphens",
-                        station.name
-                    ));
-                }
-            }
             rest
         }
         None => text,
     };
+    let read = markdown::addressed(body);
+    for (place, address) in source::wishes(&read).into_iter().flatten() {
+        // A wish that ran on would lose its later words from its
+        // address.
+        let below = read.text[place..].lines().nth(1).unwrap_or_default();
+        if !below.trim_matches(['>', ' ', '\t']).is_empty() {
+            problems.push(format!(
+                "{at}: {}'s wish at #{address} is one line, and what follows it, {below}, comes after a blank line",
+                station.name
+            ));
+        }
+        if !is_address(&address) {
+            problems.push(format!(
+                "{at}: a wish of {}'s would stand at #{address}; an address opens with a letter and holds only a to z, digits, and hyphens",
+                station.name
+            ));
+        }
+    }
     if markdown::headings(body)
         .iter()
         .any(|(level, _)| *level == 1)
