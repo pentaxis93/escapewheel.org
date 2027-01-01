@@ -24,6 +24,7 @@ const LEAST: f64 = 4.5;
 fn colors(block: &str) -> BTreeMap<&str, f64> {
     let declared = block.split(';').filter_map(|line| {
         let (name, hex) = line.trim().strip_prefix("--color-")?.split_once(": #")?;
+        assert_eq!(hex.len(), 6, "{name} is not an opaque color");
         let channel = |at| {
             let c = f64::from(u8::from_str_radix(&hex[at..at + 2], 16).unwrap()) / 255.0;
             if c <= 0.04045 {

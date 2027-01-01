@@ -31,13 +31,17 @@ fn files(dir: &Path) -> Result<Vec<PathBuf>, String> {
     Ok(out)
 }
 
-/// Every image and font the tree carries, by the name its map gives it.
+/// Every image and font the tree carries, as `image: seal`.
 fn carried(tree: &Path) -> Result<std::collections::BTreeSet<String>, String> {
     let map: serde_json::Value =
         serde_json::from_str(&read(&tree.join("resources.json"))?).map_err(|e| e.to_string())?;
     let assets = map["assets"].as_array().into_iter().flatten();
     Ok(assets
-        .filter_map(|a| a["key"].as_str().map(str::to_owned))
+        .filter_map(|a| {
+            let font = a["path"].as_str()?.starts_with("assets/font/");
+            let kind = if font { "font" } else { "image" };
+            Some(format!("{kind}: {}", a["key"].as_str()?))
+        })
         .collect())
 }
 

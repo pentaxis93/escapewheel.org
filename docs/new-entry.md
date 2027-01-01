@@ -264,15 +264,15 @@ repository's root, with the tools built
 (`sh tools/build-tool.sh face-check`, then `face-unpack`):
 
 ```sh
-u=target/gate/<face>
-target/bin/face-unpack unpack "$s/packages/<face>.apk" "$s/log.txt" "$u"
+u=target/gate/<face>; rm -rf "$u"
+target/bin/face-unpack unpack "$s/packages/<face>.apk" "$s/log.txt" "$u" || exit 1
 target/bin/face-check face "$u/face"
 target/bin/face-check gap "$u/face" vendor/wff_web/coverage.json
 ```
 
 - `unpack` refuses a package of which the Installation page would say
   something untrue: one that holds more than a face, declares code or a
-  permission, or bears any name but Pujie's in its certificates. It refuses
+  permission, or is signed by another than Pujie. It refuses
   a log that names another face's package, too. Nothing is kept then; tell
   the liaison, since the page's design is the operator's.
 - `face` lists each text the face carries: Pujie writes the name of each

@@ -265,6 +265,13 @@ test_no_lapsed_pairing() {
 	seal
 	stopped 4 "$TURN_ON"
 	says "$ASKS"
+	# With no watch known yet, the device that refuses may be any.
+	forget
+	seal
+	stopped 4 "$TURN_ON"
+	says "$ASKS"
+	echo "$OLD" > "$KEPT/watch-address"
+	echo ABC123 > "$KEPT/watch-serial"
 	# The watch is still listed where it no longer is.
 	network
 	lists ABC123 "$OLD" > "$STANDIN/mdns"

@@ -65,7 +65,7 @@ trap 'say "Interrupted."; exit 130' INT TERM HUP
 
 KEPT=${XDG_STATE_HOME:-$HOME/.local/state}/face-code
 SERIAL=$(head -n 1 "$KEPT/watch-serial" 2> /dev/null | tr -cd 'A-Za-z0-9')
-# Set where the watch is on the network and refuses this computer.
+# Set where the watch, known by its serial number, refuses this computer.
 REFUSED=
 
 # watch COMMAND...: what the watch answers, which fails where it does not.
@@ -81,7 +81,7 @@ watch() {
 connect() {
 	case $("$ADB" connect "$ADDR" < /dev/null 2> /dev/null) in
 	"connected to"* | "already connected to"*) ;;
-	"failed to connect to $ADDR") REFUSED=yes; return 1 ;;
+	"failed to connect to $ADDR") REFUSED=$SERIAL; return 1 ;;
 	*) return 1 ;;
 	esac
 	if serial=$(watch getprop ro.serialno) && { [ -z "$SERIAL" ] || [ "$serial" = "$SERIAL" ]; }; then

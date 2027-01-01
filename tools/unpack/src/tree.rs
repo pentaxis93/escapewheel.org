@@ -27,6 +27,9 @@ pub fn sha256_hex(bytes: &[u8]) -> String {
 /// the package says.
 fn held(package: &[u8]) -> Result<Files, String> {
     let mut zip = zip::ZipArchive::new(Cursor::new(package)).map_err(|e| e.to_string())?;
+    // The reader shows one of two files with the same name. This finds both.
+    zip.validate_header_consistency()
+        .map_err(|e| e.to_string())?;
     let mut files = Files::new();
     for i in 0..zip.len() {
         let file = zip.by_index(i).map_err(|e| e.to_string())?;

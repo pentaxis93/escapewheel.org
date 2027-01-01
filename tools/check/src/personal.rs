@@ -43,7 +43,11 @@ impl Report {
             }
             for a in node.attributes() {
                 let sources = sources_in(a.value());
-                if sources.is_empty() && a.value().contains(char::is_whitespace) {
+                // A source is in capitals: `[profile]` may stand in prose.
+                let expression = sources
+                    .iter()
+                    .any(|s| s.starts_with(|c: char| c.is_ascii_uppercase()));
+                if !expression && a.value().contains(char::is_whitespace) {
                     self.texts.insert(a.value().to_owned());
                 }
                 self.sources.extend(sources);
@@ -101,7 +105,7 @@ mod tests {
     #[test]
     fn comments_and_prose_attributes_are_texts() {
         let mut r = report(
-            r#"<!-- made for R. Q. --><Metadata key="note" value="For Rosa Q"/>
+            r#"<!-- made for R. Q. --><Metadata key="note" value="For Rosa [q]"/>
                <Group name="hands"><Transform value="[SECOND] * 6"/></Group>"#,
         );
         r.read(r#"<resources><!-- a note --><string name="a">Salt</string></resources>"#)
@@ -109,7 +113,7 @@ mod tests {
         assert!(
             r.texts
                 .iter()
-                .eq(["For Rosa Q", "Salt", "a note", "made for R. Q."]),
+                .eq(["For Rosa [q]", "Salt", "a note", "made for R. Q."]),
             "{:?}",
             r.texts
         );

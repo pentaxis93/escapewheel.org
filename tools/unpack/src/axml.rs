@@ -11,6 +11,7 @@ const START_ELEMENT: u16 = 0x0102;
 const END_ELEMENT: u16 = 0x0103;
 const RESOURCE_MAP: u16 = 0x0180;
 const NONE: u32 = 0xffff_ffff;
+const ANDROID: &str = "http://schemas.android.com/apk/res/android";
 
 /// An element. A name in Android's namespace, the one a manifest uses, is
 /// written `android:<name>`.
@@ -76,7 +77,11 @@ fn element(body: &[u8], strings: &[String], resources: &[Resource]) -> Result<El
     let attrs = (0..u16_at(body, 12)? as usize).map(|i| {
         let a = slice(body, start + i * size, 20)?;
         let mut name = string(strings, u32_at(a, 4)?)?;
-        if u32_at(a, 0)? != NONE {
+        let namespace = u32_at(a, 0)?;
+        if namespace != NONE {
+            if string(strings, namespace)? != ANDROID {
+                return Err(format!("{name} is in a namespace that is not Android's"));
+            }
             name.insert_str(0, "android:");
         }
         let (raw, data) = (u32_at(a, 8)?, u32_at(a, 16)?);

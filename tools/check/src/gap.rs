@@ -75,11 +75,14 @@ pub fn sources_in(text: &str) -> Vec<String> {
         .collect()
 }
 
-/// `carried` names every image and font the face carries.
+/// `carried` names every image and font the face carries, as `image: seal`.
 pub fn check(xml: &str, coverage: &Coverage, carried: &BTreeSet<String>) -> Result<Report, String> {
     let doc = roxmltree::Document::parse(xml)
         .map_err(|e| format!("the face's XML does not parse: {e}"))?;
     let named = |name: &str| coverage.identifiers.contains(name);
+    // Every source is in capitals: another word of the renderer's code, such as
+    // an element's name, is none.
+    let known = |root: &str| named(root) && !root.contains(|c: char| c.is_ascii_lowercase());
     let mut report = Report::default();
     for node in doc.descendants() {
         let mut expressions = vec![node.text().filter(|_| node.is_text()).unwrap_or("")];
@@ -101,9 +104,13 @@ pub fn check(xml: &str, coverage: &Coverage, carried: &BTreeSet<String>) -> Resu
                 "family" if element == "Font" => ("font", a.value().trim_start_matches("@font/")),
                 _ => continue,
             };
-            let given = name.is_empty() || name.starts_with('[') || system_font(name);
-            if !given && !carried.contains(name) {
-                report.gaps.insert(format!("{kind}: {name}"));
+            let given = match kind {
+                "font" => system_font(name),
+                _ => name.is_empty() || name.starts_with('['),
+            };
+            let asset = format!("{kind}: {name}");
+            if !given && !carried.contains(&asset) {
+                report.gaps.insert(asset);
             }
         }
         for source in expressions.into_iter().flat_map(sources_in) {
@@ -116,7 +123,7 @@ pub fn check(xml: &str, coverage: &Coverage, carried: &BTreeSet<String>) -> Resu
             }
             if DEVICE_DATA.iter().any(|d| source.starts_with(d)) {
                 report.notes.insert(format!("device data: {source}"));
-            } else if !named(source.split('.').next().unwrap_or(&source)) {
+            } else if !known(source.split('.').next().unwrap_or(&source)) {
                 report.gaps.insert(format!("source: {source}"));
             }
         }
@@ -161,7 +168,7 @@ mod tests {
             r#"<PartImage resource="@drawable/seal"/><PartImage resource="[CONFIGURATION.ink]"/>
                <Font family="salt"/><Font family="sans-serif-condensed"/>
                <Transform value="[SECOND_MILLISECOND] * 6 + [hour]"/>"#,
-            &["seal", "salt"],
+            &["image: seal", "font: salt"],
         );
         assert!(r.gaps.is_empty() && r.notes.is_empty(), "{r:?}");
     }
@@ -169,15 +176,18 @@ mod tests {
     #[test]
     fn what_would_not_be_drawn_is_a_gap() {
         let r = report(
-            r#"<Hologram depth="3"/><PartImage resource="seal"/><Font family="salt"/>
-               <Text>[ORBIT_COUNT]</Text>"#,
-            &[],
+            r#"<Hologram depth="3"/><PartImage resource="seal"/><PartImage resource="serif"/>
+               <Font family="salt"/><Font family=""/><Text>[ORBIT_COUNT] [Text]</Text>"#,
+            &["font: seal", "image: salt"],
         );
         let gaps = [
             "element: Hologram",
+            "font: ",
             "font: salt",
             "image: seal",
+            "image: serif",
             "source: ORBIT_COUNT",
+            "source: Text",
         ];
         assert!(r.gaps.iter().eq(gaps), "{r:?}");
         assert!(r.notes.iter().eq(["attribute: Hologram depth"]), "{r:?}");

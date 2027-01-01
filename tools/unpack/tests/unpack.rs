@@ -250,6 +250,11 @@ fn a_package_the_installation_page_would_misstate_is_refused() {
             "declares no minimum API level",
         ),
         (
+            "http://schemas.android.com/apk/res/android",
+            "http://example.com/",
+            "a namespace that is not Android's",
+        ),
+        (
             "format.version",
             "other",
             "declares no Watch Face Format version",
@@ -323,6 +328,17 @@ fn a_package_not_in_the_form_of_pujies_is_refused() {
         let e = refused(&package.bytes());
         assert!(e.contains(problem), "{problem} in {e}");
     }
+
+    // A second file of the same name: written under another of the same length,
+    // and renamed in both of its headers.
+    let (name, other) = ("res/drawable/seal.png", "res/drawable/twin.png");
+    let mut twice = face("seal", b"an image");
+    twice.files.push((other.to_owned(), b"another".to_vec()));
+    let mut twice = twice.bytes();
+    while let Some(at) = twice.windows(21).position(|w| w == other.as_bytes()) {
+        twice[at..at + 21].copy_from_slice(name.as_bytes());
+    }
+    refused(&twice);
 
     let mut damaged = face("seal", b"an image").bytes();
     let at = damaged.windows(8).position(|w| w == b"an image").unwrap();
