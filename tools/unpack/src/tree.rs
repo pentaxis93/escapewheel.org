@@ -127,16 +127,18 @@ pub fn new_person() -> Table {
     }
 }
 
-/// Unpacks a package into the kept face's files: its tree and its manifest.
+/// Unpacks a package into its name and the kept face's files: its tree and its
+/// manifest.
 /// The package itself is not among them: the manifest records its SHA-256
 /// and what the Installation page states of it (ADR 0043).
-pub fn unpack(package: &[u8], watch: &Table, person: &Table) -> Result<Files, String> {
+pub fn unpack(package: &[u8], watch: &Table, person: &Table) -> Result<(String, Files), String> {
     let held = held(package)?;
     let resources = arsc::resources(file(&held, "resources.arsc")?)
         .map_err(|e| format!("resources.arsc: {e}"))?;
     let declared = axml::decode(file(&held, "AndroidManifest.xml")?, &resources)
         .map_err(|e| format!("AndroidManifest.xml: {e}"))?;
     let facts = facts::read(package, &held, &declared)?;
+    let name = declared.attr("package").unwrap_or("").to_owned();
 
     let mut files = Files::new();
     let mut assets = Vec::new();
@@ -219,7 +221,7 @@ sha256 = \"{}\"
 
 [watch]
 ",
-        q(declared.attr("package").unwrap_or("")),
+        q(&name),
         q(declared.attr("android:versionCode").unwrap_or("")),
         q(&facts.format),
         facts.min_sdk,
@@ -241,5 +243,5 @@ sha256 = \"{}\"
     }
     manifest.push_str(&records);
     files.insert("manifest.toml".into(), manifest.into_bytes());
-    Ok(files)
+    Ok((name, files))
 }

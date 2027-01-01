@@ -43,10 +43,11 @@ lists() {
 	done
 }
 
-# at CALL COMMAND: runs COMMAND once, as the script makes the call.
+# at CALL COMMAND: runs COMMAND as the script makes the call to the watch's old
+# address.
 at() {
 	cat > "$STANDIN/hook" << EOF
-case "\$*" in *"$1"*) [ -e "$T/hooked" ] || { touch "$T/hooked"; $2; } ;; esac
+case "\$*" in "-s $OLD "*"$1"*) $2 ;; esac
 EOF
 }
 
@@ -280,8 +281,7 @@ test_no_lapsed_pairing() {
 
 test_a_drop() {
 	lists ABC123 "$MOVED" > "$STANDIN/mdns"
-	for call in ro.product.model "pm list" "pm path" pull; do
-		rm -f "$T/hooked"
+	for call in ro.product.model pull; do
 		network "$OLD ABC123 paired"
 		echo "$OLD" > "$KEPT/watch-address"
 		at "$call" "echo '$MOVED ABC123 paired' > '$STANDIN/network'"

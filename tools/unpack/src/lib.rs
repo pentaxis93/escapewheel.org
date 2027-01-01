@@ -70,8 +70,7 @@ pub fn unpack_into(package: &Path, log: &Path, dir: &Path) -> Result<usize, Stri
     } else {
         tree::new_person()
     };
-    let files = tree::unpack(&read(package)?, &tree::watch(&log), &person)?;
-    let own = package_name(&files)?;
+    let (own, files) = tree::unpack(&read(package)?, &tree::watch(&log), &person)?;
     if let Some(other) = faces_named(&log).find(|name| *name != own) {
         return Err(format!(
             "the log names {other}, a face's package other than {own}"
@@ -96,17 +95,6 @@ pub fn unpack_into(package: &Path, log: &Path, dir: &Path) -> Result<usize, Stri
             .map_err(|e| format!("{}: {e}", path.display()))?;
     }
     Ok(files.len())
-}
-
-/// The name of the package the manifest among `files` records.
-fn package_name(files: &Files) -> Result<String, String> {
-    let manifest: Table = String::from_utf8_lossy(&files[MANIFEST])
-        .parse()
-        .map_err(|e| format!("{MANIFEST}: {e}"))?;
-    let name = table(&manifest, "face").remove("package");
-    Ok(name
-        .and_then(|n| n.as_str().map(str::to_owned))
-        .unwrap_or_default())
 }
 
 /// Every Watch Face Push package a sitting's log names.
@@ -184,7 +172,7 @@ pub fn check(dir: &Path) -> Result<Vec<String>, String> {
 pub fn check_package(dir: &Path, package: &Path) -> Result<Vec<String>, String> {
     let (manifest, mut files) = kept(dir)?;
     files.insert(MANIFEST.to_owned(), read(&dir.join(MANIFEST))?);
-    let made = tree::unpack(
+    let (_, made) = tree::unpack(
         &read(package)?,
         &table(&manifest, "watch"),
         &table(&manifest, "person"),

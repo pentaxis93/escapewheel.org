@@ -45,7 +45,7 @@ fn digests(bytes: &[u8]) -> String {
 }
 
 #[test]
-fn the_only_output_is_two_digests_after_success() {
+fn a_text_guide_alone_gives_two_digests_and_an_earlier_release_stands() {
     let f = fixture();
     let guide = f.audio.join("private.txt");
     let out = f.audio.join("private.zip");
@@ -55,8 +55,18 @@ fn the_only_output_is_two_digests_after_success() {
     assert!(result.stderr.is_empty());
     let bytes = fs::read(&out).unwrap();
     assert_eq!(result.stdout, digests(&bytes).as_bytes());
-    fs::remove_file(&guide).unwrap();
+    let members = members(&bytes);
+    assert_eq!(members.len(), 9);
+    assert_eq!(members[0], ("Guide.txt".to_owned(), GUIDE.into()));
     refused(build(&f, &guide, &out), "exists");
+
+    // An entry that changed without its recording makes no replacement.
+    let at = f.root.join("entries/calx/entry.toml");
+    let facts = fs::read_to_string(&at).unwrap();
+    fs::write(at, facts.replace(&sha256(&clip(3)), &sha256(&clip(10)))).unwrap();
+    let replacement = f.audio.join("replacement.zip");
+    refused(build(&f, &guide, &replacement), "03 calx");
+    assert!(!replacement.exists());
     assert!(fs::read(&out).unwrap() == bytes);
 }
 
@@ -89,9 +99,35 @@ fn one_letter_page() -> Vec<u8> {
     pdf
 }
 
+/// Each member's name and bytes, in the archive's order.
+fn members(bytes: &[u8]) -> Vec<(String, Vec<u8>)> {
+    use std::io::Read;
+    let mut zip = zip::ZipArchive::new(std::io::Cursor::new(bytes)).unwrap();
+    (0..zip.len())
+        .map(|i| {
+            let mut file = zip.by_index(i).unwrap();
+            let mut data = Vec::new();
+            file.read_to_end(&mut data).unwrap();
+            (file.name().unwrap().into_owned(), data)
+        })
+        .collect()
+}
+
+/// The album's members: the playlist, then the songs it names.
+fn album() -> Vec<(String, Vec<u8>)> {
+    let songs = common::TRACKS.iter().enumerate();
+    let songs: Vec<_> = songs
+        .map(|(i, (_, title))| (format!("{:02} {title}.mp3", i + 1), clip(i + 1)))
+        .collect();
+    let playlist: String = songs.iter().map(|(name, _)| format!("{name}\n")).collect();
+    let mut album = vec![("Album.m3u8".to_owned(), playlist.into_bytes())];
+    album.extend(songs);
+    album
+}
+
 #[test]
 fn both_guide_formats_are_kept_before_the_album_without_rewriting() {
-    use std::io::Read;
+    use std::time::{Duration, UNIX_EPOCH};
 
     let f = fixture();
     let guide = f.audio.join("private.txt");
@@ -104,46 +140,29 @@ fn both_guide_formats_are_kept_before_the_album_without_rewriting() {
     assert!(result.status.success(), "{:?}", result.stderr);
     assert!(result.stderr.is_empty());
     let bytes = fs::read(&out).unwrap();
-    assert_eq!(
-        result.stdout,
-        format!(
-            "guide {}\nguide-pdf {}\narchive {}\n",
-            sha256(GUIDE.as_bytes()),
-            sha256(&pdf),
-            sha256(&bytes)
-        )
-        .as_bytes()
+    let digests = format!(
+        "guide {}\nguide-pdf {}\narchive {}\n",
+        sha256(GUIDE.as_bytes()),
+        sha256(&pdf),
+        sha256(&bytes)
     );
+    assert_eq!(result.stdout, digests.as_bytes());
+    let mut expected = vec![
+        ("Guide.pdf".to_owned(), pdf),
+        ("Guide.txt".to_owned(), GUIDE.into()),
+    ];
+    expected.extend(album());
+    assert!(members(&bytes) == expected);
 
-    let mut archive = zip::ZipArchive::new(std::io::Cursor::new(&bytes)).unwrap();
-    assert_eq!(archive.len(), 10);
-    for (index, (name, expected)) in [
-        ("Guide.pdf", pdf.as_slice()),
-        ("Guide.txt", GUIDE.as_bytes()),
-    ]
-    .into_iter()
-    .enumerate()
-    {
-        let mut member = archive.by_index(index).unwrap();
-        assert_eq!(member.name().unwrap(), name);
-        let mut guide_bytes = Vec::new();
-        member.read_to_end(&mut guide_bytes).unwrap();
-        assert_eq!(guide_bytes, expected);
+    // The same inputs, made again in reverse order at another time, give the
+    // same archive.
+    for n in (1..=7).rev() {
+        let path = f.audio.join(format!("{}.mp3", sha256(&clip(n))));
+        fs::remove_file(&path).unwrap();
+        fs::write(&path, clip(n)).unwrap();
+        let then = UNIX_EPOCH + Duration::from_secs(900_000_000);
+        fs::File::open(path).unwrap().set_modified(then).unwrap();
     }
-    let mut playlist = String::new();
-    archive
-        .by_index(2)
-        .unwrap()
-        .read_to_string(&mut playlist)
-        .unwrap();
-    assert_eq!(archive.by_index(2).unwrap().name().unwrap(), "Album.m3u8");
-    let expected_names = common::TRACKS.map(|(_, title)| title);
-    for (index, title) in expected_names.into_iter().enumerate() {
-        let name = format!("{:02} {title}.mp3", index + 1);
-        assert_eq!(archive.by_index(index + 3).unwrap().name().unwrap(), name);
-        assert_eq!(playlist.lines().nth(index).unwrap(), name);
-    }
-
     let second = f.audio.join("repeat.zip");
     assert!(
         build_pair(&f, &guide, Some(&guide_pdf), &second)
@@ -275,91 +294,4 @@ fn the_external_files_cannot_be_hard_links_to_checked_in_files() {
     fs::hard_link(f.audio.join(format!("{}.mp3", sha256(&clip(3)))), other).unwrap();
     refused(build(&f, &guide, &out), "03 calx");
     assert!(!out.exists());
-}
-
-#[test]
-fn the_same_album_survives_a_rebuild_and_a_failed_replacement() {
-    use std::{
-        io::Read,
-        time::{Duration, UNIX_EPOCH},
-    };
-    let f = fixture();
-    let guide = f.audio.join("private.txt");
-    let first = f.audio.join("first.zip");
-    let second = f.audio.join("second.zip");
-    fs::write(&guide, GUIDE).unwrap();
-    let result = build(&f, &guide, &first);
-    assert!(result.status.success() && result.stderr.is_empty());
-    let bytes = fs::read(&first).unwrap();
-    assert_eq!(result.stdout, digests(&bytes).as_bytes());
-
-    // Recreate the seven files in reverse order, with unrelated files beside them.
-    let mut files = Vec::new();
-    for n in 1..=7 {
-        let data = clip(n);
-        let path = f.audio.join(format!("{}.mp3", sha256(&data)));
-        fs::remove_file(&path).unwrap();
-        files.push((path, data));
-    }
-    for (path, data) in files.into_iter().rev() {
-        fs::write(path, data).unwrap();
-    }
-    fs::write(f.audio.join("unrelated.mp3"), b"unrelated file").unwrap();
-    let then = UNIX_EPOCH + Duration::from_secs(900_000_000);
-    for entry in fs::read_dir(&f.audio).unwrap() {
-        fs::File::open(entry.unwrap().path())
-            .unwrap()
-            .set_modified(then)
-            .unwrap();
-    }
-    for entry in fs::read_dir(f.root.join("entries")).unwrap() {
-        fs::File::open(entry.unwrap().path().join("entry.toml"))
-            .unwrap()
-            .set_modified(then)
-            .unwrap();
-    }
-    let repeat = build(&f, &guide, &second);
-    assert!(repeat.status.success() && repeat.stderr.is_empty());
-    assert_eq!(repeat.stdout, result.stdout);
-    assert!(fs::read(&second).unwrap() == bytes);
-
-    let mut zip = zip::ZipArchive::new(fs::File::open(&second).unwrap()).unwrap();
-    assert_eq!(zip.len(), 9);
-    let mut playlist = String::new();
-    let mut names = String::new();
-    for i in 0..zip.len() {
-        let mut file = zip.by_index(i).unwrap();
-        let name = file.name().unwrap().into_owned();
-        assert!(!name.contains(['/', '\\']));
-        let mut data = Vec::new();
-        file.read_to_end(&mut data).unwrap();
-        match i {
-            0 => {
-                assert_eq!(name, "Guide.txt");
-                assert_eq!(data, GUIDE.as_bytes());
-            }
-            1 => {
-                assert_eq!(name, "Album.m3u8");
-                playlist = String::from_utf8(data).unwrap();
-            }
-            _ => {
-                assert_eq!(
-                    name,
-                    format!("{:02} {}.mp3", i - 1, common::TRACKS[i - 2].1)
-                );
-                names.push_str(&name);
-                names.push('\n');
-                assert!(data == clip(i - 1));
-            }
-        }
-    }
-    assert_eq!(playlist, names);
-
-    let at = f.root.join("entries/calx/entry.toml");
-    let facts = fs::read_to_string(&at).unwrap();
-    fs::write(at, facts.replace(&sha256(&clip(3)), &sha256(&clip(10)))).unwrap();
-    let replacement = f.audio.join("replacement.zip");
-    refused(build(&f, &guide, &replacement), "03 calx");
-    assert!(!replacement.exists());
-    assert!(fs::read(first).unwrap() == bytes);
 }
