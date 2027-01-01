@@ -14,7 +14,9 @@ use crate::Problems;
 use crate::assets::{self, Addresses};
 use crate::check;
 use crate::git::Git;
+use crate::kept;
 use crate::radicle::Radicle;
+use crate::redirects;
 use crate::render::{self, Cards, Mode};
 use crate::song::{self, Curl, Served};
 use crate::source;
@@ -326,10 +328,42 @@ fn carry(
     Ok(legacy)
 }
 
-/// The tree of the rendering of commit `head` of the checkout at `root`,
-/// written with a temporary index in `dir`. The render reads the commit's own files, exported into `dir`,
-/// never the working tree, whose files a clean status does not prove equal
-/// to the commit's (an ignored file, or one marked skip-worktree).
+/// Writes the files of `commit` to `to`, with a temporary index beside it.
+fn export(git: &Git, commit: &str, to: &Path) -> Result<(), String> {
+    let index = to.with_extension("index");
+    let env = [("GIT_INDEX_FILE", index.as_os_str())];
+    git.run_with(&["read-tree", commit], &env)?;
+    let prefix = format!("--prefix={}/", to.display());
+    git.run_with(
+        &[
+            "-c",
+            "core.autocrlf=false",
+            "checkout-index",
+            "--all",
+            &prefix,
+        ],
+        &env,
+    )
+    .map(|_| ())
+}
+
+/// Checks that the rendering at `site` keeps the addresses of the publication
+/// `pages`, but for those that the sources at `source` withdraw.
+///
+/// # Errors
+///
+/// Each address lost, or why they could not be compared.
+pub fn keeps(git: &Git, pages: &str, source: &Path, site: &Path) -> Result<(), Problems> {
+    let one = |line: String| Problems(vec![line]);
+    let dir = TempDir::new().map_err(|e| one(e.to_string()))?;
+    let old = dir.path().join("pages");
+    export(git, pages, &old).map_err(one)?;
+    let withdrawn = redirects::load(source).map_err(one)?.withdrawn;
+    kept::check(&old, site, &withdrawn).map_err(Problems)
+}
+
+/// Renders the commit `head`, exported into `dir`, and gives the tree of the
+/// result. A clean status does not prove the working tree equal to the commit.
 fn render(
     root: &Path,
     git: &Git,
@@ -342,25 +376,10 @@ fn render(
     let cards = options.cards.as_ref();
     let one = |line: String| Problems(vec![line]);
     let source = dir.join("source");
-    let export = dir.join("export-index");
-    let env = [("GIT_INDEX_FILE", export.as_os_str())];
-    git.run_with(&["read-tree", head], &env).map_err(one)?;
-    let prefix = format!("--prefix={}/", source.display());
-    git.run_with(
-        &[
-            "-c",
-            "core.autocrlf=false",
-            "checkout-index",
-            "--all",
-            &prefix,
-        ],
-        &env,
-    )
-    .map_err(one)?;
-    // The commit's driver draws the cards, with the packages installed here.
+    export(git, head, &source).map_err(one)?;
     let packages = root.join("tools/frames/node_modules");
     if packages.exists() {
-        std::fs::canonicalize(packages)
+        fs::canonicalize(packages)
             .and_then(|at| symlink(at, source.join("tools/frames/node_modules")))
             .map_err(|e| one(format!("tools/frames/node_modules: {e}")))?;
     }
@@ -451,7 +470,11 @@ pub fn publish(
         parent.as_deref(),
         now,
     )?;
-    proven(&dir.path().join("source"), options.served.as_ref())?;
+    let source = dir.path().join("source");
+    proven(&source, options.served.as_ref())?;
+    if let Some(parent) = &parent {
+        keeps(&git, parent, &source, &dir.path().join("site"))?;
+    }
     let unchanged = match &parent {
         Some(parent) => {
             git.run(&["rev-parse", &format!("{parent}^{{tree}}")])

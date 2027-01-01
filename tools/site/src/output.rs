@@ -12,13 +12,13 @@ use std::path::Path;
 use crate::{check, markdown, source};
 
 /// One tag's name and attributes.
-struct Tag {
+pub(crate) struct Tag {
     name: String,
     attrs: Vec<(String, String)>,
 }
 
 impl Tag {
-    fn get(&self, key: &str) -> Option<&str> {
+    pub(crate) fn get(&self, key: &str) -> Option<&str> {
         self.attrs
             .iter()
             .find(|(k, _)| k == key)
@@ -28,7 +28,7 @@ impl Tag {
 
 /// The start tags of an HTML document, with entities in attribute values
 /// left as written (`&amp;` stays), which the links here never need.
-fn tags(html: &str) -> Vec<Tag> {
+pub(crate) fn tags(html: &str) -> Vec<Tag> {
     let bytes = html.as_bytes();
     let mut out = Vec::new();
     let mut i = 0;
@@ -113,7 +113,8 @@ fn resolves(out: &Path, url: &str) -> bool {
     }
 }
 
-fn files(dir: &Path, base: &Path, found: &mut Vec<String>) -> Result<(), String> {
+/// Every file under `dir`, by its path from `base`.
+pub(crate) fn files(dir: &Path, base: &Path, found: &mut Vec<String>) -> Result<(), String> {
     for (_, path) in source::listing(dir)? {
         if path.is_dir() {
             files(&path, base, found)?;

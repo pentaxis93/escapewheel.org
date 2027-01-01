@@ -45,6 +45,8 @@ node tools/frames/icons.mjs --check
 node tools/frames/test-first-turn-guide.mjs
 rm -rf target/check-a target/chord-src target/check-chord
 target/bin/site render --out target/check-a
+# A branch older than the last publication lacks what has been added since.
+target/bin/site kept target/check-a || true
 sh tools/test/chord-site.sh target/chord-src
 (cd target/chord-src && ../../target/bin/site render --preview --out ../check-chord) > /dev/null
 if [ "$#" -gt 0 ]; then

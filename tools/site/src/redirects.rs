@@ -26,6 +26,8 @@ pub struct Redirects {
     pub stations: Vec<MovedStation>,
     #[serde(default, rename = "fragment")]
     pub fragments: Vec<MovedFragment>,
+    #[serde(default)]
+    pub(crate) withdrawn: Vec<Withdrawn>,
 }
 
 /// An entry first published under a station's number.
@@ -63,6 +65,15 @@ pub struct MovedFragment {
     pub from: String,
     /// The id of the pass on the same page that `from` leads to.
     pub to: String,
+}
+
+/// An address taken back on purpose, and why.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct Withdrawn {
+    /// The published path, bookmark, or feed item's `id`.
+    pub address: String,
+    pub reason: String,
 }
 
 /// What the old addresses may lead to.
@@ -124,6 +135,11 @@ impl Redirects {
         self.entry_problems(live, &mut problems);
         self.station_problems(live, &mut problems);
         self.fragment_problems(live, &mut problems);
+        for gone in &self.withdrawn {
+            if gone.reason.trim().is_empty() {
+                problems.push(format!("{FILE}: {}: withdrawn for no reason", gone.address));
+            }
+        }
         problems
     }
 

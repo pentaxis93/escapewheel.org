@@ -10,6 +10,8 @@
 //! site render --preview --out <dir>
 //!                                  the site as the preview renders it, with no
 //!                                  cards
+//! site kept <rendering>            what the rendering loses of the addresses
+//!                                  last published, as rad/pages holds them
 //! site links <rendering> [<page>]  the term links of a rendering, by page
 //! site crossing <record> <private file>...
 //!                                  each run of eight or more words that a
@@ -33,12 +35,13 @@ use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 use std::path::Path;
 use std::process::ExitCode;
 
-use site::publish::{Options, publish};
+use site::git::Git;
+use site::publish::{Options, keeps, publish};
 use site::radicle::Rad;
 use site::render::{Chromium, Mode, NoCards, render};
 use site::{check, destination, glossary, insight, links, preview, song, source};
 
-const USAGE: &str = "usage: site check | site seal <name> | site sources [<lineage>] | site lenses [<id>] | site render [--preview] --out <dir> | site links <rendering> [<page>] | site crossing <record> <private file>... (what it prints stays on this host) | site preview [--port <n>] [--audio <dir>] | site publish | site song <file> | site song --served <entry>";
+const USAGE: &str = "usage: site check | site seal <name> | site sources [<lineage>] | site lenses [<id>] | site render [--preview] --out <dir> | site kept <rendering> | site links <rendering> [<page>] | site crossing <record> <private file>... (what it prints stays on this host) | site preview [--port <n>] [--audio <dir>] | site publish | site song <file> | site song --served <entry>";
 
 fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
     let root = Path::new(".");
@@ -127,6 +130,16 @@ fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
             .map_err(|p| (1, p))?;
             Ok(vec![format!("site render: rendered into {out}")])
         }
+        ["kept", rendering] => {
+            keeps(
+                &Git::new(root, &[]),
+                "refs/remotes/rad/pages",
+                root,
+                Path::new(rendering),
+            )
+            .map_err(|p| (1, p.0))?;
+            Ok(Vec::new())
+        }
         ["links", rendering] | ["links", rendering, _] => {
             let page = args.get(2).map(String::as_str);
             links::list(Path::new(rendering), page)
@@ -184,10 +197,7 @@ fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
             let settings = source::settings(root).map_err(|e| (1, vec![e]))?;
             Ok(song::lines(&bytes, &settings.audio))
         }
-        ["publish"] => {
-            let lines = publish(root, &Rad::new(), &Options::live()).map_err(|p| (1, p.0))?;
-            Ok(lines)
-        }
+        ["publish"] => publish(root, &Rad::new(), &Options::live()).map_err(|p| (1, p.0)),
         _ => Err(usage()),
     }
 }

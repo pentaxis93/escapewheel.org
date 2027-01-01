@@ -315,19 +315,7 @@ fn ignored_files_do_not_count() {
     assert!(pages(&f.seed).is_some());
 }
 
-#[test]
-fn renders_the_commit_not_the_working_tree() {
-    let f = fixture();
-    git(&f.work, &["update-index", "--skip-worktree", HOME]);
-    fs::write(f.work.join(HOME), "Hidden from status.\n").unwrap();
-    assert_eq!(git(&f.work, &["status", "--porcelain"]), "");
-    publish(&f.work, &f.rad(), &f.options()).unwrap();
-    let index = git(&f.seed, &["show", "pages:index.html"]);
-    assert!(!index.contains("Hidden from status."), "{index}");
-}
-
-/// Cards that hold the driver they would be drawn by, where its packages are
-/// installed beside it.
+/// Draws each card as the bytes of the driver, which must have its packages.
 struct Driver;
 
 impl Cards for Driver {
@@ -342,32 +330,49 @@ impl Cards for Driver {
 }
 
 #[test]
-fn draws_the_cards_with_the_commits_own_driver() {
-    let f = fixture_with(|work| {
-        let frames = work.join("tools/frames");
-        fs::create_dir_all(frames.join("node_modules/playwright")).unwrap();
-        fs::write(frames.join("cards.mjs"), "the commit's driver").unwrap();
-        fs::write(work.join(".gitignore"), "node_modules/\n").unwrap();
-    });
+fn renders_the_commit_and_draws_its_cards_not_the_working_trees() {
     let driver = "tools/frames/cards.mjs";
-    git(&f.work, &["update-index", "--skip-worktree", driver]);
+    let f = fixture_with(|work| {
+        fs::create_dir_all(work.join("tools/frames/node_modules/playwright")).unwrap();
+        fs::write(work.join(driver), "the commit's driver").unwrap();
+    });
+    git(&f.work, &["update-index", "--skip-worktree", HOME, driver]);
+    fs::write(f.work.join(HOME), "Hidden from status.\n").unwrap();
     fs::write(f.work.join(driver), "the folder's driver").unwrap();
+    assert_eq!(git(&f.work, &["status", "--porcelain"]), "");
     let options = Options {
         cards: Box::new(Driver),
         ..f.options()
     };
     publish(&f.work, &f.rad(), &options).unwrap();
     let home = git(&f.seed, &["show", "pages:index.html"]);
-    let card = home
-        .split("content=\"https://")
-        .filter_map(|c| c.split('"').next());
-    let card = card
-        .filter_map(|c| c.split_once("/card-"))
-        .next()
-        .unwrap()
-        .1;
-    let drawn = git(&f.seed, &["show", &format!("pages:card-{card}")]);
-    assert_eq!(drawn, "the commit's driver");
+    let philosophy = git(&f.seed, &["show", "pages:philosophy/index.html"]);
+    assert!(!philosophy.contains("Hidden from status."), "{philosophy}");
+    let image = "<meta property=\"og:image\" content=\"https://escapewheel.org/";
+    let (_, card) = home.split_once(image).unwrap();
+    let card = format!("pages:{}", card.split('"').next().unwrap());
+    assert_eq!(git(&f.seed, &["show", &card]), "the commit's driver");
+}
+
+#[test]
+fn a_published_address_is_kept_or_withdrawn() {
+    let f = fixture();
+    f.advance(HOME, "Text.\n\n## A kept heading\n\nMore.\n");
+    publish(&f.work, &f.rad(), &f.options()).unwrap();
+    f.advance(HOME, "Text.\n\n## Another heading\n\nMore.\n");
+    let served = pages(&f.seed);
+    let problems = publish(&f.work, &f.rad(), &f.options()).unwrap_err().0;
+    assert!(
+        problems[0].starts_with("/philosophy/#a-kept-heading: published, and lost"),
+        "{problems:?}"
+    );
+    assert_eq!(pages(&f.seed), served);
+    f.advance(
+        "site/redirects.toml",
+        "[[withdrawn]]\naddress = \"/philosophy/#a-kept-heading\"\nreason = \"Renamed.\"\n",
+    );
+    publish(&f.work, &f.rad(), &f.options()).unwrap();
+    assert_ne!(pages(&f.seed), served);
 }
 
 #[test]

@@ -424,6 +424,7 @@ numbers.
 | ADR | Title | Date | Status |
 | --- | --- | --- | --- |
 | [0052](docs/adr/0052-a-checked-song-map-carries-time-to-the-film-maker.md) | A checked song map carries time to the film maker | 2026-12-31 | Accepted |
+| [0053](docs/adr/0053-a-published-address-holds-or-is-withdrawn-on-purpose.md) | A published address holds, or is withdrawn on purpose | 2027-01-01 | Accepted |
 | [0051](docs/adr/0051-the-first-sequence-keeps-its-places-while-stations-open.md) | The first sequence keeps its places while stations open | 2026-12-30 | Accepted |
 | [0050](docs/adr/0050-the-wheel-s-own-research-is-published-as-studies-beside-the-library.md) | The Wheel's own research is published as studies, beside the Library | 2026-12-28; amended 2026-12-28, 2026-12-30, and 2026-12-31 | Accepted, amended |
 | [0049](docs/adr/0049-a-station-s-page-is-its-primer-and-a-harmonic-s-address-is-its-name.md) | A station's page is its primer, and a harmonic's address is its name | 2026-12-27; amended 2026-12-30 and 2027-01-01 | Accepted, amended |

@@ -1223,10 +1223,27 @@ reader that already showed it does not show it again, and links the present
 one. An entry first published since the cutover has its present address as
 its `<id>`.
 
-The list is closed: a page published since has an address that nothing in the
-Map moves. `site check` refuses a line that leads to no published page, an
+The move list is closed: a page published since has an address that nothing in
+the Map moves. `site check` refuses a line that leads to no published page, an
 address listed twice or held by a page, a card not named by its bytes, a former
 id its page still has, and one that leads to anything but a pass.
+
+### An address once given holds
+
+`site publish` refuses a rendering that loses an address of the publication it
+replaces ([ADR
+0053](adr/0053-a-published-address-holds-or-is-withdrawn-on-purpose.md)). Keep
+it, as by a station's `{#address}` line, or withdraw it in
+`site/redirects.toml`:
+
+```toml
+[[withdrawn]]
+address = "/wheel/stations/x/#y"   # or a page's /x/, or a feed item's id
+reason = "why no reader needs it"
+```
+
+`target/bin/site kept <rendering>` makes the same comparison with the
+checkout's `rad/pages`, as it was last fetched.
 
 ## The colophon
 

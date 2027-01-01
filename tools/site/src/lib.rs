@@ -11,6 +11,7 @@ pub mod glossary;
 pub mod html;
 pub mod insight;
 mod insight_page;
+mod kept;
 pub mod library;
 pub mod links;
 pub mod markdown;
