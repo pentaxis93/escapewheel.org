@@ -503,8 +503,8 @@ file tools and named connections with command execution off. In Codex it
 reads named files with `cat` or `sed -n` and edits with `apply_patch`, leaving
 other inherited connections unused. These are the maker's rules, not a
 filesystem jail. Keep checkout, store, keys, and
-sign-ins outside, and reject links out of inputs or results. Never run a
-film's command in the keeper's environment.
+sign-ins outside, and reject links out of inputs or results. Run film
+commands inside Bubblewrap, apart from the keeper's environment.
 
 Before dispatch, on resume, before joining sound, and at gathering, check the
 map against the actual kept WAV and its receipt with `song-map check`, as
@@ -512,13 +512,10 @@ map against the actual kept WAV and its receipt with `song-map check`, as
 returns to the song maker; withdraw the old map while replacing a recording.
 Generate the clock from the checked map for each build. Keep the map digest
 with the source. A changed mark or map sends affected work back for a fresh
-check, even when the recording is unchanged. At 1920 × 1080 and 24 constant
-frames per second, make exactly `ceil(24 × sample_frames / sample_rate)`
-pictures, beginning at zero; use the map's sample clock. Check silent and
-finished media with `song-map film-check` as its README directs. The keeper
-encodes the silent picture as H.264 yuv420p at CRF 18, copies it into the
-fast-start MP4, and encodes the whole master as 48 kHz stereo AAC-LC targeting
-384 kb/s. The finished film is at most 1 GiB.
+check, even when the recording is unchanged. Use `song-map film-frames`
+for the sample-clock frame count and `song-map film-check` for the encoding
+profile and finished size bound, as `tools/song-map/README.md` directs. The
+keeper encodes the picture and joins the master as its README directs.
 
 The maker returns its rule and rows with each measure, unit, precision, and
 visible moment. Work the expected values independently by **Checking a rule**,
@@ -581,6 +578,7 @@ step of writing `film-notes.md`, beside `film/`.
      the nominated still under `[song.cover]`. Skip Suno's cover fetch on
      this path, including repairs. Preserve the marker even while incomplete.
    - Once `face`, `[song]`, `[song.cover]`, and `[song.youtube]` all stand,
+     and for a film `[film]` is complete and matches `[song.master]`,
      load `references/youtube-package.md` and write the package whole or
      not at all. Use `release/film.json` for a film and
      `release/youtube.json` for an ordinary song, preserving that choice on
@@ -815,7 +813,8 @@ the earlier reduction under its own heading, `## The mark`. Keep the
 earlier reduction intact, since the face was built from it.
 The act starts the song's renderer alone, with what a build hands it
 and the request as the operator said it. Check a song before its cast
-as in a build. Check the song's return and gather `[song]`,
+as in a build. Check the song's return and make and check the map for a
+newly kept recording by **Make the map.** before gathering `[song]`,
 `[song.cover]`, `[song.youtube]`, and the appropriate release package by
 step 7, preserving any film declaration and package name.
 Read each rendering for the other. For an unpublished casting whose

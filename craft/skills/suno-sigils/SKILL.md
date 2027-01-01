@@ -493,17 +493,18 @@ mark is already whole in the lyric as it is sent, and the ear that counts a
 row off a recording is unreliable.
 
 **The hearing.** Once the selected take has been heard, before leaving,
-write exactly one `## Hearing` in `song-notes.md` with one fenced JSON object
-for the current kept take, replacing an earlier hearing when a new take is kept.
+write exactly one `## Hearing` in `song-notes.md` with one JSON object in a
+fence opened by `` ```json `` for the current kept take, replacing an
+earlier hearing when a new take is kept.
 Give `clip_id`, `heard_ms`, `precision_ms`, and ordered `parts`. Each part
 has `id`, `letter`, `start_ms`, `end_ms`, `precision_ms`, and `mood`; use a
-unique ID for each span, the same letter for recurring music, `null` for an
-unknown letter, and a mood from `palate`'s `references/mood.md` for each
-known part. Times start at zero and precision is uncertainty on either side.
+unique `id` of `p` followed by ASCII digits (such as `p1`) for each span.
+Give `letter` as a single uppercase letter, the same for recurring music, or
+explicit `null` when unknown, and give a mood from `palate`'s
+`references/mood.md` for each known part. Times start at zero and precision is uncertainty on either side.
 Include other timed observations as available, with their uncertainty, using
 the hearing fields in `tools/song-map/README.md`. Unknown and observed absence
-are distinct. Ask for this hearing once in the recording audit, after the
-keeper is heard and before the maker leaves.
+are distinct.
 
 **The failure rule.** It is read after each call's audit, where both clips
 misfired:
