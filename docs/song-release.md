@@ -11,8 +11,9 @@ records the decisions.
 From the repository root, `sh tools/build-tool.sh song-release` builds
 `target/bin/song-release`. A bare invocation prints its command list.
 
-The deployed executable comes from the `escapewheel-org` input in
-`pentaxis93-nix-config`. Its `modules/song-release.nix` and
+The service definition lives in `pentaxis93-nix-config`. On Babbie,
+`weforge-infra` supplies its `escapewheel-org` input through `follows`;
+that deployment pin selects the executable. Its `modules/song-release.nix` and
 `modules/song-release/package.nix` supply the user service, timer, and
 tools. The timer runs `song-release run` every ten minutes when
 `~/.config/song-release/config.toml` exists. The package supplies
@@ -30,12 +31,15 @@ liaison = "liaison"
 mayor = "mayor"
 city = "<city directory>"
 from = "controller"
+fill = "black"
 ```
 
 The sender is `controller` by the Mayor's decision of 2026-12-09.
 Gas City requires a recognized sender. The [delivery evidence](evidence/2026-12-song-release.md#what-the-live-system-answered-otherwise)
 records what the service answered. The frame is black by the operator's
-decision of 2026-12-06. An earlier `fill = "black"` line is accepted.
+decision of 2026-12-06. Keep `fill = "black"` in `config.toml` for
+compatibility with the version 1 reader. Older readers reject unknown settings;
+do not add film permission fields to this file.
 
 An optional `[endpoints]` table overrides `feed`, `origin`, `token`,
 `auth`, `api`, `upload`, `workings`, and `store`. The shipped settings
@@ -77,6 +81,14 @@ credit, lyrics, and link. Both files supplied to the frame must match
 their recorded lengths and SHA-256 digests. The frame keeps the whole
 cover over black at 1920 × 1080 and uses the master's audio for its length.
 
+A working with a completed `[film]` uses `release/film.json` and its kept,
+digest-addressed MP4. An ordinary song uses `release/youtube.json` and the
+still framer. Keep these names distinct: older readers wait for the missing
+ordinary package when they encounter a film. The keeper nominates `song.cover`
+as the still for the live entry; YouTube chooses the video thumbnail. Both
+packages must agree with the live entry. Never copy a film package to the
+ordinary name to make an older reader accept it.
+
 The channel lookup recognizes both exact closing lines.
 
 ```text
@@ -113,32 +125,85 @@ and upload limits can defer channel access. The job keeps pending uploads
 while it waits for access. An unreadable ledger stops the
 job and is left in place for the Mayor to investigate.
 
+## Permission for the first film
+
+Films ship held. The liaison obtains the operator's permission for one film,
+then reads the entry's actual ID in the live Atom feed. Compare the film's
+`sha256` in the working's `[film]` record with `sha256sum` of the kept MP4 at
+that digest-addressed path. Run `song-release channel` and inspect the row for
+that feed ID in the current ledger and, where needed, YouTube Studio, including
+nonpublic videos. Resolve earlier attempts first; a matching existing video
+prevents a duplicate but does not prove a new film send. Do not authorize a
+different pair by inference.
+
+Stop the timer and service while changing the permission. In
+`~/.config/song-release/film-release.toml`, owned by the service account, write
+a regular file at mode 0600, without a symlink or additional fields:
+
+```toml
+entry = "<exact feed ID>"
+sha256 = "<64 lowercase hex characters of the checked MP4>"
+# Add only after confirming the approved send:
+# fulfilled_video_id = "<public video ID>"
+```
+
+Create a temporary file in the same directory with `umask 077`, set its mode
+to 0600, check its owner and contents, and rename it over the permission file
+atomically. Restore the timer only after the check. Missing, unreadable,
+malformed, wrongly owned or protected, and non-regular files hold films; the
+timer can still release ordinary songs. Before fulfillment, only the exact
+entry and digest may send. A grant, publication of the site, and `unpark` do
+not provide this permission.
+
+After the send, the liaison checks the new public video against the approved
+entry and digest, the service journal's film send and reconciliation evidence,
+and the ledger's uploaded row and video ID. A `Film send attempt` names the
+entry and digest; a `Film send reply` names the video. A later reconciliation
+of a pending attempt can instead supply that video after a lost reply. An
+`Existing channel match` says no media was sent and cannot fulfill this
+permission. Only when the evidence agrees may the liaison atomically add
+`fulfilled_video_id` while the timer and service are stopped. The job checks that ID against the uploaded ledger row before allowing
+other films. If confirmation is impossible, leave fulfillment absent and other
+films held; retain any pending or parked attempt for inspection.
+
 ## Upgrade and rollback on Babbie
 
-1. Stop the timer and then the service. In the private state directory
-   keep a mode 0600 copy of `ledger.json` and record the old deployment
-   revision. Save the existing grant and configuration with the account's
-   backup.
-2. Update the system's pin to the merged revision and deploy. The settings
-   and grant work with either build. Run `song-release prove` while the
-   timer is stopped. It uses synthetic media.
-3. Start the timer when ready for the first live run. In the service
-   journal, look for any failed channel lookup or parked song needing
-   attention. Check the first ledger after the service
-   exits. It has `version: 2` and keeps the earlier uploaded IDs and
-   notified states. An earlier in-doubt song has either settled,
-   parked, or is still pending while channel access is held. The
-   liaison hears about new settlements and work needing a hand.
-4. After inspecting the new ledger, remove the old `videos/` scratch
-   directory while the service is stopped. This build's temporary files
-   live in `take/`; no record depends on the earlier videos.
+For each deployment or rollback, record the current deployment revision and
+whether the user timer is masked, enabled, and active. Let an in-flight send
+finish where possible. Stop the timer, then the service, and persistently mask the timer so
+`timers.target` cannot start it across a restart:
 
-For rollback, stop the timer and service again. Keep the current ledger
-before changing it. The old executable refuses version 2. If the first
-run never wrote version 2, the old executable can read the original
-record. If version 2 exists, translate the **current** file so the older
-job inherits any uploads that happened since the upgrade. The
-pre-upgrade backup is evidence of what the old job knew at cutover.
+```sh
+systemctl --user stop song-release.timer
+systemctl --user stop song-release.service
+systemctl --user mask song-release.timer
+```
+
+With both stopped, keep a private mode 0600 copy of the current `ledger.json`,
+the permission file, configuration, and grant. Record the ledger's digest for
+comparison without publishing its contents. Update the `weforge-infra`
+`escapewheel-org` pin to the intended merged revision and deploy. After the
+restart, verify that the timer remains masked and inactive, the service is
+stopped, the installed revision is the intended one, and the ledger is
+unchanged before any run. For initial film cutover, also verify that no
+enabling `film-release.toml` is present. Run the installed `song-release prove`
+with the timer stopped; it uses the existing synthetic still proof.
+
+Only after those checks, restore the timer's recorded initial mask, enabled,
+and active state. Unmask it only if it was not masked before the hold. Inspect
+the first completed service run and its journal and ledger:
+confirmed IDs and notices must remain, and an in-doubt upload must settle,
+remain pending, or be parked for inspection. After inspecting the new ledger,
+remove the old `videos/` scratch directory while the service is stopped; the
+current temporary files live in `take/`.
+
+For rollback, repeat the same hold, private backup, deployment, post-restart
+mask check, installed revision and ledger checks, and `song-release prove`
+before restoring the timer. The deployed version 2 reader at `d9e7c646` reads
+and rewrites the current version 2 ledger directly. The version 1 reader at
+`90699f3c` refuses version 2 and requires `fill = "black"` in the configuration.
+Convert the **current** ledger for that reader; never replace later upload
+state with a pre-upgrade snapshot. Preserve the private pre-rollback copy.
 
 This command parks every pending upload for inspection by a person.
 It carries confirmed video IDs and sent notices into the older format.
@@ -184,9 +249,18 @@ Run it as the operator with the service stopped and retain the version
 )
 ```
 
-Restore the previous deployment pin before starting the timer. A pending
-record converted to parked can be inspected with the old job's channel
-command and Studio before any decision to unpark it.
+Keep the permission file and both distinct package names through either
+rollback. Older readers ignore the permission and leave films waiting. A
+pending record converted to parked can be inspected with the old job's channel
+command and Studio before any decision to unpark it; keep an unconfirmed
+upload held or parked until it can be resolved.
+
+On return to the new reader, carry forward the current ledger, including any
+ordinary uploads made during rollback, rather than restoring an old backup.
+Repeat the timer hold, deployment and proof above. Check that the confirmed
+film's current uploaded ID still agrees with the liaison's fulfilled permission
+before allowing later films. Resolve any disagreement or unconfirmed attempt
+with the timer held and retain its state for inspection.
 
 ## The grant
 

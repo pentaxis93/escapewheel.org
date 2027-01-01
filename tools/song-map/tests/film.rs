@@ -18,7 +18,7 @@ impl ProbeFixture {
         fs::write(
             &probe,
             format!(
-                "#!/bin/sh\nprintf '%s\\n' \"$@\" > '{}'\ncat '{}'\n",
+                "#!/bin/sh\nprintf '%s\\n' \"$@\" > '{}'\nIFS= read -r line < '{}' || :\nprintf '%s\\n' \"$line\"\n",
                 tmp.path().join("args").display(),
                 tmp.path().join("report").display()
             ),
@@ -156,7 +156,10 @@ fn film_check_cli_checks_both_modes_and_file_size() {
     let output = tmp.path().join("probe.json");
     fs::write(
         &probe,
-        format!("#!/bin/sh\nIFS= read -r report < '{}'\nprintf '%s' \"$report\"\n", output.display()),
+        format!(
+            "#!/bin/sh\nIFS= read -r report < '{}'\nprintf '%s' \"$report\"\n",
+            output.display()
+        ),
     )
     .unwrap();
     fs::set_permissions(&probe, fs::Permissions::from_mode(0o755)).unwrap();

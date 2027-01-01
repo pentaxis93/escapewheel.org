@@ -335,7 +335,7 @@ fn film_fixture(rig: &mut Rig, n: usize) -> String {
     fs::write(
         &probe,
         format!(
-            "#!/bin/sh\ntouch '{}.called'\nprintf '%s' '{}'\n",
+            "#!/bin/sh\n: > '{}.called'\nprintf '%s' '{}'\n",
             probe.display(),
             report
         ),
