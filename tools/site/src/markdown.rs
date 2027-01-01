@@ -5,7 +5,7 @@ use std::cell::RefCell;
 use std::collections::BTreeSet;
 use std::ops::Range;
 
-use pulldown_cmark::{CowStr, Event, LinkType, Options, Parser, Tag, TagEnd, html};
+use pulldown_cmark::{CowStr, Event, HeadingLevel, LinkType, Options, Parser, Tag, TagEnd, html};
 
 /// Whether a link's destination is one a section may hold: a web or mail
 /// address, or a path within the site.
@@ -547,6 +547,94 @@ pub fn headings(text: &str) -> Vec<(u8, String)> {
             Event::End(TagEnd::Heading(_)) => out.extend(open.take()),
             _ => {}
         }
+    }
+    out
+}
+
+/// Each block quote of `text` in the order they open: for one that stands in
+/// no other block, where it starts and its words.
+#[must_use]
+pub fn block_quotes(text: &str) -> Vec<Option<(usize, String)>> {
+    let mut out = Vec::new();
+    let mut depth = 0_usize;
+    for (event, range) in Parser::new_ext(text, Options::empty()).into_offset_iter() {
+        match event {
+            Event::Start(tag) => {
+                if matches!(tag, Tag::BlockQuote(_)) {
+                    out.push((depth == 0).then(|| (range.start, quotes(&text[range]).concat())));
+                }
+                depth += 1;
+            }
+            Event::End(_) => depth -= 1,
+            _ => {}
+        }
+    }
+    out
+}
+
+/// An address that a text keeps for what it leads to, as the line
+/// `{#the-address}` alone above it.
+pub struct Kept<'a> {
+    /// Where its line stands in the text.
+    pub line: Range<usize>,
+    pub address: &'a str,
+    /// Whether a heading or a paragraph follows it, to take the address.
+    pub leads: bool,
+    /// The words of the heading that follows it, if one does.
+    pub heading: Option<String>,
+}
+
+/// The addresses that `text` keeps, in its order.
+#[must_use]
+pub fn kept(text: &str) -> Vec<Kept<'_>> {
+    // Each block that stands in no other.
+    let mut blocks = Vec::new();
+    let mut depth = 0_usize;
+    for (event, range) in Parser::new_ext(text, Options::empty()).into_offset_iter() {
+        match event {
+            Event::Start(tag) => {
+                if depth == 0 {
+                    // A page gives ids to its headings of level 2 and 3.
+                    let takes = matches!(
+                        tag,
+                        Tag::Paragraph
+                            | Tag::Heading {
+                                level: HeadingLevel::H2 | HeadingLevel::H3,
+                                ..
+                            }
+                    );
+                    blocks.push((range, takes));
+                }
+                depth += 1;
+            }
+            Event::End(_) => depth -= 1,
+            _ if depth == 0 => blocks.push((range, false)),
+            _ => {}
+        }
+    }
+    let address = |range: &Range<usize>| {
+        text[range.clone()]
+            .trim_end()
+            .strip_prefix("{#")
+            .and_then(|rest| rest.strip_suffix('}'))
+    };
+    let mut out = Vec::new();
+    for (at, (line, _)) in blocks.iter().enumerate() {
+        let Some(found) = address(line) else {
+            continue;
+        };
+        // One address to a block: another such line is nothing to lead to.
+        let below = blocks
+            .get(at + 1)
+            .filter(|(range, takes)| *takes && address(range).is_none());
+        out.push(Kept {
+            line: line.clone(),
+            address: found,
+            leads: below.is_some(),
+            heading: below
+                .and_then(|(range, _)| headings(&text[range.clone()]).pop())
+                .map(|(_, words)| words),
+        });
     }
     out
 }

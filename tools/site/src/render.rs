@@ -2224,20 +2224,33 @@ fn headings_anchored(html: &str, text: &str) -> String {
             taken.insert(id.clone());
             id
         });
-    with_ids(html, ids)
+    with_ids(html, &HEADINGS, ids.map(Some))
 }
 
-/// `html` with each `<h2>` and `<h3>` given the next of `ids`.
-fn with_ids(html: &str, mut ids: impl Iterator<Item = String>) -> String {
+/// The headings that take an id.
+const HEADINGS: [&str; 2] = ["<h2>", "<h3>"];
+
+/// `html` with each element that opens with one of `tags` given the next of
+/// `ids`, where that is one.
+fn with_ids(html: &str, tags: &[&str], mut ids: impl Iterator<Item = Option<String>>) -> String {
     let mut out = String::with_capacity(html.len());
     let mut rest = html;
-    while let Some(at) = ["<h2>", "<h3>"].iter().filter_map(|o| rest.find(o)).min() {
+    while let Some((at, tag)) = tags
+        .iter()
+        .filter_map(|tag| rest.find(tag).map(|at| (at, tag)))
+        .min()
+    {
         let Some(id) = ids.next() else {
             break;
         };
-        out.push_str(&rest[..at + 3]);
-        out.push_str(&format!(" id=\"{id}\">"));
-        rest = &rest[at + 4..];
+        // Up to the `>` that closes the opening tag.
+        let end = at + tag.len() - 1;
+        out.push_str(&rest[..end]);
+        if let Some(id) = id {
+            out.push_str(&format!(" id=\"{id}\""));
+        }
+        out.push('>');
+        rest = &rest[end + 1..];
     }
     out.push_str(rest);
     out
@@ -3630,18 +3643,59 @@ fn station_page(
         ),
     };
     let body = body.map_err(wrong)?;
+    let wishes = source::wishes(text);
+    let kept = markdown::kept(text);
+    let section = |words: &str| source::section_address(words, &wishes, &kept);
     let heading_ids: Vec<_> = markdown::headings(text)
         .iter()
         .filter(|(level, _)| matches!(level, 2 | 3))
-        .map(|(_, words)| source::harmonic_anchor(words))
+        .map(|(_, words)| section(words))
         .collect();
+    let body = with_ids(&body, &HEADINGS, heading_ids.iter().cloned().map(Some));
+    let wish_ids = wishes.iter().map(|w| w.as_ref().map(|(_, id)| id.clone()));
+    let mut body = with_ids(&body, &["<blockquote>"], wish_ids);
+    // A line that keeps an address is not shown. A heading below it has the
+    // address already; a paragraph takes it here.
+    for kept in &kept {
+        let line = format!("<p>{{#{}}}</p>\n", kept.address);
+        if let Some(at) = body.find(&line) {
+            body.replace_range(at..at + line.len(), "");
+            if body[at..].starts_with("<p>") {
+                body.insert_str(at + "<p".len(), &format!(" id=\"{}\"", kept.address));
+            }
+        }
+    }
     let mut html = format!(
-        "<article class=\"part-page\">\n<header class=\"part-head\">{head}</header>\n<div class=\"telling\">\n{}</div>\n",
-        with_ids(&body, heading_ids.iter().cloned()),
+        "<article class=\"part-page\">\n<header class=\"part-head\">{head}</header>\n<div class=\"telling\">\n{body}</div>\n",
     );
-    let addressed = markdown::over_headings(text, |words| {
-        let id = source::harmonic_anchor(words);
-        format!("<a id=\"{id}\" href=\"{url}#{id}\"></a>\n\n")
+    // The twin gives each address whole, over what it leads to: in place of
+    // each line that keeps one, and over each wish's line and each other
+    // section's heading.
+    let anchor = |id: &str| format!("<a id=\"{id}\" href=\"{url}#{id}\"></a>");
+    let mut set: Vec<_> = kept
+        .iter()
+        .map(|kept| {
+            let end = kept.line.start + text[kept.line.clone()].trim_end().len();
+            (kept.line.start..end, anchor(kept.address))
+        })
+        .chain(
+            wishes
+                .iter()
+                .flatten()
+                .map(|(at, id)| (*at..*at, format!("{}\n\n", anchor(id)))),
+        )
+        .collect();
+    set.sort_by_key(|(range, _)| range.start);
+    let mut addressed = text.to_owned();
+    for (range, anchor) in set.into_iter().rev() {
+        addressed.replace_range(range, &anchor);
+    }
+    let addressed = markdown::over_headings(&addressed, |words| {
+        if kept.iter().any(|k| k.heading.as_deref() == Some(words)) {
+            String::new()
+        } else {
+            format!("{}\n\n", anchor(&section(words)))
+        }
     });
     let mut md = twin::page(title, &format!("{lead}\n\n{addressed}"));
     // The workings that the text does not list itself.

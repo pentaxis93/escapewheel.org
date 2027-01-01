@@ -4,7 +4,7 @@ Date: 2026-12-27
 
 ## Status
 
-Accepted, amended 2026-12-30.
+Accepted, amended 2026-12-30 and 2027-01-01.
 
 ## Context
 
@@ -80,3 +80,28 @@ together and making room for the next casting; they gave no separate reasons
 for the individual choices.
 
 Amended 2026-12-30. The operator limited the former workings at the two primers to a closing line, keeping the rest of each primer and its Sources. Current workings retain their ordinary listing. See [ADR 0051](0051-the-first-sequence-keeps-its-places-while-stations-open.md).
+
+## Amendment of 2027-01-01
+
+Amended 2027-01-01. The operator decided that each wish has an address of its
+own on its station's page, so that the opening of a casting can link to the
+wish itself, and (15:54:58Z) that a harmonic's title is its wish, in the same
+words, because one good short phrase for each is hard enough to find. The
+operator also ordered the `ELI5` headings of Banishing and Strength removed,
+and their harmonics titled by their wishes. This supersedes, for a wish's
+words, the rule that a harmonic's address is its name:
+
+- **The address made of a wish's words leads to the wish's own line,** on every
+  station. The heading of the same words does not take it.
+  `#only-what-belongs`, published for a section, now lands on the wish within
+  it.
+- **An address already published goes on leading to its section.** The
+  station's text keeps it as the line `{#the-address}` above the heading or
+  paragraph, which shows nowhere. `#cleared-within-for-the-good`,
+  `#the-poured-strength`, `#the-fullness-within`, `#the-strong-body`, and, on
+  both pages, `#eli5` are kept so. A later renaming of such a section keeps its
+  address.
+- **A section whose name is a wish's words and that keeps no address stands at
+  the name with `-section`,** as `#only-what-belongs-section`.
+
+[The site's reference](../site.md#a-stations-primer) gives the form.

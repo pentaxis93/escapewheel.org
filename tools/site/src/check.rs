@@ -9,7 +9,7 @@ use pulldown_cmark::{Event, Parser, Tag, TagEnd};
 use crate::destination::{self, Destinations};
 use crate::door::Welcome;
 use crate::glossary::{self, Lenses};
-use crate::insight::{self, Insights};
+use crate::insight::{self, Home, Insights};
 use crate::library;
 use crate::markdown;
 use crate::redirects::{self, Live, Redirects};
@@ -768,6 +768,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
     problems.extend(redirects.problems(&live(&parts, &ready)));
     let (insights, found) = insight::check(insight::load(root), &parts, &ready, &origin);
     problems.extend(found);
+    kept_addresses(&parts, &insights, &mut problems);
     let (studies, found) = study::check(study::load(root), &parts);
     problems.extend(found);
     let layers = match source::layers(root) {
@@ -1886,9 +1887,17 @@ fn told(at: &str, station: &Station, seq: u32, problems: &mut Vec<String>) {
             // An address cannot be taken back once it is published.
             for (_, heading) in markdown::headings(rest) {
                 let address = source::harmonic_anchor(&heading);
-                if !address.is_ascii() || !address.starts_with(|c: char| c.is_ascii_lowercase()) {
+                if !is_address(&address) {
                     problems.push(format!(
                         "{at}: {}'s section {heading} would stand at #{address}; an address opens with a letter and holds only a to z, digits, and hyphens, and a harmonic's heading is written 1 · Name",
+                        station.name
+                    ));
+                }
+            }
+            for (_, address) in source::wishes(rest).into_iter().flatten() {
+                if !is_address(&address) {
+                    problems.push(format!(
+                        "{at}: a wish of {}'s would stand at #{address}; an address opens with a letter and holds only a to z, digits, and hyphens",
                         station.name
                     ));
                 }
@@ -1905,6 +1914,70 @@ fn told(at: &str, station: &Station, seq: u32, problems: &mut Vec<String>) {
             "{at}: a level-1 heading in {}'s text; only its name, on the first line with a blank line after it, is the page's title",
             station.name
         ));
+    }
+}
+
+/// Whether `address` may be published: it opens with a letter and holds
+/// plain letters, digits, and hyphens alone.
+fn is_address(address: &str) -> bool {
+    address.starts_with(|c: char| c.is_ascii_lowercase())
+        && address
+            .chars()
+            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+}
+
+/// Each address a station's text keeps: a line of its own in a primer, over
+/// a heading or a paragraph, and no other id on the station's page.
+fn kept_addresses(parts: &[Part], insights: &Insights, problems: &mut Vec<String>) {
+    for part in parts {
+        for station in part.stations() {
+            let Some(text) = &station.text else {
+                continue;
+            };
+            let at = format!("site/wheel/{}.toml: {}", part.stem, station.name);
+            let kept = markdown::kept(text);
+            if text.matches("{#").count() != kept.len()
+                || (!kept.is_empty() && station.primer().is_none())
+            {
+                problems.push(format!(
+                    "{at}: a kept address is a line of its own, {{#the-address}}, in a primer"
+                ));
+            }
+            // The ids the page holds without them: the site's own, each
+            // wish's, each other section's, and each insight's that stands
+            // here.
+            let wishes = source::wishes(text);
+            let mut taken: BTreeSet<String> = ["main", "workings"]
+                .map(str::to_owned)
+                .into_iter()
+                .collect();
+            taken.extend(wishes.iter().flatten().map(|(_, id)| id.clone()));
+            taken.extend(
+                markdown::headings(text)
+                    .iter()
+                    .filter(|(_, words)| !kept.iter().any(|k| k.heading.as_deref() == Some(words)))
+                    .map(|(_, words)| source::section_address(words, &wishes, &kept)),
+            );
+            let home = Home::Station(station.slug());
+            taken.extend(
+                insights
+                    .iter()
+                    .filter(|insight| insight.home == home)
+                    .map(|insight| insight.id.clone()),
+            );
+            for kept in kept {
+                let address = kept.address;
+                if !is_address(address) || !kept.leads {
+                    problems.push(format!(
+                        "{at}: the kept address #{address} opens with a letter, holds only a to z, digits, and hyphens, and stands over a heading or a paragraph"
+                    ));
+                } else if !taken.insert(address.to_owned()) {
+                    problems.push(format!(
+                        "{at}: the kept address #{address} is another id on its page"
+                    ));
+                }
+            }
+        }
     }
 }
 

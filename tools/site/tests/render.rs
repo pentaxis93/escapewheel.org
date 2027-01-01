@@ -2067,7 +2067,7 @@ fn a_primer_is_shown_as_written_and_its_harmonics_stand_at_their_names() {
     let html = read("wheel/stations/banishing/index.html");
     for expected in [
         "<header class=\"part-head\"><h1>Banishing</h1>\n<p><a class=\"up\" href=\"/wheel/hub/#banishing\"><em>№ 0 · The Hub, the first</em></a></p>\n</header>",
-        "<h2 id=\"a-walled-field\">1 · A walled field</h2>\n<blockquote>\n<p>THIS MY WISH THE FIELD HOLDS</p>\n</blockquote>",
+        "<h2 id=\"a-walled-field\">1 · A walled field</h2>\n<blockquote id=\"the-field-holds\">\n<p>THIS MY WISH THE FIELD HOLDS</p>\n</blockquote>",
         "<h2 id=\"the-seat-in-sangha-and-sunnata\">2 · The seat in Saṅgha &amp; Suññatā</h2>",
         // The working that the text does not list stands after it.
         "<section class=\"telling\"><h2>Workings</h2>\n<ul>\n<li><a href=\"/entries/panthera/\">",
@@ -2079,12 +2079,13 @@ fn a_primer_is_shown_as_written_and_its_harmonics_stand_at_their_names() {
     assert!(html.contains("<p>The apex.</p>") && !html.contains("class=\"term\""));
     assert_eq!(html.matches("href=\"/entries/salt-and-void/\"").count(), 1);
 
-    // The twin is the text, with each section's address over it.
+    // The twin is the text, with each section's address over it, and each
+    // wish's over its line.
     let md = read("wheel/stations/banishing/index.md");
     let at = "https://escapewheel.org/wheel/stations/banishing/";
     assert!(md.contains(&format!(
-        "\n\n<a id=\"a-walled-field\" href=\"{at}#a-walled-field\"></a>\n\n## 1 · A walled field\n\n> THIS MY WISH THE FIELD HOLDS\n\n"
-    )));
+        "\n\n<a id=\"a-walled-field\" href=\"{at}#a-walled-field\"></a>\n\n## 1 · A walled field\n\n<a id=\"the-field-holds\" href=\"{at}#the-field-holds\"></a>\n\n> THIS MY WISH THE FIELD HOLDS\n\n"
+    )), "{md}");
     let bare: String = md
         .split_inclusive("\n\n")
         .filter(|block| !block.starts_with("<a id="))
@@ -2100,6 +2101,111 @@ fn a_primer_is_shown_as_written_and_its_harmonics_stand_at_their_names() {
             "{text}\n## Workings\n\n- [#2 Panthera](/entries/panthera/index.md)\n"
         )),
         "{bare}"
+    );
+}
+
+/// A primer whose sections are named as their wishes are, with an address
+/// kept over its opening and over one section.
+const WISHED: &str = "# Banishing
+
+*№ 0 · The Hub, the first*
+
+**A made-up claim.**
+
+{#eli5}
+
+A made-up opening.
+
+{#cleared-for-good}
+
+## 1 · Clear Within, Full of Good
+
+> THIS MY WISH CLEAR WITHIN, FULL OF GOOD
+
+## 2 · Only What Belongs
+
+> A quoted line.
+>
+> > THIS MY WISH A QUOTE WITHIN A QUOTE
+
+> THIS MY WISH ONLY WHAT BELONGS
+";
+
+#[test]
+fn a_wishs_words_lead_to_its_line_whatever_its_heading_says() {
+    let pages = |text: &str| {
+        let s = primer(text);
+        let dir = tempfile::tempdir().unwrap();
+        let out = dir.path().join("out");
+        rendered(s.path(), &out, false);
+        let read = |file: &str| fs::read_to_string(out.join(file)).unwrap();
+        let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
+        assert!(!index.contains("{#"), "{index}");
+        (
+            read("wheel/stations/banishing/index.html"),
+            read("wheel/stations/banishing/index.md"),
+        )
+    };
+    let (html, md) = pages(WISHED);
+    for expected in [
+        // A kept address stands on what follows it, and nothing shows it.
+        "<p id=\"eli5\">A made-up opening.</p>",
+        "<h2 id=\"cleared-for-good\">1 · Clear Within, Full of Good</h2>\n<blockquote id=\"clear-within-full-of-good\">\n<p>THIS MY WISH CLEAR WITHIN, FULL OF GOOD</p>",
+        // A section named as a wish, with no address kept over it.
+        "<h2 id=\"only-what-belongs-section\">2 · Only What Belongs</h2>\n<blockquote>\n<p>A quoted line.</p>\n<blockquote>",
+        // Only a wish that stands in no other block has an address.
+        "<blockquote id=\"only-what-belongs\">\n<p>THIS MY WISH ONLY WHAT BELONGS</p>",
+    ] {
+        assert!(html.contains(expected), "{expected} in {html}");
+    }
+    assert!(!html.contains("{#"), "{html}");
+    assert!(!html.contains("a-quote-within-a-quote"), "{html}");
+    let at = |id: &str| {
+        format!(
+            "<a id=\"{id}\" href=\"https://escapewheel.org/wheel/stations/banishing/#{id}\"></a>"
+        )
+    };
+    for (id, under) in [
+        ("eli5", "A made-up opening."),
+        ("cleared-for-good", "## 1 · Clear Within, Full of Good"),
+        (
+            "clear-within-full-of-good",
+            "> THIS MY WISH CLEAR WITHIN, FULL OF GOOD",
+        ),
+        ("only-what-belongs-section", "## 2 · Only What Belongs"),
+        ("only-what-belongs", "> THIS MY WISH ONLY WHAT BELONGS"),
+    ] {
+        let expected = format!("\n\n{}\n\n{under}\n", at(id));
+        assert!(md.contains(&expected), "{expected} in {md}");
+    }
+    assert_eq!(md.matches("<a id=").count(), 5, "{md}");
+    assert!(!md.contains("{#"), "{md}");
+
+    // A heading changed moves no wish's address, and no kept one.
+    let (html, _) = pages(
+        &WISHED
+            .replace(
+                "## 1 · Clear Within, Full of Good",
+                "## 1 · Only What Belongs",
+            )
+            .replace(
+                "## 2 · Only What Belongs",
+                "## 2 · Clear Within, Full of Good",
+            ),
+    );
+    for expected in [
+        "<h2 id=\"cleared-for-good\">1 · Only What Belongs</h2>\n<blockquote id=\"clear-within-full-of-good\">",
+        "<h2 id=\"clear-within-full-of-good-section\">2 · Clear Within, Full of Good</h2>",
+        "<blockquote id=\"only-what-belongs\">\n<p>THIS MY WISH ONLY WHAT BELONGS</p>",
+    ] {
+        assert!(html.contains(expected), "{expected} in {html}");
+    }
+    // A section named as no wish stands at its name.
+    let (html, _) = pages(&WISHED.replace("· Only What Belongs", "· A Walled Field"));
+    assert!(html.contains("<h2 id=\"a-walled-field\">"), "{html}");
+    assert!(
+        html.contains("<blockquote id=\"only-what-belongs\">"),
+        "{html}"
     );
 }
 

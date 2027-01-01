@@ -1159,6 +1159,42 @@ pub fn harmonic_anchor(heading: &str) -> String {
     directory_name(&unmarked(name))
 }
 
+/// The address of each wish a station's text writes, and where its line
+/// starts: one for each block quote, in the order they open, and none for a
+/// quote that is no wish. A wish's address is made of the words after THIS MY
+/// WISH alone, so that no heading moves it.
+#[must_use]
+pub fn wishes(text: &str) -> Vec<Option<(usize, String)>> {
+    markdown::block_quotes(text)
+        .into_iter()
+        .map(|quote| {
+            let (at, words) = quote?;
+            let wish = words.strip_prefix("THIS MY WISH ")?;
+            Some((at, directory_name(&unmarked(wish))))
+        })
+        .collect()
+}
+
+/// The address of the section `heading` opens: the one its text keeps over
+/// it, or else its name's. Where a wish of the page has the same words, the
+/// name's address is the wish's line's, and the section's ends in `-section`.
+#[must_use]
+pub fn section_address(
+    heading: &str,
+    wishes: &[Option<(usize, String)>],
+    kept: &[markdown::Kept<'_>],
+) -> String {
+    if let Some(kept) = kept.iter().find(|k| k.heading.as_deref() == Some(heading)) {
+        return kept.address.to_owned();
+    }
+    let address = harmonic_anchor(heading);
+    if wishes.iter().flatten().any(|(_, wish)| *wish == address) {
+        format!("{address}-section")
+    } else {
+        address
+    }
+}
+
 /// Every station's number in the Map, by its slug: its place from 0, the
 /// parts, their passes and each pass's stations taken in order.
 #[must_use]

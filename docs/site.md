@@ -694,11 +694,11 @@ no code changes. Its form:
 
 **<what the station does, in a sentence>**
 
-## <n> · <a harmonic's name>
+## <n> · <the words of its wish>
 
 <the passage, with a link to its source>
 
-> <the harmonic's wish, on one line>
+> THIS MY WISH <THE HARMONIC'S WISH, ON ONE LINE>
 
 ## Workings
 
@@ -711,12 +711,31 @@ no code changes. Its form:
   letter. The title and the line of place are one line each, with a blank line
   after. The page leads the line of place to the station's place on its domain's
   page, and `site check` refuses a number that is not the station's.
-- A harmonic's address is its name without the number, as
-  `/wheel/stations/banishing/#only-what-belongs`, so its heading is written
-  with the number, a space, `·`, a space, and the name. Every other section has
-  the address of its heading. The twin gives each above its heading. `site
-  check` refuses an address that would open with a number or hold more than
-  plain letters, and `site render` refuses two alike on the page.
+- A harmonic's title is its wish, in the same words, written as a title: the
+  heading holds the number, a space, `·`, a space, and those words. The
+  operator decided this on 2027-01-01 (15:54:58Z), because one good short
+  phrase for each is hard enough to find.
+- The words after `THIS MY WISH` make an address that leads to the wish's own
+  line, as `/wheel/stations/banishing/#only-what-belongs`. No heading moves it.
+- A section's address is its heading's name without the number. Where a wish
+  has those words, the address is the wish's, and the section's is the one the
+  text keeps for it, or else the name with `-section`. The twin gives each
+  address above what it leads to.
+- An address already published is kept by a line of its own,
+  `{#the-address}`, with a blank line after it, above the heading or the
+  paragraph it is to lead to:
+
+  ```markdown
+  {#cleared-within-for-the-good}
+
+  ## 1 · Clear Within, Full of Good
+  ```
+
+  The line shows on neither the page nor the twin. It is the section's address
+  from then on, whatever its heading comes to say.
+- `site check` refuses an address that would open with a number or hold more
+  than plain letters, digits, and hyphens, and a kept address that is another
+  id on the page. `site render` refuses two alike on the page.
 - A working at the station that the text does not link by its address
   `/entries/<face>/`, or whose answering song it does not, follows the text in a
   list of the site's own.

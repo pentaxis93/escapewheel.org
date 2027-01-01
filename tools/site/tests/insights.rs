@@ -193,6 +193,27 @@ fn an_insight_stands_at_the_smallest_unit_that_holds_its_stations() {
 }
 
 #[test]
+fn a_station_keeps_no_address_that_an_insight_on_its_page_holds() {
+    let s = wheel();
+    let root = s.path();
+    record(root, "one-horizon", &["alder"], "2026-12-01");
+    let primer = "name = \"Alder\"\nline = \"A made-up line.\"\ntext = '''\n# Alder\n\n*№ 0 · The Hub*\n\n{#one-horizon}\n\nMade up for the tests.\n'''";
+    common::change(
+        root,
+        "site/wheel/0-hub.toml",
+        "name = \"Alder\"\nline = \"A made-up line.\"\ntext = \"Made up for the tests.\"",
+        primer,
+    );
+    assert_eq!(
+        check(root).err(),
+        Some(vec![
+            "site/wheel/0-hub.toml: Alder: the kept address #one-horizon is another id on its page"
+                .to_owned()
+        ])
+    );
+}
+
+#[test]
 fn insights_are_ordered_by_the_day_they_entered_and_then_by_id() {
     let dir = wheel();
     let root = dir.path();

@@ -1574,6 +1574,72 @@ fn a_primer_opens_with_its_stations_name_and_number_and_its_addresses_hold() {
 }
 
 #[test]
+fn a_kept_address_and_a_wishs_are_each_one_of_a_kind_on_their_page() {
+    let found = |body: &str| {
+        let s = site();
+        let hub = format!(
+            "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"Made up\"\n\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Water\"\ncaption = \"Its caption.\"\ntext = '''\n# Water\n\n*№ 0 · The Hub*\n\n{body}'''\n"
+        );
+        common::parts(s.path(), &[("0-hub", &hub, "")]);
+        problems(s.path())
+    };
+    let sections =
+        "## 1 · Still Water\n\n> THIS MY WISH STILL WATER\n\n## 2 · A Ring\n\nIts text.\n";
+    assert_eq!(
+        found(&format!(
+            "{{#opening}}\n\nIts claim.\n\n{{#the-still}}\n\n{sections}"
+        )),
+        Vec::<String>::new()
+    );
+    let at = "site/wheel/0-hub.toml: Water";
+    // A wish's address, a section's, and the site's own.
+    for address in ["still-water", "a-ring", "main"] {
+        assert_eq!(
+            found(&format!("{{#{address}}}\n\nIts claim.\n\n{sections}")),
+            [format!(
+                "{at}: the kept address #{address} is another id on its page"
+            )]
+        );
+    }
+    // One address twice.
+    assert_eq!(
+        found(&format!("{{#a}}\n\nIts claim.\n\n{{#a}}\n\n{sections}")),
+        [format!(
+            "{at}: the kept address #a is another id on its page"
+        )]
+    );
+    // An address that is none, and one with nothing to lead to.
+    for (line, address) in [
+        ("{#1-a}\n\nIts claim.", "1-a"),
+        ("{#A}\n\nIts claim.", "A"),
+        ("{#a}\n\n- An item.", "a"),
+        ("{#a}", "a"),
+        ("{#a}\n\n#### A smaller head", "a"),
+    ] {
+        assert_eq!(
+            found(&format!("Its claim.\n\n{line}\n")),
+            [format!(
+                "{at}: the kept address #{address} opens with a letter, holds only a to z, digits, and hyphens, and stands over a heading or a paragraph"
+            )],
+            "{line}"
+        );
+    }
+    // Written into a line of the text, it would be shown.
+    assert_eq!(
+        found("{#a}\nIts claim.\n"),
+        [format!(
+            "{at}: a kept address is a line of its own, {{#the-address}}, in a primer"
+        )]
+    );
+    assert_eq!(
+        found("> THIS MY WISH 3 RINGS\n"),
+        [
+            "site/wheel/0-hub.toml: a wish of Water's would stand at #3-rings; an address opens with a letter and holds only a to z, digits, and hyphens"
+        ]
+    );
+}
+
+#[test]
 fn a_station_writes_no_track_and_no_number() {
     let s = site();
     for (line, problem) in [
