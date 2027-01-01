@@ -8,6 +8,7 @@ publish.workspace = true
 license.workspace = true
 
 [dependencies]
+song-map = { path = "../song-map" }
 chrono = { version = "0.4.46", default-features = false, features = ["std"] }
 oauth2 = { version = "5.1.0", default-features = false }
 roxmltree.workspace = true

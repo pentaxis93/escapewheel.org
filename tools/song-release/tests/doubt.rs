@@ -168,3 +168,21 @@ fn a_later_park_after_unparking_is_a_distinct_notice() {
     assert_eq!(mails.len(), 2);
     assert_ne!(mails[0].4, mails[1].4);
 }
+
+#[test]
+fn pending_reconciles_before_unreadable_fresh_intake_stops() {
+    let mut rig = Rig::new(2);
+    let full_feed = rig.site.feed.clone();
+    rig.site.feed = Rig::new(1).site.feed;
+    rig.channel.lose_reply = true;
+    rig.run();
+    assert_eq!(rig.ledger().songs[&address(1)].state, State::Pending);
+    rig.site.feed = full_feed;
+    rig.take
+        .files
+        .insert("workings/unknown/working.toml".into(), "[broken".into());
+    assert!(matches!(rig.run(), run::Ended::Stopped(_)));
+    assert_eq!(rig.ledger().songs[&address(1)].state, State::Uploaded);
+    assert_eq!(rig.channel.sends, 1);
+    assert_eq!(rig.framer.inputs.borrow().len(), 1);
+}

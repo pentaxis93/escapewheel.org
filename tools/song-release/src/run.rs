@@ -386,7 +386,7 @@ impl Run<'_, '_> {
             .take
             .take(&take)
             .map_err(|_| "The release files could not be taken.")?;
-        let workings = working::workings(&take);
+        let workings = working::workings(&take)?;
         for live in due {
             if self.waiting(&live.entry) {
                 self.upload(live, &workings, &take.join("video.mp4"))?;

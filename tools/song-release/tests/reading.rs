@@ -141,35 +141,33 @@ fn wait<T>(result: Result<T, Wait>, check: &str) -> String {
 
 #[test]
 fn a_working_is_read_with_its_master_its_cover_and_its_package() {
-    let ws = working::workings(&taken());
+    let ws = working::workings(&taken()).unwrap();
     assert_eq!(ws.len(), 2);
     let w = working::matching(&ws, &"b".repeat(64)).unwrap();
     assert_eq!(w.mp3, "b".repeat(64));
-    assert_eq!(w.master.sha256, "d".repeat(64));
-    assert_eq!(w.master.bytes, 20);
+    assert_eq!(w.master.as_ref().unwrap().sha256, "d".repeat(64));
+    assert_eq!(w.master.as_ref().unwrap().bytes, 20);
     assert_eq!(w.cover.as_ref().unwrap().sha256, "e".repeat(64));
     assert_eq!(w.cover.as_ref().unwrap().bytes, 10);
     assert_eq!(w.package.as_deref(), Some(JSON));
 }
 
 #[test]
-fn a_working_without_a_song_or_that_does_not_parse_is_passed_over() {
+fn a_working_without_a_song_is_passed_over_but_unreadable_metadata_stops() {
     let tmp = tempfile::tempdir().unwrap();
-    for (name, text) in [
-        ("made-up-no-song", "[face]\nname = 'made-up'\n"),
-        ("made-up-broken", "[not toml"),
-    ] {
-        let folder = tmp.path().join("workings").join(name);
-        fs::create_dir_all(&folder).unwrap();
-        fs::write(folder.join("working.toml"), text).unwrap();
-    }
-    assert!(working::workings(tmp.path()).is_empty());
-    assert!(working::workings(&tmp.path().join("absent")).is_empty());
+    let folder = tmp.path().join("workings/made-up-no-song");
+    fs::create_dir_all(&folder).unwrap();
+    fs::write(folder.join("working.toml"), "[face]\nname = 'made-up'\n").unwrap();
+    assert!(working::workings(tmp.path()).unwrap().is_empty());
+
+    fs::write(folder.join("working.toml"), "[not toml").unwrap();
+    assert!(working::workings(tmp.path()).is_err());
+    assert!(working::workings(&tmp.path().join("absent")).is_err());
 }
 
 #[test]
 fn no_working_and_two_workings_both_wait_on_the_working() {
-    let mut ws = working::workings(&taken());
+    let mut ws = working::workings(&taken()).unwrap();
     wait(working::matching(&ws, &"9".repeat(64)), "working");
     ws[1].mp3 = ws[0].mp3.clone();
     wait(working::matching(&ws, &ws[0].mp3), "working");
@@ -449,16 +447,19 @@ fn a_sung_language_on_a_wordless_song_or_none_on_a_song_with_lyrics_waits_on_the
 
 #[test]
 fn the_cover_and_master_must_match_their_recorded_bytes() {
-    let mut ws = working::workings(&taken());
+    let mut ws = working::workings(&taken()).unwrap();
     let w = ws.iter_mut().find(|w| w.mp3 == "b".repeat(64)).unwrap();
     w.cover.as_mut().unwrap().sha256 =
         "01d448afd928065458cf670b60f5a594d735af0172c8d67f22a81680132681ca".into();
-    w.master.sha256 = "de47c9b27eb8d300dbb5f2c353e632c393262cf06340c4fa7f1b40c4cbd36f90".into();
+    w.master.as_mut().unwrap().sha256 =
+        "de47c9b27eb8d300dbb5f2c353e632c393262cf06340c4fa7f1b40c4cbd36f90".into();
     let tmp = tempfile::tempdir().unwrap();
     let cover = tmp
         .path()
         .join(format!("{}.jpeg", w.cover.as_ref().unwrap().sha256));
-    let master = tmp.path().join(format!("{}.wav", w.master.sha256));
+    let master = tmp
+        .path()
+        .join(format!("{}.wav", w.master.as_mut().unwrap().sha256));
     fs::write(&cover, vec![0; 10]).unwrap();
     fs::write(&master, vec![0; 20]).unwrap();
     assert_eq!(
@@ -474,7 +475,7 @@ fn the_cover_and_master_must_match_their_recorded_bytes() {
         wait(working::kept(tmp.path(), w), "kept");
         fs::write(path, vec![0; size]).unwrap();
     }
-    let mut ws = working::workings(&taken());
+    let mut ws = working::workings(&taken()).unwrap();
     ws[0].cover = None;
     wait(working::kept(tmp.path(), &ws[0]), "kept");
 }
@@ -487,10 +488,86 @@ fn a_missing_package_and_cover_are_kept_as_absent() {
     let text = include_str!("fixtures/working/workings/made-up-one/working.toml");
     let before_cover = text.split("[song.cover]").next().unwrap();
     fs::write(folder.join("working.toml"), before_cover).unwrap();
-    let ws = working::workings(tmp.path());
+    let ws = working::workings(tmp.path()).unwrap();
     assert_eq!(ws.len(), 1);
     assert!(ws[0].cover.is_none());
     assert!(ws[0].package.is_none());
     wait(working::matching(&ws, &"b".repeat(64)), "package");
     wait(working::kept(tmp.path(), &ws[0]), "kept");
+}
+
+#[test]
+fn film_package_names_and_declarations_hold_the_matching_entry() {
+    use std::os::unix::fs::symlink;
+    for case in [
+        "empty",
+        "absent",
+        "nonregular",
+        "unreadable",
+        "orphan",
+        "double",
+        "complete",
+        "wrong-type",
+    ] {
+        let tmp = tempfile::tempdir().unwrap();
+        let folder = tmp.path().join("workings/one");
+        let release = folder.join("release");
+        fs::create_dir_all(&release).unwrap();
+        let mut text =
+            include_str!("fixtures/working/workings/made-up-one/working.toml").to_owned();
+        match case {
+            "orphan" => (),
+            "wrong-type" => text = format!("film = 3\n{text}"),
+            "complete" => text.push_str(&format!(
+                "\n[film]\nsha256 = '{}'\nbytes = 1\nmaster_sha256 = '{}'\nmap_sha256 = '{}'\n",
+                "a".repeat(64),
+                "d".repeat(64),
+                "c".repeat(64)
+            )),
+            _ => text.push_str("\n[film]\n"),
+        }
+        fs::write(folder.join("working.toml"), text).unwrap();
+        match case {
+            "absent" => (),
+            "nonregular" => fs::create_dir(release.join("film.json")).unwrap(),
+            "unreadable" => symlink("missing", release.join("film.json")).unwrap(),
+            _ => fs::write(release.join("film.json"), "{}").unwrap(),
+        }
+        if case == "double" {
+            symlink("missing", release.join("youtube.json")).unwrap();
+        }
+        let ws = working::workings(tmp.path()).unwrap();
+        let reason = working::matching(&ws, &"b".repeat(64)).unwrap_err();
+        assert_eq!(
+            reason.check,
+            if case == "orphan" { "package" } else { "film" },
+            "{case}"
+        );
+        if case == "complete" {
+            assert!(reason.why.contains("waits for release"));
+        }
+    }
+}
+
+#[test]
+fn unrelated_bad_film_does_not_hide_a_unique_match() {
+    let tmp = tempfile::tempdir().unwrap();
+    let original = include_str!("fixtures/working/workings/made-up-one/working.toml");
+    for (name, text) in [
+        ("one", original.to_owned()),
+        (
+            "other",
+            format!(
+                "film = 7\n{}",
+                original.replace(&"b".repeat(64), &"c".repeat(64))
+            ),
+        ),
+    ] {
+        let folder = tmp.path().join("workings").join(name);
+        fs::create_dir_all(folder.join("release")).unwrap();
+        fs::write(folder.join("working.toml"), text).unwrap();
+        fs::write(folder.join("release/youtube.json"), JSON).unwrap();
+    }
+    let ws = working::workings(tmp.path()).unwrap();
+    assert!(working::matching(&ws, &"b".repeat(64)).is_ok());
 }

@@ -40,6 +40,68 @@ fn a_live_song_goes_up_once_and_the_liaison_hears_once() {
 }
 
 #[test]
+fn unreadable_working_metadata_stops_new_uploads() {
+    let mut rig = Rig::new(1);
+    rig.take
+        .files
+        .insert("workings/unknown/working.toml".into(), "[not toml".into());
+
+    assert!(matches!(rig.run(), Ended::Stopped(_)));
+    assert!(rig.framer.inputs.borrow().is_empty());
+    assert_eq!(rig.channel.sends, 0);
+}
+
+#[test]
+fn a_duplicate_with_a_malformed_master_still_blocks_the_match() {
+    let mut rig = Rig::new(1);
+    let original = rig.take.files[std::path::Path::new("workings/1/working.toml")].clone();
+    let hash_line = original
+        .lines()
+        .find(|line| line.starts_with("sha256"))
+        .unwrap();
+    rig.take.files.insert(
+        "workings/duplicate/working.toml".into(),
+        format!("film = 'broken'\n[song]\n{hash_line}\nmaster = 'broken'\n"),
+    );
+    assert!(matches!(rig.run(), Ended::Ran));
+    assert_eq!(rig.channel.sends, 0);
+    assert!(rig.framer.inputs.borrow().is_empty());
+    assert!(
+        rig.ledger().songs[&address(1)]
+            .reason
+            .as_deref()
+            .unwrap()
+            .contains("More than one")
+    );
+}
+
+#[test]
+fn a_film_waits_and_the_following_ordinary_song_is_sent() {
+    let mut rig = Rig::new(2);
+    rig.take
+        .files
+        .get_mut(std::path::Path::new("workings/1/working.toml"))
+        .unwrap()
+        .push_str(&format!(
+            "\n[film]\nsha256 = '{}'\nbytes = 1\nmaster_sha256 = '{}'\nmap_sha256 = '{}'\n",
+            "a".repeat(64),
+            "b".repeat(64),
+            "c".repeat(64)
+        ));
+    rig.take
+        .files
+        .remove(std::path::Path::new("workings/1/release/youtube.json"));
+    rig.take
+        .files
+        .insert("workings/1/release/film.json".into(), "{}".into());
+    assert!(matches!(rig.run(), Ended::Ran));
+    assert_eq!(rig.channel.sends, 1);
+    assert_eq!(rig.channel.videos[0].title, "Song 2");
+    assert_eq!(rig.framer.inputs.borrow().len(), 1);
+    assert_eq!(rig.ledger().songs[&address(1)].state, State::Waiting);
+}
+
+#[test]
 fn a_song_that_waits_does_not_hold_the_songs_after_it() {
     let mut rig = Rig::new(2);
     let twin = rig
