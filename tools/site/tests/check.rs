@@ -1592,6 +1592,19 @@ fn a_kept_address_and_a_wishs_are_each_one_of_a_kind_on_their_page() {
         Vec::<String>::new()
     );
     let at = "site/wheel/0-hub.toml: Water";
+    // A kept address is no prose, and a Workings heading renamed keeps its
+    // own.
+    assert_eq!(
+        found("{#zorp}\n\nIts claim.\n\n{#workings}\n\n## Castings\n\nIts text.\n"),
+        Vec::<String>::new()
+    );
+    // One block takes one address.
+    assert_eq!(
+        found("{#a}\n\n{#b}\n\nIts claim.\n"),
+        [format!(
+            "{at}: the kept address #a opens with a letter, holds only a to z, digits, and hyphens, and stands over a heading or a paragraph"
+        )]
+    );
     // A wish's address, a section's, and the site's own.
     for address in ["still-water", "a-ring", "main"] {
         assert_eq!(

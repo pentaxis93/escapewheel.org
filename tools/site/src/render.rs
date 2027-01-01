@@ -3617,7 +3617,7 @@ fn station_page(
     let line = &destination.compact;
     let h1 = escape(title);
     let wrong = |e: String| format!("site/wheel/{}.toml: {title}: {e}", place.part.stem);
-    let (head, lead, text, body) = match place.station.primer() {
+    let (head, lead, text) = match place.station.primer() {
         Some((own, rest)) => {
             let lead = format!("[{own}]({up})");
             let place = markdown::render(&lead).map_err(wrong)?;
@@ -3628,7 +3628,6 @@ fn station_page(
                 ),
                 lead,
                 rest,
-                markdown::render(rest),
             )
         }
         None => (
@@ -3639,64 +3638,48 @@ fn station_page(
             ),
             format!("[{label}]({up})\n\n{line}"),
             text,
-            markdown::render_linked(text, links),
         ),
     };
+    // The lines that keep addresses are no part of what is shown.
+    let read = markdown::addressed(text);
+    let text = read.text.as_str();
+    let body = if place.station.primer().is_some() {
+        markdown::render(text)
+    } else {
+        markdown::render_linked(text, links)
+    };
     let body = body.map_err(wrong)?;
-    let wishes = source::wishes(text);
-    let kept = markdown::kept(text);
-    let section = |words: &str| source::section_address(words, &wishes, &kept);
-    let heading_ids: Vec<_> = markdown::headings(text)
-        .iter()
-        .filter(|(level, _)| matches!(level, 2 | 3))
-        .map(|(_, words)| section(words))
-        .collect();
+    let wishes = source::wishes(&read);
+    let heading_ids = source::sections(&read, &wishes);
     let body = with_ids(&body, &HEADINGS, heading_ids.iter().cloned().map(Some));
     let wish_ids = wishes.iter().map(|w| w.as_ref().map(|(_, id)| id.clone()));
-    let mut body = with_ids(&body, &["<blockquote>"], wish_ids);
-    // A line that keeps an address is not shown. A heading below it has the
-    // address already; a paragraph takes it here.
-    for kept in &kept {
-        let line = format!("<p>{{#{}}}</p>\n", kept.address);
-        if let Some(at) = body.find(&line) {
-            body.replace_range(at..at + line.len(), "");
-            if body[at..].starts_with("<p>") {
-                body.insert_str(at + "<p".len(), &format!(" id=\"{}\"", kept.address));
-            }
-        }
-    }
+    let body = with_ids(&body, &["<blockquote>"], wish_ids);
+    let body = with_ids(&body, &["<p>"], read.paragraphs.iter().cloned());
     let mut html = format!(
         "<article class=\"part-page\">\n<header class=\"part-head\">{head}</header>\n<div class=\"telling\">\n{body}</div>\n",
     );
-    // The twin gives each address whole, over what it leads to: in place of
-    // each line that keeps one, and over each wish's line and each other
-    // section's heading.
+    // The twin gives each address whole, over what it leads to: where a line
+    // kept one, over each wish's line, and over each other section's heading.
     let anchor = |id: &str| format!("<a id=\"{id}\" href=\"{url}#{id}\"></a>");
-    let mut set: Vec<_> = kept
+    let over = |id: &str| format!("{}\n\n", anchor(id));
+    let mut anchors: Vec<_> = read
+        .kept
         .iter()
-        .map(|kept| {
-            let end = kept.line.start + text[kept.line.clone()].trim_end().len();
-            (kept.line.start..end, anchor(kept.address))
-        })
+        .map(|kept| (kept.at, anchor(&kept.address)))
+        .chain(wishes.iter().flatten().map(|(at, id)| (*at, over(id))))
         .chain(
-            wishes
+            read.headings
                 .iter()
-                .flatten()
-                .map(|(at, id)| (*at..*at, format!("{}\n\n", anchor(id)))),
+                .zip(&heading_ids)
+                .filter(|(heading, _)| heading.kept.is_none())
+                .map(|(heading, id)| (heading.at, over(id))),
         )
         .collect();
-    set.sort_by_key(|(range, _)| range.start);
+    anchors.sort_by_key(|(at, _)| *at);
     let mut addressed = text.to_owned();
-    for (range, anchor) in set.into_iter().rev() {
-        addressed.replace_range(range, &anchor);
+    for (at, anchor) in anchors.into_iter().rev() {
+        addressed.insert_str(at, &anchor);
     }
-    let addressed = markdown::over_headings(&addressed, |words| {
-        if kept.iter().any(|k| k.heading.as_deref() == Some(words)) {
-            String::new()
-        } else {
-            format!("{}\n\n", anchor(&section(words)))
-        }
-    });
     let mut md = twin::page(title, &format!("{lead}\n\n{addressed}"));
     // The workings that the text does not list itself.
     let linked = markdown::links(text);
@@ -3706,7 +3689,10 @@ fn station_page(
         !told(entry) || !answer_to(entries, entry.pictured()).is_none_or(told)
     });
     let active = checked.first_sequence.is_some();
-    let authored_workings = heading_ids.iter().any(|id| id == "workings");
+    let authored_workings = heading_ids
+        .iter()
+        .chain(read.paragraphs.iter().flatten())
+        .any(|id| id == "workings");
     let has_workings = !workings.is_empty();
     if has_workings {
         if active && !authored_workings {

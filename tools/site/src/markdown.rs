@@ -551,113 +551,148 @@ pub fn headings(text: &str) -> Vec<(u8, String)> {
     out
 }
 
-/// Each block quote of `text` in the order they open: for one that stands in
-/// no other block, where it starts and its words.
-#[must_use]
-pub fn block_quotes(text: &str) -> Vec<Option<(usize, String)>> {
-    let mut out = Vec::new();
-    let mut depth = 0_usize;
-    for (event, range) in Parser::new_ext(text, Options::empty()).into_offset_iter() {
-        match event {
-            Event::Start(tag) => {
-                if matches!(tag, Tag::BlockQuote(_)) {
-                    out.push((depth == 0).then(|| (range.start, quotes(&text[range]).concat())));
-                }
-                depth += 1;
-            }
-            Event::End(_) => depth -= 1,
-            _ => {}
-        }
-    }
-    out
+/// A station's text, read for everything on its page that an address stands
+/// on. A line `{#the-address}` alone keeps an address for the heading or the
+/// paragraph below it, and is no part of the text.
+pub struct Addressed {
+    /// The text without those lines.
+    pub text: String,
+    /// The addresses kept, in order.
+    pub kept: Vec<Kept>,
+    /// Each heading of level 2 or 3, in order.
+    pub headings: Vec<Heading>,
+    /// The address kept for each paragraph, in order.
+    pub paragraphs: Vec<Option<String>>,
+    /// Each block quote in the order they open: for one that stands in no
+    /// other block, where it starts and the words of its first line.
+    pub quotes: Vec<Option<(usize, String)>>,
 }
 
-/// An address that a text keeps for what it leads to, as the line
-/// `{#the-address}` alone above it.
-pub struct Kept<'a> {
-    /// Where its line stands in the text.
-    pub line: Range<usize>,
-    pub address: &'a str,
-    /// Whether a heading or a paragraph follows it, to take the address.
+/// An address that a text keeps.
+pub struct Kept {
+    /// Where its line stood in the text that is left.
+    pub at: usize,
+    pub address: String,
+    /// Whether a heading or a paragraph below its line takes it.
     pub leads: bool,
-    /// The words of the heading that follows it, if one does.
-    pub heading: Option<String>,
 }
 
-/// The addresses that `text` keeps, in its order.
+/// A heading of a station's text.
+pub struct Heading {
+    /// Where it starts in the text that is left.
+    pub at: usize,
+    pub words: String,
+    /// The address kept for it.
+    pub kept: Option<String>,
+}
+
+/// `source`, read for its addresses. What an address stands on is found by
+/// its place, never by its words.
 #[must_use]
-pub fn kept(text: &str) -> Vec<Kept<'_>> {
-    // Each block that stands in no other.
-    let mut blocks = Vec::new();
+pub fn addressed(source: &str) -> Addressed {
+    let mut text = String::with_capacity(source.len());
+    let mut kept = Vec::new();
+    let mut from = 0;
     let mut depth = 0_usize;
-    for (event, range) in Parser::new_ext(text, Options::empty()).into_offset_iter() {
+    for (event, range) in Parser::new_ext(source, Options::empty()).into_offset_iter() {
         match event {
             Event::Start(tag) => {
-                if depth == 0 {
-                    // A page gives ids to its headings of level 2 and 3.
-                    let takes = matches!(
-                        tag,
-                        Tag::Paragraph
-                            | Tag::Heading {
-                                level: HeadingLevel::H2 | HeadingLevel::H3,
-                                ..
-                            }
-                    );
-                    blocks.push((range, takes));
+                let line = source[range.clone()].trim_end_matches('\n');
+                let address = line
+                    .trim_end()
+                    .strip_prefix("{#")
+                    .and_then(|rest| rest.strip_suffix('}'));
+                if depth == 0
+                    && tag == Tag::Paragraph
+                    && let Some(address) = address
+                {
+                    // The whole line goes, with whatever follows the brace.
+                    text.push_str(&source[from..range.start]);
+                    kept.push(Kept {
+                        at: text.len(),
+                        address: address.to_owned(),
+                        leads: false,
+                    });
+                    from = range.start + line.len();
                 }
                 depth += 1;
             }
             Event::End(_) => depth -= 1,
-            _ if depth == 0 => blocks.push((range, false)),
             _ => {}
         }
     }
-    let address = |range: &Range<usize>| {
-        text[range.clone()]
-            .trim_end()
-            .strip_prefix("{#")
-            .and_then(|rest| rest.strip_suffix('}'))
-    };
-    let mut out = Vec::new();
-    for (at, (line, _)) in blocks.iter().enumerate() {
-        let Some(found) = address(line) else {
-            continue;
-        };
-        // One address to a block: another such line is nothing to lead to.
-        let below = blocks
-            .get(at + 1)
-            .filter(|(range, takes)| *takes && address(range).is_none());
-        out.push(Kept {
-            line: line.clone(),
-            address: found,
-            leads: below.is_some(),
-            heading: below
-                .and_then(|(range, _)| headings(&text[range.clone()]).pop())
-                .map(|(_, words)| words),
-        });
-    }
-    out
-}
+    text.push_str(&source[from..]);
 
-/// `text` with what `over` makes of the words of each heading of level 2 or
-/// 3 set above it.
-#[must_use]
-pub fn over_headings(text: &str, over: impl Fn(&str) -> String) -> String {
-    let mut out = String::with_capacity(text.len());
-    let mut from = 0;
-    for (event, range) in Parser::new_ext(text, Options::empty()).into_offset_iter() {
-        if let Event::Start(Tag::Heading { level, .. }) = event
-            && matches!(level as u8, 2 | 3)
-        {
-            out.push_str(&text[from..range.start]);
-            for (_, words) in headings(&text[range.clone()]) {
-                out.push_str(&over(&words));
+    let mut words = headings(&text)
+        .into_iter()
+        .filter(|(level, _)| matches!(level, 2 | 3));
+    let (mut titles, mut paragraphs, mut quotes) = (Vec::new(), Vec::new(), Vec::new());
+    let mut depth = 0_usize;
+    // The kept addresses passed, and the quote whose first line is being read.
+    let mut passed = 0;
+    let mut reading: Option<usize> = None;
+    for (event, range) in Parser::new_ext(&text, Options::empty()).into_offset_iter() {
+        // An address is for the first block that opens below its line, and of
+        // two lines above one block, the nearer.
+        let mut above = None;
+        if depth == 0 && !matches!(event, Event::End(_)) {
+            while kept.get(passed).is_some_and(|k| k.at <= range.start) {
+                above = Some(passed);
+                passed += 1;
             }
-            from = range.start;
+        }
+        let mut take = || {
+            let kept = &mut kept[above?];
+            kept.leads = true;
+            Some(kept.address.clone())
+        };
+        match event {
+            Event::Start(tag) => {
+                match tag {
+                    Tag::Heading {
+                        level: HeadingLevel::H2 | HeadingLevel::H3,
+                        ..
+                    } => titles.extend(words.next().map(|(_, words)| Heading {
+                        at: range.start,
+                        words,
+                        kept: take(),
+                    })),
+                    Tag::Paragraph => paragraphs.push(take()),
+                    Tag::BlockQuote(_) => {
+                        if depth == 0 {
+                            reading = Some(quotes.len());
+                        }
+                        quotes.push((depth == 0).then(|| (range.start, String::new())));
+                    }
+                    _ => {}
+                }
+                depth += 1;
+            }
+            Event::End(end) => {
+                depth -= 1;
+                if matches!(
+                    end,
+                    TagEnd::Paragraph | TagEnd::Heading(_) | TagEnd::BlockQuote(_)
+                ) {
+                    reading = None;
+                }
+            }
+            Event::Text(words) | Event::Code(words) => {
+                if let Some((_, line)) = reading.and_then(|at| quotes[at].as_mut()) {
+                    line.push_str(&words);
+                }
+            }
+            Event::SoftBreak | Event::HardBreak => reading = None,
+            _ => {}
         }
     }
-    out.push_str(&text[from..]);
-    out
+    Addressed {
+        text,
+        kept,
+        headings: titles,
+        paragraphs,
+        quotes,
+    }
 }
 
 /// `text`'s events, once it is known to hold no raw HTML, no image and no

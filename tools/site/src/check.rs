@@ -128,7 +128,7 @@ pub fn texts(root: &Path) -> Vec<Text> {
             if let Some(text) = &station.text {
                 add(
                     format!("{at}: the account of {}", station.name),
-                    text,
+                    &markdown::addressed(text).text,
                     true,
                     Elsewhere,
                 );
@@ -1894,7 +1894,8 @@ fn told(at: &str, station: &Station, seq: u32, problems: &mut Vec<String>) {
                     ));
                 }
             }
-            for (_, address) in source::wishes(rest).into_iter().flatten() {
+            let wishes = source::wishes(&markdown::addressed(rest));
+            for (_, address) in wishes.into_iter().flatten() {
                 if !is_address(&address) {
                     problems.push(format!(
                         "{at}: a wish of {}'s would stand at #{address}; an address opens with a letter and holds only a to z, digits, and hyphens",
@@ -1935,9 +1936,9 @@ fn kept_addresses(parts: &[Part], insights: &Insights, problems: &mut Vec<String
                 continue;
             };
             let at = format!("site/wheel/{}.toml: {}", part.stem, station.name);
-            let kept = markdown::kept(text);
-            if text.matches("{#").count() != kept.len()
-                || (!kept.is_empty() && station.primer().is_none())
+            let read = markdown::addressed(text);
+            if text.matches("{#").count() != read.kept.len()
+                || (!read.kept.is_empty() && station.primer().is_none())
             {
                 problems.push(format!(
                     "{at}: a kept address is a line of its own, {{#the-address}}, in a primer"
@@ -1945,18 +1946,17 @@ fn kept_addresses(parts: &[Part], insights: &Insights, problems: &mut Vec<String
             }
             // The ids the page holds without them: the site's own, each
             // wish's, each other section's, and each insight's that stands
-            // here.
-            let wishes = source::wishes(text);
-            let mut taken: BTreeSet<String> = ["main", "workings"]
-                .map(str::to_owned)
-                .into_iter()
-                .collect();
+            // here. The site's list of workings leaves its id to a text that
+            // takes it.
+            let wishes = source::wishes(&read);
+            let mut taken = BTreeSet::from(["main".to_owned()]);
             taken.extend(wishes.iter().flatten().map(|(_, id)| id.clone()));
             taken.extend(
-                markdown::headings(text)
+                read.headings
                     .iter()
-                    .filter(|(_, words)| !kept.iter().any(|k| k.heading.as_deref() == Some(words)))
-                    .map(|(_, words)| source::section_address(words, &wishes, &kept)),
+                    .zip(source::sections(&read, &wishes))
+                    .filter(|(heading, _)| heading.kept.is_none())
+                    .map(|(_, address)| address),
             );
             let home = Home::Station(station.slug());
             taken.extend(
@@ -1965,13 +1965,13 @@ fn kept_addresses(parts: &[Part], insights: &Insights, problems: &mut Vec<String
                     .filter(|insight| insight.home == home)
                     .map(|insight| insight.id.clone()),
             );
-            for kept in kept {
+            for kept in read.kept {
                 let address = kept.address;
-                if !is_address(address) || !kept.leads {
+                if !is_address(&address) || !kept.leads {
                     problems.push(format!(
                         "{at}: the kept address #{address} opens with a letter, holds only a to z, digits, and hyphens, and stands over a heading or a paragraph"
                     ));
-                } else if !taken.insert(address.to_owned()) {
+                } else if !taken.insert(address.clone()) {
                     problems.push(format!(
                         "{at}: the kept address #{address} is another id on its page"
                     ));

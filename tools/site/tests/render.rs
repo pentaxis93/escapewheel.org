@@ -2210,6 +2210,64 @@ fn a_wishs_words_lead_to_its_line_whatever_its_heading_says() {
 }
 
 #[test]
+fn a_kept_address_stands_by_its_place_and_never_shows() {
+    let pages = |body: &str| {
+        let s = primer(&format!(
+            "# Banishing\n\n*№ 0 · The Hub, the first*\n\n{body}"
+        ));
+        let dir = tempfile::tempdir().unwrap();
+        let out = dir.path().join("out");
+        rendered(s.path(), &out, false);
+        let read = |file: &str| fs::read_to_string(out.join(file)).unwrap();
+        let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
+        let (html, md) = (
+            read("wheel/stations/banishing/index.html"),
+            read("wheel/stations/banishing/index.md"),
+        );
+        for page in [&html, &md, &index] {
+            assert!(!page.contains("{#"), "{page}");
+        }
+        (html, md)
+    };
+    let anchor = |id: &str| {
+        format!(
+            "<a id=\"{id}\" href=\"https://escapewheel.org/wheel/stations/banishing/#{id}\"></a>"
+        )
+    };
+    let stands = |md: &str, id: &str, under: &str| {
+        let expected = format!("\n\n{}\n\n{under}\n", anchor(id));
+        assert!(md.contains(&expected), "{expected} in {md}");
+        assert_eq!(md.matches(&format!("<a id=\"{id}\"")).count(), 1, "{md}");
+    };
+    // A space that does not break, after the line.
+    let (html, md) = pages("{#opening}\u{a0}\n\nIts claim.\n");
+    assert!(html.contains("<p id=\"opening\">Its claim.</p>"), "{html}");
+    assert!(!html.contains("<p>\u{a0}</p>"), "{html}");
+    stands(&md, "opening", "Its claim.");
+    // One of two headings of the same words, and one whose words are a link
+    // defined elsewhere in the text.
+    let (html, md) = pages(
+        "{#first}\n\n## 1 · Twice\n\nOne.\n\n## 2 · Twice\n\nTwo.\n\n{#still}\n\n## [Still Water][water]\n\n## [Far Shore][water]\n\n[water]: https://example.org/water\n",
+    );
+    for expected in [
+        "<h2 id=\"first\">1 · Twice</h2>",
+        "<h2 id=\"twice\">2 · Twice</h2>",
+        "<h2 id=\"still\"><a href=\"https://example.org/water\">Still Water</a></h2>",
+        "<h2 id=\"far-shore\">",
+    ] {
+        assert!(html.contains(expected), "{expected} in {html}");
+    }
+    stands(&md, "first", "## 1 · Twice");
+    stands(&md, "twice", "## 2 · Twice");
+    stands(&md, "still", "## [Still Water][water]");
+    stands(&md, "far-shore", "## [Far Shore][water]");
+    // A note in a wish's quote is no part of its address.
+    let (html, md) = pages("> THIS MY WISH STILL WATER\n> A note about it.\n");
+    assert!(html.contains("<blockquote id=\"still-water\">"), "{html}");
+    stands(&md, "still-water", "> THIS MY WISH STILL WATER");
+}
+
+#[test]
 fn a_primer_that_lists_every_working_gets_no_second_list_until_one_is_answered() {
     let s = primer(&format!("{PRIMER}- [#2 Panthera](/entries/panthera/)\n"));
     let page = || {
