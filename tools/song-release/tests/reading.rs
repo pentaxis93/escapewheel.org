@@ -503,8 +503,11 @@ fn film_package_names_and_declarations_hold_the_matching_entry() {
         "empty",
         "absent",
         "nonregular",
+        "symlink",
         "unreadable",
         "orphan",
+        "ordinary-double",
+        "ordinary-dangling",
         "double",
         "complete",
         "wrong-type",
@@ -516,36 +519,46 @@ fn film_package_names_and_declarations_hold_the_matching_entry() {
         let mut text =
             include_str!("fixtures/working/workings/made-up-one/working.toml").to_owned();
         match case {
-            "orphan" => (),
+            "orphan" | "ordinary-double" | "ordinary-dangling" => (),
             "wrong-type" => text = format!("film = 3\n{text}"),
-            "complete" => text.push_str(&format!(
+            "empty" => text.push_str("\n[film]\n"),
+            _ => text.push_str(&format!(
                 "\n[film]\nsha256 = '{}'\nbytes = 1\nmaster_sha256 = '{}'\nmap_sha256 = '{}'\n",
                 "a".repeat(64),
                 "d".repeat(64),
                 "c".repeat(64)
             )),
-            _ => text.push_str("\n[film]\n"),
         }
         fs::write(folder.join("working.toml"), text).unwrap();
         match case {
             "absent" => (),
             "nonregular" => fs::create_dir(release.join("film.json")).unwrap(),
-            "unreadable" => symlink("missing", release.join("film.json")).unwrap(),
+            "symlink" => {
+                fs::write(release.join("target.json"), "{}").unwrap();
+                symlink("target.json", release.join("film.json")).unwrap();
+            }
+            "unreadable" => fs::write(release.join("film.json"), [0xff]).unwrap(),
+            "ordinary-dangling" => symlink("missing", release.join("film.json")).unwrap(),
             _ => fs::write(release.join("film.json"), "{}").unwrap(),
         }
         if case == "double" {
             symlink("missing", release.join("youtube.json")).unwrap();
         }
+        if matches!(case, "ordinary-double" | "ordinary-dangling") {
+            fs::write(release.join("youtube.json"), JSON).unwrap();
+        }
         let ws = working::workings(tmp.path()).unwrap();
         let reason = working::matching(&ws, &"b".repeat(64)).unwrap_err();
-        assert_eq!(
-            reason.check,
-            if case == "orphan" { "package" } else { "film" },
-            "{case}"
-        );
-        if case == "complete" {
-            assert!(reason.why.contains("waits for release"));
-        }
+        let (check, why) = match case {
+            "orphan" | "ordinary-double" | "ordinary-dangling" => {
+                ("package", "no readable unconflicted package")
+            }
+            "empty" | "wrong-type" => ("film", "unfinished or invalid"),
+            "complete" => ("film", "waits for release"),
+            _ => ("film", "missing, unreadable, or conflicts"),
+        };
+        assert_eq!(reason.check, check, "{case}");
+        assert!(reason.why.contains(why), "{case}: {}", reason.why);
     }
 }
 
