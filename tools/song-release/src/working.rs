@@ -23,7 +23,7 @@ pub struct Working {
     film_regular: bool,
 }
 
-/// Read only working.toml and release/youtube.json, retaining no folder name.
+/// Read working metadata and its release package, retaining no folder name.
 pub fn workings(taken: &Path) -> Result<Vec<Working>, &'static str> {
     let unreadable = "The workings could not be read.";
     let folders = fs::read_dir(taken.join("workings")).map_err(|_| unreadable)?;
@@ -51,11 +51,19 @@ pub fn workings(taken: &Path) -> Result<Vec<Working>, &'static str> {
         let film_package = present(&film_meta);
         let youtube_present = present(&youtube_meta);
         let film_regular = film_meta.as_ref().is_ok_and(|m| m.is_file());
+        let film_contents = if film_regular {
+            fs::read_to_string(&film_path).ok()
+        } else {
+            None
+        };
+        let film_readable = film_contents.is_some();
         workings.push(Working {
             mp3: mp3.into(),
             master: song.get("master").cloned().and_then(|v| v.try_into().ok()),
             cover: song.get("cover").cloned().and_then(|v| v.try_into().ok()),
-            package: if youtube_meta.as_ref().is_ok_and(|m| m.is_file()) {
+            package: if document.get("film").is_some() {
+                film_contents
+            } else if youtube_meta.as_ref().is_ok_and(|m| m.is_file()) {
                 fs::read_to_string(youtube_path).ok()
             } else {
                 None
@@ -63,7 +71,7 @@ pub fn workings(taken: &Path) -> Result<Vec<Working>, &'static str> {
             film: document.get("film").cloned(),
             film_package,
             youtube_present,
-            film_regular: film_regular && fs::read_to_string(film_path).is_ok(),
+            film_regular: film_readable,
         });
     }
     Ok(workings)

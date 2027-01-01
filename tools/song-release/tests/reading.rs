@@ -598,5 +598,6 @@ fn a_complete_film_package_is_selected_for_release_checks() {
     fs::write(folder.join("working.toml"), text).unwrap();
     fs::write(folder.join("release/film.json"), JSON).unwrap();
     let workings = working::workings(tmp.path()).unwrap();
-    assert!(working::matching(&workings, &"b".repeat(64)).is_ok());
+    let selected = working::matching(&workings, &"b".repeat(64)).unwrap();
+    assert_eq!(selected.package.as_deref(), Some(JSON));
 }
