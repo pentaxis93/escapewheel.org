@@ -509,7 +509,6 @@ fn film_package_names_and_declarations_hold_the_matching_entry() {
         "ordinary-double",
         "ordinary-dangling",
         "double",
-        "complete",
         "wrong-type",
     ] {
         let tmp = tempfile::tempdir().unwrap();
@@ -554,7 +553,6 @@ fn film_package_names_and_declarations_hold_the_matching_entry() {
                 ("package", "no readable unconflicted package")
             }
             "empty" | "wrong-type" => ("film", "unfinished or invalid"),
-            "complete" => ("film", "waits for release"),
             _ => ("film", "missing, unreadable, or conflicts"),
         };
         assert_eq!(reason.check, check, "{case}");
@@ -583,4 +581,22 @@ fn unrelated_bad_film_does_not_hide_a_unique_match() {
     }
     let ws = working::workings(tmp.path()).unwrap();
     assert!(working::matching(&ws, &"b".repeat(64)).is_ok());
+}
+
+#[test]
+fn a_complete_film_package_is_selected_for_release_checks() {
+    let tmp = tempfile::tempdir().unwrap();
+    let folder = tmp.path().join("workings/one");
+    fs::create_dir_all(folder.join("release")).unwrap();
+    let text = format!(
+        "{}\n[film]\nsha256 = '{}'\nbytes = 1\nmaster_sha256 = '{}'\nmap_sha256 = '{}'\n",
+        include_str!("fixtures/working/workings/made-up-one/working.toml"),
+        "a".repeat(64),
+        "d".repeat(64),
+        "c".repeat(64),
+    );
+    fs::write(folder.join("working.toml"), text).unwrap();
+    fs::write(folder.join("release/film.json"), JSON).unwrap();
+    let workings = working::workings(tmp.path()).unwrap();
+    assert!(working::matching(&workings, &"b".repeat(64)).is_ok());
 }

@@ -410,6 +410,12 @@ impl Run<'_, '_> {
     ) -> Result<(), Failure> {
         let checked = (|| {
             let working = working::matching(workings, &live.mp3)?;
+            if working.film.is_some() {
+                return Err(Wait {
+                    check: "film",
+                    why: "The film waits for release.".into(),
+                });
+            }
             let bytes = working.package.as_deref().unwrap();
             let package = package::read(bytes)?;
             package::limits(&package)?;

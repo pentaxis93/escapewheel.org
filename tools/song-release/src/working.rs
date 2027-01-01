@@ -95,10 +95,7 @@ pub fn matching<'a>(workings: &'a [Working], mp3: &str) -> Result<&'a Working, W
                 why: "The film is unfinished or invalid.".into(),
             });
         }
-        return Err(Wait {
-            check: "film",
-            why: "The film waits for release.".into(),
-        });
+        return Ok(working);
     }
     if working.film_package || working.package.is_none() {
         return Err(Wait {
