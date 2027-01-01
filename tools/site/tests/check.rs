@@ -1637,12 +1637,32 @@ fn a_kept_address_and_a_wishs_are_each_one_of_a_kind_on_their_page() {
             "{line}"
         );
     }
-    // Written into a line of the text, it would be shown.
+    // Written into a line of the text, it would be shown; and without it, an
+    // indented line would pass into the list above.
+    for text in [
+        "{#a}\nIts claim.\n",
+        "- An item.\n\n{#a}\n\n  Its claim.\n\n## Its text\n",
+    ] {
+        assert_eq!(
+            found(text),
+            [format!(
+                "{at}: a kept address is a line of its own, {{#the-address}}, in a primer, and the line it stands over is not indented"
+            )],
+            "{text}"
+        );
+    }
+    // A wish that ran on, in its quote or past it, and one with a note apart.
+    for below in ["> WATER", "WATER", "> A note."] {
+        assert_eq!(
+            found(&format!("> THIS MY WISH STILL\n{below}\n")),
+            [format!(
+                "site/wheel/0-hub.toml: Water's wish at #still is one line, and what follows it, {below}, comes after a blank line"
+            )]
+        );
+    }
     assert_eq!(
-        found("{#a}\nIts claim.\n"),
-        [format!(
-            "{at}: a kept address is a line of its own, {{#the-address}}, in a primer"
-        )]
+        found("> THIS MY WISH STILL WATER\n>\n> A note.\n"),
+        Vec::<String>::new()
     );
     assert_eq!(
         found("> THIS MY WISH 3 RINGS\n"),

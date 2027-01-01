@@ -2247,22 +2247,22 @@ fn a_kept_address_stands_by_its_place_and_never_shows() {
     // One of two headings of the same words, and one whose words are a link
     // defined elsewhere in the text.
     let (html, md) = pages(
-        "{#first}\n\n## 1 · Twice\n\nOne.\n\n## 2 · Twice\n\nTwo.\n\n{#still}\n\n## [Still Water][water]\n\n## [Far Shore][water]\n\n[water]: https://example.org/water\n",
+        "{#first}\n\n## Twice\n\nOne.\n\n## Twice\n\nTwo.\n\n{#still}\n\n## [Still Water][water]\n\n## [Far Shore][water]\n\n[water]: https://example.org/water\n",
     );
     for expected in [
-        "<h2 id=\"first\">1 · Twice</h2>",
-        "<h2 id=\"twice\">2 · Twice</h2>",
+        "<h2 id=\"first\">Twice</h2>",
+        "<h2 id=\"twice\">Twice</h2>",
         "<h2 id=\"still\"><a href=\"https://example.org/water\">Still Water</a></h2>",
         "<h2 id=\"far-shore\">",
     ] {
         assert!(html.contains(expected), "{expected} in {html}");
     }
-    stands(&md, "first", "## 1 · Twice");
-    stands(&md, "twice", "## 2 · Twice");
+    stands(&md, "first", "## Twice");
+    stands(&md, "twice", "## Twice");
     stands(&md, "still", "## [Still Water][water]");
     stands(&md, "far-shore", "## [Far Shore][water]");
     // A note in a wish's quote is no part of its address.
-    let (html, md) = pages("> THIS MY WISH STILL WATER\n> A note about it.\n");
+    let (html, md) = pages("> THIS MY WISH STILL WATER\n>\n> A note about it.\n");
     assert!(html.contains("<blockquote id=\"still-water\">"), "{html}");
     stands(&md, "still-water", "> THIS MY WISH STILL WATER");
 }

@@ -717,13 +717,15 @@ no code changes. Its form:
   phrase for each is hard enough to find.
 - The words after `THIS MY WISH` make an address that leads to the wish's own
   line, as `/wheel/stations/banishing/#only-what-belongs`. No heading moves it.
+  The wish is one line, and anything after it in its quote follows a line of
+  `>` alone.
 - A section's address is its heading's name without the number. Where a wish
   has those words, the address is the wish's, and the section's is the one the
   text keeps for it, or else the name with `-section`. The twin gives each
   address above what it leads to.
 - An address already published is kept by a line of its own,
   `{#the-address}`, with a blank line after it, above the heading or the
-  paragraph it is to lead to:
+  paragraph it is to lead to, which is not indented:
 
   ```markdown
   {#cleared-within-for-the-good}

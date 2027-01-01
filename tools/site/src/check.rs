@@ -1894,8 +1894,17 @@ fn told(at: &str, station: &Station, seq: u32, problems: &mut Vec<String>) {
                     ));
                 }
             }
-            let wishes = source::wishes(&markdown::addressed(rest));
-            for (_, address) in wishes.into_iter().flatten() {
+            let read = markdown::addressed(rest);
+            for (place, address) in source::wishes(&read).into_iter().flatten() {
+                // A wish that ran on would lose its later words from its
+                // address.
+                let below = read.text[place..].lines().nth(1).unwrap_or_default();
+                if !below.trim_matches(['>', ' ', '\t']).is_empty() {
+                    problems.push(format!(
+                        "{at}: {}'s wish at #{address} is one line, and what follows it, {below}, comes after a blank line",
+                        station.name
+                    ));
+                }
                 if !is_address(&address) {
                     problems.push(format!(
                         "{at}: a wish of {}'s would stand at #{address}; an address opens with a letter and holds only a to z, digits, and hyphens",
@@ -1941,7 +1950,7 @@ fn kept_addresses(parts: &[Part], insights: &Insights, problems: &mut Vec<String
                 || (!read.kept.is_empty() && station.primer().is_none())
             {
                 problems.push(format!(
-                    "{at}: a kept address is a line of its own, {{#the-address}}, in a primer"
+                    "{at}: a kept address is a line of its own, {{#the-address}}, in a primer, and the line it stands over is not indented"
                 ));
             }
             // The ids the page holds without them: the site's own, each

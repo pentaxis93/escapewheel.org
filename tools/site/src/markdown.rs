@@ -602,8 +602,15 @@ pub fn addressed(source: &str) -> Addressed {
                     .trim_end()
                     .strip_prefix("{#")
                     .and_then(|rest| rest.strip_suffix('}'));
+                // Without the line, an indented line below it could pass into
+                // a list above it, so there the line keeps no address.
+                let indented = source[range.end..]
+                    .lines()
+                    .find(|below| !below.trim_ascii().is_empty())
+                    .is_some_and(|below| below.starts_with([' ', '\t']));
                 if depth == 0
                     && tag == Tag::Paragraph
+                    && !indented
                     && let Some(address) = address
                 {
                     // The whole line goes, with whatever follows the brace.
