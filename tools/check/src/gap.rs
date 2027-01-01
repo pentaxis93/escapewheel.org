@@ -75,14 +75,18 @@ pub fn sources_in(text: &str) -> Vec<String> {
         .collect()
 }
 
+/// Whether a bracketed name has a data source's form: capitals, three or more.
+/// Another name is a Reference's, a Parameter's, or prose.
+pub fn is_source(name: &str) -> bool {
+    let root = name.split('.').next().unwrap_or(name);
+    root.len() >= 3 && !root.contains(|c: char| c.is_ascii_lowercase())
+}
+
 /// `carried` names every image and font the face carries, as `image: seal`.
 pub fn check(xml: &str, coverage: &Coverage, carried: &BTreeSet<String>) -> Result<Report, String> {
     let doc = roxmltree::Document::parse(xml)
         .map_err(|e| format!("the face's XML does not parse: {e}"))?;
     let named = |name: &str| coverage.identifiers.contains(name);
-    // Every source is in capitals: another word of the renderer's code, such as
-    // an element's name, is none.
-    let known = |root: &str| named(root) && !root.contains(|c: char| c.is_ascii_lowercase());
     let mut report = Report::default();
     for node in doc.descendants() {
         let mut expressions = vec![node.text().filter(|_| node.is_text()).unwrap_or("")];
@@ -123,7 +127,7 @@ pub fn check(xml: &str, coverage: &Coverage, carried: &BTreeSet<String>) -> Resu
             }
             if DEVICE_DATA.iter().any(|d| source.starts_with(d)) {
                 report.notes.insert(format!("device data: {source}"));
-            } else if !known(source.split('.').next().unwrap_or(&source)) {
+            } else if !is_source(&source) || !named(source.split('.').next().unwrap_or(&source)) {
                 report.gaps.insert(format!("source: {source}"));
             }
         }
@@ -154,7 +158,7 @@ mod tests {
     fn report(scene: &str, carried: &[&str]) -> Report {
         let mut coverage = Coverage::default();
         coverage.add_source(
-            "el.tagName === \"Scene\"; WatchFace PartImage PartText Font Text Transform; \
+            "el.tagName === \"Scene\"; WatchFace PartImage PartText Font Text Transform US; \
              resource family value; sources.SECOND_MILLISECOND = 1;",
         );
         let xml = format!("<WatchFace><Scene>{scene}</Scene></WatchFace>");
@@ -177,7 +181,7 @@ mod tests {
     fn what_would_not_be_drawn_is_a_gap() {
         let r = report(
             r#"<Hologram depth="3"/><PartImage resource="seal"/><PartImage resource="serif"/>
-               <Font family="salt"/><Font family=""/><Text>[ORBIT_COUNT] [Text]</Text>"#,
+               <Font family="salt"/><Font family=""/><Text>[ORBIT_COUNT] [Text] [US]</Text>"#,
             &["font: seal", "image: salt"],
         );
         let gaps = [
@@ -188,6 +192,7 @@ mod tests {
             "image: serif",
             "source: ORBIT_COUNT",
             "source: Text",
+            "source: US",
         ];
         assert!(r.gaps.iter().eq(gaps), "{r:?}");
         assert!(r.notes.iter().eq(["attribute: Hologram depth"]), "{r:?}");
