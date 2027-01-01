@@ -3,7 +3,7 @@
 
 use std::collections::BTreeSet;
 
-use crate::gap::{is_source, sources_in};
+use crate::gap::sources_in;
 
 /// Sources whose values are a person's own data, which a capture must not
 /// show. The received families (heart rate, steps, weather, the wrist's
@@ -16,8 +16,8 @@ const PERSONAL: [&str; 3] = ["COMPLICATION", "UNREAD_", "NOTIFICATION"];
 pub struct Report {
     pub complication_slots: usize,
     pub sources: BTreeSet<String>,
-    /// Every text and comment, and every attribute that could be prose: one
-    /// with a space in it that is no expression on a source.
+    /// Every text and comment, and every attribute with a space in it, but for
+    /// an expression on a source where a face keeps its expressions.
     pub texts: BTreeSet<String>,
 }
 
@@ -43,8 +43,10 @@ impl Report {
             }
             for a in node.attributes() {
                 let sources = sources_in(a.value());
-                if !sources.iter().any(|s| is_source(s)) && a.value().contains(char::is_whitespace)
-                {
+                let expression = !sources.is_empty()
+                    && (a.name() == "expression"
+                        || node.has_tag_name("Transform") && a.name() == "value");
+                if !expression && a.value().contains(char::is_whitespace) {
                     self.texts.insert(a.value().to_owned());
                 }
                 self.sources.extend(sources);
@@ -102,15 +104,20 @@ mod tests {
     #[test]
     fn comments_and_prose_attributes_are_texts() {
         let mut r = report(
-            r#"<!-- made for R. Q. --><Metadata key="note" value="For Rosa [Q]"/>
-               <Group name="hands"><Transform value="[SECOND] * 6"/></Group>"#,
+            r#"<!-- made for R. Q. --><Metadata key="note" value="For Rosa [VIP]"/>
+               <Group name="hands"><Transform value="[SECOND] * 6"/></Group>
+               <Transform value="no source"/><Parameter expression="[SECOND] + 1"/>"#,
         );
         r.read(r#"<resources><!-- a note --><string name="a">Salt</string></resources>"#)
             .unwrap();
         assert!(
-            r.texts
-                .iter()
-                .eq(["For Rosa [Q]", "Salt", "a note", "made for R. Q."]),
+            r.texts.iter().eq([
+                "For Rosa [VIP]",
+                "Salt",
+                "a note",
+                "made for R. Q.",
+                "no source"
+            ]),
             "{:?}",
             r.texts
         );

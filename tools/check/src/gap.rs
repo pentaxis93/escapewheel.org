@@ -75,13 +75,6 @@ pub fn sources_in(text: &str) -> Vec<String> {
         .collect()
 }
 
-/// Whether a bracketed name has a data source's form: capitals, three or more.
-/// Another name is a Reference's, a Parameter's, or prose.
-pub fn is_source(name: &str) -> bool {
-    let root = name.split('.').next().unwrap_or(name);
-    root.len() >= 3 && !root.contains(|c: char| c.is_ascii_lowercase())
-}
-
 /// `carried` names every image and font the face carries, as `image: seal`.
 pub fn check(xml: &str, coverage: &Coverage, carried: &BTreeSet<String>) -> Result<Report, String> {
     let doc = roxmltree::Document::parse(xml)
@@ -125,9 +118,15 @@ pub fn check(xml: &str, coverage: &Coverage, carried: &BTreeSet<String>) -> Resu
             {
                 continue;
             }
+            // Every source is three capitals or more: another word of the
+            // renderer's code, such as an element's name, is none.
+            let root = source.split('.').next().unwrap_or(&source);
             if DEVICE_DATA.iter().any(|d| source.starts_with(d)) {
                 report.notes.insert(format!("device data: {source}"));
-            } else if !is_source(&source) || !named(source.split('.').next().unwrap_or(&source)) {
+            } else if root.len() < 3
+                || root.contains(|c: char| c.is_ascii_lowercase())
+                || !named(root)
+            {
                 report.gaps.insert(format!("source: {source}"));
             }
         }
