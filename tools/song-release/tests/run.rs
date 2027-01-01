@@ -274,8 +274,8 @@ fn film_fixture(rig: &mut Rig, n: usize) -> String {
     ]
     .concat();
     let master = hash(&wav);
-    let film_bytes = b"synthetic film";
-    let film = hash(film_bytes);
+    let film_bytes = format!("synthetic film {n}");
+    let film = hash(film_bytes.as_bytes());
     fs::write(
         rig.settings.places.store.join(format!("{master}.wav")),
         &wav,
@@ -283,7 +283,7 @@ fn film_fixture(rig: &mut Rig, n: usize) -> String {
     .unwrap();
     fs::write(
         rig.settings.places.store.join(format!("{film}.mp4")),
-        film_bytes,
+        &film_bytes,
     )
     .unwrap();
     let working = rig
@@ -299,9 +299,10 @@ fn film_fixture(rig: &mut Rig, n: usize) -> String {
         .split('\'')
         .next()
         .unwrap();
-    *working = old
-        .replace(old_hash, &master)
-        .replace("bytes = 18", &format!("bytes = {}", wav.len()));
+    *working = old.replace(old_hash, &master).replace(
+        &format!("bytes = {}", format!("synthetic master {n}").len()),
+        &format!("bytes = {}", wav.len()),
+    );
     working.push_str(&format!(
         "\n[film]\nsha256 = '{film}'\nbytes = {}\nmaster_sha256 = '{master}'\nmap_sha256 = '{}'\n",
         film_bytes.len(),
@@ -354,7 +355,10 @@ fn authorized_film_is_sent_without_framing() {
     assert_eq!(rig.framer.inputs.borrow().len(), 1);
     assert_eq!(
         rig.channel.sent_files[0],
-        (rig.settings.places.store.join(format!("{film}.mp4")), 14)
+        (
+            rig.settings.places.store.join(format!("{film}.mp4")),
+            "synthetic film 1".len() as u64
+        )
     );
     assert!(String::from_utf8_lossy(&rig.lines).contains(&format!(
         "Film send attempt for {} sha256 {film}",
@@ -430,6 +434,29 @@ fn missing_film_permission_does_not_hold_a_following_song() {
 }
 
 #[test]
+fn permission_then_bad_film_sends_a_new_wait_notice() {
+    use std::os::unix::fs::PermissionsExt;
+    let mut rig = Rig::new(1);
+    let film = film_fixture(&mut rig, 1);
+    let permission = rig.settings.places.config.join("film-release.toml");
+    let saved = fs::read(&permission).unwrap();
+    fs::remove_file(&permission).unwrap();
+    rig.run();
+    assert_eq!(rig.mail.sent.borrow().len(), 1);
+    fs::write(&permission, saved).unwrap();
+    fs::set_permissions(&permission, fs::Permissions::from_mode(0o600)).unwrap();
+    fs::write(
+        rig.settings.places.store.join(format!("{film}.mp4")),
+        b"broken",
+    )
+    .unwrap();
+    rig.run();
+    let mails = rig.mail.sent.borrow();
+    assert_eq!(mails.len(), 2);
+    assert!(mails[1].3.contains("kept:"));
+}
+
+#[test]
 fn damaged_media_or_master_and_invalid_probe_hold_the_film() {
     use std::os::unix::fs::PermissionsExt;
     for variant in ["bytes", "digest", "master", "streams", "frames", "duration"] {
@@ -443,15 +470,29 @@ fn damaged_media_or_master_and_invalid_probe_hold_the_film() {
             .unwrap(),
             "digest" => fs::write(
                 rig.settings.places.store.join(format!("{film}.mp4")),
-                b"different film",
+                b"different film!!",
             )
             .unwrap(),
-            "master" => rig
-                .take
-                .files
-                .get_mut(std::path::Path::new("workings/1/working.toml"))
-                .unwrap()
-                .push_str("\n"),
+            "master" => {
+                let working = rig
+                    .take
+                    .files
+                    .get_mut(std::path::Path::new("workings/1/working.toml"))
+                    .unwrap();
+                let old = working
+                    .split("master_sha256 = '")
+                    .nth(1)
+                    .unwrap()
+                    .split('\'')
+                    .next()
+                    .unwrap()
+                    .to_string();
+                *working = working.replace(
+                    &format!("master_sha256 = '{old}'"),
+                    &format!("master_sha256 = '{}'", "b".repeat(64)),
+                );
+            }
+
             "streams" | "frames" | "duration" => {
                 let script = fs::read_to_string(&rig.probe.0).unwrap();
                 let changed = match variant {
@@ -466,25 +507,6 @@ fn damaged_media_or_master_and_invalid_probe_hold_the_film() {
                 fs::set_permissions(&rig.probe.0, fs::Permissions::from_mode(0o700)).unwrap();
             }
             _ => unreachable!(),
-        }
-        if variant == "master" {
-            let working = rig
-                .take
-                .files
-                .get_mut(std::path::Path::new("workings/1/working.toml"))
-                .unwrap();
-            let old = working
-                .split("master_sha256 = '")
-                .nth(1)
-                .unwrap()
-                .split('\'')
-                .next()
-                .unwrap()
-                .to_string();
-            *working = working.replace(
-                &format!("master_sha256 = '{old}'"),
-                &format!("master_sha256 = '{}'", "b".repeat(64)),
-            );
         }
         assert!(matches!(rig.run(), Ended::Ran));
         assert_eq!(rig.channel.sends, 0, "{variant}");
@@ -549,6 +571,9 @@ fn pending_film_without_channel_match_is_parked() {
     rig.run();
     assert_eq!(rig.channel.sends, 1);
     assert_eq!(rig.ledger().songs[&address(1)].state, State::Parked);
+    let lines = String::from_utf8_lossy(&rig.lines);
+    assert!(lines.contains("Parked pending attempt"));
+    assert!(!lines.contains("Reconciled pending attempt"));
     run::unpark(&rig.settings.places, &address(1)).unwrap();
     fs::remove_file(rig.probe.0.with_extension("called")).unwrap();
     rig.site.feed = original_feed;

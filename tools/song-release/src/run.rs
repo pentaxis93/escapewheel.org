@@ -334,13 +334,20 @@ impl Run<'_, '_> {
                     "The channel could not be checked for the pending upload.",
                 ),
             };
+            let state = song.state;
+            let video = song.video.clone();
+            self.record(&entry, song)?;
+            let outcome = if state == State::Uploaded {
+                "Reconciled"
+            } else {
+                "Parked"
+            };
             let _ = writeln!(
                 self.outside.lines,
-                "Reconciled pending attempt for {entry} by its original feed identity; {} video {}.",
+                "{outcome} pending attempt for {entry} by its original feed identity; {} video {}.",
                 evidence.as_deref().unwrap_or("ordinary song"),
-                song.video.as_deref().unwrap_or("unknown")
+                video.as_deref().unwrap_or("unknown")
             );
-            self.record(&entry, song)?;
         }
         Ok(listed)
     }
@@ -457,14 +464,14 @@ impl Run<'_, '_> {
                     &film.sha256,
                 ) {
                     return Err(Wait {
-                        check: "film",
+                        check: "permission",
                         why: "The film does not have release permission.".into(),
                     });
                 }
                 let master =
                     working::master(&self.settings.places.store, working, &film.master_sha256)?;
                 let (samples, rate) = song_map::film::master_clock(&master).map_err(|_| Wait {
-                    check: "film",
+                    check: "kept",
                     why: "The master clock could not be read.".into(),
                 })?;
                 let file = self
@@ -473,14 +480,14 @@ impl Run<'_, '_> {
                     .store
                     .join(format!("{}.mp4", film.sha256));
                 film.verify_file(&file).map_err(|_| Wait {
-                    check: "film",
+                    check: "kept",
                     why: "The kept film differs from its record.".into(),
                 })?;
                 self.outside
                     .probe
                     .check(&file, samples, rate)
                     .map_err(|_| Wait {
-                        check: "film",
+                        check: "probe",
                         why: "The kept film does not meet the delivery profile.".into(),
                     })?;
                 Medium::Film(file, film.bytes, film.sha256)
