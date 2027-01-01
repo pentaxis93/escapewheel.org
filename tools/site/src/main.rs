@@ -104,15 +104,12 @@ fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
                 .map_err(|why| (1, vec![format!("site lenses: {why}")]))
         }
         ["render", "--out", out] => {
-            let cards = Chromium {
-                root: root.to_owned(),
-            };
             render(
                 root,
                 Path::new(out),
                 &Mode {
                     preview: false,
-                    cards: &cards,
+                    cards: &Chromium,
                 },
             )
             .map_err(|p| (1, p))?;
@@ -188,7 +185,7 @@ fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
             Ok(song::lines(&bytes, &settings.audio))
         }
         ["publish"] => {
-            let lines = publish(root, &Rad::new(), &Options::live(root)).map_err(|p| (1, p.0))?;
+            let lines = publish(root, &Rad::new(), &Options::live()).map_err(|p| (1, p.0))?;
             Ok(lines)
         }
         _ => Err(usage()),

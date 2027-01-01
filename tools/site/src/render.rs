@@ -4,9 +4,11 @@ use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::process::Command;
 
+use serde::Serialize;
+use tempfile::NamedTempFile;
 use toml::value::Datetime;
 use unicase::UniCase;
 use unicode_normalization::UnicodeNormalization;
@@ -37,49 +39,32 @@ use crate::study::{self, Study};
 /// The file that marks a directory as one `site render` made.
 pub const MARK: &str = ".site-render";
 
-/// A face as a card draws it: from its code, at 10:09:15 UTC on the day its
-/// entry was published.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Drawn {
-    /// The face's tree in the output, as `faces/salt-and-void`.
-    pub tree: String,
-    pub width: u32,
-    pub height: u32,
-    pub name: String,
-    /// `2026-11-26T10:09:15Z`.
-    pub instant: String,
-    /// The sample data, as JSON.
-    pub sample: String,
-}
-
-/// One social preview card to draw.
-#[derive(Debug, Clone, PartialEq, Eq)]
+/// A card to draw at `path` in the output, as `tools/frames/cards.mjs` reads it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(tag = "kind", rename_all = "lowercase")]
 pub enum Card {
-    /// The home card, drawn at `card.png`: the mark in a dial, over the hook.
     Home {
+        path: &'static str,
         /// The door's first paragraph, as `Three ancient ideas. One escape
         /// wheel.`, or the home copy's where the site has no door.
         hook: String,
     },
-    /// An entry's card: its face in a dial, over its name and its sign.
     Entry {
-        /// The path it is drawn at in the output, as
-        /// `entries/0-salt-and-void/card.png`.
         path: String,
-        face: Drawn,
-        /// What it names under the name: the station's lineage and
-        /// operation, as `Solve · Calcination`.
+        name: String,
+        /// The station's lineage and operation.
         sign: Option<String>,
+        tree: String,
+        instant: String,
+        sample: serde_json::Value,
     },
 }
 
 impl Card {
-    /// The path it is drawn at in the output. The render then names it by
-    /// its bytes, as `card-<hash>.png` in the same directory.
     #[must_use]
     pub fn path(&self) -> &str {
         match self {
-            Self::Home { .. } => "card.png",
+            Self::Home { path, .. } => path,
             Self::Entry { path, .. } => path,
         }
     }
@@ -87,89 +72,43 @@ impl Card {
 
 /// What draws the cards into the output.
 pub trait Cards {
-    /// Draws every card into `out`, each at its path.
+    /// Draws every card of the sources at `root` into `out`, each at its path.
     ///
     /// # Errors
     ///
     /// Why the cards could not be drawn.
-    fn draw(&self, out: &Path, cards: &[Card]) -> Result<(), String>;
+    fn draw(&self, root: &Path, out: &Path, cards: &[Card]) -> Result<(), String>;
 }
 
 /// No cards: draws nothing, for a rendering that has none.
 pub struct NoCards;
 
 impl Cards for NoCards {
-    fn draw(&self, _: &Path, _: &[Card]) -> Result<(), String> {
+    fn draw(&self, _: &Path, _: &Path, _: &[Card]) -> Result<(), String> {
         Ok(())
     }
 }
 
-/// The cards drawn by `node tools/frames/cards.mjs` in the pinned Chromium.
-pub struct Chromium {
-    /// The repository's root, where `tools/frames/` is.
-    pub root: PathBuf,
-}
+/// The cards drawn in the pinned Chromium by the sources' own
+/// `tools/frames/cards.mjs`.
+pub struct Chromium;
 
 impl Cards for Chromium {
-    fn draw(&self, out: &Path, cards: &[Card]) -> Result<(), String> {
-        let mut jobs = String::from("[");
-        for (i, card) in cards.iter().enumerate() {
-            if i > 0 {
-                jobs.push(',');
-            }
-            match card {
-                Card::Home { hook } => {
-                    let _ = write!(
-                        jobs,
-                        r#"{{"kind":"home","path":"{}","hook":"{}"}}"#,
-                        json_escape(card.path()),
-                        json_escape(hook)
-                    );
-                }
-                Card::Entry { path, face, sign } => {
-                    let sign = sign
-                        .as_ref()
-                        .map(|s| format!(r#""sign":"{}","#, json_escape(s)))
-                        .unwrap_or_default();
-                    // The face's fields, flat beside the card's own.
-                    let _ = write!(
-                        jobs,
-                        r#"{{"kind":"entry","path":"{}",{sign}{}"#,
-                        json_escape(path),
-                        &drawn_json(face)[1..]
-                    );
-                }
-            }
-        }
-        jobs.push(']');
-        let file = out.join(".cards.json");
-        fs::write(&file, jobs).map_err(|e| format!("{}: {e}", file.display()))?;
+    fn draw(&self, root: &Path, out: &Path, cards: &[Card]) -> Result<(), String> {
+        let jobs = NamedTempFile::new().map_err(|e| format!("the cards: {e}"))?;
+        serde_json::to_writer(&jobs, cards).map_err(|e| format!("the cards: {e}"))?;
         let status = Command::new("node")
-            .arg(self.root.join("tools/frames/cards.mjs"))
+            .arg(root.join("tools/frames/cards.mjs"))
             .arg(out)
-            .arg(&file)
-            .status();
-        let _ = fs::remove_file(&file);
-        let status = status.map_err(|e| format!("cannot run node: {e}"))?;
+            .arg(jobs.path())
+            .status()
+            .map_err(|e| format!("cannot run node: {e}"))?;
         if status.success() {
             Ok(())
         } else {
             Err(format!("tools/frames/cards.mjs failed: {status}"))
         }
     }
-}
-
-/// A drawn face as the card driver reads it.
-fn drawn_json(face: &Drawn) -> String {
-    format!(
-        r#"{{"tree":"{}","width":{},"height":{},"name":"{}","instant":"{}","sample":{}}}"#,
-        json_escape(&face.tree),
-        face.width,
-        face.height,
-        json_escape(&face.name),
-        json_escape(&face.instant),
-        face.sample
-    )
 }
 
 /// How many hex digits of a card's SHA-256 its name carries.
@@ -5867,7 +5806,10 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     // The cards are drawn before the pages are written, since each page names
     // its card by the card's bytes. The preview draws none, and names each
     // card at the path it would be drawn at.
-    let mut cards = vec![Card::Home { hook }];
+    let mut cards = vec![Card::Home {
+        path: "card.png",
+        hook,
+    }];
     let mut drawn: Vec<&str> = Vec::new();
     for (entry, face) in entries {
         if let Some(face) = face {
@@ -5878,15 +5820,12 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         };
         cards.push(Card::Entry {
             path: format!("entries/{}/card.png", entry.slug),
-            face: Drawn {
-                tree: format!("faces/{}", face.name),
-                width: face.size.0,
-                height: face.size.1,
-                name: entry.facts.name.clone(),
-                instant: format!("{}T10:09:15Z", day(&entry.facts.published)),
-                sample: face.sample.clone(),
-            },
+            name: entry.facts.name.clone(),
             sign: place(parts, entry.pictured()).map(|p| sign(entry, &p, words)),
+            tree: format!("faces/{}", face.name),
+            instant: format!("{}T10:09:15Z", day(&entry.facts.published)),
+            sample: serde_json::from_str(&face.sample)
+                .map_err(|e| one(format!("faces/{}: its sample data: {e}", face.name)))?,
         });
         drawn.push(&entry.slug);
     }
@@ -5898,7 +5837,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             let dir = dir.parent().unwrap_or(out);
             fs::create_dir_all(dir).map_err(|e| vec![format!("{}: {e}", dir.display())])?;
         }
-        mode.cards.draw(out, &cards).map_err(one)?;
+        mode.cards.draw(root, out, &cards).map_err(one)?;
         cards
             .iter()
             .map(|c| named_card(out, c.path()))

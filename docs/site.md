@@ -2100,9 +2100,10 @@ sh tools/build-tool.sh site
 target/bin/site publish
 ```
 
-It renders that commit, draws the cards, commits the rendering to
-`pages` as `Publish main at <commit>`, pushes it, and confirms that the seed
-serves it. It refuses anything else. Pages polls every five minutes.
+It renders that commit, draws the cards with the commit's own driver and the
+installed packages, commits the rendering to `pages` as `Publish main at
+<commit>`, pushes it, and confirms that the seed serves it. Pages polls every
+five minutes.
 
 The cards are `/card-<hash>.png`, the home card, the mark over the door's
 heading, or its first paragraph where it opens on none (the site's

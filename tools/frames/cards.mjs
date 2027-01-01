@@ -28,9 +28,7 @@
 //          {"kind": "entry", "path": "entries/x/card.png", "tree": "faces/x",
 //           "name": "…", "sign": "Prāṇa vāyu",
 //           "instant": "2026-11-26T10:09:15Z", "sample": {…}}]
-//   An entry's sign may be absent. Other fields are ignored. Each card is
-//   drawn at its job's path; `site render` then names it by its bytes, as
-//   `card-<hash>.png` beside it, and the pages name that address.
+//   An entry's sign may be null. `site render` renames each PNG by its hash.
 
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";

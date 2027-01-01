@@ -15,6 +15,7 @@ use std::time::Duration;
 use common::FakeCards;
 use site::publish::{Options, publish};
 use site::radicle::{Identity, Radicle};
+use site::render::{Card, Cards};
 use site::song::Served;
 use tempfile::TempDir;
 
@@ -323,6 +324,50 @@ fn renders_the_commit_not_the_working_tree() {
     publish(&f.work, &f.rad(), &f.options()).unwrap();
     let index = git(&f.seed, &["show", "pages:index.html"]);
     assert!(!index.contains("Hidden from status."), "{index}");
+}
+
+/// Cards that hold the driver they would be drawn by, where its packages are
+/// installed beside it.
+struct Driver;
+
+impl Cards for Driver {
+    fn draw(&self, root: &Path, out: &Path, cards: &[Card]) -> Result<(), String> {
+        let frames = root.join("tools/frames");
+        assert!(frames.join("node_modules/playwright").is_dir());
+        for card in cards {
+            fs::copy(frames.join("cards.mjs"), out.join(card.path())).unwrap();
+        }
+        Ok(())
+    }
+}
+
+#[test]
+fn draws_the_cards_with_the_commits_own_driver() {
+    let f = fixture_with(|work| {
+        let frames = work.join("tools/frames");
+        fs::create_dir_all(frames.join("node_modules/playwright")).unwrap();
+        fs::write(frames.join("cards.mjs"), "the commit's driver").unwrap();
+        fs::write(work.join(".gitignore"), "node_modules/\n").unwrap();
+    });
+    let driver = "tools/frames/cards.mjs";
+    git(&f.work, &["update-index", "--skip-worktree", driver]);
+    fs::write(f.work.join(driver), "the folder's driver").unwrap();
+    let options = Options {
+        cards: Box::new(Driver),
+        ..f.options()
+    };
+    publish(&f.work, &f.rad(), &options).unwrap();
+    let home = git(&f.seed, &["show", "pages:index.html"]);
+    let card = home
+        .split("content=\"https://")
+        .filter_map(|c| c.split('"').next());
+    let card = card
+        .filter_map(|c| c.split_once("/card-"))
+        .next()
+        .unwrap()
+        .1;
+    let drawn = git(&f.seed, &["show", &format!("pages:card-{card}")]);
+    assert_eq!(drawn, "the commit's driver");
 }
 
 #[test]

@@ -660,7 +660,7 @@ fn the_home_card_carries_the_doors_heading_or_first_paragraph() {
     rendered(s.path(), &out, false);
     let (_, card) = card_of(&out, "index.html");
     assert!(
-        card.contains("Home { hook: \"Welcome to the Escape Wheel\" }"),
+        card.contains("hook: \"Welcome to the Escape Wheel\""),
         "{card}"
     );
     let home = fs::read_to_string(out.join("index.html")).unwrap();
@@ -677,16 +677,13 @@ fn the_home_card_carries_the_doors_heading_or_first_paragraph() {
     );
     rendered(s.path(), &out, false);
     let (_, card) = card_of(&out, "index.html");
-    assert!(card.contains("Home { hook: \"Door opening.\" }"), "{card}");
+    assert!(card.contains("hook: \"Door opening.\""), "{card}");
 
     // With no door the site's description supplies the hook.
     fs::remove_file(s.path().join("site/copy/door.md")).unwrap();
     rendered(s.path(), &out, false);
     let (_, card) = card_of(&out, "index.html");
-    assert!(
-        card.contains("Home { hook: \"A horological grimoire\" }"),
-        "{card}"
-    );
+    assert!(card.contains("hook: \"A horological grimoire\""), "{card}");
 }
 
 #[test]
@@ -2705,7 +2702,7 @@ fn the_welcome_offers_the_latest_working_then_three_earlier_songs() {
         }
     }
     let (_, card) = card_of(&out, "index.html");
-    assert!(card.contains("Home { hook: \"A wish you can wear\" }"));
+    assert!(card.contains("hook: \"A wish you can wear\""));
     let search: Vec<serde_json::Value> =
         serde_json::from_slice(&fs::read(common::asset(&out, "assets/search.json")).unwrap())
             .unwrap();

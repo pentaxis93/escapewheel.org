@@ -3,6 +3,7 @@
 
 use std::collections::BTreeSet;
 use std::fs;
+use std::os::unix::fs::symlink;
 use std::path::Path;
 use std::thread;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
@@ -35,18 +36,15 @@ pub struct Options {
 }
 
 impl Options {
-    /// The seed itself, looked at for a minute, with the cards drawn by
-    /// the pinned Chromium from the repository at `root`.
+    /// The seed itself, with the cards drawn by the pinned Chromium.
     #[must_use]
-    pub fn live(root: &Path) -> Self {
+    pub fn live() -> Self {
         Options {
             seed: None,
             tries: 12,
             pause: Duration::from_secs(5),
             git_env: Vec::new(),
-            cards: Box::new(render::Chromium {
-                root: root.to_owned(),
-            }),
+            cards: Box::new(render::Chromium),
             served: Box::new(Curl),
         }
     }
@@ -328,11 +326,12 @@ fn carry(
     Ok(legacy)
 }
 
-/// The tree of the rendering of commit `head`, written with a temporary index
-/// in `dir`. The render reads the commit's own files, exported into `dir`,
+/// The tree of the rendering of commit `head` of the checkout at `root`,
+/// written with a temporary index in `dir`. The render reads the commit's own files, exported into `dir`,
 /// never the working tree, whose files a clean status does not prove equal
 /// to the commit's (an ignored file, or one marked skip-worktree).
 fn render(
+    root: &Path,
     git: &Git,
     head: &str,
     dir: &Path,
@@ -358,6 +357,13 @@ fn render(
         &env,
     )
     .map_err(one)?;
+    // The commit's driver draws the cards, with the packages installed here.
+    let packages = root.join("tools/frames/node_modules");
+    if packages.exists() {
+        std::fs::canonicalize(packages)
+            .and_then(|at| symlink(at, source.join("tools/frames/node_modules")))
+            .map_err(|e| one(format!("tools/frames/node_modules: {e}")))?;
+    }
     let voiced = check::voice(&source);
     if !voiced.is_empty() {
         return Err(Problems(voiced));
@@ -437,6 +443,7 @@ pub fn publish(
         .map_err(|e| one(e.to_string()))?
         .as_secs();
     let tree = render(
+        root,
         &git,
         &checked.head,
         dir.path(),

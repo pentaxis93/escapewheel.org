@@ -290,7 +290,7 @@ pub fn entry(root: &Path, n: u32, face: &str, name: &str) {
 pub struct FakeCards;
 
 impl Cards for FakeCards {
-    fn draw(&self, out: &Path, cards: &[Card]) -> Result<(), String> {
+    fn draw(&self, _: &Path, out: &Path, cards: &[Card]) -> Result<(), String> {
         for card in cards {
             fs::write(out.join(card.path()), format!("{card:?}")).map_err(|e| e.to_string())?;
         }
