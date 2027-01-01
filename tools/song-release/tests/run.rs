@@ -246,3 +246,337 @@ fn a_song_blocked_by_a_new_check_gets_one_new_notice() {
     assert_ne!(mails[0].4, mails[1].4);
     assert_eq!(rig.channel.sends, 0);
 }
+
+fn film_fixture(rig: &mut Rig, n: usize) -> String {
+    use sha2::{Digest, Sha256};
+    use std::os::unix::fs::PermissionsExt;
+    let hash = |b: &[u8]| {
+        Sha256::digest(b)
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect::<String>()
+    };
+    // One stereo sample frame at 48 kHz.
+    let wav: Vec<u8> = [
+        b"RIFF".as_slice(),
+        &40u32.to_le_bytes(),
+        b"WAVEfmt ",
+        &16u32.to_le_bytes(),
+        &1u16.to_le_bytes(),
+        &2u16.to_le_bytes(),
+        &48000u32.to_le_bytes(),
+        &192000u32.to_le_bytes(),
+        &4u16.to_le_bytes(),
+        &16u16.to_le_bytes(),
+        b"data",
+        &4u32.to_le_bytes(),
+        &[0u8; 4],
+    ]
+    .concat();
+    let master = hash(&wav);
+    let film_bytes = b"synthetic film";
+    let film = hash(film_bytes);
+    fs::write(
+        rig.settings.places.store.join(format!("{master}.wav")),
+        &wav,
+    )
+    .unwrap();
+    fs::write(
+        rig.settings.places.store.join(format!("{film}.mp4")),
+        film_bytes,
+    )
+    .unwrap();
+    let working = rig
+        .take
+        .files
+        .get_mut(std::path::Path::new(&format!("workings/{n}/working.toml")))
+        .unwrap();
+    let old = working.clone();
+    let old_hash = old
+        .split("[song.master]\nsha256 = '")
+        .nth(1)
+        .unwrap()
+        .split('\'')
+        .next()
+        .unwrap();
+    *working = old
+        .replace(old_hash, &master)
+        .replace("bytes = 18", &format!("bytes = {}", wav.len()));
+    working.push_str(&format!(
+        "\n[film]\nsha256 = '{film}'\nbytes = {}\nmaster_sha256 = '{master}'\nmap_sha256 = '{}'\n",
+        film_bytes.len(),
+        "c".repeat(64)
+    ));
+    let package = rig
+        .take
+        .files
+        .remove(std::path::Path::new(&format!(
+            "workings/{n}/release/youtube.json"
+        )))
+        .unwrap();
+    rig.take
+        .files
+        .insert(format!("workings/{n}/release/film.json").into(), package);
+    fs::create_dir_all(&rig.settings.places.config).unwrap();
+    let permission = rig.settings.places.config.join("film-release.toml");
+    fs::write(
+        &permission,
+        format!("entry = '{}'\nsha256 = '{film}'\n", address(n)),
+    )
+    .unwrap();
+    fs::set_permissions(permission, fs::Permissions::from_mode(0o600)).unwrap();
+    let probe = rig.settings.places.config.join("ffprobe");
+    let report = serde_json::json!({"streams": [
+        {"index":0,"codec_type":"video","codec_name":"h264","pix_fmt":"yuv420p","width":1920,"height":1080,"r_frame_rate":"24/1","avg_frame_rate":"24/1","start_time":"0","time_base":"1/24"},
+        {"index":1,"codec_type":"audio","codec_name":"aac","profile":"LC","sample_rate":"48000","channels":2,"start_time":"0","duration":"0.0000208333"}],
+        "format":{"duration":"0.0000208333"},
+        "frames":[{"media_type":"video","stream_index":0,"best_effort_timestamp":0}]});
+    fs::write(
+        &probe,
+        format!(
+            "#!/bin/sh\ntouch '{}.called'\nprintf '%s' '{}'\n",
+            probe.display(),
+            report
+        ),
+    )
+    .unwrap();
+    fs::set_permissions(&probe, fs::Permissions::from_mode(0o700)).unwrap();
+    rig.probe = song_release::ports::Ffprobe(probe);
+    film
+}
+
+#[test]
+fn authorized_film_is_sent_without_framing() {
+    let mut rig = Rig::new(2);
+    let film = film_fixture(&mut rig, 1);
+    assert!(matches!(rig.run(), Ended::Ran));
+    assert_eq!(rig.channel.sends, 2);
+    assert_eq!(rig.framer.inputs.borrow().len(), 1);
+    assert_eq!(
+        rig.channel.sent_files[0],
+        (rig.settings.places.store.join(format!("{film}.mp4")), 14)
+    );
+    assert!(String::from_utf8_lossy(&rig.lines).contains(&format!(
+        "Film send attempt for {} sha256 {film}",
+        address(1)
+    )));
+}
+
+#[test]
+fn invalid_permissions_hold_only_the_film_before_channel_lookup() {
+    use std::os::unix::fs::{PermissionsExt, symlink};
+    for variant in [
+        "missing",
+        "malformed",
+        "wrong-mode",
+        "wrong-id",
+        "wrong-digest",
+        "symlink",
+        "directory",
+    ] {
+        let mut rig = Rig::new(1);
+        let film = film_fixture(&mut rig, 1);
+        let permission = rig.settings.places.config.join("film-release.toml");
+        match variant {
+            "missing" => fs::remove_file(&permission).unwrap(),
+            "malformed" => fs::write(&permission, "invalid = [").unwrap(),
+            "wrong-mode" => {
+                fs::set_permissions(&permission, fs::Permissions::from_mode(0o644)).unwrap()
+            }
+            "wrong-id" => fs::write(
+                &permission,
+                format!("entry = '{}'\nsha256 = '{film}'\n", address(2)),
+            )
+            .unwrap(),
+            "wrong-digest" => fs::write(
+                &permission,
+                format!("entry = '{}'\nsha256 = '{}'\n", address(1), "a".repeat(64)),
+            )
+            .unwrap(),
+            "symlink" => {
+                let target = permission.with_extension("target");
+                fs::rename(&permission, &target).unwrap();
+                symlink(target, &permission).unwrap();
+            }
+            "directory" => {
+                fs::remove_file(&permission).unwrap();
+                fs::create_dir(&permission).unwrap();
+            }
+            _ => unreachable!(),
+        }
+        assert!(matches!(rig.run(), Ended::Ran), "{variant}");
+        assert_eq!(rig.channel.sends, 0, "{variant}");
+        assert_eq!(rig.channel.lists, 0, "{variant}");
+        assert!(!rig.probe.0.with_extension("called").exists(), "{variant}");
+        assert_eq!(
+            rig.ledger().songs[&address(1)].state,
+            State::Waiting,
+            "{variant}"
+        );
+    }
+}
+
+#[test]
+fn damaged_media_or_master_and_invalid_probe_hold_the_film() {
+    use std::os::unix::fs::PermissionsExt;
+    for variant in ["bytes", "digest", "master", "streams", "frames", "duration"] {
+        let mut rig = Rig::new(1);
+        let film = film_fixture(&mut rig, 1);
+        match variant {
+            "bytes" => fs::write(
+                rig.settings.places.store.join(format!("{film}.mp4")),
+                b"different bytes",
+            )
+            .unwrap(),
+            "digest" => fs::write(
+                rig.settings.places.store.join(format!("{film}.mp4")),
+                b"different film",
+            )
+            .unwrap(),
+            "master" => rig
+                .take
+                .files
+                .get_mut(std::path::Path::new("workings/1/working.toml"))
+                .unwrap()
+                .push_str("\n"),
+            "streams" | "frames" | "duration" => {
+                let script = fs::read_to_string(&rig.probe.0).unwrap();
+                let changed = match variant {
+                    "streams" => script.replace("h264", "vp09"),
+                    "frames" => {
+                        script.replace("best_effort_timestamp\":0", "best_effort_timestamp\":1")
+                    }
+                    _ => script.replace("0.0000208333", "1.0"),
+                };
+                assert_ne!(changed, script);
+                fs::write(&rig.probe.0, changed).unwrap();
+                fs::set_permissions(&rig.probe.0, fs::Permissions::from_mode(0o700)).unwrap();
+            }
+            _ => unreachable!(),
+        }
+        if variant == "master" {
+            let working = rig
+                .take
+                .files
+                .get_mut(std::path::Path::new("workings/1/working.toml"))
+                .unwrap();
+            let old = working
+                .split("master_sha256 = '")
+                .nth(1)
+                .unwrap()
+                .split('\'')
+                .next()
+                .unwrap()
+                .to_string();
+            *working = working.replace(
+                &format!("master_sha256 = '{old}'"),
+                &format!("master_sha256 = '{}'", "b".repeat(64)),
+            );
+        }
+        assert!(matches!(rig.run(), Ended::Ran));
+        assert_eq!(rig.channel.sends, 0, "{variant}");
+        assert_eq!(rig.channel.lists, 0, "{variant}");
+    }
+}
+
+#[test]
+fn existing_video_is_distinct_from_a_film_send() {
+    let mut rig = Rig::new(1);
+    film_fixture(&mut rig, 1);
+    rig.channel.videos.push(video(1, "public"));
+    rig.run();
+    assert_eq!(rig.channel.sends, 0);
+    let lines = String::from_utf8_lossy(&rig.lines);
+    assert!(lines.contains("Existing channel match"));
+    assert!(!lines.contains("Film send attempt"));
+}
+
+#[test]
+fn pending_film_is_reconciled_without_feed_or_permission() {
+    let mut rig = Rig::new(1);
+    let film = film_fixture(&mut rig, 1);
+    rig.channel.lose_reply = true;
+    rig.run();
+    assert_eq!(rig.ledger().songs[&address(1)].state, State::Pending);
+    fs::remove_file(rig.settings.places.config.join("film-release.toml")).unwrap();
+    rig.site.feed = "<feed xmlns='http://www.w3.org/2005/Atom'/>".into();
+    rig.run();
+    assert_eq!(rig.channel.sends, 1);
+    assert_eq!(rig.ledger().songs[&address(1)].state, State::Uploaded);
+    let lines = String::from_utf8_lossy(&rig.lines);
+    assert!(lines.contains(&format!("film sha256 {film} video madeup-upload-1")));
+}
+
+#[test]
+fn pending_film_without_channel_match_is_parked() {
+    let mut rig = Rig::new(1);
+    film_fixture(&mut rig, 1);
+    rig.channel.lose_reply = true;
+    rig.channel.has_no_channel_match = true;
+    rig.run();
+    fs::remove_file(rig.settings.places.config.join("film-release.toml")).unwrap();
+    rig.site.feed = "<feed xmlns='http://www.w3.org/2005/Atom'/>".into();
+    rig.run();
+    assert_eq!(rig.channel.sends, 1);
+    assert_eq!(rig.ledger().songs[&address(1)].state, State::Parked);
+}
+
+#[test]
+fn fulfillment_requires_the_approved_uploaded_row_and_video_id() {
+    for state in [
+        State::Waiting,
+        State::Pending,
+        State::Parked,
+        State::Uploaded,
+    ] {
+        let mut rig = Rig::new(1);
+        let film = film_fixture(&mut rig, 1);
+        let mut ledger = rig.ledger();
+        ledger.songs.insert(
+            address(2),
+            song_release::ledger::Song {
+                state,
+                video: Some("wrong".into()),
+                ..Default::default()
+            },
+        );
+        ledger_dir(&rig.settings.places);
+        ledger.write(&rig.settings.places.ledger()).unwrap();
+        fs::write(
+            rig.settings.places.config.join("film-release.toml"),
+            format!(
+                "entry = '{}'\nsha256 = '{film}'\nfulfilled_video_id = 'confirmed'\n",
+                address(2)
+            ),
+        )
+        .unwrap();
+        rig.run();
+        assert_eq!(rig.channel.sends, 0, "{state:?}");
+    }
+}
+
+#[test]
+fn confirmed_fulfillment_allows_the_next_film() {
+    let mut rig = Rig::new(2);
+    let film = film_fixture(&mut rig, 1);
+    film_fixture(&mut rig, 2);
+    let permission = rig.settings.places.config.join("film-release.toml");
+    fs::write(
+        &permission,
+        format!("entry = '{}'\nsha256 = '{film}'\n", address(1)),
+    )
+    .unwrap();
+    rig.run();
+    assert_eq!(rig.channel.sends, 1);
+    fs::write(
+        &permission,
+        format!(
+            "entry = '{}'\nsha256 = '{film}'\nfulfilled_video_id = 'madeup-upload-1'\n",
+            address(1)
+        ),
+    )
+    .unwrap();
+    rig.run();
+    assert_eq!(rig.channel.sends, 2);
+    assert_eq!(rig.ledger().songs[&address(2)].state, State::Uploaded);
+}

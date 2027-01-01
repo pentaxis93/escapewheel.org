@@ -3,7 +3,7 @@ use crate::{
     feed::{self, Live},
     ledger::{self, Ledger, Lock, Song, State},
     package,
-    ports::{Channel, Framer, Google, Mail, Site, Take, Video},
+    ports::{Channel, Framer, Google, Mail, Probe, Site, Take, Video},
     settings::{Places, Settings},
     time::Moment,
     working,
@@ -19,6 +19,7 @@ pub struct Outside<'a> {
     pub take: &'a mut dyn Take,
     pub channel: &'a mut dyn Channel,
     pub framer: &'a mut dyn Framer,
+    pub probe: &'a dyn Probe,
     pub mail: &'a mut dyn Mail,
     pub lines: &'a mut dyn Write,
 }
@@ -104,6 +105,11 @@ pub fn run(outside: &mut Outside, settings: &Settings, now: Moment) -> Ended {
             Ended::Stopped(why)
         }
     }
+}
+
+enum Medium {
+    Still(std::path::PathBuf, std::path::PathBuf),
+    Film(std::path::PathBuf, u64, String),
 }
 
 struct Run<'a, 'b> {
@@ -309,6 +315,7 @@ impl Run<'_, '_> {
         };
         for (entry, id) in pending {
             let title = self.ledger.songs[&entry].title.clone();
+            let evidence = self.ledger.songs[&entry].reason.clone();
             let found = self
                 .uploads
                 .as_ref()
@@ -327,6 +334,12 @@ impl Run<'_, '_> {
                     "The channel could not be checked for the pending upload.",
                 ),
             };
+            let _ = writeln!(
+                self.outside.lines,
+                "Reconciled pending attempt for {entry} by its original feed identity; {} video {}.",
+                evidence.as_deref().unwrap_or("ordinary song"),
+                song.video.as_deref().unwrap_or("unknown")
+            );
             self.record(&entry, song)?;
         }
         Ok(listed)
@@ -410,12 +423,6 @@ impl Run<'_, '_> {
     ) -> Result<(), Failure> {
         let checked = (|| {
             let working = working::matching(workings, &live.mp3)?;
-            if working.film.is_some() {
-                return Err(Wait {
-                    check: "film",
-                    why: "The film waits for release.".into(),
-                });
-            }
             let bytes = working.package.as_deref().unwrap();
             let package = package::read(bytes)?;
             package::limits(&package)?;
@@ -436,14 +443,54 @@ impl Run<'_, '_> {
                 why,
             })?;
             let description = package::level(&package, &song, &live.entry)?;
-            let (cover, master) = working::kept(&self.settings.places.store, working)?;
-            Ok((
-                cover,
-                master,
-                package::for_upload(bytes, &package, description)?,
-            ))
+            let payload = package::for_upload(bytes, &package, description)?;
+            let medium = if let Some(value) = &working.film {
+                let film =
+                    song_map::film::FilmRecord::checked(value.clone()).map_err(|_| Wait {
+                        check: "film",
+                        why: "The film record is invalid.".into(),
+                    })?;
+                if !crate::film_permission::allows(
+                    &self.settings.places.config,
+                    &self.ledger,
+                    &live.entry,
+                    &film.sha256,
+                ) {
+                    return Err(Wait {
+                        check: "film",
+                        why: "The film does not have release permission.".into(),
+                    });
+                }
+                let master =
+                    working::master(&self.settings.places.store, working, &film.master_sha256)?;
+                let (samples, rate) = song_map::film::master_clock(&master).map_err(|_| Wait {
+                    check: "film",
+                    why: "The master clock could not be read.".into(),
+                })?;
+                let file = self
+                    .settings
+                    .places
+                    .store
+                    .join(format!("{}.mp4", film.sha256));
+                film.verify_file(&file).map_err(|_| Wait {
+                    check: "film",
+                    why: "The kept film differs from its record.".into(),
+                })?;
+                self.outside
+                    .probe
+                    .check(&file, samples, rate)
+                    .map_err(|_| Wait {
+                        check: "film",
+                        why: "The kept film does not meet the delivery profile.".into(),
+                    })?;
+                Medium::Film(file, film.bytes, film.sha256)
+            } else {
+                let (cover, master) = working::kept(&self.settings.places.store, working)?;
+                Medium::Still(cover, master)
+            };
+            Ok((medium, payload))
         })();
-        let (cover, master, payload) = match checked {
+        let (medium, payload) = match checked {
             Ok(value) => value,
             Err(why) => return self.wait(&live.entry, why),
         };
@@ -451,31 +498,42 @@ impl Run<'_, '_> {
         self.renew()?;
         self.check_channel()
             .map_err(|error| self.channel_failure(error))?;
-        let existing = match matching(self.uploads.as_deref().unwrap(), &live.entry, None) {
-            Ok(Some(video)) => Some(settled(video, title.clone())),
-            Ok(None) => None,
-            Err(why) => Some(parked(title.clone(), None, why)),
-        };
-        if let Some(song) = existing {
-            return self.record(&live.entry, song);
+        match matching(self.uploads.as_deref().unwrap(), &live.entry, None) {
+            Ok(Some(video)) => {
+                let song = settled(video, title.clone());
+                let _ = writeln!(
+                    self.outside.lines,
+                    "Existing channel match for {}; no media sent.",
+                    live.entry
+                );
+                return self.record(&live.entry, song);
+            }
+            Ok(None) => {}
+            Err(why) => return self.record(&live.entry, parked(title.clone(), None, why)),
         }
-        let Ok((width, height)) = self.outside.framer.frame(&cover, &master, path) else {
-            return self.wait(
-                &live.entry,
-                Wait {
-                    check: "frame",
-                    why: "The frame could not be made.".into(),
-                },
-            );
+        let (video_path, size, film_digest) = match &medium {
+            Medium::Film(file, bytes, digest) => (file.as_path(), *bytes, Some(digest.as_str())),
+            Medium::Still(cover, master) => {
+                let Ok((width, height)) = self.outside.framer.frame(cover, master, path) else {
+                    return self.wait(
+                        &live.entry,
+                        Wait {
+                            check: "frame",
+                            why: "The frame could not be made.".into(),
+                        },
+                    );
+                };
+                let _ = writeln!(
+                    self.outside.lines,
+                    "Framed {}: {width} by {height}.",
+                    live.entry
+                );
+                let size = fs::metadata(path)
+                    .map_err(|_| "The framed video's size could not be read.")?
+                    .len();
+                (path, size, None)
+            }
         };
-        let _ = writeln!(
-            self.outside.lines,
-            "Framed {}: {width} by {height}.",
-            live.entry
-        );
-        let size = fs::metadata(path)
-            .map_err(|_| "The framed video's size could not be read.")?
-            .len();
         let session = match self.outside.channel.open(&payload, size) {
             Ok(session) => session,
             Err(Google::Rejected) => {
@@ -491,11 +549,31 @@ impl Run<'_, '_> {
             Song {
                 state: State::Pending,
                 title: title.clone(),
+                reason: film_digest.map(|digest| format!("film sha256 {digest}")),
                 ..Song::default()
             },
         )?;
-        match self.outside.channel.send(&session, path, size) {
+        if let Some(digest) = film_digest {
+            writeln!(
+                self.outside.lines,
+                "Film send attempt for {} sha256 {}.",
+                live.entry, digest
+            )
+            .map_err(|_| "The film send evidence could not be written.")?;
+            self.outside
+                .lines
+                .flush()
+                .map_err(|_| "The film send evidence could not be written.")?;
+        }
+        match self.outside.channel.send(&session, video_path, size) {
             Ok(video) if matching(std::slice::from_ref(&video), &live.entry, None)?.is_some() => {
+                if let Some(digest) = film_digest {
+                    let _ = writeln!(
+                        self.outside.lines,
+                        "Film send reply for {} sha256 {} video {}.",
+                        live.entry, digest, video.id
+                    );
+                }
                 self.record(&live.entry, settled(&video, title))
             }
             Err(

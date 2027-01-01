@@ -3,7 +3,7 @@ use song_release::{
     frame::{Ffmpeg, prove},
     google::Api,
     mail::MailCommand,
-    ports::{Channel, Framer, Google, Video},
+    ports::{Channel, Ffprobe, Framer, Google, Video},
     run::{self, Ended, Outside},
     settings::{Places, Settings},
     site::Web,
@@ -45,6 +45,7 @@ fn command() -> Result<(), (u8, String)> {
                 },
                 channel: &mut DeferredChannel(places, None),
                 framer: &mut framer(),
+                probe: &Ffprobe("ffprobe".into()),
                 mail: &mut MailCommand {
                     program: "gc".into(),
                     city: settings.city.clone(),

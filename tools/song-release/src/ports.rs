@@ -21,6 +21,17 @@ pub trait Channel {
 pub trait Framer {
     fn frame(&self, cover: &Path, master: &Path, out: &Path) -> Result<(u32, u32), String>;
 }
+/// Validate a kept film with the configured probe.
+pub trait Probe {
+    fn check(&self, file: &Path, samples: u64, rate: u64) -> Result<(), String>;
+}
+
+pub struct Ffprobe(pub std::path::PathBuf);
+impl Probe for Ffprobe {
+    fn check(&self, file: &Path, samples: u64, rate: u64) -> Result<(), String> {
+        song_map::film::check_media(&self.0, file, samples, rate, true)
+    }
+}
 /// The city's mail.
 pub trait Mail {
     fn send(

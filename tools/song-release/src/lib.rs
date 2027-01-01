@@ -1,6 +1,7 @@
 pub mod authorize;
 pub mod entry;
 pub mod feed;
+mod film_permission;
 pub mod frame;
 pub mod google;
 pub mod ledger;

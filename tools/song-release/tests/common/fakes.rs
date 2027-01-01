@@ -79,6 +79,7 @@ pub struct FakeChannel {
     pub opened: Vec<serde_json::Value>,
     pub lists: usize,
     pub sends: usize,
+    pub sent_files: Vec<(PathBuf, u64)>,
     pub listing_error: Option<Google>,
     pub lose_reply: bool,
     pub die_after_accepting: bool,
@@ -115,6 +116,7 @@ impl Channel for FakeChannel {
         assert_eq!(session, SESSION);
         assert_eq!(fs::read(path).unwrap().len() as u64, size);
         self.sends += 1;
+        self.sent_files.push((path.to_owned(), size));
         let payload = self.opened.last().unwrap();
         let title = payload["snippet"]["title"].as_str().unwrap();
         let description = payload["snippet"]["description"].as_str().unwrap();
@@ -199,6 +201,7 @@ pub struct Rig {
     pub take: FakeTake,
     pub channel: FakeChannel,
     pub framer: FakeFramer,
+    pub probe: Ffprobe,
     pub mail: FakeMail,
     pub lines: Vec<u8>,
 }
@@ -227,12 +230,14 @@ impl Rig {
                 opened: vec![],
                 lists: 0,
                 sends: 0,
+                sent_files: vec![],
                 listing_error: None,
                 lose_reply: false,
                 die_after_accepting: false,
                 has_no_channel_match: false,
             },
             framer: FakeFramer::default(),
+            probe: Ffprobe("ffprobe".into()),
             mail: FakeMail::default(),
             lines: vec![],
         };
@@ -286,6 +291,7 @@ impl Rig {
             take: &mut self.take,
             channel: &mut self.channel,
             framer: &mut self.framer,
+            probe: &self.probe,
             mail: &mut self.mail,
             lines: &mut self.lines,
         };

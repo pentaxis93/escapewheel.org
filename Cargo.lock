@@ -1090,6 +1090,7 @@ dependencies = [
 name = "song-release"
 version = "0.1.0"
 dependencies = [
+ "libc",
  "chrono",
  "oauth2",
  "roxmltree",

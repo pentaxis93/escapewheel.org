@@ -120,40 +120,10 @@ pub fn kept(store: &Path, working: &Working) -> Result<(PathBuf, PathBuf), Wait>
         check: "kept",
         why: "The working has no cover.".into(),
     })?;
-    let file = |kept: &Kept, extension: &str, name: &str| -> Result<PathBuf, Wait> {
-        let missing = || Wait {
-            check: "kept",
-            why: format!("The {name} is missing or differs from its record."),
-        };
-        if kept.sha256.len() != 64 || !kept.sha256.bytes().all(|b| b.is_ascii_hexdigit()) {
-            return Err(missing());
-        }
-        let path = store.join(format!("{}.{extension}", kept.sha256));
-        let metadata = fs::metadata(&path).map_err(|_| missing())?;
-        if !metadata.is_file() || metadata.len() != kept.bytes {
-            return Err(missing());
-        }
-        let file = File::open(&path).map_err(|_| missing())?;
-        let mut reader = BufReader::new(file);
-        let mut hash = Sha256::new();
-        loop {
-            let bytes = reader.fill_buf().map_err(|_| missing())?;
-            if bytes.is_empty() {
-                break;
-            }
-            hash.update(bytes);
-            let consumed = bytes.len();
-            reader.consume(consumed);
-        }
-        let digest: String = hash.finalize().iter().map(|b| format!("{b:02x}")).collect();
-        if !digest.eq_ignore_ascii_case(&kept.sha256) {
-            return Err(missing());
-        }
-        Ok(path)
-    };
     Ok((
-        file(cover, "jpeg", "cover")?,
-        file(
+        kept_file(store, cover, "jpeg", "cover")?,
+        kept_file(
+            store,
             working.master.as_ref().ok_or_else(|| Wait {
                 check: "kept",
                 why: "The working has no readable master.".into(),
@@ -162,4 +132,48 @@ pub fn kept(store: &Path, working: &Working) -> Result<(PathBuf, PathBuf), Wait>
             "master",
         )?,
     ))
+}
+
+fn kept_file(store: &Path, kept: &Kept, extension: &str, name: &str) -> Result<PathBuf, Wait> {
+    let missing = || Wait {
+        check: "kept",
+        why: format!("The {name} is missing or differs from its record."),
+    };
+    if kept.sha256.len() != 64 || !kept.sha256.bytes().all(|b| b.is_ascii_hexdigit()) {
+        return Err(missing());
+    }
+    let path = store.join(format!("{}.{extension}", kept.sha256));
+    let metadata = fs::metadata(&path).map_err(|_| missing())?;
+    if !metadata.is_file() || metadata.len() != kept.bytes {
+        return Err(missing());
+    }
+    let file = File::open(&path).map_err(|_| missing())?;
+    let mut reader = BufReader::new(file);
+    let mut hash = Sha256::new();
+    loop {
+        let bytes = reader.fill_buf().map_err(|_| missing())?;
+        if bytes.is_empty() {
+            break;
+        }
+        hash.update(bytes);
+        let consumed = bytes.len();
+        reader.consume(consumed);
+    }
+    let digest: String = hash.finalize().iter().map(|b| format!("{b:02x}")).collect();
+    if !digest.eq_ignore_ascii_case(&kept.sha256) {
+        return Err(missing());
+    }
+    Ok(path)
+}
+
+pub fn master(store: &Path, working: &Working, digest: &str) -> Result<PathBuf, Wait> {
+    let master = working
+        .master
+        .as_ref()
+        .filter(|m| m.sha256 == digest)
+        .ok_or_else(|| Wait {
+            check: "kept",
+            why: "The master differs from the film record.".into(),
+        })?;
+    kept_file(store, master, "wav", "master")
 }
