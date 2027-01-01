@@ -9,8 +9,9 @@ Accepted, amended 2026-12-16, 2026-12-25, 2026-12-30, and 2026-12-31.
 Amended 2026-12-31. For a song with a film, the operator chose a
 picture from the film as its cover because of the quality of the supplied
 pictures. This supersedes decision 3 only for those songs; other songs keep
-their Suno covers. The keeper gathers the chosen still and finished film
-from checked bytes. A film's package is kept as `release/film.json`, never
+their Suno covers. The keeper joins and checks the finished film and keeps
+it and the chosen still outside Git. The act alone gathers the checked film, cover, and release
+package into the working. A film's package is kept as `release/film.json`, never
 `release/youtube.json`: the installed job waits for the latter before it
 frames or sends, holding an early still upload while the film awaits release.
 Before admitting a film, the act and release owner check for an older pending
