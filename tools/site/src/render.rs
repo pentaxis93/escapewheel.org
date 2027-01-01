@@ -331,7 +331,10 @@ fn prepare(out: &Path) -> Result<(), String> {
 
 /// The site's stylesheet: the tokens, then every component in name order.
 fn stylesheet(root: &Path) -> Result<String, String> {
-    let mut css = read(root, "design/tokens.css")?;
+    // The served file's first line from before the tokens were written as CSS.
+    // It may go once a page may change: each names the file by its bytes.
+    let mut css = String::from("/* Written by tools/tokens from design/. Do not edit. */\n");
+    css.push_str(&read(root, "design/tokens.css")?);
     for (name, path) in source::listing(&root.join("design/components"))? {
         if name.ends_with(".css") {
             css.push_str(&fs::read_to_string(&path).map_err(|e| format!("{name}: {e}"))?);

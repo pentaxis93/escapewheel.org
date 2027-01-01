@@ -1,5 +1,3 @@
-/* The design system's tokens: design/README.md. The dark theme stands twice,
-   for a reader who prefers dark and for a page that takes it by its class. */
 :root {
   --color-accent: #2c4f86;
   --color-bezel: #3a3a3c;
