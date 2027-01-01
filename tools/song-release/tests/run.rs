@@ -417,6 +417,19 @@ fn invalid_permissions_hold_only_the_film_before_channel_lookup() {
 }
 
 #[test]
+fn missing_film_permission_does_not_hold_a_following_song() {
+    let mut rig = Rig::new(2);
+    film_fixture(&mut rig, 1);
+    fs::remove_file(rig.settings.places.config.join("film-release.toml")).unwrap();
+    assert!(matches!(rig.run(), Ended::Ran));
+    assert_eq!(rig.ledger().songs[&address(1)].state, State::Waiting);
+    assert!(!rig.probe.0.with_extension("called").exists());
+    assert_eq!(rig.framer.inputs.borrow().len(), 1);
+    assert_eq!(rig.channel.sends, 1);
+    assert_eq!(rig.ledger().songs[&address(2)].state, State::Uploaded);
+}
+
+#[test]
 fn damaged_media_or_master_and_invalid_probe_hold_the_film() {
     use std::os::unix::fs::PermissionsExt;
     for variant in ["bytes", "digest", "master", "streams", "frames", "duration"] {
@@ -481,11 +494,27 @@ fn damaged_media_or_master_and_invalid_probe_hold_the_film() {
 
 #[test]
 fn existing_video_is_distinct_from_a_film_send() {
-    let mut rig = Rig::new(1);
-    film_fixture(&mut rig, 1);
+    let mut rig = Rig::new(2);
+    let film = film_fixture(&mut rig, 1);
+    film_fixture(&mut rig, 2);
+    let permission = rig.settings.places.config.join("film-release.toml");
+    fs::write(
+        &permission,
+        format!("entry = '{}'\nsha256 = '{film}'\n", address(1)),
+    )
+    .unwrap();
     rig.channel.videos.push(video(1, "public"));
     rig.run();
     assert_eq!(rig.channel.sends, 0);
+    let ledger = rig.ledger();
+    assert_eq!(ledger.songs[&address(1)].state, State::Uploaded);
+    assert_eq!(ledger.songs[&address(1)].video.as_deref(), Some("madeup-1"));
+    assert_eq!(ledger.songs[&address(2)].state, State::Waiting);
+    assert!(
+        !fs::read_to_string(permission)
+            .unwrap()
+            .contains("fulfilled_video_id")
+    );
     let lines = String::from_utf8_lossy(&rig.lines);
     assert!(lines.contains("Existing channel match"));
     assert!(!lines.contains("Film send attempt"));
@@ -511,6 +540,7 @@ fn pending_film_is_reconciled_without_feed_or_permission() {
 fn pending_film_without_channel_match_is_parked() {
     let mut rig = Rig::new(1);
     film_fixture(&mut rig, 1);
+    let original_feed = rig.site.feed.clone();
     rig.channel.lose_reply = true;
     rig.channel.has_no_channel_match = true;
     rig.run();
@@ -519,24 +549,33 @@ fn pending_film_without_channel_match_is_parked() {
     rig.run();
     assert_eq!(rig.channel.sends, 1);
     assert_eq!(rig.ledger().songs[&address(1)].state, State::Parked);
+    run::unpark(&rig.settings.places, &address(1)).unwrap();
+    fs::remove_file(rig.probe.0.with_extension("called")).unwrap();
+    rig.site.feed = original_feed;
+    rig.run();
+    assert_eq!(rig.channel.sends, 1);
+    assert!(!rig.probe.0.with_extension("called").exists());
+    assert_eq!(rig.ledger().songs[&address(1)].state, State::Waiting);
 }
 
 #[test]
 fn fulfillment_requires_the_approved_uploaded_row_and_video_id() {
-    for state in [
-        State::Waiting,
-        State::Pending,
-        State::Parked,
-        State::Uploaded,
+    for (row_entry, state, video, fulfilled) in [
+        (3, State::Uploaded, Some("confirmed"), "confirmed"),
+        (2, State::Waiting, Some("confirmed"), "confirmed"),
+        (2, State::Parked, Some("confirmed"), "confirmed"),
+        (2, State::Uploaded, Some("wrong"), "confirmed"),
+        (2, State::Uploaded, None, "confirmed"),
+        (2, State::Uploaded, Some("confirmed"), ""),
     ] {
         let mut rig = Rig::new(1);
         let film = film_fixture(&mut rig, 1);
         let mut ledger = rig.ledger();
         ledger.songs.insert(
-            address(2),
+            address(row_entry),
             song_release::ledger::Song {
                 state,
-                video: Some("wrong".into()),
+                video: video.map(str::to_owned),
                 ..Default::default()
             },
         );
@@ -545,13 +584,16 @@ fn fulfillment_requires_the_approved_uploaded_row_and_video_id() {
         fs::write(
             rig.settings.places.config.join("film-release.toml"),
             format!(
-                "entry = '{}'\nsha256 = '{film}'\nfulfilled_video_id = 'confirmed'\n",
+                "entry = '{}'\nsha256 = '{film}'\nfulfilled_video_id = '{fulfilled}'\n",
                 address(2)
             ),
         )
         .unwrap();
         rig.run();
-        assert_eq!(rig.channel.sends, 0, "{state:?}");
+        assert_eq!(
+            rig.channel.sends, 0,
+            "{row_entry} {state:?} {video:?} {fulfilled}"
+        );
     }
 }
 

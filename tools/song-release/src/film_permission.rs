@@ -53,3 +53,35 @@ pub fn allows(config: &Path, ledger: &Ledger, entry: &str, digest: &str) -> bool
         _ => false,
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::ledger::Song;
+    use std::{fs, os::unix::fs::PermissionsExt};
+
+    #[test]
+    fn pending_row_with_matching_video_does_not_fulfill_permission() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("film-release.toml");
+        fs::write(
+            &path,
+            format!(
+                "entry = 'approved'\nsha256 = '{}'\nfulfilled_video_id = 'confirmed'\n",
+                "a".repeat(64)
+            ),
+        )
+        .unwrap();
+        fs::set_permissions(path, fs::Permissions::from_mode(0o600)).unwrap();
+        let mut ledger = Ledger::default();
+        ledger.songs.insert(
+            "approved".into(),
+            Song {
+                state: State::Pending,
+                video: Some("confirmed".into()),
+                ..Default::default()
+            },
+        );
+        assert!(!allows(dir.path(), &ledger, "next", &"b".repeat(64)));
+    }
+}
