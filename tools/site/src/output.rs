@@ -113,8 +113,7 @@ fn resolves(out: &Path, url: &str) -> bool {
     }
 }
 
-/// Every file under `dir`, by its path from `base`.
-pub(crate) fn files(dir: &Path, base: &Path, found: &mut Vec<String>) -> Result<(), String> {
+fn files(dir: &Path, base: &Path, found: &mut Vec<String>) -> Result<(), String> {
     for (_, path) in source::listing(dir)? {
         if path.is_dir() {
             files(&path, base, found)?;

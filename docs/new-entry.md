@@ -675,12 +675,6 @@ bin/check
 
 Use `bin/check --compare-renders` for a change that affects rendering.
 
-When the [served-font check](site.md#what-a-face-is-served-as) stops, it
-names the text whose strings the render could not determine. For a date
-or time source with a known range, add its values to `known` in
-`tools/site/src/served.rs` as wff_web gives them. The module lists the expressions and templates it
-understands. Resolve the refusal and rerun the checks before publishing.
-
 The check also proves that [the Installation page](site.md#the-installation-page)
 can state the new face truly: what its package declares, as `unpack`
 recorded it in the face's manifest, and what its code reads. Where it refuses the face, that section says what each refusal asks.

@@ -7,7 +7,7 @@ use std::fs;
 use std::path::Path;
 use std::process::Command;
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use tempfile::NamedTempFile;
 use toml::value::Datetime;
 use unicase::UniCase;
@@ -40,7 +40,7 @@ use crate::study::{self, Study};
 pub const MARK: &str = ".site-render";
 
 /// A card to draw at `path` in the output, as `tools/frames/cards.mjs` reads it.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Serialize)]
 #[serde(tag = "kind", rename_all = "lowercase")]
 pub enum Card {
     Home {
@@ -152,101 +152,70 @@ fn write(out: &Path, rel: &str, bytes: &[u8]) -> Result<(), String> {
     fs::write(&path, bytes).map_err(|e| format!("{}: {e}", path.display()))
 }
 
-/// Copies of a kept face what drawing it needs: its XML, its images and
-/// fonts, and its strings, with a `resources.json` that lists just those. The
-/// preview still bundled in every package, the resource `preview`, is
-/// left out unless the XML itself names it. Every other resource is kept,
-/// since the XML may name one by an expression. Its images and the fonts
-/// its texts are set in are served lighter, drawing the same (see
-/// [`served`]).
-fn copy_face(root: &Path, name: &str, out: &Path) -> Result<(), String> {
-    let tree = root.join("faces").join(name).join("face");
+/// What a face draws from, as its `resources.json` lists it.
+#[derive(Deserialize, Serialize)]
+struct Resources {
+    assets: Vec<Asset>,
+    #[serde(default)]
+    strings: Vec<String>,
+    xml: String,
+}
+
+#[derive(Deserialize, Serialize)]
+struct Asset {
+    key: String,
+    path: String,
+}
+
+/// Copies of a kept face what drawing it needs, its images and fonts served
+/// lighter (see [`served`]). The resource `preview`, the still bundled in every
+/// package, is left out unless a file of the face names it. Every other is
+/// kept, since the XML may name one by an expression.
+fn copy_face(root: &Path, name: &str, sample: &str, out: &Path) -> Result<(), String> {
+    let tree = format!("faces/{name}/face");
     let target = out.join("faces").join(name);
-    let map_text = read(root, &format!("faces/{name}/face/resources.json"))?;
-    let map: serde_json::Value = serde_json::from_str(&map_text)
-        .map_err(|e| format!("faces/{name}/face/resources.json: {e}"))?;
-    let xml_rel = map["xml"]
-        .as_str()
-        .ok_or_else(|| format!("faces/{name}/face/resources.json names no xml"))?;
-    let xml = read(root, &format!("faces/{name}/face/{xml_rel}"))?;
-    let named = |key: &str| {
-        key != "preview"
-            || xml.contains(&format!("\"{key}\""))
-            || xml.contains(&format!("/{key}\""))
-    };
-    let assets: Vec<&serde_json::Value> = map["assets"]
-        .as_array()
-        .map(|a| {
-            a.iter()
-                .filter(|x| x["key"].as_str().is_some_and(named))
-                .collect()
-        })
-        .unwrap_or_default();
-    let strings: Vec<&serde_json::Value> = map["strings"]
-        .as_array()
-        .map(|a| a.iter().collect())
-        .unwrap_or_default();
-    // The fonts the face carries, by the family its texts name them by.
-    let fonts: BTreeSet<&str> = assets
-        .iter()
-        .filter(|a| a["path"].as_str().is_some_and(|p| p.ends_with(".ttf")))
-        .filter_map(|a| a["key"].as_str())
-        .collect();
-    // The names of its strings, and the sources its sample data sets.
-    let mut names = BTreeSet::new();
-    for rel in strings.iter().filter_map(|s| s.as_str()) {
-        let text = read(root, &format!("faces/{name}/face/{rel}"))?;
-        let doc = roxmltree::Document::parse(&text)
-            .map_err(|e| format!("faces/{name}/face/{rel}: {e}"))?;
-        names.extend(
-            doc.descendants()
-                .filter(|n| n.has_tag_name("string"))
-                .filter_map(|n| n.attribute("name").map(str::to_owned)),
-        );
-    }
-    let (manifest, _) = source::face(root, name)?;
-    let sample: BTreeSet<String> =
-        serde_json::from_str::<serde_json::Map<String, serde_json::Value>>(&manifest.sample)
-            .map_err(|e| format!("faces/{name}: its sample data: {e}"))?
-            .keys()
-            .cloned()
-            .collect();
-    let texts = served::texts(
-        &xml,
-        &served::Face {
-            families: &fonts,
-            strings: &names,
-            sample: &sample,
-        },
-    )
-    .map_err(|e| format!("faces/{name}/face/{xml_rel}: {e}"))?;
-    // Each file, with the family its texts are set in where it is a font.
-    let mut files: Vec<(&str, Option<&str>)> = vec![(xml_rel, None)];
-    files.extend(
-        assets
-            .iter()
-            .filter_map(|a| Some((a["path"].as_str()?, a["key"].as_str()))),
-    );
-    files.extend(strings.iter().filter_map(|s| Some((s.as_str()?, None))));
-    for (rel, key) in files {
+    let file = |rel: &str| {
+        let at = format!("{tree}/{rel}");
         if rel.contains("..") || Path::new(rel).has_root() {
-            return Err(format!("faces/{name}: {rel} leaves the tree"));
+            return Err(format!("{at} leaves the tree"));
         }
-        let kept = fs::read(tree.join(rel)).map_err(|e| format!("faces/{name}/face/{rel}: {e}"))?;
-        let set = key.and_then(|k| texts.get(k));
-        let bytes = if rel.ends_with(".png") {
-            served::png(&kept)
-        } else if let (Some(strings), true) = (set, rel.ends_with(".ttf")) {
-            served::font(&kept, strings)
-        } else {
-            Ok(kept)
+        fs::read(root.join(&at)).map_err(|e| format!("{at}: {e}"))
+    };
+    let parsed = |rel: &str, e: &dyn std::fmt::Display| format!("{tree}/{rel}: {e}");
+    let map = "resources.json";
+    let mut kept: Resources = serde_json::from_slice(&file(map)?).map_err(|e| parsed(map, &e))?;
+    // What may be drawn: every text and attribute's value of the face's XML, and
+    // its sample data.
+    let mut written = vec![sample.to_owned()];
+    let mut any = false;
+    for rel in kept.strings.iter().chain([&kept.xml]) {
+        let bytes = file(rel)?;
+        let text = std::str::from_utf8(&bytes).map_err(|e| parsed(rel, &e))?;
+        let xml = roxmltree::Document::parse(text).map_err(|e| parsed(rel, &e))?;
+        for node in xml.descendants() {
+            written.extend(node.attributes().map(|a| a.value().to_owned()));
+            written.extend(node.text().filter(|_| node.is_text()).map(str::to_owned));
+            // A date in another language has its own letters.
+            any |= node.has_attribute("locales");
         }
-        .map_err(|e| format!("faces/{name}/face/{rel}: {e}"))?;
         write(&target, rel, &bytes)?;
     }
-    let kept = serde_json::json!({ "xml": xml_rel, "assets": assets, "strings": strings });
+    any |= written.iter().any(|text| served::any_letter(text));
+    let named = written
+        .iter()
+        .any(|w| w.rsplit('/').next() == Some("preview"));
+    kept.assets.retain(|asset| named || asset.key != "preview");
+    for Asset { path, .. } in &kept.assets {
+        let mut bytes = file(path)?;
+        if path.ends_with(".png") {
+            bytes = served::png(&bytes).map_err(|e| parsed(path, &e))?;
+        } else if path.ends_with(".ttf") && !any {
+            bytes = served::font(&bytes, &written).map_err(|e| parsed(path, &e))?;
+        }
+        write(&target, path, &bytes)?;
+    }
     let text = serde_json::to_string_pretty(&kept).map_err(|e| e.to_string())?;
-    write(&target, "resources.json", format!("{text}\n").as_bytes())
+    write(&target, map, format!("{text}\n").as_bytes())
 }
 
 /// Makes `out` ready: refuses one holding files `site render` did not make.
@@ -5813,7 +5782,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     let mut drawn: Vec<&str> = Vec::new();
     for (entry, face) in entries {
         if let Some(face) = face {
-            copy_face(root, &face.name, out).map_err(one)?;
+            copy_face(root, &face.name, &face.sample, out).map_err(one)?;
         }
         let Some(face) = entry.dial(face.as_ref()) else {
             continue;
@@ -6751,7 +6720,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         {
             let name = line.trim();
             if !name.is_empty() && !out.join("faces").join(name).exists() {
-                copy_face(root, name, out).map_err(one)?;
+                copy_face(root, name, "", out).map_err(one)?;
             }
         }
     }

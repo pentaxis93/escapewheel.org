@@ -35,10 +35,8 @@ complication slot. The body's signals, the weather, the wrist's motion,
 and the watch's sensors it holds not personal, by the operator's decision
 of 2026-12-20, so it raises no flag for a face that reads them
 ([ADR 0046](adr/0046-a-face-evokes-and-never-asks-the-wearer-to-act.md)).
-The face's other gates stand as they are: a source in no family of the
-Installation page, as `SENSOR_*` is today, waits for its word, and a text
-in a font the face carries that shows such a reading, or the moon's phase,
-is refused by the served-font check.
+The face's other gate stands as it is: a source in no family of the
+Installation page, as `SENSOR_*` is today, waits for its word.
 
 ## The kept face
 

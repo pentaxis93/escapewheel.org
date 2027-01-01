@@ -2087,17 +2087,9 @@ and in a 1280 px viewport without throttling.
 The render serves each face lighter than it is kept, drawing the same:
 `faces/` is never changed, only the copy under the rendered `faces/`.
 Each PNG is recompressed without loss, and served so only where it is
-smaller and decodes to the same pixels. Each font the face carries keeps
-the outlines of only the glyphs its texts can set: the render finds every
-string each text can show, every value each parameter of its template
-can take from the data sources it reads, shapes it with HarfBuzz's rules whole, a word at a time and a
-letter at a time, and keeps those glyphs' outlines, every glyph keeping
-its number and metrics; then it shapes every string again in the font as
-served and stops unless each comes out the same. A text whose strings it
-cannot know stops the render. `tools/site/src/served.rs` holds the rules, and the face
-module's test draws every served face beside its kept one, pixel for
-pixel. For the seven faces the home page held, when the map stood on it,
-this serves 1.8 MB where 2.9 MB is kept.
+smaller and decodes to the same pixels. Each font is cut to one range of
+letters, by the rule in `tools/site/src/served.rs`. `tools/frames/test-site.mjs`
+draws every served face beside its kept one, pixel for pixel.
 
 ## Publishing
 
