@@ -154,11 +154,17 @@ fn film_check_cli_checks_both_modes_and_file_size() {
     fs::write(&media, b"sample").unwrap();
     let probe = tmp.path().join("probe");
     let output = tmp.path().join("probe.json");
-    fs::write(&probe, format!("#!/bin/sh\ncat '{}'\n", output.display())).unwrap();
+    fs::write(
+        &probe,
+        format!("#!/bin/sh\nIFS= read -r report < '{}'\nprintf '%s' \"$report\"\n", output.display()),
+    )
+    .unwrap();
     fs::set_permissions(&probe, fs::Permissions::from_mode(0o755)).unwrap();
     let check = |value: &Value, mode: &str| {
         fs::write(&output, serde_json::to_vec(value).unwrap()).unwrap();
         Command::new(env!("CARGO_BIN_EXE_song-map"))
+            // The package build has no installed media tools or coreutils in PATH.
+            .env("PATH", "")
             .arg("film-check")
             .arg(&probe)
             .arg(&media)
