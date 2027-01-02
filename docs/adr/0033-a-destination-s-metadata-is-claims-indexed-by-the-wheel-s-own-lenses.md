@@ -155,9 +155,9 @@ while the site asserts nothing about whether they agree.
 
 The operator decided on 1 January 2027 that the search description and the
 shared-link description of Strength's page say only the station's short line,
-as Banishing's do, and on 2 January that its card and its line of `llms.txt`
-do too. Reason (the design's own): only three stations held a claim that could
-follow their line, and one rule for every station is plainer than an exception
-for one. So no lead claim follows a station's compact phrase in any of these
-places. Its claims still give its card the touchstones, and its page the
-concepts and lenses that join it to others.
+as Banishing's do, and on 2 January that Strength, Samāna, and Separation, the
+three stations whose line a claim followed, are each described by that line
+alone, on their cards and in `llms.txt` too. Reason: every station is then
+described the same way. So no lead claim follows a station's compact phrase in
+any of these places. A station's claims still give its card the touchstones,
+and its page the concepts and lenses that join it to others.
