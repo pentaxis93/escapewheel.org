@@ -42,7 +42,8 @@ The act starts each maker at its moment in the build:
 - `face-renderer` follows `pujie-sigils` after the mark is reduced.
 - `song-renderer` follows `suno-sigils` once Pujie answers and the mark is settled.
 - When chosen, `film-renderer` follows `film-sigils` as soon as the kept song
-  has a current checked map, even while the face is outstanding.
+  has a current checked map, even while the face is outstanding. Its words
+  come from `film-briefer`, by **Make the film**.
 
 By the operator's decision of 16 December 2026, give each rendering room
 to find the form that evokes its archetype. Each renderer takes up
@@ -452,10 +453,11 @@ return, take up step 8.
 3. **Settle the mark.** Where a renderer returns a difference on the mark,
    work that clause again from the locked statement, by the reduction's
    steps. Correct `intent.md`, or tell the renderer that the record
-   stands. Tell a correction at once to every renderer started; each works
-   its derivation again from the mark as corrected. The face's renderer
-   returns its working of the mark with Pujie's answer, so the mark is
-   settled with it before the song's renderer starts.
+   stands. Tell a correction at once to every renderer started, the film's
+   by **Make the film**; each works its derivation again from the mark as
+   corrected. The face's renderer returns its working of the mark with
+   Pujie's answer, so the mark is settled with it before the song's
+   renderer starts.
 4. **Once Pujie answers,** tell the face's renderer to go on, and start the
    song's renderer, `song-renderer`, with the same. From here the two work
    at the same time. Where `working.toml` has `[song]`, or `song-notes.md`
@@ -469,13 +471,14 @@ return, take up step 8.
    for the values it holds. Give the word when the rule stands and every
    row agrees.
 6. **Carry words.** The operator's words about the face or the song go to
-   its renderer as they were said. A renderer's question goes to the
-   operator word for word, and the act waits for their answer, which goes
-   back to the renderer as the operator gave it. The exception is three
-   exchanges that are the act's own, which it settles by steps 3 and 5,
-   **Checking a rule** and **A row that differs**: a renderer's difference
-   on the mark, the song's return before its cast, and a row that differs.
-   Each concerns the mark and a rule's arithmetic alone.
+   its renderer as they were said, and those about the film to its
+   briefer. A renderer's question goes to the operator word for word, and
+   the act waits for their answer, which goes back to the renderer as the
+   operator gave it, and for the film by way of its briefer. The exception
+   is three exchanges that are the act's own, which it settles by steps 3
+   and 5, **Checking a rule** and **A row that differs**: a renderer's
+   difference on the mark, the song's return before its cast, and a row
+   that differs. Each concerns the mark and a rule's arithmetic alone.
 
 **Make the map.** For every kept song, including an answer, the act has
 the keeper use `tools/song-map` as its README directs. In chat the song
@@ -487,22 +490,38 @@ incomplete hearing returns to its maker, even after chat; retries use the
 kept take. A mismatch or ambiguous receipt waits for reconciliation.
 
 **Make the film.** As soon as the song has a current checked map, start
-`film-renderer` in a fresh context even while the face is outstanding.
-Give it `film-sigils`, this skill, the absolute craft root, only the locked
-wish and root material needed to work its mark, the checked mark, and the
-checked map, with neutral names. Keep inherited conversation, folder listings,
-other renderings, their notes, and the recording out of the handoff. The
-maker works the mark again and returns any difference before choosing; settle
-it by step 3. Give it the absolute local path to Bloodshot's guide for the
-exact pinned revision when it begins building. Its skill and palate guide
-choosing. Give the maker build, inspection, and measurement operations for its
-own work only. Run the compiler and Bloodshot in Bubblewrap with a disposable
-home, no network, the pinned tools and runtime, the film source, generated
-numbers, and a fresh output directory. In Antigravity the maker uses its
-file tools and named connections with command execution off. In Codex it
-reads named files with `cat` or `sed -n` and edits with `apply_patch`, leaving
-other inherited connections unused. These are the maker's rules, not a
-filesystem jail. Keep checkout, store, keys, and
+`film-briefer` in a fresh context, even while the face is outstanding, with
+the casting's folder name alone. By then the act has opened the song and
+perhaps the face, and a word of its own could carry them into the film. So
+the film maker's words come from the briefer, a session that has opened
+neither: not the song's words or its title, nor anything of the face.
+
+The briefer has the keeper write the film maker's brief, a file that holds
+the locked wish, its mark, and the paths of the checked map, the craft, and
+the maker's own folder, all under neutral names. The working keeps the brief
+in `film/briefs/`, private as `film-notes.md` is, so that what the maker was
+told can be read afterwards. Once the briefer returns the brief's path, start
+`film-renderer` in a fresh context with that path alone.
+
+Every later word to the maker goes the same way: the briefer enters it in
+the brief, and the act sends the maker to read it. The maker writes what it
+returns as a file in its own folder, and the act tells the briefer that it is
+there. The act brings the briefer the operator's words about the film, as they
+were said, and, once the picture is drawn, what it shows by frame number.
+
+The maker works the mark again and returns any difference before choosing;
+the briefer works that clause again and settles it. Where the locked wish is
+corrected, the briefer has the keeper write a new brief, and a fresh maker
+starts on it. The briefer enters the absolute local path to Bloodshot's guide
+for the exact pinned revision when the maker begins building. Its skill and
+palate guide choosing. Give the maker build, inspection, and measurement
+operations for its own work only. Run the compiler and Bloodshot in
+Bubblewrap with a disposable home, no network, the pinned tools and runtime,
+the film source, generated numbers, and a fresh output directory. In
+Antigravity the maker uses its file tools and named connections with command
+execution off. In Codex it reads named files with `cat` or `sed -n` and edits
+with `apply_patch`, leaving other inherited connections unused. These are the
+maker's rules, not a filesystem jail. Keep checkout, store, keys, and
 sign-ins outside, and reject links out of inputs or results. Run film
 commands inside Bubblewrap, apart from the keeper's environment.
 
@@ -518,20 +537,21 @@ profile and finished size bound, as `tools/song-map/README.md` directs. The
 keeper encodes the picture and joins the master as its README directs.
 
 The maker returns its rule and rows with each measure, unit, precision, and
-visible moment. Work the expected values independently by **Checking a rule**,
-then compare each with the assembled scene's realized transforms, counts, or
-intervals and with the visible frame. Settle differences by **A row that
-differs**, repair the picture, and check affected work again. Once the
-picture and rows stand, hand the silent picture, input identities, master
-reference, and maker's nominated visible frame to the keeper. The keeper alone
-rechecks the take, joins sound, checks the finished media, and extracts and
-keeps the nominated still. Keep a recoverable silent picture while the join
-waits, and retire it once the checked result stands. Keep the source,
-inputs, revisions, settings, map digest, and build invocation in `film/`.
+visible moment. The briefer works the expected values independently by
+**Checking a rule**, then compares each with the assembled scene's realized
+transforms, counts, or intervals and with the visible frame. It settles
+differences by **A row that differs**, and checks affected work again once
+the maker has repaired the picture. Once the briefer returns that the picture
+and rows stand, hand the silent picture, input identities, master reference,
+and maker's nominated visible frame to the keeper. The keeper alone rechecks
+the take, joins sound, checks the finished media, and extracts and keeps the
+nominated still. Keep a recoverable silent picture while the join waits, and
+retire it once the checked result stands. Keep the source, inputs, revisions,
+settings, map digest, and build invocation in `film/`.
 
-**Film notes.** After the picture is finished and before gathering, give the
-film maker `skills/palate/references/what-it-is-made-of.md` for the separate
-step of writing `film-notes.md`, beside `film/`.
+**Film notes.** After the picture is finished and before gathering, have the
+briefer give the film maker `skills/palate/references/what-it-is-made-of.md`
+for the separate step of writing `film-notes.md`, beside `film/`.
 
 7. **Gather** each rendering as it returns.
    - Check the face's rule by **Checking a rule** below, against the mark

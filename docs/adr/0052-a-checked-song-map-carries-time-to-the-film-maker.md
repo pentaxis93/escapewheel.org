@@ -47,6 +47,17 @@ gathers the checked film, cover, and release package into the working and
 commits the gathering. The keeper can join sound without sending the recording
 to the maker.
 
+On 2027-01-02 the Escape Wheel project asked, for the same reason, that the
+session briefing the film maker be as clean as the maker. In the first film
+the maker opened nothing of the song or the face, but the session that
+briefed it had opened both, and no record could show what it passed on. From
+the next film on, a session that has opened neither briefs the maker. Every
+word the maker is told, from the brief to the finished notes, goes through one
+file that the keeper writes and the casting keeps with its film, private as
+the film's notes are. The brief's opening is taken by program from the locked
+statement alone, since the rest of the file that holds it can speak of a
+rendering.
+
 ## Consequences
 
 The map can serve another medium, and the film can begin while the face is
