@@ -1,6 +1,8 @@
 Eleven entries of Ruland's lexicon in the Wheel's own English, each with the
 Latin or German of 1612 beneath it. Latin spelling is modernized, and
-abbreviations are written out. Square brackets mark what the translation adds.
+abbreviations are written out. In the German, the printing's slashes are given
+as commas, and its u and v as they are used today. Square brackets mark what
+the translation adds.
 
 ## Athanor {#athanor}
 
@@ -30,7 +32,7 @@ Pages 125–126, the definitions.
 
 [From the German.] Calcination: when the matter is snow-white like lime, hot and thirsty. And that is the dragon that drinks the water, from which it dies and bursts. For this is the parting of body and soul, pale or white, and death. After it come the resurrection and the life, through the redness.
 
-*Calcinatio, Wann die materi wie Kalck schneweiß, hitzig unnd dorstig ist, und das ist der Drach, der das Wasser säufft, daran er stirbet und berstet, dann diß ist die Scheidung Leibes und der Seelen, bleich oder weiß und Todt, darauff kömpt die Aufferstehung und das Leben, durch die Röhte.*
+*Calcinatio, Wann die materi wie Kalck schneweiß, hitzig unnd dorstig ist, und das ist der Drach, der das Wasser säufft, daran er stirbet und berstet, dann diß ist die Scheidung Leibes und der Seelen bleich oder weiß und Todt, darauff kömpt die Aufferstehung und das Leben, durch die Röhte.*
 
 [From the Latin.] Calcination of bodies, that is, combustion, which is done with a stronger fire; or it is the solution of coagulated things into calx. And calcination is of two kinds, by corrosion or by ignition.
 
