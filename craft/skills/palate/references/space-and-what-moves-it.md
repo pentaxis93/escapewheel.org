@@ -1,6 +1,6 @@
 # The atlases of space and what moves it
 
-Two of the questions every face and every film must answer: what kind of room does it make, and when something in it moves, why does it move? Each answer below is a kind, with room for many works inside it. A maker picks the one the force itself would have, and gives the reason in the force.
+Two of the questions every face and every film must answer: what kind of room does it make, and when something in it moves, why does it move? Each answer below is a kind, with room for many works inside it.
 
 ## At a glance
 

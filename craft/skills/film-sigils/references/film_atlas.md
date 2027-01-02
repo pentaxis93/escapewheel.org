@@ -1,6 +1,6 @@
 # The atlases of the eye’s path, how pictures follow, and the meeting with the song
 
-Three of the questions only a film has to answer: where does the eye go, how does one picture follow another, and how do the pictures meet the song? Each answer below is a kind, with room for many works inside it. A maker picks the one the force itself would have, and gives the reason in the force.
+Three of the questions only a film has to answer: where does the eye go, how does one picture follow another, and how do the pictures meet the song? Each answer below is a kind, with room for many works inside it.
 
 ## At a glance
 

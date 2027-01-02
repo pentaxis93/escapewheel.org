@@ -1,6 +1,6 @@
 # The atlases of a face’s signs, and of rest and waking
 
-Two of the questions only a watch face has to answer: which signs stand on the dial, and what does it do when nobody is looking? Each answer below is a kind, with room for many faces inside it. A maker picks the one the force itself would have, and gives the reason in the force.
+Two of the questions only a watch face has to answer: which signs stand on the dial, and what does it do when nobody is looking? Each answer below is a kind, with room for many faces inside it.
 
 ## At a glance
 

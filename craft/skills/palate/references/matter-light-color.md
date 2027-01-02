@@ -1,6 +1,6 @@
 # The atlases of matter, light and color
 
-Three of the questions every face and every film must answer: what is it made of, where does its light come from, and which colors does it use and how? Each answer below is a kind, with room for many works inside it. A maker picks the one the force itself would have, and gives the reason in the force.
+Three of the questions every face and every film must answer: what is it made of, where does its light come from, and which colors does it use and how? Each answer below is a kind, with room for many works inside it.
 
 ## At a glance
 

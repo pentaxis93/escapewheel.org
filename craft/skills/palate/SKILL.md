@@ -16,6 +16,10 @@ knows. Sage belongs in one dish and rosemary in another. Two plain things
 can make a flavor that neither has alone, and two fine ones can spoil each
 other. Which it will be depends on the meal.
 
+A meal can be one dish, or several that follow each other. So an answer from
+the pantry can hold for the whole work, or give way to another as the work
+goes on. The force shows which.
+
 A cook can follow a recipe and serve what the recipe makes. A chef knows
 the ingredients, each by its own taste and by what it does in company. The
 chef thinks of the meal, goes into the pantry, and chooses, tasting all the

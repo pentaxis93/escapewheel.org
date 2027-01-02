@@ -4,7 +4,7 @@ These are four of the questions that a face, a song and a film all answer. Each 
 
 ## At a glance
 
-Every work takes one answer from each column. Any answer can stand beside any other, and each column can change while the other three stay.
+Any answer can stand beside any other, and each column can change while the other three stay.
 
 | Standpoint | Nearness | Fullness | Likeness |
 | --- | --- | --- | --- |
