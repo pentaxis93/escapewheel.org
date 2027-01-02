@@ -704,8 +704,9 @@ the fresh intake and compare its `working.toml` to the reviewed intake; a
 changed record or failed check holds the merge.
 If a gate is due, tell the liaison and hold the merge. Set `entry` to
 the entry's directory in this repository. The last check holds the patch's
-Field notes to the fresh intake: where the operator said yes to a text since
-the draft was taken, carry that text in by step 5 and check again.
+Field notes to the fresh intake. Where the operator said yes to a text since
+the draft was taken, repeat step 2 in a new scratch directory, and carry that
+text through steps 5 and 8.
 
 ```sh
 sh tools/take-entry.sh "$casting" "$scratch/fresh" || exit 1
@@ -858,7 +859,7 @@ The site keeps published entries true under
   changes only to match the raw record, or at the operator's word. A
   session's new reading cannot change what was observed.
 - **Field notes can join later.** Where the operator says yes to a text after
-  the merge, take a fresh intake, have `check-field-notes-close.sh`
+  the merge, a first one or a new one, take the draft by step 2, which must
   print `with`, and carry the section in as a correction of the entry.
 - **A second reader reads it before it lands:** a reader other than the
   session that wrote it, with the published text beside the new and the
@@ -897,6 +898,6 @@ The site keeps published entries true under
   have a new `<updated>`. Any other difference in those fields stops the
   publication: tell the liaison what differs.
 
-Then check, patch, merge, and publish as steps 8 and 9 give them. Their
-intakes and Field notes checks are for a draft, so of the corrections only
-Field notes that join later take them.
+Then check, patch, merge, and publish as steps 8 and 9 give them. A
+correction that carries Field notes from the working's folder takes their
+intakes and Field notes checks. Any other has no draft, and passes over them.
