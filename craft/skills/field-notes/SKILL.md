@@ -1,6 +1,6 @@
 ---
 name: field-notes
-description: Write a working's Field notes from what the operator has already said, show the public text, and close it at their yes; or write a published working's public Field notes again by the site's voice, the re-pass. Use when the operator asks for "field notes", to "close the Field Notes", or for the re-pass, of any working, published or not. Followed by the operator's own project, in the thread where they spoke their notes, or by a circle in which they ask for it. The public text is worded by field-notes-voice.
+description: Write a working's Field notes from what the operator has already said, show the public text, and close it at their yes. Use when the operator asks for "field notes" or to "close the Field Notes", of any working, published or not. Followed by the operator's own project, in the thread where they spoke their notes, or by a circle in which they ask for it. The public text is worded by field-notes-voice.
 ---
 # Field Notes
 

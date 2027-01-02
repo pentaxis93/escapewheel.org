@@ -22,7 +22,7 @@ The site quotes the lyrics in their own words.
 
 ## The timeless entry
 
-The `Site entry` is timeless: it speaks of the working, its face and its song as they stand, and every sentence is undated, whether by date, day of wear, time of day or publication timestamp.
+The `Site entry` is timeless: it speaks of the working, its face and its song as they stand, and every sentence is undated, whether by date, time of day or publication timestamp.
 
 ## The sections, in order (where they exist)
 
@@ -79,7 +79,7 @@ What an entry says of the song is read back from the kept recording as Suno's an
 ## The finished forms
 
 This is the voice reference's tenth clause. The entry speaks of what the
-face and the song are; ceremony, protocol, wear duration, sittings, and
+face and the song are; ceremony, protocol, sittings, and
 timing belong to the circle's own record, whose private instructions list
 the terms held there.
 

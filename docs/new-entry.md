@@ -14,9 +14,9 @@ The operator runs `seal` on Oreb, the maintainer's side computer. The
 command copies the face's code off the watch and sends it to Babbie,
 the maintainer's main computer. The sealing is the operator's word to
 publish. Once the city (the sessions Gas City runs on Babbie) sees it, it
-starts the entry hand, the session for that entry. The hand keeps the face, checks
-the finished entry, and carries it to publication. A fix found afterward
-is made as a quick revision. This is the operator's decision of
+starts the entry hand, the session for that entry. The hand keeps the face,
+checks the finished entry, and carries it to publication. A fix found
+afterward is made as a quick revision. This is the operator's decision of
 27 November 2026: they reviewed a preview while the site was unpublished
 and its form, content, and style were unsettled. Once those were
 established, the sealing became their word to publish.
@@ -844,9 +844,9 @@ The site keeps published entries true under
 - **An approved change carries the warrant.** The change says why it revises
   the entry. Its warrant covers the published sections it reaches,
   including changes for voice, and `site/wheel/apart.toml` where it applies.
-- **An observation of a wear is guarded.** What the operator saw, felt, or
-  did in a wear changes only to match the raw record, or at the operator's
-  word. A session's new reading cannot change what was observed.
+- **An observation is guarded.** What the operator saw, felt, or did
+  changes only to match the raw record, or at the operator's word. A
+  session's new reading cannot change what was observed.
 - **Field notes can join later.** Where the operator says yes to a text after
   the entry is up, take a fresh intake, have `check-field-notes-close.sh`
   print `with`, and carry the section in as a correction of the entry.

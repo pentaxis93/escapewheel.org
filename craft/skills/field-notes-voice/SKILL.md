@@ -1,6 +1,6 @@
 ---
 name: field-notes-voice
-description: Write a working's public Field notes from the operator's own speech about it, as an anthropologist reports findings from the field, each insight brought to the surface with its evidence and with whose reading it is and how sure, and the observer otherwise at the edge of the page. Called by field-notes where the public text is written, in the re-pass as well, and by a trial outside a circle.
+description: Write a working's public Field notes from the operator's own speech about it, as an anthropologist reports findings from the field, each insight brought to the surface with its evidence and with whose reading it is and how sure, and the observer otherwise at the edge of the page. Called by field-notes where the public text is written, and by a trial outside a circle.
 ---
 # Field Notes Voice
 

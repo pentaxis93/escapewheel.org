@@ -172,15 +172,13 @@ borrows from.
 
 ### 10. The topology of the Wheel
 
-The text describes the Wheel's topology. The Field notes alone record that
-a face was worn, and what was observed then. The practice itself is the
-sole home of the wear's protocol and duration, the sittings, and their
-timing.
+The text describes the Wheel's topology. The Field notes alone record what
+was observed. The practice itself is the sole home of protocol and duration,
+the sittings, and their timing.
 
 - Reason: the site's ground is the topology, and the dynamics of ceremony
   belong to the practice (the operator's decisions of 26 November and
-  2 December 2026). The clause's ground is the ceremony alone; the
-  wearing is the Field notes' to record.
+  2 December 2026). The clause's ground is the ceremony alone.
 - Passes: the Hub's page, of its first station: "The clearing of the
   vessel and the dissolving of its residue."
 - Fails, described and not written out, since a specimen of it would put
