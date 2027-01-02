@@ -79,14 +79,17 @@ Vyāna, rest on texts listed here, and five terms of the glossary draw on them:
 The alchemy pass takes its order, and the names of its stations, from the
 twelve gates of George Ripley's *The Compound of Alchymy*.
 
-- *The Compound of Alchymy*, by George Ripley, printed in London, 1591. The
-  glossary draws on the second, fourth, and sixth gates for
-  [Coagula](/glossary/#coagula), and on the fourth and eleventh for
-  [Solve](/glossary/#solve). The library does not hold the text yet. The Text
-  Creation Partnership offers
-  [its transcription](https://github.com/textcreationpartnership/A10786)
-  under CC0.
-
+- [*The Compound of Alchymy*](/library/ripley-compound-of-alchymy/), by
+  George Ripley, printed in London, 1591. The library holds its twelve gates.
+  The glossary draws on the
+  [second](/library/ripley-compound-of-alchymy/#gate-2),
+  [fourth](/library/ripley-compound-of-alchymy/#gate-4), and
+  [sixth gates](/library/ripley-compound-of-alchymy/#gate-6) for
+  [Coagula](/glossary/#coagula); on the fourth gate, the
+  [eleventh](/library/ripley-compound-of-alchymy/#gate-11), and the headings
+  of all twelve for [Solve](/glossary/#solve); and on the
+  [third](/library/ripley-compound-of-alchymy/#gate-3) for
+  [Separatio](/glossary/#separatio).
 - [*Lexicon Alchemiae*](/library/ruland-lexicon-alchemiae/), by Martin Ruland,
   printed in Frankfurt, 1612. The library holds eleven of its entries in the
   Wheel's own English, with the Latin and German beneath. The accounts of

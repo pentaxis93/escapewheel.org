@@ -1,0 +1,102 @@
+title = "The Compound of Alchymy"
+author = "George Ripley"
+edition = "The Compound of Alchymy, set forth by Ralph Rabbards, London: Thomas Orwin, 1591, its first printing (STC 21057)"
+source = "https://archive.org/details/bim_early-english-books-1475-1640_the-compound-of-alchymy-_ripley-george_1591"
+held = "The twelve gates, from Calcination to Projection, in the spelling of 1591, with the printer’s misprints as they stand and long s given as s. The second capital after a large initial is given small, and words and marks are spaced as they are today. Square brackets mark letters that ink, a tear, or damage hides. The text is the Text Creation Partnership’s transcription, corrected against the page images and then read against them a second time, by AI models both times. Since those readings had mended misprints without saying so, an AI model compared all 58 leaves with the images once more, another judged each difference it reported at the image, and a third reviewed those judgments. This restored five printer’s misprints, and one comma that had been read as a full stop. Much of the type is worn or thinly inked, so that an e can look like a c, an n like a u, or a t like an r. Where a model saw another letter or mark and the image does not clearly show it, the text keeps the first reading: at 24 letters and 11 marks from this comparison, and at 7 other marks from the second reading. Some of these may be misprints after all, and a misprint that every reading missed would not show. The prologue, the preface, the other front matter, and what follows the twelfth gate are left out."
+license = "cc0"
+basis = "George Ripley died about 1490 (Wikidata Q631738) and the book was printed in 1591, so the work is out of copyright in the United States and under a term of life plus 70 years. The Text Creation Partnership released its transcription, A10786, under CC0 1.0. The corrections follow the printed page. No translator or figure is involved, and none of the matter of Ralph Rabbards, who set the book forth, is held."
+checked = 2027-01-02
+cited_as = ["https://raw.githubusercontent.com/textcreationpartnership/A10786/master/A10786.xml"]
+# Fetched 2026-12-19, the transcription: https://raw.githubusercontent.com/textcreationpartnership/A10786/master/A10786.xml
+#   SHA-256 2f0265dc83f8d64a6fcd5fefd61bae4861cd2ac65c3bb0579f0b0837c457ba8b, 229639 bytes
+# Fetched 2026-12-19, the notice of its license: https://raw.githubusercontent.com/textcreationpartnership/A10786/master/README.md
+#   SHA-256 0c656253bf249a0f659648c6f0b85b4600ee12dd914083b0dd478e1f221b960a, 8974 bytes
+# The two readings, 2026-12-25 and 2027-01-02, were made from the item's page
+# images, leaves n27 to n84, and no copy of those was kept.
+# The comparison with the item's page images, 2027-01-02. GPT-6.2 Sol read
+# the leaves and Claude Sonnet 5.6 judged each reported difference on the
+# full-size image. Leaves n29, n47, n56, n63, n73, and n82 were read first,
+# which restored "dowue" and "thar" in the fifth gate. The other 52 leaves (n27,
+# n28, n30 to n46, n48 to n55, n57 to n62, n64 to n72, n74 to n81, n83, and
+# n84) were then read letter by letter and mark by mark, in nine runs, which
+# restored the comma after "wits" in the twelfth gate. Gemini 4 Neon's review
+# of the record disputed five of the judgments, and three were then restored:
+# "ioyful!" (fifth gate), "doch" (seventh), and "corporail" (eighth).
+# Left as the first reading has them, though a model saw otherwise, each by its
+# line in text.md:
+#   an e without its crossbar, which cannot be told from a c: 205 doe, 260
+#   one, 687 the (the report named the word before it) and beautie, 755
+#   houses, 764 neuer, 765 vrine, 820 pautners, 992 declare, and 1301 true;
+#   an n without its arch, seen as a u: 310 winn, 846 chinne, 1165 in,
+#   1343 when, 1543 when, and 1708 tincture;
+#   a damaged t or r: 352 it, 395 craft, 398 about, 580 multiply, 732 doth,
+#   1012 relent, and 1719 ten;
+#   a broken d: 1246 drinke;
+#   marks: a stroke or speck above 115 thou, 207 trow, 211 solution, and
+#   595 thus; and 507 bee, 1047 putrifie, 1173 North, 1202 metaline,
+#   1246 good, 1512 pure, and 1712 more.
+# The second reading's other open marks are in lines 59, 96, 109, 640, 982,
+# 1113, and 1238.
+# The 58 images, each at
+# https://archive.org/download/bim_early-english-books-1475-1640_the-compound-of-alchymy-_ripley-george_1591/page/n<leaf>.jpg,
+# fetched 2027-01-02:
+#   n27: SHA-256 c22edc2885289910f7321d12c9e44101e536d4b1a534510fef2fd37e6e29bd55, 5921783 bytes
+#   n28: SHA-256 9b8be730252f85c641d152db07f48e2a33cc4f462c23becc48a087b7b446314d, 5820301 bytes
+#   n29: SHA-256 c0e93a97c44cac7492e365fedb2f5306cdaa98b85e2590d3521df005a9c0f990, 5916628 bytes
+#   n30: SHA-256 a903fd698cf1d059c6fe30ceb2d15025060ec2d680f4e09ebc668dd2e588b70c, 5923267 bytes
+#   n31: SHA-256 bd8ef4c46d2c00871e32837e51b0b0a1acb3e33a6315655f1e5e861e8966b320, 6026694 bytes
+#   n32: SHA-256 0cb46b13af2f4ba46fe0ab73c3cfe0191d19d99974181b06fd731ffbd5e76c43, 6044419 bytes
+#   n33: SHA-256 5871a0e65a495ebeee9f629833504300977929f6b3460453fba586a712f3c5c7, 6018641 bytes
+#   n34: SHA-256 3b43b3469c6587db9e4fcba424e9eaaa3067b1c8f9350d28a5a94d21506e3e8a, 5927354 bytes
+#   n35: SHA-256 22db282e1a3d51357933bf4c219bd00ec7d26864dd1c300231bd89a9e4b4f16d, 5909202 bytes
+#   n36: SHA-256 85352ca4fe222b7e43231352ddd794179895c0dd859b0df7726086a74c536085, 5931954 bytes
+#   n37: SHA-256 7609486c1f9efc99f9de3ec644c97714df75a4855128f50c2d4ee3ae2fdd2cfc, 6081118 bytes
+#   n38: SHA-256 534ce233af35a61a5e92cb2a65632cfae6043bd59e99ef6fd61ed61be0b36264, 5840354 bytes
+#   n39: SHA-256 906378675d0cc60ce007b3a0b66ab043b03955231df692418eed01b6c76dea2a, 5926417 bytes
+#   n40: SHA-256 c266e2f2fa0e3a3d4aedb6e265b58854486d7d9b3254d9457d4ce8308eee9570, 5741603 bytes
+#   n41: SHA-256 b31ab345b7ae368a2e702f3dfa41d9d6ffd060d05623335a5d8e7f5e38b07c09, 5883790 bytes
+#   n42: SHA-256 3cfabf777c6ce3d0ed3849dfc8e5fd6f94f0aba61055e6f5fc77c49ffb042c3e, 5905746 bytes
+#   n43: SHA-256 167c53679b7f38f1f1e87323d55b9db4f3a7cc69886a8efa5d885d26ceb23620, 6014086 bytes
+#   n44: SHA-256 2f376475a76e2814d9a35ef675eeb2edaafbf85b9dd7042546572e460ac57ba0, 6011060 bytes
+#   n45: SHA-256 c49e012d0a086fc8325e2030a38d87d52cde571f69c2ec5fce3a88bfecf0b272, 6064831 bytes
+#   n46: SHA-256 cbaa75d410459641c0415bc87c4314dfdcb4c163290faa909092cb07d778934b, 5813777 bytes
+#   n47: SHA-256 462804eaa72a15a33895dd1eb7bed27302918c7a54bfea807c85b8121f34bf16, 6026792 bytes
+#   n48: SHA-256 57f7e5b1adb4fbfe69a8ce316fd1e6bf11dca34a2c44831c3e8d8a5692bae7b8, 5900495 bytes
+#   n49: SHA-256 cb978693509e05cf512c5560528c3d348361eb0ca0e3edbda16ac820342b9890, 6057506 bytes
+#   n50: SHA-256 8aef3bd84b1cedc2d2dac9cac01c3bd2e24831d7a984f1517f4cafe964193172, 5974071 bytes
+#   n51: SHA-256 205d2244df356d176edaac3b4a515f1d71309ed334206f12ad6e19b301b109c4, 6153682 bytes
+#   n52: SHA-256 bc8cf5baf3ee15e5fb0eabf74cb83fe84d946ce5013a8aebab2fe363de760821, 6060150 bytes
+#   n53: SHA-256 a3544569558c0b1b47eb568ab0bd52963f156e505eb6381b28995a82c85d6b0d, 5874260 bytes
+#   n54: SHA-256 77ac6740273c7bf0ce34b3f1d390227c4badb3699f42b38d120e4e16067baa23, 5823324 bytes
+#   n55: SHA-256 05855a427614958377078d5981828b2c9e59392158a60abb980d5375df93d128, 5907466 bytes
+#   n56: SHA-256 e0265c250b8046d966683e7d2cb82bdf0518c4e675c450e82457f50b432dd47d, 5901431 bytes
+#   n57: SHA-256 32c2febdc2688128d99ba51861c9b18a1a97833a428d46f27ec9dda23da9e020, 5882452 bytes
+#   n58: SHA-256 6bfa36a44fd334edc33b9ab145dedd85efcaf929d5496121a00951452414e9f6, 5769260 bytes
+#   n59: SHA-256 499ad60781e589e6c5679c4465506892bc29b8732f8ab439ba57973192f01712, 5907761 bytes
+#   n60: SHA-256 108fb5f9749715d3648ab8d26bec48ecd659aa8953470d1dcae0ca5b43d9a217, 5932433 bytes
+#   n61: SHA-256 4c9c51ae8211f406458ac07e4a441494f8fb3dd60c16686a5834343cd315d765, 6019198 bytes
+#   n62: SHA-256 c240769381cfce51aeb696c0866712378ed833e636356d1ceb596f9028f4dddd, 5995721 bytes
+#   n63: SHA-256 37fe026d1290af0620dd95acf69a1995170a536eec7f84be7bc720210cb0b187, 6048855 bytes
+#   n64: SHA-256 cc40db9a098e4a1328411aeb89a3317ccd39665fd37083db77c482e8c162ef67, 5912347 bytes
+#   n65: SHA-256 1592f54c4420888175bb57263a5d956fbb3333ff24a30c9cfeabc5ae8d85f421, 6044805 bytes
+#   n66: SHA-256 78cbda3cd14e56ce22f3f92b361612c5917ecffca30ed76fa4e3286142d589e0, 5760980 bytes
+#   n67: SHA-256 225e0d1fc084de30b68154a3b523bb99fd473231373a8a3bebdef4d951336cab, 6043324 bytes
+#   n68: SHA-256 ef1bb1d5be2f38ca03ecf4db3fc90e2007c9dc3c106e5bf0bca15e61ad2702ad, 5735922 bytes
+#   n69: SHA-256 73d1a8ea1632c79f701b929e7e3ade7c2b4fcc9dbbb62b66af2cd44ca75643c7, 5809397 bytes
+#   n70: SHA-256 0daff79a262526e432334e5dd54ec8ba29b56b1da04c0383d8ec2f310307042d, 5914132 bytes
+#   n71: SHA-256 dbe5ca1595071cf5e7d0b2f5e615548dbfb79f57b534aa3d14db60cad19bc730, 5791887 bytes
+#   n72: SHA-256 67d612b9f65744ec9793cc3a4fbf3b49190c920bb183f6f5da3c112cf59c5070, 5852635 bytes
+#   n73: SHA-256 9b9bdb92c994178c2675c560f9dcd89fabf42d7abffee15deab80fa867c71955, 5760257 bytes
+#   n74: SHA-256 4e4740d21599873f3ed8ecb3bcaa84c51fafa33129fee8bae45a3b6b61ec70b4, 5947523 bytes
+#   n75: SHA-256 837fa43714f37d1a2ecd55f0914937cd2d5e81c5c0bc8d15c6cebf602a859d14, 5651501 bytes
+#   n76: SHA-256 ac5e1f23500caa8b0b277fcccd60e9df0cb0d33f5179f00fcf5343ea42d2a588, 5558466 bytes
+#   n77: SHA-256 2ab54b3340377ae3db4a7adf7060f7ebdee7fcd77fd5251d56d87252eb6d010e, 5668542 bytes
+#   n78: SHA-256 67374873146ad702b0e5f838df7059bf956b51c9aeba7d075d215babea9f10b5, 5758968 bytes
+#   n79: SHA-256 28f784f6f5017a0566c99d5cb7c2007ff3e639512c32eaae69c9744fa6aa65c6, 5744216 bytes
+#   n80: SHA-256 84e2d3792cdf6f2e34b09ab433730f744c9d1f416c620742524590f9143ee45d, 5997230 bytes
+#   n81: SHA-256 9c78349ac11ee325d5604f057a99a1df8b0f746236bdc03e22cd5963de971fee, 5983626 bytes
+#   n82: SHA-256 fbdc1f0b971215ce462746c14b03da88f5f855a54dc4f2af109b5bbed5c88159, 5921006 bytes
+#   n83: SHA-256 76a0a078473061bfc64c1aec02454ae6eb0daff28665ff877c89b95c259ba9af, 6147139 bytes
+#   n84: SHA-256 a94635e8cf97c52e3584e7f76edee67f3be09061263fbe2e939d5bb598a90780, 5900640 bytes
+# Fetched 2027-01-02, the same item's scan: https://archive.org/download/bim_early-english-books-1475-1640_the-compound-of-alchymy-_ripley-george_1591/bim_early-english-books-1475-1640_the-compound-of-alchymy-_ripley-george_1591.pdf
+#   SHA-256 bfe934b7cc932c28c2ff56fab82503913d771e579ab8138ce5d22f75b9c0e92c, 94538513 bytes
