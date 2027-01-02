@@ -5,7 +5,7 @@ use std::fs;
 use std::path::Path;
 
 use crate::assets::files;
-use crate::output::tags;
+use crate::html::tags;
 use crate::redirects::{FILE, Withdrawn};
 
 fn read(file: &Path) -> Result<String, String> {
@@ -28,13 +28,13 @@ fn bookmarks(site: &Path, address: &str) -> Result<Option<HashSet<String>>, Stri
         }
         let html = read(&file)?;
         let (head, text) = html.split_once("<main").unwrap_or((&html, ""));
-        let head = tags(head);
+        let head: Vec<_> = tags(head).collect();
         let refresh = head
             .iter()
             .find(|tag| tag.get("http-equiv") == Some("refresh"));
         let Some((_, to)) = refresh.and_then(|tag| tag.get("content")?.split_once("url=")) else {
             let text = text.split("</main>").next().filter(|_| passed);
-            let tags = tags(text.unwrap_or_default()).into_iter();
+            let tags = tags(text.unwrap_or_default());
             let ids = tags.filter_map(|tag| tag.get("id").map(str::to_owned));
             return Ok(Some(ids.collect()));
         };

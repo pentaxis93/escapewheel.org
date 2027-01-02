@@ -1,7 +1,6 @@
 //! `site publish`: commit the rendering of canonical `main` to `pages`,
 //! push it to this delegate's node, and confirm the seed serves it.
 
-use std::collections::BTreeSet;
 use std::fs;
 use std::os::unix::fs::symlink;
 use std::path::Path;
@@ -16,10 +15,10 @@ use crate::check;
 use crate::git::Git;
 use crate::kept;
 use crate::radicle::Radicle;
-use crate::redirects;
+use crate::redirects::Withdrawn;
 use crate::render::{self, Cards, Mode};
 use crate::song::{self, Curl, Served};
-use crate::source;
+use crate::voiced;
 
 /// Where and how to publish.
 pub struct Options {
@@ -38,7 +37,8 @@ pub struct Options {
 }
 
 impl Options {
-    /// The seed itself, with the cards drawn by the pinned Chromium.
+    /// The seed itself, looked at for a minute, with the cards drawn by
+    /// the pinned Chromium.
     #[must_use]
     pub fn live() -> Self {
         Options {
@@ -108,15 +108,6 @@ fn checkout(git: &Git) -> Result<(), String> {
         }
     }
     Ok(())
-}
-
-/// Refuse a commit, exported at `source`, whose every song is not served by
-/// the live site as its entry says. The live site is asked nothing where no
-/// entry has a song.
-fn proven(source: &Path, served: &dyn Served) -> Result<(), Problems> {
-    let settings = source::settings(source).map_err(|why| Problems(vec![why]))?;
-    let (entries, _) = source::entries(source);
-    song::proven(&entries, &settings, served).map_err(Problems)
 }
 
 /// Refuse anything but a clean checkout of the seed's `main`, with the
@@ -254,82 +245,46 @@ fn parent(git: &Git, checked: &Checked) -> Result<Option<String>, String> {
     Ok(Some(newer.to_owned()))
 }
 
-/// Keep a rendering's assets until 24 hours after its replacement, judged
-/// from the first-parent pages history. Always keep the tip's own set.
-/// Read only each commit's current manifest, never its accumulated assets.
+/// How long a reader may hold a page after another replaced it, in seconds.
 const RETENTION: u64 = 24 * 60 * 60;
 
-fn carry(
-    git: &Git,
-    parent: Option<&str>,
-    out: &Path,
-    now: u64,
-) -> Result<BTreeSet<String>, String> {
-    let mut legacy = BTreeSet::new();
-    let Some(parent) = parent else {
-        return Ok(legacy);
-    };
+/// Adds to the rendering at `out` the assets of each publication a reader may
+/// still hold a page of: the last, `parent`, and each replaced within
+/// [`RETENTION`] before `now`. Each is known by its own manifest, which names
+/// nothing that it carried.
+fn carry(git: &Git, parent: &str, out: &Path, now: u64) -> Result<(), String> {
     let history = git.run(&["log", "--first-parent", "--format=%H %ct", parent])?;
-    let cutoff = now.saturating_sub(RETENTION);
-    let mut replaced = None;
+    let mut replaced = now;
     for line in history.lines() {
         let (commit, date) = line.split_once(' ').ok_or("malformed pages history")?;
-        let date = date.parse::<u64>().map_err(|e| e.to_string())?;
-        let keep = replaced.is_none_or(|date| date >= cutoff);
-        replaced = Some(date);
-        if !keep {
+        let date = date.parse().map_err(|_| "malformed pages history")?;
+        if std::mem::replace(&mut replaced, date) < now.saturating_sub(RETENTION) {
             continue;
         }
-        let names = git.run(&["ls-tree", "-r", "--name-only", commit])?;
-        let manifested = names.lines().any(|name| name == assets::MANIFEST);
-        let paths: Vec<String> = if manifested {
-            let bytes = git.bytes(&["show", &format!("{commit}:{}", assets::MANIFEST)])?;
-            let addresses: Addresses = serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
-            addresses.into_values().collect()
-        } else {
-            // The first content-addressed publish also serves cached HTML from
-            // before this scheme, at its old fixed addresses, for the window.
-            names
-                .lines()
-                .filter(|name| name.starts_with("assets/"))
-                .map(str::to_owned)
-                .collect()
-        };
-        for path in paths {
-            if !path.starts_with("assets/")
-                || path.split('/').any(|p| p == ".." || p.is_empty())
-                || path.contains('\\')
-            {
-                return Err(format!("{commit}: unsafe asset path {path}"));
-            }
+        let manifest = git.bytes(&["show", &format!("{commit}:{}", assets::MANIFEST)])?;
+        let addresses: Addresses = serde_json::from_slice(&manifest).map_err(|e| e.to_string())?;
+        for path in addresses.values() {
             let bytes = git.bytes(&["show", &format!("{commit}:{path}")])?;
-            if manifested && assets::hash_in_name(&path) != Some(&source::sha256(&bytes)[..12]) {
-                return Err(format!(
-                    "{commit}: {path} does not match its content address"
-                ));
+            let target = out.join(path);
+            let other = fs::read(&target).is_ok_and(|held| held != bytes);
+            if !path.starts_with("assets/") || other || !assets::named_by(path, &bytes) {
+                return Err(format!("{commit}: {path} is no asset's own address"));
             }
-            if !manifested {
-                legacy.insert(path.clone());
-            }
-            let target = out.join(&path);
-            if target.exists() {
-                // Fixed migration aliases take the newest bytes. Hashed names
-                // must never stand for two different files, even on collision.
-                if manifested && fs::read(&target).map_err(|e| e.to_string())? != bytes {
-                    return Err(format!("{path}: content address collision"));
-                }
-                continue;
-            }
-            fs::create_dir_all(target.parent().ok_or("asset has no parent")?)
-                .map_err(|e| e.to_string())?;
+            let dir = target.parent().ok_or("asset has no parent")?;
+            fs::create_dir_all(dir).map_err(|e| e.to_string())?;
             fs::write(target, bytes).map_err(|e| e.to_string())?;
         }
     }
-    Ok(legacy)
+    Ok(())
 }
 
-/// Writes the files of `commit` to `to`, with a temporary index beside it.
+/// Writes the files of `commit` to `to`, with a temporary index beside it. A
+/// symbolic link, which could lead out of the commit, is refused.
 fn export(git: &Git, commit: &str, to: &Path) -> Result<(), String> {
+    let files = git.run(&["ls-tree", "-r", commit])?;
+    if let Some(link) = files.lines().find(|file| file.starts_with("120000 ")) {
+        return Err(format!("{commit} holds a symbolic link: {link}"));
+    }
     let index = to.with_extension("index");
     let env = [("GIT_INDEX_FILE", index.as_os_str())];
     git.run_with(&["read-tree", commit], &env)?;
@@ -348,22 +303,22 @@ fn export(git: &Git, commit: &str, to: &Path) -> Result<(), String> {
 }
 
 /// Checks that the rendering at `site` keeps the addresses of the publication
-/// `pages`, but for those that the sources at `source` withdraw.
+/// `pages`, but for those `withdrawn`.
 ///
 /// # Errors
 ///
 /// Each address lost, or why they could not be compared.
-pub fn keeps(git: &Git, pages: &str, source: &Path, site: &Path) -> Result<(), Problems> {
+pub fn keeps(git: &Git, pages: &str, withdrawn: &[Withdrawn], site: &Path) -> Result<(), Problems> {
     let one = |line: String| Problems(vec![line]);
     let dir = TempDir::new().map_err(|e| one(e.to_string()))?;
     let old = dir.path().join("pages");
     export(git, pages, &old).map_err(one)?;
-    let withdrawn = redirects::load(source).map_err(one)?.withdrawn;
-    kept::check(&old, site, &withdrawn).map_err(Problems)
+    kept::check(&old, site, withdrawn).map_err(Problems)
 }
 
 /// Renders the commit `head`, exported into `dir`, and gives the tree of the
-/// result. A clean status does not prove the working tree equal to the commit.
+/// result and the sources it was made from. A clean status does not prove the
+/// working tree equal to the commit.
 fn render(
     root: &Path,
     git: &Git,
@@ -372,7 +327,7 @@ fn render(
     options: &Options,
     parent: Option<&str>,
     now: u64,
-) -> Result<String, Problems> {
+) -> Result<(String, check::Checked), Problems> {
     let cards = options.cards.as_ref();
     let one = |line: String| Problems(vec![line]);
     let source = dir.join("source");
@@ -383,22 +338,13 @@ fn render(
             .and_then(|at| symlink(at, source.join("tools/frames/node_modules")))
             .map_err(|e| one(format!("tools/frames/node_modules: {e}")))?;
     }
-    let voiced = check::voice(&source);
-    if !voiced.is_empty() {
-        return Err(Problems(voiced));
-    }
+    let sources = check::check(&source).map_err(Problems)?;
+    voiced::check(&source, &sources).map_err(Problems)?;
     let site = dir.join("site");
-    render::render(
-        &source,
-        &site,
-        &Mode {
-            preview: false,
-            cards,
-        },
-    )
-    .map_err(Problems)?;
-    let legacy = carry(git, parent, &site, now).map_err(one)?;
-    assets::check_with_legacy(&site, &legacy).map_err(Problems)?;
+    render::render(&source, &sources, &site, Mode::Publication(cards)).map_err(Problems)?;
+    if let Some(parent) = parent {
+        carry(git, parent, &site, now).map_err(one)?;
+    }
     render::weigh(&site, render::CEILING).map_err(one)?;
     let _ = std::fs::remove_file(site.join(render::MARK));
     let index = dir.join("index");
@@ -416,7 +362,8 @@ fn render(
         &env,
     )
     .map_err(one)?;
-    git.run_with(&["write-tree"], &env).map_err(one)
+    let tree = git.run_with(&["write-tree"], &env).map_err(one)?;
+    Ok((tree, sources))
 }
 
 /// Look for `pages` at `commit` on the seed, `tries` times.
@@ -461,7 +408,7 @@ pub fn publish(
         .duration_since(UNIX_EPOCH)
         .map_err(|e| one(e.to_string()))?
         .as_secs();
-    let tree = render(
+    let (tree, sources) = render(
         root,
         &git,
         &checked.head,
@@ -470,10 +417,15 @@ pub fn publish(
         parent.as_deref(),
         now,
     )?;
-    let source = dir.path().join("source");
-    proven(&source, options.served.as_ref())?;
-    if let Some(parent) = &parent {
-        keeps(&git, parent, &source, &dir.path().join("site"))?;
+    let served = options.served.as_ref();
+    song::proven(&sources.entries, &sources.settings, served).map_err(Problems)?;
+    if let Some(pages) = &parent {
+        keeps(
+            &git,
+            pages,
+            &sources.redirects.withdrawn,
+            &dir.path().join("site"),
+        )?;
     }
     let unchanged = match &parent {
         Some(parent) => {
@@ -530,6 +482,7 @@ pub fn publish(
 mod tests {
     #![allow(clippy::unwrap_used)]
     use super::*;
+    use crate::text::sha256;
 
     #[test]
     fn assets_live_for_a_day_after_replacement_without_renewal_from_copies() {
@@ -562,10 +515,7 @@ mod tests {
         .enumerate()
         {
             let bytes = format!("style {i}");
-            let path = format!(
-                "assets/site-{}.css",
-                &source::sha256(bytes.as_bytes())[..12]
-            );
+            let path = format!("assets/site-{}.css", &sha256(bytes.as_bytes())[..12]);
             fs::write(repo.path().join(&path), bytes).unwrap();
             // Every tree also holds all former files, as a carried set would.
             // Its manifest names only its own style.
@@ -589,7 +539,7 @@ mod tests {
             tip = git.run(&["rev-parse", "HEAD"]).unwrap();
         }
         let out = TempDir::new().unwrap();
-        assert!(carry(&git, Some(&tip), out.path(), now).unwrap().is_empty());
+        carry(&git, &tip, out.path(), now).unwrap();
         assert!(
             !out.path().join(&paths[0]).exists(),
             "an expired copy is not renewed by later trees"
@@ -605,50 +555,16 @@ mod tests {
         // Boundary inclusive: a page could have been served just before its
         // successor went live exactly a day ago.
         let boundary = TempDir::new().unwrap();
-        carry(&git, Some(&tip), boundary.path(), now - 7200 + RETENTION).unwrap();
+        carry(&git, &tip, boundary.path(), now - 7200 + RETENTION).unwrap();
         assert!(boundary.path().join(&paths[1]).exists());
         let later = TempDir::new().unwrap();
-        carry(&git, Some(&tip), later.path(), now + RETENTION).unwrap();
+        carry(&git, &tip, later.path(), now + RETENTION).unwrap();
         for path in &paths[..4] {
             assert!(!later.path().join(path).exists(), "{path}");
         }
         assert!(
             later.path().join(&paths[4]).exists(),
             "the immediate predecessor survives any idle interval"
-        );
-    }
-
-    #[test]
-    fn the_first_versioned_publish_keeps_legacy_paths_for_cached_pages() {
-        let repo = TempDir::new().unwrap();
-        let env = vec![
-            ("GIT_CONFIG_GLOBAL".to_owned(), "/dev/null".to_owned()),
-            ("GIT_CONFIG_NOSYSTEM".to_owned(), "1".to_owned()),
-        ];
-        let git = Git::new(repo.path(), &env);
-        git.run(&["init", "-q"]).unwrap();
-        fs::create_dir(repo.path().join("assets")).unwrap();
-        fs::write(repo.path().join("assets/site.css"), "old style").unwrap();
-        git.run(&["add", "--all"]).unwrap();
-        git.run(&[
-            "-c",
-            "user.name=Test",
-            "-c",
-            "user.email=test@example.org",
-            "commit",
-            "-q",
-            "-m",
-            "Publish",
-        ])
-        .unwrap();
-        let tip = git.run(&["rev-parse", "HEAD"]).unwrap();
-        let out = TempDir::new().unwrap();
-        let legacy = carry(&git, Some(&tip), out.path(), u64::MAX).unwrap();
-        assert_eq!(legacy, BTreeSet::from(["assets/site.css".to_owned()]));
-        assets::check_with_legacy(out.path(), &legacy).unwrap();
-        assert_eq!(
-            fs::read_to_string(out.path().join("assets/site.css")).unwrap(),
-            "old style"
         );
     }
 }

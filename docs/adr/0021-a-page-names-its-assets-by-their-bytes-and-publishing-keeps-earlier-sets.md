@@ -4,7 +4,7 @@ Date: 2026-12-06
 
 ## Status
 
-Accepted, amended 2026-12-30.
+Accepted, amended 2026-12-30 and 2027-01-01.
 
 ## Context
 
@@ -65,3 +65,11 @@ checkout on a new loopback port per run. It shares the static server used by
 the browser tests. The proof never goes through the site's publication cache,
 so rewriting and hashing its two scripts only duplicated the publishing
 machinery. Its pixel comparisons still exercise the same renderer bytes.
+
+## Whole addresses, and the handoff
+
+Amended 2027-01-01. A source names an asset by its whole address, `/assets/…`.
+The render once read relative addresses out of stylesheets and scripts, which
+took a reader of JavaScript's strings and comments, and no source used one. It
+now refuses one. The first handoff is over, so a commit without a map is no
+longer read.

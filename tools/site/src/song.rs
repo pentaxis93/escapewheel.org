@@ -3,7 +3,9 @@
 
 use std::process::Command;
 
-use crate::source::{Entry, Settings, sha256};
+use crate::entry::{Entry, Song};
+use crate::settings::Settings;
+use crate::text::{one_line, sha256};
 
 /// The largest a song's file may be, 20 MiB, 20,971,520 bytes: eight
 /// minutes at an MP3's highest rate, 320 kbit/s, is about 18.3 MiB.
@@ -175,7 +177,7 @@ impl Curl {
             Ok(out.stdout)
         } else {
             let said = String::from_utf8_lossy(&out.stderr);
-            Err(format!("curl failed: {}", crate::source::one_line(&said)))
+            Err(format!("curl failed: {}", one_line(&said)))
         }
     }
 }
@@ -228,8 +230,8 @@ fn head_line(line: &str) -> Result<(u16, Option<u64>), String> {
 
 /// The address under the origin at which `entry`'s song is served, and the
 /// song, where it has one.
-fn address<'a>(entry: &'a Entry, settings: &Settings) -> Option<(String, &'a crate::source::Song)> {
-    let song = entry.facts.song.as_ref()?;
+fn address<'a>(entry: &'a Entry, settings: &Settings) -> Option<(String, &'a Song)> {
+    let song = entry.song.as_ref()?;
     let url = format!("{}{}/{}.mp3", settings.origin, settings.audio, song.sha256);
     Some((url, song))
 }
@@ -316,7 +318,6 @@ pub fn served(entry: &Entry, settings: &Settings, served: &dyn Served) -> Result
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::source::sha256;
 
     /// The committed silent fixture: two seconds of MPEG 1 Layer III, mono,
     /// 44,100 Hz, 32 kbit/s, with no tag.
@@ -534,7 +535,6 @@ mod tests {
         );
     }
 
-    use crate::source::{Entry, Facts, Settings};
     use std::cell::RefCell;
     use std::collections::HashMap;
 
@@ -573,26 +573,20 @@ mod tests {
 
     /// An entry whose song is `bytes`, as `site song` would name it.
     fn entry_with(bytes: &[u8]) -> Entry {
-        let facts: Facts = toml::from_str(&format!(
+        let mut entry: Entry = toml::from_str(&format!(
             "thread = 1\nname = \"Salt\"\nface = \"salt\"\nline = \"A quiet moment.\"\npublished = 2026-11-25\n\
              [song]\ntitle = \"Silence\"\nsha256 = \"{}\"\nbytes = {}\n",
             sha256(bytes),
             bytes.len()
         ))
-        .expect("made-up facts");
-        Entry {
-            slug: "salt".to_owned(),
-            facts,
-            sections: Vec::new(),
-            lyrics: None,
-            apart: None,
-            answered: None,
-        }
+        .expect("made-up entry");
+        "salt".clone_into(&mut entry.slug);
+        entry
     }
 
     fn entry_without_a_song() -> Entry {
         let mut entry = entry_with(b"x");
-        entry.facts.song = None;
+        entry.song = None;
         entry
     }
 

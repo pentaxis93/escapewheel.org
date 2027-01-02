@@ -5,7 +5,7 @@ use std::path::Path;
 
 use std::process::Command;
 
-use crate::source::one_line;
+use crate::text::one_line;
 
 /// Runs a program with arguments: its exit code and its standard output, or
 /// its standard error when it fails.

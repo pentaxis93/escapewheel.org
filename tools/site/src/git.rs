@@ -4,7 +4,7 @@ use std::ffi::OsStr;
 use std::path::Path;
 use std::process::{Command, Output};
 
-use crate::source::one_line;
+use crate::text::one_line;
 
 /// `git` in `dir`, with `env` added to every run.
 pub struct Git<'a> {

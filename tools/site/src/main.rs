@@ -38,10 +38,18 @@ use std::process::ExitCode;
 use site::git::Git;
 use site::publish::{Options, keeps, publish};
 use site::radicle::Rad;
-use site::render::{Chromium, Mode, NoCards, render};
-use site::{check, destination, glossary, insight, links, preview, song, source};
+use site::render::{Chromium, Mode, render};
+use site::settings::{self, Settings};
+use site::tree::Tree;
+use site::{check, entry, glossary, insight, lens, links, preview, redirects, song, voiced};
 
 const USAGE: &str = "usage: site check | site seal <name> | site sources [<lineage>] | site lenses [<id>] | site render [--preview] --out <dir> | site kept <rendering> | site links <rendering> [<page>] | site crossing <record> <private file>... (what it prints stays on this host) | site preview [--port <n>] [--audio <dir>] | site publish | site song <file> | site song --served <entry>";
+
+fn settings(root: &Path) -> Result<Settings, (u8, Vec<String>)> {
+    let mut tree = Tree::new(root);
+    let settings = settings::load(&mut tree);
+    tree.sound(settings).map_err(|problems| (1, problems))
+}
 
 fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
     let root = Path::new(".");
@@ -53,92 +61,55 @@ fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
         .as_slice()
     {
         ["check"] => {
-            let checked = check::check(root);
-            let mut problems = check::voice(root);
-            match checked {
-                Ok(checked) if problems.is_empty() => {
-                    let mut lines: Vec<_> = checked
-                        .notices
-                        .iter()
-                        .map(|notice| format!("site check: notice: {notice}"))
-                        .collect();
-                    lines.push(format!(
-                        "site check: {} entries, every rule holds",
-                        checked.entries.len()
-                    ));
-                    Ok(lines)
-                }
-                Ok(_) => Err((1, problems)),
-                Err(mut found) => {
-                    found.append(&mut problems);
-                    Err((1, found))
-                }
-            }
+            let checked = check::check(root).map_err(|p| (1, p))?;
+            voiced::check(root, &checked).map_err(|p| (1, p))?;
+            let notices = checked.notices.iter();
+            let mut lines: Vec<String> = notices
+                .map(|notice| format!("site check: notice: {notice}"))
+                .collect();
+            let entries = checked.entries.len();
+            lines.push(format!("site check: {entries} entries, every rule holds"));
+            Ok(lines)
         }
         ["seal", name] => {
-            let terms = source::glossary(root).map_err(|e| (1, vec![e]))?;
             let fail = |why: String| (1, vec![format!("site seal: {why}")]);
-            let term = terms
-                .iter()
-                .find(|term| term.name == *name)
-                .ok_or_else(|| fail(format!("no term is named {name}")))?;
-            if term.own == Some(true) {
-                return Err(fail(format!("{name} is the site's own and takes no seal")));
-            }
-            let lenses = match check::vocabulary(root) {
-                (Some(lenses), problems) if problems.is_empty() => lenses,
-                (_, problems) => return Err((1, problems)),
-            };
-            let seal = glossary::seal(term, &lenses)
-                .map_err(fail)?
-                .ok_or_else(|| fail(format!("{name} has no lineage")))?;
-            Ok(vec![seal])
+            let mut tree = Tree::new(root);
+            let (terms, lenses) = (glossary::read(&mut tree), lens::load(&mut tree));
+            tree.sound(Some(())).map_err(|p| (1, p))?;
+            let term = terms.iter().find(|term| term.name == *name);
+            let term = term.ok_or_else(|| fail(format!("no term is named {name}")))?;
+            Ok(vec![term.seal(&lenses).map_err(fail)?])
         }
         ["sources"] | ["sources", _] => {
             let lineage = args.get(1).map(String::as_str);
-            let terms = source::glossary(root).map_err(|e| (1, vec![e]))?;
-            glossary::sources(&terms, lineage)
+            let mut tree = Tree::new(root);
+            let terms = glossary::read(&mut tree);
+            tree.sound(Some(())).map_err(|p| (1, p))?;
+            glossary::listing(&terms, lineage)
                 .map_err(|why| (1, vec![format!("site sources: {why}")]))
         }
         ["lenses"] | ["lenses", _] => {
             let id = args.get(1).map(String::as_str);
-            let checked = check::check(root).map_err(|problems| (1, problems))?;
-            destination::lens_report(&checked.lenses, &checked.terms, &checked.destinations, id)
+            let checked = check::check(root).map_err(|p| (1, p))?;
+            lens::report(&checked.lenses, &checked.terms, &checked.destinations, id)
                 .map_err(|why| (1, vec![format!("site lenses: {why}")]))
         }
-        ["render", "--out", out] => {
-            render(
-                root,
-                Path::new(out),
-                &Mode {
-                    preview: false,
-                    cards: &Chromium,
-                },
-            )
-            .map_err(|p| (1, p))?;
-            Ok(vec![format!("site render: rendered into {out}")])
-        }
-        ["render", "--preview", "--out", out] => {
-            render(
-                root,
-                Path::new(out),
-                &Mode {
-                    preview: true,
-                    cards: &NoCards,
-                },
-            )
-            .map_err(|p| (1, p))?;
+        ["render", "--out", out] | ["render", "--preview", "--out", out] => {
+            let mode = match args.len() {
+                3 => Mode::Publication(&Chromium),
+                _ => Mode::Preview,
+            };
+            let sources = check::check(root).map_err(|p| (1, p))?;
+            render(root, &sources, Path::new(out), mode).map_err(|p| (1, p))?;
             Ok(vec![format!("site render: rendered into {out}")])
         }
         ["kept", rendering] => {
-            keeps(
-                &Git::new(root, &[]),
-                "refs/remotes/rad/pages",
-                root,
-                Path::new(rendering),
-            )
-            .map_err(|p| (1, p.0))?;
-            Ok(Vec::new())
+            let mut tree = Tree::new(root);
+            let withdrawn = redirects::read(&mut tree).withdrawn;
+            tree.sound(Some(())).map_err(|p| (1, p))?;
+            let (git, pages) = (Git::new(root, &[]), "refs/remotes/rad/pages");
+            keeps(&git, pages, &withdrawn, Path::new(rendering)).map_err(|p| (1, p.0))?;
+            Ok(vec!["site kept: every published address holds".to_owned()])
         }
         ["links", rendering] | ["links", rendering, _] => {
             let page = args.get(2).map(String::as_str);
@@ -161,7 +132,7 @@ fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
             };
             let audio = match audio {
                 Some(dir) => {
-                    let settings = source::settings(root).map_err(|e| (1, vec![e]))?;
+                    let settings = settings(root)?;
                     Some((Path::new(dir).to_owned(), settings.audio))
                 }
                 None => None,
@@ -177,13 +148,10 @@ fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
         }
         ["song", "--served", slug] => {
             let fail = |why: String| (1, vec![format!("site song: {why}")]);
-            let settings = source::settings(root).map_err(|e| (1, vec![e]))?;
-            let (entries, _) = source::entries(root);
-            let entry = entries
-                .iter()
-                .find(|entry| entry.slug == *slug)
-                .ok_or_else(|| fail(format!("entries/{slug}: no such entry")))?;
-            let line = song::served(entry, &settings, &song::Curl).map_err(fail)?;
+            let mut tree = Tree::new(root);
+            let entry = entry::read(&mut tree, slug);
+            let entry = tree.sound(entry).map_err(|p| (1, p))?;
+            let line = song::served(&entry, &settings(root)?, &song::Curl).map_err(fail)?;
             Ok(vec![line])
         }
         ["song", file] => {
@@ -194,7 +162,7 @@ fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
             song::within_ceiling(len).map_err(|why| fail(format!("{file}: {why}")))?;
             let bytes = std::fs::read(file).map_err(|e| fail(format!("{file}: {e}")))?;
             song::examine(&bytes).map_err(|why| fail(format!("{file}: {why}")))?;
-            let settings = source::settings(root).map_err(|e| (1, vec![e]))?;
+            let settings = settings(root)?;
             Ok(song::lines(&bytes, &settings.audio))
         }
         ["publish"] => publish(root, &Rad::new(), &Options::live()).map_err(|p| (1, p.0)),

@@ -1,0 +1,11 @@
+label = "Quarter IV"
+name = "North"
+element = "Earth"
+hour = "Midnight"
+theme = "A made-up theme of the north"
+
+[[pass]]
+name = "Pass 1 · The ground"
+
+[[pass.station]]
+name = "Stone"

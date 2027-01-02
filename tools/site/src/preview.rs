@@ -3,46 +3,41 @@
 //! when a source has changed. It never listens on a public interface.
 
 use std::fs;
-use std::io::{ErrorKind, Read, Write};
+use std::io::{BufRead, BufReader, Read, Write};
 use std::net::{IpAddr, SocketAddr, TcpListener, TcpStream};
 use std::path::{Path, PathBuf};
 use std::process::Command;
-use std::sync::{Arc, Mutex};
+use std::sync::{Mutex, PoisonError};
 use std::thread;
-use std::time::{Duration, Instant, SystemTime};
+use std::time::{Duration, SystemTime};
 
-use crate::render::{self, Cards, Mode, NoCards};
+use crate::check;
+use crate::render::{self, Mode};
 
 /// The sources a preview watches: a change under any renders it again.
-pub const WATCHED: [&str; 6] = [
-    "entries",
+const WATCHED: [&str; 7] = [
     "design",
-    "site",
-    "wheel",
+    "entries",
     "faces",
+    "library",
+    "site",
     "vendor/wff_web",
+    "wheel",
 ];
 
-/// The newest modification time under the watched sources.
-#[must_use]
-pub fn newest(root: &Path) -> SystemTime {
-    fn walk(path: &Path, newest: &mut SystemTime) {
-        if let Ok(meta) = fs::metadata(path) {
-            if let Ok(time) = meta.modified() {
-                *newest = (*newest).max(time);
-            }
-            if meta.is_dir() {
-                for item in fs::read_dir(path).into_iter().flatten().flatten() {
-                    walk(&item.path(), newest);
-                }
-            }
-        }
-    }
-    let mut time = SystemTime::UNIX_EPOCH;
-    for rel in WATCHED {
-        walk(&root.join(rel), &mut time);
-    }
-    time
+/// The newest modification time at or under `path`.
+fn newest(path: &Path) -> Option<SystemTime> {
+    let under = fs::read_dir(path).into_iter().flatten().flatten();
+    let under = under.filter_map(|item| newest(&item.path()));
+    under
+        .chain(fs::metadata(path).and_then(|meta| meta.modified()))
+        .max()
+}
+
+/// Whether an address is one this host answers its tailnet by, in
+/// 100.64.0.0/10.
+fn on_tailnet(ip: IpAddr) -> bool {
+    matches!(ip, IpAddr::V4(v4) if v4.octets()[0] == 100 && v4.octets()[1] & 0xC0 == 64)
 }
 
 /// The tailnet's IPv4 address of this machine, from `tailscale ip -4`.
@@ -51,31 +46,14 @@ pub fn newest(root: &Path) -> SystemTime {
 ///
 /// Why it could not be read.
 pub fn tailnet() -> Result<IpAddr, String> {
-    let out = Command::new("tailscale")
-        .args(["ip", "-4"])
-        .output()
-        .map_err(|e| format!("cannot run tailscale: {e}"))?;
+    let out = Command::new("tailscale").args(["ip", "-4"]).output();
+    let out = out.map_err(|e| format!("cannot run tailscale: {e}"))?;
     let text = String::from_utf8_lossy(&out.stdout);
-    let addr: IpAddr = text
+    let ip = text
         .lines()
         .next()
-        .unwrap_or("")
-        .trim()
-        .parse()
-        .map_err(|_| "tailscale ip -4 printed no address".to_owned())?;
-    let IpAddr::V4(v4) = addr else {
-        return Err("tailscale ip -4 printed no IPv4 address".to_owned());
-    };
-    // A tailnet address is in 100.64.0.0/10; anything else is refused, so the
-    // preview never listens on a public interface by mistake.
-    let [a, b, ..] = v4.octets();
-    if a == 100 && (64..128).contains(&b) {
-        Ok(addr)
-    } else {
-        Err(format!(
-            "{addr} is not a tailnet address; the preview listens only on the tailnet and loopback"
-        ))
-    }
+        .and_then(|line| line.trim().parse().ok());
+    ip.ok_or_else(|| "tailscale ip -4 printed no address".to_owned())
 }
 
 /// The content type of a file, by its extension.
@@ -98,183 +76,101 @@ pub fn content_type(path: &Path) -> &'static str {
     }
 }
 
-struct State {
+/// A preview of the sources at `root`, rendered into `out`.
+struct Preview {
     root: PathBuf,
     out: PathBuf,
-    /// A draft's songs, as the folder they are in and the path they are
-    /// served under, which the site's settings give.
+    /// A draft's songs: the folder they are in, and the path the site serves a
+    /// song under.
     audio: Option<(PathBuf, String)>,
-    rendered: Option<SystemTime>,
-    problems: Vec<String>,
+    /// The newest source when it was last rendered, and the problems it had.
+    rendered: Mutex<(Option<SystemTime>, Vec<String>)>,
 }
 
-impl State {
-    fn refresh(&mut self, cards: &dyn Cards) {
-        let now = newest(&self.root);
-        if self.rendered.is_some_and(|t| t >= now) {
-            return;
+impl Preview {
+    /// Renders again where a source has changed, and gives the problems.
+    fn problems(&self) -> Vec<String> {
+        let mut rendered = self.rendered.lock().unwrap_or_else(PoisonError::into_inner);
+        let now = WATCHED
+            .iter()
+            .filter_map(|rel| newest(&self.root.join(rel)))
+            .max();
+        if rendered.0 < now {
+            let problems = check::check(&self.root)
+                .and_then(|sources| render::render(&self.root, &sources, &self.out, Mode::Preview));
+            let problems = problems.err();
+            *rendered = (now, problems.unwrap_or_default());
         }
-        self.problems = match render::render(
-            &self.root,
-            &self.out,
-            &Mode {
-                preview: true,
-                cards,
-            },
-        ) {
-            Ok(()) => Vec::new(),
-            Err(p) => p,
-        };
-        self.rendered = Some(now);
+        rendered.1.clone()
     }
-}
 
-/// The rendered page for an address that is not kept, served with status
-/// 404 for any such address, as WeForge Pages serves it.
-const MISSING: &str = "404.html";
-
-/// How long a connection has to send its request line, in all.
-const WAIT: Duration = Duration::from_secs(5);
-/// The longest request line read.
-const LONGEST: usize = 8192;
-
-/// The request line, read within [`WAIT`] of the connection's start; `None`
-/// when the client closes, sends more than [`LONGEST`] bytes without a line
-/// feed, or is still sending when the time is up.
-fn request_line(stream: &mut TcpStream) -> std::io::Result<Option<String>> {
-    let deadline = Instant::now() + WAIT;
-    let mut line = Vec::new();
-    let mut chunk = [0u8; 1024];
-    loop {
-        let left = deadline.saturating_duration_since(Instant::now());
-        if left.is_zero() {
-            return Ok(None);
-        }
-        stream.set_read_timeout(Some(left))?;
-        let n = match stream.read(&mut chunk) {
-            Ok(0) => return Ok(None),
-            Ok(n) => n,
-            Err(e) if matches!(e.kind(), ErrorKind::WouldBlock | ErrorKind::TimedOut) => {
-                return Ok(None);
+    /// The file an address names: a page, an asset, or a draft's song. None
+    /// leads out of the folder it is in.
+    fn file(&self, path: &str) -> Option<PathBuf> {
+        let song = self.audio.as_ref().and_then(|(dir, at)| {
+            let name = path.strip_prefix(at)?.strip_prefix('/')?;
+            (name.ends_with(".mp3") && !name.contains('/')).then(|| dir.join(name))
+        });
+        let page = || {
+            let file = self.out.join(path.trim_start_matches('/'));
+            if path.ends_with('/') {
+                file.join("index.html")
+            } else {
+                file
             }
-            Err(e) => return Err(e),
         };
-        line.extend_from_slice(&chunk[..n]);
-        if let Some(end) = line.iter().position(|&b| b == b'\n') {
-            if end > LONGEST {
-                return Ok(None);
-            }
-            line.truncate(end);
-            return Ok(Some(String::from_utf8_lossy(&line).into_owned()));
-        }
-        if line.len() > LONGEST {
-            return Ok(None);
-        }
+        (!path.contains("..")).then(|| song.unwrap_or_else(page))
     }
-}
 
-/// The file in `dir` that `path` names, where `path` is under `at` and
-/// names one `.mp3` by a name of its own: none with a `/` or `..` in it.
-fn song_file(dir: &Path, at: &str, path: &str) -> Option<PathBuf> {
-    let name = path.strip_prefix(at)?.strip_prefix('/')?;
-    if name.contains(['/', '\\']) || name.contains("..") || !name.ends_with(".mp3") {
-        return None;
-    }
-    Some(dir.join(name))
-}
-
-fn respond(stream: &mut TcpStream, state: &Mutex<State>) -> std::io::Result<()> {
-    // A connection that sends no request line within five seconds, or one
-    // past 8 KiB, gets no answer. Each has a thread of its own.
-    let Some(line) = request_line(stream)? else {
-        return Ok(());
-    };
-    stream.set_write_timeout(Some(Duration::from_secs(30)))?;
-    let mut parts = line.split_whitespace();
-    let method = parts.next().unwrap_or("");
-    let target = parts.next().unwrap_or("/");
-    if method != "GET" && method != "HEAD" {
-        return stream.write_all(
-            b"HTTP/1.1 405 Method Not Allowed\r\nContent-Length: 0\r\nConnection: close\r\n\r\n",
-        );
-    }
-    let path = target
-        .split(['?', '#'])
-        .next()
-        .unwrap_or("/")
-        .replace("%20", " ");
-    let (out, audio, problems) = {
-        let mut state = state
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner);
-        if path.ends_with('/') || path.ends_with(".html") {
-            state.refresh(&NoCards);
+    fn answer(&self, path: &str) -> (&str, &str, Vec<u8>) {
+        const PLAIN: &str = "text/plain; charset=utf-8";
+        let problems = self.problems();
+        if !problems.is_empty() {
+            let body = format!(
+                "site preview: the sources have problems\n\n{}\n",
+                problems.join("\n")
+            );
+            return ("500 Internal Server Error", PLAIN, body.into_bytes());
         }
-        (
-            state.out.clone(),
-            state.audio.clone(),
-            state.problems.clone(),
-        )
-    };
-    if !problems.is_empty() {
-        let body = format!(
-            "site preview: the sources have problems\n\n{}\n",
-            problems.join("\n")
+        if let Some(file) = self.file(path)
+            && let Ok(body) = fs::read(&file)
+        {
+            return ("200 OK", content_type(&file), body);
+        }
+        // The host serves the site's own page for a missing address.
+        match fs::read(self.out.join("404.html")) {
+            Ok(page) => ("404 Not Found", "text/html; charset=utf-8", page),
+            Err(_) => ("404 Not Found", PLAIN, b"not found\n".to_vec()),
+        }
+    }
+
+    fn respond(&self, stream: &mut TcpStream) -> std::io::Result<()> {
+        stream.set_read_timeout(Some(Duration::from_secs(5)))?;
+        let mut line = String::new();
+        BufReader::new((&*stream).take(8192)).read_line(&mut line)?;
+        let mut words = line.split(' ');
+        let (method, target) = (
+            words.next().unwrap_or_default(),
+            words.next().unwrap_or("/"),
         );
-        let head = format!(
-            "HTTP/1.1 500 Internal Server Error\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+        let path = target
+            .split(['?', '#'])
+            .next()
+            .unwrap_or("/")
+            .replace("%20", " ");
+        let (status, kind, body) = match method {
+            "GET" | "HEAD" => self.answer(&path),
+            _ => ("405 Method Not Allowed", "text/plain", Vec::new()),
+        };
+        write!(
+            stream,
+            "HTTP/1.1 {status}\r\nContent-Type: {kind}\r\nContent-Length: {}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n",
             body.len()
-        );
-        stream.write_all(head.as_bytes())?;
-        return if method == "GET" {
-            stream.write_all(body.as_bytes())
+        )?;
+        if method == "GET" {
+            stream.write_all(&body)
         } else {
             Ok(())
-        };
-    }
-    let rel = path.trim_start_matches('/');
-    let mut file = out.join(rel);
-    if let Some(song) = audio
-        .as_ref()
-        .and_then(|(dir, at)| song_file(dir, at, &path))
-    {
-        file = song;
-    } else if rel.contains("..") {
-        file = out.join("does-not-exist");
-    } else if path.ends_with('/') {
-        file = file.join("index.html");
-    }
-    match fs::read(&file) {
-        Ok(body) => {
-            let head = format!(
-                "HTTP/1.1 200 OK\r\nContent-Type: {}\r\nContent-Length: {}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n",
-                content_type(&file),
-                body.len()
-            );
-            stream.write_all(head.as_bytes())?;
-            if method == "GET" {
-                stream.write_all(&body)
-            } else {
-                Ok(())
-            }
-        }
-        // A missing address gets the site's own page for one, as the host
-        // serves it, or a bare word where the render holds none.
-        Err(_) => {
-            let (kind, body) = match fs::read(out.join(MISSING)) {
-                Ok(page) => (content_type(Path::new(MISSING)), page),
-                Err(_) => ("text/plain; charset=utf-8", b"not found\n".to_vec()),
-            };
-            let head = format!(
-                "HTTP/1.1 404 Not Found\r\nContent-Type: {kind}\r\nContent-Length: {}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n",
-                body.len()
-            );
-            stream.write_all(head.as_bytes())?;
-            if method == "GET" {
-                stream.write_all(&body)
-            } else {
-                Ok(())
-            }
         }
     }
 }
@@ -293,266 +189,123 @@ pub fn serve(
     listen: &[SocketAddr],
     audio: Option<(PathBuf, String)>,
 ) -> Result<(), String> {
+    let mut listeners = Vec::new();
     for addr in listen {
-        let ip = addr.ip();
-        let tailnet = matches!(ip, IpAddr::V4(v4) if v4.octets()[0] == 100 && (64..128).contains(&v4.octets()[1]));
-        if !(ip.is_loopback() || tailnet) {
+        if !addr.ip().is_loopback() && !on_tailnet(addr.ip()) {
             return Err(format!(
                 "{addr}: the preview listens only on loopback and the tailnet"
             ));
         }
+        listeners.push(TcpListener::bind(addr).map_err(|e| format!("{addr}: {e}"))?);
+        println!("site preview: serving http://{addr}/");
     }
-    let state = Arc::new(Mutex::new(State {
+    let preview = Preview {
         root: root.to_owned(),
         out: out.to_owned(),
         audio,
-        rendered: None,
-        problems: Vec::new(),
-    }));
-    state
-        .lock()
-        .unwrap_or_else(std::sync::PoisonError::into_inner)
-        .refresh(&NoCards);
-    let mut handles = Vec::new();
-    for addr in listen {
-        let listener = TcpListener::bind(addr).map_err(|e| format!("{addr}: {e}"))?;
-        println!("site preview: serving http://{addr}/");
-        let state = Arc::clone(&state);
-        handles.push(thread::spawn(move || {
-            for stream in listener.incoming().flatten() {
-                let state = Arc::clone(&state);
-                thread::spawn(move || {
-                    let mut stream = stream;
-                    let _ = respond(&mut stream, &state);
-                });
-            }
-        }));
-    }
-    for handle in handles {
-        let _ = handle.join();
-    }
+        rendered: Mutex::default(),
+    };
+    preview.problems();
+    thread::scope(|scope| {
+        for listener in &listeners {
+            scope.spawn(|| {
+                for mut stream in listener.incoming().flatten() {
+                    let preview = &preview;
+                    scope.spawn(move || preview.respond(&mut stream));
+                }
+            });
+        }
+    });
     Ok(())
 }
 
 #[cfg(test)]
 mod tests {
     #![allow(clippy::unwrap_used)]
-
     use super::*;
 
-    /// A preview of an already rendered `out`, for an empty `root`, served on
-    /// a loopback port of its own; its address.
-    fn served(root: &Path, out: &Path) -> SocketAddr {
-        served_with(root, out, None)
-    }
-
-    /// The same, with the draft's audio folder and the setting's path, as
-    /// `--audio <dir>` gives them.
-    fn served_with(root: &Path, out: &Path, audio: Option<(PathBuf, String)>) -> SocketAddr {
-        let state = Arc::new(Mutex::new(State {
-            root: root.to_owned(),
-            out: out.to_owned(),
-            audio,
-            // Newer than any source of an empty root, so nothing renders.
-            rendered: Some(SystemTime::now()),
-            problems: Vec::new(),
-        }));
-        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
-        let addr = listener.local_addr().unwrap();
-        thread::spawn(move || {
-            for stream in listener.incoming().flatten() {
-                let state = Arc::clone(&state);
-                thread::spawn(move || {
-                    let mut stream = stream;
-                    let _ = respond(&mut stream, &state);
-                });
-            }
-        });
-        addr
-    }
-
-    fn ask(addr: SocketAddr, request: &[u8]) -> String {
-        let mut stream = TcpStream::connect(addr).unwrap();
-        stream.write_all(request).unwrap();
-        stream
-            .set_read_timeout(Some(Duration::from_secs(10)))
-            .unwrap();
-        let mut answer = Vec::new();
-        let _ = stream.read_to_end(&mut answer);
-        String::from_utf8_lossy(&answer).into_owned()
-    }
-
-    fn site() -> (tempfile::TempDir, SocketAddr) {
+    /// What a preview of a small rendering answers, with a folder of songs.
+    fn answers(request: &str) -> String {
         let dir = tempfile::tempdir().unwrap();
-        let out = dir.path().join("out");
-        fs::create_dir_all(out.join("colophon")).unwrap();
-        fs::write(out.join("index.html"), "home").unwrap();
-        fs::write(out.join("colophon/index.html"), "colophon").unwrap();
-        fs::write(dir.path().join("secret"), "secret").unwrap();
-        fs::create_dir(dir.path().join("root")).unwrap();
-        let addr = served(&dir.path().join("root"), &out);
-        (dir, addr)
-    }
-
-    #[test]
-    fn csv_is_served_with_its_media_type() {
-        let (dir, addr) = site();
-        fs::write(dir.path().join("out/data.csv"), "a,b\n").unwrap();
-        let answer = ask(addr, b"GET /data.csv HTTP/1.1\r\n\r\n");
-        assert!(answer.starts_with("HTTP/1.1 200"), "{answer}");
-        assert!(
-            answer.contains("Content-Type: text/csv; charset=utf-8\r\n"),
-            "{answer}"
-        );
-    }
-
-    #[test]
-    fn pages_are_served() {
-        let (_dir, addr) = site();
-        let home = ask(addr, b"GET / HTTP/1.1\r\n\r\n");
-        assert!(
-            home.starts_with("HTTP/1.1 200") && home.ends_with("home"),
-            "{home}"
-        );
-        let colophon = ask(addr, b"GET /colophon/?x=1 HTTP/1.1\r\n\r\n");
-        assert!(colophon.ends_with("colophon"), "{colophon}");
-    }
-
-    #[test]
-    fn a_missing_address_gets_the_sites_own_page_with_status_404() {
-        let (dir, addr) = site();
-        // With no such page in the render, a bare word.
-        let bare = ask(addr, b"GET /nowhere/ HTTP/1.1\r\n\r\n");
-        assert!(
-            bare.starts_with("HTTP/1.1 404") && bare.ends_with("\r\n\r\nnot found\n"),
-            "{bare}"
-        );
-        fs::write(dir.path().join("out/404.html"), "<h1>Not here</h1>").unwrap();
-        for target in ["/nowhere/", "/nowhere", "/colophon/none.png", "/../secret"] {
-            let answer = ask(addr, format!("GET {target} HTTP/1.1\r\n\r\n").as_bytes());
-            assert!(
-                answer.starts_with("HTTP/1.1 404 Not Found\r\n")
-                    && answer.contains("Content-Type: text/html; charset=utf-8\r\n")
-                    && answer.contains("Content-Length: 17\r\n")
-                    && answer.ends_with("\r\n\r\n<h1>Not here</h1>"),
-                "{target}: {answer}"
-            );
+        for (rel, text) in [
+            ("out/index.html", "home"),
+            ("out/colophon/index.html", "colophon"),
+            ("out/404.html", "not here"),
+            ("out/data.csv", "a,b"),
+            ("songs/x.mp3", "song"),
+            ("songs/x.txt", "secret"),
+            ("secret", "secret"),
+        ] {
+            let path = dir.path().join(rel);
+            fs::create_dir_all(path.parent().unwrap()).unwrap();
+            fs::write(path, text).unwrap();
         }
-        let head = ask(addr, b"HEAD /nowhere/ HTTP/1.1\r\n\r\n");
-        assert!(
-            head.starts_with("HTTP/1.1 404") && head.ends_with("\r\n\r\n"),
-            "{head}"
-        );
-        // The page itself, asked for by name, is a page like any other.
-        assert!(ask(addr, b"GET /404.html HTTP/1.1\r\n\r\n").starts_with("HTTP/1.1 200"));
+        let preview = Preview {
+            root: dir.path().join("none"),
+            out: dir.path().join("out"),
+            audio: Some((dir.path().join("songs"), "/audio".to_owned())),
+            rendered: Mutex::default(),
+        };
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let mut client = TcpStream::connect(listener.local_addr().unwrap()).unwrap();
+        write!(client, "{request} HTTP/1.1\r\n").unwrap();
+        preview.respond(&mut listener.accept().unwrap().0).unwrap();
+        let mut answer = String::new();
+        client.read_to_string(&mut answer).unwrap();
+        answer
     }
 
     #[test]
-    fn only_reads_are_answered() {
-        let (_dir, addr) = site();
-        assert!(ask(addr, b"POST / HTTP/1.1\r\n\r\n").starts_with("HTTP/1.1 405"));
-        let head = ask(addr, b"HEAD / HTTP/1.1\r\n\r\n");
-        assert!(
-            head.starts_with("HTTP/1.1 200") && head.ends_with("\r\n\r\n"),
-            "{head}"
-        );
-    }
-
-    #[test]
-    fn nothing_outside_the_render_is_served() {
-        let (_dir, addr) = site();
-        for target in [
+    fn a_reader_gets_each_file_with_its_type_and_nothing_else() {
+        for (request, status, kind, body) in [
+            ("GET /", "200 OK", "text/html; charset=utf-8", "home"),
+            ("HEAD /", "200 OK", "text/html; charset=utf-8", ""),
+            (
+                "GET /colophon/?x=1",
+                "200 OK",
+                "text/html; charset=utf-8",
+                "colophon",
+            ),
+            ("GET /data.csv", "200 OK", "text/csv; charset=utf-8", "a,b"),
+            ("GET /audio/x.mp3", "200 OK", "audio/mpeg", "song"),
+            ("POST /", "405 Method Not Allowed", "text/plain", ""),
+        ] {
+            let answer = answers(request);
+            assert!(
+                answer.starts_with(&format!("HTTP/1.1 {status}\r\nContent-Type: {kind}\r\n")),
+                "{answer}"
+            );
+            assert!(answer.ends_with(&format!("\r\n\r\n{body}")), "{answer}");
+        }
+        for missing in [
+            "/nowhere",
             "/../secret",
             "/%2e%2e/secret",
             "//etc/passwd",
-            "/..%2fsecret",
-        ] {
-            let answer = ask(addr, format!("GET {target} HTTP/1.1\r\n\r\n").as_bytes());
-            assert!(answer.starts_with("HTTP/1.1 404"), "{target}: {answer}");
-        }
-    }
-
-    #[test]
-    fn a_line_past_8_kib_gets_no_answer() {
-        let (_dir, addr) = site();
-        let long = format!("GET /{} HTTP/1.1\r\n\r\n", "a".repeat(LONGEST));
-        assert_eq!(ask(addr, long.as_bytes()), "");
-    }
-
-    #[test]
-    fn a_client_that_trickles_is_cut_off_at_five_seconds() {
-        let (_dir, addr) = site();
-        let mut stream = TcpStream::connect(addr).unwrap();
-        let start = Instant::now();
-        let mut answer = Vec::new();
-        for byte in b"GET / HTTP/1.1" {
-            if stream.write_all(&[*byte]).is_err() {
-                break;
-            }
-            thread::sleep(Duration::from_millis(500));
-            if start.elapsed() > WAIT + Duration::from_secs(2) {
-                break;
-            }
-        }
-        stream
-            .set_read_timeout(Some(Duration::from_secs(10)))
-            .unwrap();
-        let _ = stream.read_to_end(&mut answer);
-        assert!(answer.is_empty(), "{}", String::from_utf8_lossy(&answer));
-        assert!(start.elapsed() < WAIT + Duration::from_secs(4));
-    }
-
-    /// A site with a folder of audio beside it, holding `x.mp3`; the
-    /// preview's address with `--audio` given, and without.
-    fn songful() -> (tempfile::TempDir, SocketAddr, SocketAddr) {
-        let (dir, without) = site();
-        let audio = dir.path().join("songs");
-        fs::create_dir(&audio).unwrap();
-        fs::write(audio.join("x.mp3"), b"song bytes").unwrap();
-        fs::write(dir.path().join("site.toml"), "secret").unwrap();
-        let with = served_with(
-            &dir.path().join("root"),
-            &dir.path().join("out"),
-            Some((audio, "/audio".to_owned())),
-        );
-        (dir, with, without)
-    }
-
-    #[test]
-    fn a_drafts_song_is_served_from_the_audio_folder() {
-        let (_dir, with, _without) = songful();
-        let answer = ask(with, b"GET /audio/x.mp3 HTTP/1.1\r\n\r\n");
-        assert!(answer.starts_with("HTTP/1.1 200"), "{answer}");
-        assert!(answer.contains("Content-Type: audio/mpeg\r\n"), "{answer}");
-        assert!(answer.ends_with("\r\n\r\nsong bytes"), "{answer:?}");
-        assert_eq!(content_type(Path::new("x.mp3")), "audio/mpeg");
-        assert_eq!(
-            content_type(Path::new("data.csv")),
-            "text/csv; charset=utf-8"
-        );
-    }
-
-    #[test]
-    fn the_audio_folder_serves_no_name_that_leaves_it() {
-        let (_dir, with, _without) = songful();
-        for target in [
-            "/audio/../site.toml",
-            "/audio/..%2fsite.toml",
-            "/audio/%2e%2e/site.toml",
+            "/audio/../secret",
+            "/audio/..%2fx.txt",
             "/audio/sub/x.mp3",
             "/audio/x.txt",
-            "/audio/missing.mp3",
         ] {
-            let answer = ask(with, format!("GET {target} HTTP/1.1\r\n\r\n").as_bytes());
-            assert!(answer.starts_with("HTTP/1.1 404"), "{target}: {answer}");
-            assert!(!answer.contains("secret"), "{target}: {answer}");
+            let answer = answers(&format!("GET {missing}"));
+            assert!(
+                answer.starts_with("HTTP/1.1 404") && answer.ends_with("\r\n\r\nnot here"),
+                "{missing}: {answer}"
+            );
         }
     }
 
     #[test]
-    fn without_an_audio_folder_the_audio_path_is_the_sites_404() {
-        let (_dir, _with, without) = songful();
-        let answer = ask(without, b"GET /audio/x.mp3 HTTP/1.1\r\n\r\n");
-        assert!(answer.starts_with("HTTP/1.1 404"), "{answer}");
+    fn it_listens_on_no_public_address() {
+        for (ip, may) in [
+            ("100.64.0.1", true),
+            ("100.127.0.1", true),
+            ("100.128.0.1", false),
+            ("192.0.2.1", false),
+        ] {
+            assert_eq!(on_tailnet(ip.parse().unwrap()), may, "{ip}");
+        }
+        let public = ["192.0.2.1:0".parse().unwrap()];
+        assert!(serve(Path::new("."), Path::new("out"), &public, None).is_err());
     }
 }

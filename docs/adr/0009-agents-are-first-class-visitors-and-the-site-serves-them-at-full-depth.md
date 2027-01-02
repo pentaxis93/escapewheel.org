@@ -51,11 +51,10 @@ A change that adds a page of text, or a section to one, adds its twin and
 its lines in `llms.txt` and the sitemap in the same change, so that the
 site never serves a page of text without its twin.
 
-A test holds every section of an entry to be in its twin, each under its
-label as a heading, with every line of its text
-(`an_entrys_twin_holds_every_section_it_holds`, in
-`tools/site/tests/render.rs`). A section that a page folds is still whole in
-the twin, and a change that took one out would fail it.
+A page's twin is made with the page, part by part, and `bin/check` holds every
+twin of a made-up site to the one kept in `tools/test/expected/`. A section
+that a page folds is still whole in the twin, and a change that took one out
+would show there.
 
 The decision binds the changes that follow it, the folding of an entry's
 sections among them. A page may fold, and a page may run a script; the twin

@@ -1,0 +1,17 @@
+[[entry]]
+entry = "salt-and-void"
+legacy_seq = 7
+card = "card-45f0a08ee9b5.png"
+
+[[station]]
+from = 3
+station = "prana"
+
+[[fragment]]
+domain = "hub"
+from = "pass-1-the-old-body"
+to = "pass-1-the-body"
+
+[[withdrawn]]
+address = "/made-up/"
+reason = "It was made up."

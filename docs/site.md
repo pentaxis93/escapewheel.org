@@ -498,9 +498,8 @@ feed has no dial above the title to say what it is the title of.
   hash that is not 64 lowercase hex digits, or a size of 0 or above 20 MiB;
 - a `song.md` with no `[song]`, and a `song.md` that renders no verse,
   whether words or vowel lines; blank files and invisible Markdown fail;
-- an audio file anywhere under `entries/`, by its extension (`.mp3`, `.m4a`,
-  `.aac`, `.ogg`, `.oga`, `.opus`, `.flac`, `.wav`, `.aif`, `.aiff`) or by
-  an MP3 or ID3 start; and
+- any file in an entry's folder but the ones named here, so no audio file
+  stands there; and
 - an audio setting that is not a path of the form above.
 
 Before a file is placed, `target/bin/site song <file>` reads an MP3 that is
@@ -736,8 +735,8 @@ no code changes. Its form:
   The line shows on neither the page nor the twin. It is the section's address
   from then on, whatever its heading comes to say.
 - `site check` refuses an address that would open with a number or hold more
-  than plain letters, digits, and hyphens, and a kept address that is another
-  id on the page. `site render` refuses two alike on the page.
+  than plain letters, digits, and hyphens. `site render` refuses two
+  alike on the page.
 - A working at the station that the text does not link by its address
   `/entries/<face>/`, or whose answering song it does not, follows the text in a
   list of the site's own.
@@ -876,7 +875,7 @@ are absent; it is no destination, so it stands in no report or notice.
 A pass can name its tradition's `operations`, a list of canonical glossary
 names, as the pass of alchemy names Solve and Coagula. `site check` refuses a
 name the glossary lacks, and any on the apex, and reports a notice for each
-other pass that names none and for each operation that has no lineage.
+other pass that names none.
 
 `site/concept-gaps.toml`, which is optional, keeps what a drafter needed
 and could not yet reference. Each `[[gap]]` has a `kind`, the exact `path`
@@ -1019,9 +1018,7 @@ id, with those that did not hold last, under **Raised and not held**.
 - a `text`, `test`, or `not_held.text` with no words or over 120, 40, or 60
   (runs between white space in the source, so a lone mark counts), a second
   paragraph in either of the last two, and in any of the three, anything but
-  paragraphs, emphasis, and `[words](address)` links, the words holding a letter
-  or a digit, the address a path from the site's root ending in `/` before any
-  fragment, with no query, or another site's `https` address;
+  paragraphs, emphasis, and links;
 - a break of [the voice](#the-voice) in those four fields, or in the tool's
   fixed lines under the Insights heading and over a station's pointers;
 - an `about` or `rests` that is empty or names one twice, a slug no station
@@ -1203,8 +1200,8 @@ Until the Map and the Thread were parted, an entry's address held its
 station's number and its face, as `/entries/9-unison/`, a station's page was
 at its number, as `/wheel/stations/9/`, and a pass of the Hub was at the id
 its name then gave. `site/redirects.toml` lists each with what it leads to:
-an `[[entry]]` by its directory, with the `legacy_seq` its feed item keeps and
-the `card` it was last shared with there, a `[[station]]` by its slug, and a
+an `[[entry]]` by its directory, with the number that address began with,
+`legacy_seq`, which its feed item keeps, and the `card` it was last shared with there, a `[[station]]` by its slug, and a
 `[[fragment]]`, an old id on a domain's page, by the id of the pass that took
 its place.
 
@@ -1225,8 +1222,9 @@ its `<id>`.
 
 The move list is closed: a page published since has an address that nothing in
 the Map moves. `site check` refuses a line that leads to no published page, an
-address listed twice or held by a page, a card not named by its bytes, a former
-id its page still has, and one that leads to anything but a pass.
+address held by a page, a card not named by its bytes, and a former id that
+leads to anything but a pass. The render refuses an address two pages share, and
+an id that stands twice on one page.
 
 ### An address once given holds
 
@@ -1318,7 +1316,7 @@ operator's decisions behind it, is
 The page has three parts. Its copy is `site/copy/install.md`, the
 operator's to change, and holds no number and no name of a data source.
 Under it the render computes two lists from the faces' manifests and code,
-in `tools/site/src/package.rs`:
+in `tools/site/src/face.rs`:
 
 - **Every package:** what the listed packages require of a watch and their
   format, and that a package holds no code, declares no permission, and is
@@ -1335,12 +1333,12 @@ its message names what to change:
 
 - **A data source with no word.** What a face reads is said in a family's
   word: the clock, then heart rate, steps, battery and the rest, as
-  `FAMILIES` in `package.rs` lists them. A face whose code names a source
+  `SENSES` in `tools/site/src/face.rs` lists them. A face whose code names a source
   in no family is refused. Add the family and its word there, a word true
   of every source the family holds, and bring the design's table into line.
 - **An element the page cannot vouch for.** Some elements read the watch
   with no source named: a `Gyro` reads its tilt, and a complication slot
-  shows what another app supplies. `package.rs` lists the elements that
+  shows what another app supplies. `ELEMENTS`, beside it, lists the elements that
   read nothing but the clock, and those whose reading has a word. A face
   that holds an element in neither list is refused. Read what the element
   does in Android's reference for the format, then add it to the list it
@@ -1368,15 +1366,15 @@ as a prayer wheel, and on a watch.
 The page has two parts. Its copy is `site/copy/approaches.md`, the
 operator's to change: the faces' own addresses, the prayer wheel, and the
 route to a watch, which links the Installation page. Under it the render
-computes the list of faces, in `tools/site/src/render.rs`: each entry whose
+computes the list of faces, in `tools/site/src/render/copy.rs`: each entry whose
 face is kept, in the Wheel's order, headed as the Installation page heads it
 and linked to the face's own address, `/faces/<face>/`. A new entry joins the
 list with no other change.
 
 `target/bin/site check` guards the copy's one quotation, the sentence of Lama
 Zopa Rinpoche on prayer wheels, word for word against the sentence read at its
-source on 2 December 2026. A change to the quotation changes `QUOTATION` in
-`tools/site/src/check.rs` with it, after reading the source again. The
+source on 2 December 2026. A change to the quotation changes the sentence in
+`tools/site/src/copy.rs` with it, after reading the source again. The
 quotation's link and Prayer Wheel's link are not checked by the site: after
 `site publish`, open both on the live page and see that they answer.
 
@@ -1407,9 +1405,9 @@ welcome and the pages' own links give readers more specific routes.
 witnesses for the site and for each page. The render writes the page list
 and each row's `id`. The home row is `page-home`. Other rows start with
 `page-`, followed by the page path without its outer slashes and with its
-inner slashes replaced by hyphens. The list follows sitemap order, with
-counted pages outside the sitemap at the end. Old Philosophy addresses
-that redirect to essays are left out of the generated list. If the
+inner slashes replaced by hyphens. The list, the sitemap, and search follow
+one order of pages, which `pages` in `tools/site/src/render.rs` gives; this
+page and Search stand last. A former address has no row. If the
 counts file contains an address outside the list, the script adds a row
 labeled with that address.
 
@@ -1623,7 +1621,7 @@ each name, form and definition in Unicode's NFC. Of a term that carries any of
   `rung` of 1 or 2;
 - the page and the file show the same sources: the https links of a
   definition, read by the site's own Markdown parser, are the sources'
-  addresses (each compared with its scheme and host in lowercase), a link to
+  addresses (letter for letter), a link to
   one of the site's own pages is root-relative (as `/method/`) and free, and
   any other link is refused; and
 - a sourced term is sealed, its `sealed` is the seal of its text as it now
@@ -1910,7 +1908,7 @@ its current evidence.
 
 Append a record to `corrections` for each correction; keep earlier records.
 `day` is a date no earlier than publication or the preceding correction; equal
-days are allowed, and the total must be less than 86,400. `changed` is one
+days are allowed. `changed` is one
 nonblank paragraph of inline Markdown,
 without pictures or footnote references. The page and twin show each dated
 paragraph in order; the sitemap takes the last day. Correct the text where it
@@ -2112,7 +2110,8 @@ target/bin/site publish
 It renders that commit, draws the cards with the commit's own driver and the
 installed packages, commits the rendering to `pages` as `Publish main at
 <commit>`, pushes it, and confirms that the seed serves it. Pages polls every
-five minutes.
+five minutes. A commit that holds a symbolic link is refused, since the
+link could lead out of it.
 
 The cards are `/card-<hash>.png`, the home card, the mark over the door's
 heading, or its first paragraph where it opens on none (the site's
@@ -2140,7 +2139,9 @@ search index follow this rule. Every emitted text file follows their
 addresses, including preloads, stylesheet URLs, module imports, the
 full-screen pages, `404.html`, twins, and `llms.txt`. Missing dependencies,
 a dependency cycle, an address that does not resolve, or a filename that
-does not match its bytes stops the render. The local proof page is served directly from the checkout.
+does not match its bytes stops the render, and so does a stylesheet or a
+script that names a file otherwise than by its whole address, `/assets/…`.
+The local proof page is served directly from the checkout.
 
 [ADR 0021](adr/0021-a-page-names-its-assets-by-their-bytes-and-publishing-keeps-earlier-sets.md)
 records the cache behavior and the reason for the addresses.
@@ -2158,10 +2159,7 @@ Publishing reads those maps from the branch's history and carries the
 files' exact blobs; a carried file never enters a later current set merely
 by being copied. Once a set expires, files no current or retained set
 needs are omitted from the next tree. Git history is kept. A local render
-or preview carries nothing. At the first publish under this rule, selected
-commits with no map supply their fixed `/assets/` paths for the same
-window, so cached HTML keeps its links through the handoff. Already-cached
-unversioned files cannot be bound to their pages retroactively.
+or preview carries nothing.
 
 The root `/favicon.ico` and `/apple-touch-icon.png` keep their browser
 discovery addresses. `/assets/mark-small.svg` keeps a fixed copy for

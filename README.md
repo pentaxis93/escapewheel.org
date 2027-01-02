@@ -363,6 +363,14 @@ bin/check                        # repository checks and the loopback browser fi
 bin/check --compare-renders      # also compare repeat site and chord renders
 ```
 
+The check renders a made-up site and compares what a reader gets of it with
+`tools/test/expected/`. After a change that means to move that, write it again
+and read what moved in the diff.
+
+```sh
+sh tools/test/test-expected.sh target/check-chord --update
+```
+
 The check needs the Rust toolchain from `rust-toolchain.toml`, Node 24
 with Corepack, Python 3, Chromium, `ffmpeg`, and `ffprobe`.
 With Nix, the runners use the Chromium builds at the pin in
@@ -425,6 +433,7 @@ numbers.
 | --- | --- | --- | --- |
 | [0052](docs/adr/0052-a-checked-song-map-carries-time-to-the-film-maker.md) | A checked song map carries time to the film maker | 2026-12-31 | Accepted |
 | [0053](docs/adr/0053-a-published-address-holds-or-is-withdrawn-on-purpose.md) | A published address holds, or is withdrawn on purpose | 2027-01-01 | Accepted |
+| [0054](docs/adr/0054-each-part-of-a-page-is-made-once-and-every-list-is-read-off-the-pages.md) | Each part of a page is made once, and every list is read off the pages | 2027-01-01 | Accepted |
 | [0051](docs/adr/0051-the-first-sequence-keeps-its-places-while-stations-open.md) | The first sequence keeps its places while stations open | 2026-12-30 | Accepted |
 | [0050](docs/adr/0050-the-wheel-s-own-research-is-published-as-studies-beside-the-library.md) | The Wheel's own research is published as studies, beside the Library | 2026-12-28; amended 2026-12-28, 2026-12-30, and 2026-12-31 | Accepted, amended |
 | [0049](docs/adr/0049-a-station-s-page-is-its-primer-and-a-harmonic-s-address-is-its-name.md) | A station's page is its primer, and a harmonic's address is its name | 2026-12-27; amended 2026-12-30 and 2027-01-01 | Accepted, amended |
@@ -455,7 +464,7 @@ numbers.
 | [0024](docs/adr/0024-the-craft-s-rules-are-kept-privately.md) | The craft's rules are kept privately | 2026-12-08 | Superseded |
 | [0023](docs/adr/0023-a-song-goes-up-on-youtube-by-a-job-that-reads-the-live-site.md) | A song goes up on YouTube by a job that reads the live site | 2026-12-05, 2026-12-06, 2026-12-16, 2026-12-25, 2026-12-30, 2026-12-31 | Accepted, amended |
 | [0022](docs/adr/0022-each-method-has-a-section-and-an-entrys-engine-links-to-it.md) | Each method has a section, and an entry's Engine links to it | 2026-12-07 | Superseded in part |
-| [0021](docs/adr/0021-a-page-names-its-assets-by-their-bytes-and-publishing-keeps-earlier-sets.md) | A page names its assets by their bytes, and publishing keeps earlier sets | 2026-12-06 | Accepted, amended |
+| [0021](docs/adr/0021-a-page-names-its-assets-by-their-bytes-and-publishing-keeps-earlier-sets.md) | A page names its assets by their bytes, and publishing keeps earlier sets | 2026-12-06; amended 2026-12-30 and 2027-01-01 | Accepted, amended |
 | [0020](docs/adr/0020-the-footer-maps-every-page-and-repeats-the-header.md) | The footer maps every page and repeats the header | 2026-12-06 | Superseded |
 | [0019](docs/adr/0019-the-home-page-is-the-operator-s-welcome-and-the-wheel-and-its-ideas-have-pages-of-their-own.md) | The home page opens with a playable working, and the Wheel and its ideas have pages of their own, including the Philosophy essays | 2026-12-06; amended 2026-12-07, 2026-12-08, 2026-12-13, 2026-12-14, 2026-12-15, 2026-12-16, and 2026-12-30 | Accepted, amended |
 | [0018](docs/adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md) | An entry leads with its art, and its text opens with the lyrics | 2026-12-05; amended 2026-12-06, 2026-12-07, 2026-12-08, 2026-12-12, 2026-12-15, and 2026-12-16 | Accepted, amended |

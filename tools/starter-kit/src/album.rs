@@ -2,8 +2,11 @@
 //! this order even when more faces appear at one of these stations.
 
 use site::{
+    entry::{self, Song},
     song,
-    source::{self, Song},
+    text::{is_hex, sha256},
+    tree::Tree,
+    wheel::{self, Part},
 };
 use std::{
     collections::BTreeSet,
@@ -36,9 +39,9 @@ pub struct Track {
 }
 
 fn selection(root: &Path) -> Result<Vec<Song>, String> {
-    let (entries, mut problems) = source::entries(root);
-    let (parts, unread) = source::parts(root);
-    problems.extend(unread);
+    let mut tree = Tree::new(root);
+    let (parts, apart) = (wheel::load(&mut tree), wheel::apart(&mut tree));
+    let entries = entry::load(&mut tree, &parts, &apart, false);
     let mut hashes = BTreeSet::new();
     let mut songs = Vec::new();
     for (i, (face, name, station, title)) in TRACKS.iter().copied().enumerate() {
@@ -46,29 +49,23 @@ fn selection(root: &Path) -> Result<Vec<Song>, String> {
         let Some(entry) = entries.iter().find(|e| e.slug == face) else {
             return Err(format!("{at}: missing or unreadable entry"));
         };
-        let facts = &entry.facts;
         let stands = parts
             .iter()
-            .flat_map(source::Part::stations)
+            .flat_map(Part::stations)
             .find(|s| s.faces.iter().any(|f| entry.face() == Some(f)));
         if stands.is_none_or(|s| s.slug() != station) {
             return Err(format!("{at}: wrong station"));
         }
-        if facts.name != name {
+        if entry.name != name {
             return Err(format!("{at}: wrong casting"));
         }
-        let Some(song) = &facts.song else {
+        let Some(song) = &entry.song else {
             return Err(format!("{at}: missing song"));
         };
         if song.title != title {
             return Err(format!("{at}: wrong song title"));
         }
-        if song.sha256.len() != 64
-            || !song
-                .sha256
-                .bytes()
-                .all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
-        {
+        if !is_hex(&song.sha256, 64) {
             return Err(format!("{at}: invalid SHA-256"));
         }
         if !hashes.insert(&song.sha256) {
@@ -77,7 +74,7 @@ fn selection(root: &Path) -> Result<Vec<Song>, String> {
         songs.push(song.clone());
     }
     // Source diagnostics can contain paths and excerpts from malformed files.
-    if !problems.is_empty() {
+    if !tree.problems.is_empty() {
         return Err("entry errors, run site check in the source checkout".into());
     }
     Ok(songs)
@@ -103,7 +100,7 @@ fn recording(audio: &Path, expected: &Song) -> Result<Vec<u8>, String> {
     if bytes.len() as u64 != expected.bytes {
         return Err("recording length changed while reading".into());
     }
-    if source::sha256(&bytes) != expected.sha256 {
+    if sha256(&bytes) != expected.sha256 {
         return Err("recording SHA-256 differs from the entry".into());
     }
     song::examine(&bytes).map_err(|why| format!("invalid bare MP3: {why}"))?;

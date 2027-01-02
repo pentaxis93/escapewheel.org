@@ -1,0 +1,64 @@
+# escapewheel.org
+
+> A made-up Wheel. Each link below is a page's Markdown twin.
+
+## The Wheel
+
+- [escapewheel.org · a horological grimoire](https://wheel.example.org/index.md): Made-up watch faces, for the tests.
+- [The Wheel](https://wheel.example.org/wheel/index.md): A map of the Wheel's five domains, the Hub at the center and the Quarters round it, each leading to its page, which holds its stations and faces.
+- [The Thread](https://wheel.example.org/wheel/thread/index.md): Every published working of the Wheel in casting order.
+- [The Hub · The vessel and the engine](https://wheel.example.org/wheel/hub/index.md): Clearing and ignition
+- [Quarter I · East](https://wheel.example.org/wheel/east/index.md): A first look. A thing that has come clear can be passed on.
+- [Quarter II · South](https://wheel.example.org/wheel/south/index.md): A made-up theme of the south
+- [Quarter III · West](https://wheel.example.org/wheel/west/index.md): A made-up theme of the west
+- [Quarter IV · North](https://wheel.example.org/wheel/north/index.md): A made-up theme of the north
+- [The method](https://wheel.example.org/method/index.md): How the Wheel makes a sigil in two operations and renders it in a face and a song.
+- [Philosophy](https://wheel.example.org/philosophy/index.md): The ideas the Wheel rests on: Chora, Zoe, and the Braid, the five domains, and magic as technique.
+- [An essay](https://wheel.example.org/philosophy/an-essay/index.md): A thought about turning. A cord under tension is one thing from end to end.
+- [A chapter](https://wheel.example.org/philosophy/an-essay/a-chapter/index.md): A thought within it.
+- [A second essay](https://wheel.example.org/philosophy/a-second-essay/index.md): Another thought.
+
+## Stations
+
+- [Stations](https://wheel.example.org/wheel/stations/index.md): The Wheel's stations in sequence.
+- [№ 0 Banishing](https://wheel.example.org/wheel/stations/banishing/index.md): A made-up line.
+- [№ 3 Prāṇa](https://wheel.example.org/wheel/stations/prana/index.md): A caption for Prāṇa. A door that is open lets in whoever comes.
+
+## Entries
+
+- [№ 0 Banishing · #2 Salt & Void](https://wheel.example.org/entries/salt-and-void/index.md): A quiet moment.
+- [№ 0 Banishing · #7 Panthera](https://wheel.example.org/entries/panthera/index.md): A quiet moment.
+- [№ 1 Strength · #3 Datum Zero](https://wheel.example.org/entries/datum-zero/index.md): A quiet moment.
+- [№ 2 Calcination · #5 Tide Basin](https://wheel.example.org/entries/tide-basin/index.md): A quiet moment.
+- [№ 2 Calcination · #6 Meniscus](https://wheel.example.org/entries/meniscus/index.md): A quiet moment.
+- [№ 2 Calcination · #8 Nadir](https://wheel.example.org/entries/nadir/index.md): A quiet moment.
+- [№ 3 Prāṇa · #4 Cupel](https://wheel.example.org/entries/cupel/index.md): A quiet moment.
+- [№ 3 Prāṇa · #9 An answer](https://wheel.example.org/entries/an-answer/index.md): It answers in kind.
+- [#1 Athanor](https://wheel.example.org/entries/athanor/index.md): A quiet moment.
+
+## Library
+
+- [Library](https://wheel.example.org/library/index.md): Source texts the Wheel rests on, each in a named edition.
+- [The Made Book](https://wheel.example.org/library/made-book/index.md): Made up for the tests, 1801
+- [Made Verses](https://wheel.example.org/library/made-verses/index.md): Made up for the tests, 1902
+
+## Research
+
+- [Research](https://wheel.example.org/research/index.md): The Wheel's own inquiries: what was found, what each rests on, and what is still open. The Library holds the source texts of others.
+- [Wicks](https://wheel.example.org/research/wicks/index.md): No made-up book says where its wicks were cut.
+- [Where the made-up lamp list comes from](https://wheel.example.org/research/lamp-list/index.md): Two made-up books name the seven lamps, and no two places agree on which comes first. The Made Book lights the sill lamp in its second part.
+- [What the made-up lamps burn](https://wheel.example.org/research/lamp-oil/index.md): Every made-up lamp burns the same oil, and the books differ only in the wick.
+- [Research feed](https://wheel.example.org/research/feed.xml): new research, as an Atom feed
+
+## Optional
+
+- [Colophon](https://wheel.example.org/colophon/index.md): How each face is kept as Watch Face Format code, and drawn live from it.
+- [Installation](https://wheel.example.org/install/index.md): How a face of the Wheel reaches a watch: Pujie's public library, what every face's package declares, and what each face's code reads.
+- [Approaches](https://wheel.example.org/approaches/index.md): The ways to have a face of the Wheel: on any screen, as a prayer wheel, and on a watch.
+- [The Invented Turn](https://wheel.example.org/first-turn/index.md): An invented kit for a made-up Wheel.
+- [Tags](https://wheel.example.org/tags/index.md): The tags of the Wheel's entries, by facet.
+- [Glossary](https://wheel.example.org/glossary/index.md): The Wheel's technical vocabulary, with its sources in the traditions.
+- [Statistics](https://wheel.example.org/statistics/index.md): What the server counts for each page of the site: its rotations and its witnesses.
+- [The counts as text](https://wheel.example.org/counts/index.md): every count of the site and of each page, as Markdown tables
+- [Feed](https://wheel.example.org/feed.xml): the entries, as an Atom feed
+- [Search index](https://wheel.example.org/assets/search-<hash>.json): the path, title, and text of the pages and the glossary's terms, and each entry's tags, as JSON

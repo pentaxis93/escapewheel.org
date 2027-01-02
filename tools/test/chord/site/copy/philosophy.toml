@@ -1,0 +1,19 @@
+[an-essay]
+line = "A thought about turning."
+
+[[an-essay.claim]]
+stance = "takes"
+terms = ["Tonos"]
+lenses = ["cord"]
+text = "A cord under tension is one thing from end to end."
+
+[[an-essay.claim]]
+stance = "figures"
+own = true
+text = "A rope held at both ends"
+
+["an-essay/a-chapter"]
+line = "A thought within it."
+
+[a-second-essay]
+line = "Another thought."

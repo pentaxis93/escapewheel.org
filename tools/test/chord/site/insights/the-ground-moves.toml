@@ -1,0 +1,7 @@
+about = ["prana", "stone"]
+raised = "nadir"
+on = 2027-01-11
+
+[not_held]
+text = "It was proposed that the ground moves, and it does not."
+against = { by = "salt-and-void", how = "wear" }

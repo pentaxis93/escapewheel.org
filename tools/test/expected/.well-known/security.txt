@@ -1,0 +1,4 @@
+Contact: mailto:contact@example.org
+Expires: 2099-12-01T00:00:00Z
+Preferred-Languages: en
+Canonical: https://wheel.example.org/.well-known/security.txt

@@ -206,25 +206,9 @@ fn track(
             } else {
                 (r - 11.0, "tick")
             };
-            let (a, b) = (at(inner, deg), at(r - 3.0, deg));
-            let _ = write!(
-                out,
-                "<line class=\"{class}\" x1=\"{}\" y1=\"{}\" x2=\"{}\" y2=\"{}\"/>",
-                n(a.0),
-                n(a.1),
-                n(b.0),
-                n(b.1)
-            );
+            *out += &line(class, at(inner, deg), at(r - 3.0, deg));
             if tick == Tick::Chord {
-                let (a, b) = (at(r + 3.0, deg), at(r + 7.0, deg));
-                let _ = write!(
-                    out,
-                    "<line class=\"chord-mark\" x1=\"{}\" y1=\"{}\" x2=\"{}\" y2=\"{}\"/>",
-                    n(a.0),
-                    n(a.1),
-                    n(b.0),
-                    n(b.1)
-                );
+                *out += &line("chord-mark", at(r + 3.0, deg), at(r + 7.0, deg));
             }
             if hand == Some((i, j)) {
                 stand = Some(Stand { deg, r });
@@ -234,6 +218,12 @@ fn track(
         ticks += GAP;
     }
     stand
+}
+
+/// A line of the figure, between two points.
+fn line(class: &str, from: (f64, f64), to: (f64, f64)) -> String {
+    let [x1, y1, x2, y2] = [from.0, from.1, to.0, to.1].map(n);
+    format!("<line class=\"{class}\" x1=\"{x1}\" y1=\"{y1}\" x2=\"{x2}\" y2=\"{y2}\"/>")
 }
 
 /// A domain's anchor seeds as lozenges on the circle of radius `r`, spread
@@ -352,16 +342,8 @@ pub fn draw(dial: &Dial) -> String {
         let end = begin + width;
         // Each bound between two domains is crossed clockwise.
         if i > 0 {
-            let (a, b) = (at(RING - 7.0, begin), at(RING + 7.0, begin));
-            let _ = write!(
-                marks,
-                "<line class=\"bound\" x1=\"{}\" y1=\"{}\" x2=\"{}\" y2=\"{}\"/>{}",
-                n(a.0),
-                n(a.1),
-                n(b.0),
-                n(b.1),
-                head(RING, begin + 2.6)
-            );
+            marks += &line("bound", at(RING - 7.0, begin), at(RING + 7.0, begin));
+            marks += &head(RING, begin + 2.6);
         }
         let from = begin + if i == 0 { half } else { 0.0 } + pad;
         let to = end - if i == last { half } else { 0.0 } - pad;
@@ -376,14 +358,8 @@ pub fn draw(dial: &Dial) -> String {
         labels.push_str(&label(domain, x, y, false));
     }
     let hand = stand.map_or_else(String::new, |s| {
-        let (tip, tail) = (at(s.r - 18.0, s.deg), at(-11.0, s.deg));
-        format!(
-            "<line class=\"hand\" x1=\"{}\" y1=\"{}\" x2=\"{}\" y2=\"{}\"/><circle class=\"pivot\" r=\"3.4\"/>",
-            n(tail.0),
-            n(tail.1),
-            n(tip.0),
-            n(tip.1)
-        )
+        let hand = line("hand", at(-11.0, s.deg), at(s.r - 18.0, s.deg));
+        hand + "<circle class=\"pivot\" r=\"3.4\"/>"
     });
     format!(
         "<svg class=\"dial-figure\" viewBox=\"{} {} {} {}\" role=\"group\" aria-label=\"{}\" focusable=\"false\"><g aria-hidden=\"true\">{marks}</g>{labels}<g aria-hidden=\"true\">{hand}</g></svg>",

@@ -1,6 +1,6 @@
 mod common;
 use common::{Fixture, clip, fixture};
-use site::source::sha256;
+use site::text::sha256;
 use std::{
     fs,
     path::Path,

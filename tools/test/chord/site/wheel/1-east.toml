@@ -1,0 +1,16 @@
+label = "Quarter I"
+name = "East"
+element = "Air"
+hour = "Dawn"
+theme = "A made-up theme of the east"
+line = "A first look."
+
+[[seed]]
+name = "Air's seed"
+line = "A made-up figure."
+source = { cite = "A made-up book", url = "https://books.example.org/seed" }
+
+[[claim]]
+stance = "extends"
+own = true
+text = "A thing that has come clear can be passed on."

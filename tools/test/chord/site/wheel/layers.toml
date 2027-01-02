@@ -1,0 +1,11 @@
+title = "The layers"
+text = "Each Quarter is worked out in layers."
+pending = "Its passes are still to come."
+
+[[layer]]
+name = "Somatic"
+line = "The element in the body."
+
+[[layer]]
+name = "Radiant"
+line = "The element as it is."

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>Research · escapewheel.org</title>
+<subtitle>The Wheel&#39;s own inquiries: what was found, what each rests on, and what is still open. The Library holds the source texts of others.</subtitle>
+<id>https://wheel.example.org/research/</id>
+<link rel="alternate" href="https://wheel.example.org/research/"/>
+<link rel="self" href="https://wheel.example.org/research/feed.xml"/>
+<updated>2027-02-01T00:00:01Z</updated>
+<author><name>escapewheel.org</name></author>
+<entry>
+<title>Wicks</title>
+<id>https://wheel.example.org/research/wicks/</id>
+<link rel="alternate" href="https://wheel.example.org/research/wicks/"/>
+<link rel="alternate" type="text/markdown" href="https://wheel.example.org/research/wicks/index.md"/>
+<published>2027-01-20T00:00:00Z</published>
+<updated>2027-01-20T00:00:00Z</updated>
+<summary>No made-up book says where its wicks were cut.</summary>
+</entry>
+<entry>
+<title>Where the made-up lamp list comes from</title>
+<id>https://wheel.example.org/research/lamp-list/</id>
+<link rel="alternate" href="https://wheel.example.org/research/lamp-list/"/>
+<link rel="alternate" type="text/markdown" href="https://wheel.example.org/research/lamp-list/index.md"/>
+<published>2027-01-10T00:00:00Z</published>
+<updated>2027-01-10T00:00:00Z</updated>
+<summary>Two made-up books name the seven lamps, and no two places agree on which comes first. The Made Book lights the sill lamp in its second part.</summary>
+</entry>
+<entry>
+<title>What the made-up lamps burn</title>
+<id>https://wheel.example.org/research/lamp-oil/</id>
+<link rel="alternate" href="https://wheel.example.org/research/lamp-oil/"/>
+<link rel="alternate" type="text/markdown" href="https://wheel.example.org/research/lamp-oil/index.md"/>
+<published>2027-01-05T00:00:00Z</published>
+<updated>2027-02-01T00:00:01Z</updated>
+<summary>Every made-up lamp burns the same oil, and the books differ only in the wick.</summary>
+</entry>
+</feed>

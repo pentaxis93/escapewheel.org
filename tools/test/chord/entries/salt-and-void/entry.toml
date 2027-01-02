@@ -1,0 +1,18 @@
+thread = 2
+name = "Salt & Void"
+face = "salt-and-void"
+line = "A quiet moment."
+published = 2026-12-01
+tags = ["condition:made-up", "state:diffused-awareness", "element:void"]
+
+[song]
+title = "Silence"
+style = "A made-up style"
+credit = "Made up for the tests, and long enough to turn onto a second line."
+sha256 = "3a701165df26a5b41bbd881f05c57b2a8f2daa000dd9dfa644fcea147dd9fae3"
+bytes = 8332
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Minute graduations around the outer rim and a narrow aperture beside the hour hand"

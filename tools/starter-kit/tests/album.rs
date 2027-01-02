@@ -2,7 +2,7 @@ mod common;
 use std::fs;
 
 use common::{Fixture, TRACKS, clip, fixture};
-use site::source::sha256;
+use site::text::sha256;
 use starter_kit::album;
 
 #[test]
@@ -45,7 +45,7 @@ fn the_entry_must_agree_with_the_selection() {
     let hub = f.root.join("site/wheel/0-hub.toml");
     let map = fs::read_to_string(&hub).unwrap();
     for (from, to) in [
-        ("\"other\", \"calx\"", "\"other\""),
+        ("\"calx\", \"other\"", "\"other\""),
         ("name = \"Calcination\"", "name = \"Fermentation\""),
     ] {
         let moved = map.replace(from, to);

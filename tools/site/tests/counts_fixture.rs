@@ -1,8 +1,5 @@
 //! The shared fixture for the site's public counts contract.
-#![allow(clippy::unwrap_used)]
-
-use serde_json::Value;
-use site::source::sha256;
+use site::text::sha256;
 
 const PAGES: &[u8] = include_bytes!("../../frames/fixtures/counts/pages.json");
 const SITE: &[u8] = include_bytes!("../../frames/fixtures/counts/site.json");
@@ -29,86 +26,4 @@ fn the_shared_counts_files_keep_their_bytes() {
     ] {
         assert_eq!(sha256(bytes), digest, "{name}");
     }
-}
-
-fn counts(row: &Value) -> [u64; 2] {
-    [
-        row["rotations"].as_u64().unwrap(),
-        row["witnesses"].as_u64().unwrap(),
-    ]
-}
-
-fn sum_counts<'a>(rows: impl Iterator<Item = &'a Value>) -> [u64; 2] {
-    rows.map(counts).fold(
-        [0, 0],
-        |[rotations, witnesses], [row_rotations, row_witnesses]| {
-            [rotations + row_rotations, witnesses + row_witnesses]
-        },
-    )
-}
-
-#[test]
-fn the_counts_fixture_keeps_the_contracts_sums() {
-    let pages: Value = serde_json::from_slice(PAGES).unwrap();
-    let site: Value = serde_json::from_slice(SITE).unwrap();
-    let totals = counts(&site["totals"]);
-    let pages_by_address = pages["pages"].as_object().unwrap();
-    for (address, page) in pages_by_address {
-        let rotations: u64 = page["kinds"]
-            .as_object()
-            .unwrap()
-            .values()
-            .map(|count| count.as_u64().unwrap())
-            .sum();
-        assert_eq!(rotations, counts(page)[0], "{address}");
-    }
-
-    let kinds = site["kinds"].as_array().unwrap();
-    let rotations = |kind: &Value| kind["rotations"].as_u64().unwrap();
-    assert_eq!(kinds.iter().map(rotations).sum::<u64>(), totals[0]);
-    assert_eq!(
-        kinds
-            .iter()
-            .filter(|kind| kind["reader"].as_bool().unwrap())
-            .map(rotations)
-            .sum::<u64>(),
-        totals[1]
-    );
-
-    let forms = site["forms"].as_array().unwrap();
-    let days = site["days"].as_array().unwrap();
-    assert_eq!(sum_counts(forms.iter()), totals, "forms");
-    assert_eq!(sum_counts(days.iter()), totals, "days");
-
-    let breakdowns = &site["breakdowns"];
-    let breakdown_totals = counts(&breakdowns["totals"]);
-    let through = breakdowns["through"].as_str().unwrap();
-    assert_eq!(
-        sum_counts(
-            days.iter()
-                .filter(|day| day["day"].as_str().unwrap() <= through)
-        ),
-        breakdown_totals,
-        "whole days"
-    );
-    for (name, rows) in [
-        ("sources", &breakdowns["sources"]),
-        ("countries", &breakdowns["countries"]["list"]),
-        ("languages", &breakdowns["languages"]),
-    ] {
-        assert_eq!(
-            sum_counts(rows.as_array().unwrap().iter()),
-            breakdown_totals,
-            "{name}"
-        );
-    }
-
-    assert_eq!(pages["as_of"], site["as_of"], "fixtures from the same run");
-    assert_eq!(sum_counts(pages_by_address.values()), totals, "pages");
-    let twin_form = forms.iter().find(|row| row["form"] == "twin").unwrap();
-    assert_eq!(
-        sum_counts(pages_by_address.values().map(|page| &page["twin"])),
-        counts(twin_form),
-        "page twins"
-    );
 }

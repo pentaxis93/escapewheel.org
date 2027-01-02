@@ -5,635 +5,362 @@
 //! page and twin alone, and `robots.txt` names the sitemap and keeps
 //! no crawler out.
 
-use std::collections::HashSet;
+use std::collections::{BTreeMap, HashSet};
 use std::fs;
 use std::path::Path;
 
-use crate::{check, markdown, source};
-
-/// One tag's name and attributes.
-pub(crate) struct Tag {
-    name: String,
-    attrs: Vec<(String, String)>,
-}
-
-impl Tag {
-    pub(crate) fn get(&self, key: &str) -> Option<&str> {
-        self.attrs
-            .iter()
-            .find(|(k, _)| k == key)
-            .map(|(_, v)| v.as_str())
-    }
-}
-
-/// The start tags of an HTML document, with entities in attribute values
-/// left as written (`&amp;` stays), which the links here never need.
-pub(crate) fn tags(html: &str) -> Vec<Tag> {
-    let bytes = html.as_bytes();
-    let mut out = Vec::new();
-    let mut i = 0;
-    while let Some(at) = html[i..].find('<') {
-        i += at + 1;
-        if html[i..].starts_with("!--") {
-            i = html[i..].find("-->").map_or(html.len(), |e| i + e + 3);
-            continue;
-        }
-        let name_end = html[i..]
-            .find(|c: char| c.is_whitespace() || c == '>' || c == '/')
-            .map_or(html.len(), |e| i + e);
-        let name = html[i..name_end].to_ascii_lowercase();
-        if name.is_empty() || !name.bytes().all(|b| b.is_ascii_alphanumeric()) {
-            continue;
-        }
-        let mut j = name_end;
-        let mut attrs = Vec::new();
-        loop {
-            while let Some(c) = html[j..].chars().next().filter(|c| c.is_whitespace()) {
-                j += c.len_utf8();
-            }
-            if j >= bytes.len() || bytes[j] == b'>' || bytes[j] == b'/' {
-                break;
-            }
-            let key_end = html[j..]
-                .find(|c: char| c.is_whitespace() || c == '=' || c == '>')
-                .map_or(html.len(), |e| j + e);
-            let key = html[j..key_end].to_ascii_lowercase();
-            j = key_end;
-            let mut value = String::new();
-            if j < bytes.len() && bytes[j] == b'=' {
-                j += 1;
-                let quote = bytes.get(j).copied();
-                if quote == Some(b'"') || quote == Some(b'\'') {
-                    let q = quote.unwrap_or(b'"') as char;
-                    let end = html[j + 1..].find(q).map_or(html.len(), |e| j + 1 + e);
-                    value = html[j + 1..end].to_owned();
-                    j = (end + 1).min(html.len());
-                } else {
-                    let end = html[j..]
-                        .find(|c: char| c.is_whitespace() || c == '>')
-                        .map_or(html.len(), |e| j + e);
-                    value = html[j..end].to_owned();
-                    j = end;
-                }
-            }
-            attrs.push((key, value));
-        }
-        out.push(Tag { name, attrs });
-        i = j.min(html.len());
-    }
-    out
-}
+use crate::html::tags;
+use crate::{assets, copy, markdown};
 
 /// The most a card may weigh: a feed on a phone loads a heavier one
 /// slowly, and shows an empty box meanwhile. The operator's guidelines for
 /// share cards set it.
-pub const CARD_BYTES: usize = 300 * 1000;
+pub const CARD_BYTES: u64 = 300 * 1000;
 
-/// Whether the site path `url` is under a path the host serves.
-fn hosted(url: &str, hosted_paths: &[&str]) -> bool {
-    let path = url.split(['#', '?']).next().unwrap_or("");
-    hosted_paths.iter().any(|&parent| {
-        path.strip_prefix(parent)
-            .is_some_and(|rest| rest.starts_with('/'))
-    })
+/// What the output is checked against.
+pub struct Output<'a> {
+    pub root: &'a Path,
+    pub origin: &'a str,
+    /// Whether each page's card must exist, as in a render for publishing.
+    pub cards: bool,
+    /// The paths the host serves, under which the output holds nothing.
+    pub hosted: &'a [&'a str],
+    /// Where The First Turn is bought.
+    pub checkout: Option<&'a url::Url>,
 }
 
-/// Whether the site path `url` (from `/`) names a file in `out`.
-fn resolves(out: &Path, url: &str) -> bool {
-    let path = url.split(['#', '?']).next().unwrap_or("");
-    let rel = path.trim_start_matches('/');
-    if rel.contains("..") {
-        return false;
-    }
-    let target = out.join(rel);
-    if path.ends_with('/') || rel.is_empty() {
-        target.join("index.html").is_file() || target.join("resources.json").is_file()
-    } else {
-        target.is_file()
-    }
-}
+/// Every file, with the anchors it has where it is a page.
+type Files = BTreeMap<String, HashSet<String>>;
 
-fn files(dir: &Path, base: &Path, found: &mut Vec<String>) -> Result<(), String> {
-    for (_, path) in source::listing(dir)? {
-        if path.is_dir() {
-            files(&path, base, found)?;
-        } else if let Ok(rel) = path.strip_prefix(base) {
-            found.push(rel.to_string_lossy().replace('\\', "/"));
-        }
-    }
-    Ok(())
-}
-
-/// Whether the site path `url`'s fragment, if it has one, names an anchor in
-/// the page it leads to.
-fn anchored(out: &Path, url: &str) -> bool {
-    let Some((path, fragment)) = url.split_once('#') else {
-        return true;
-    };
-    if fragment.is_empty() {
-        return true;
-    }
-    let rel = path.trim_start_matches('/');
-    let file = if path.ends_with('/') || rel.is_empty() {
-        out.join(rel).join("index.html")
-    } else {
-        out.join(rel)
-    };
-    match fs::read_to_string(file) {
-        Ok(html) => tags(&html).iter().any(|t| t.get("id") == Some(fragment)),
-        Err(_) => true,
-    }
-}
-
-/// The twin of the page the site path `url` names, as `/method/index.md`,
-/// when the page has one.
-fn twin(out: &Path, url: &str) -> Option<String> {
-    let path = url.split(['#', '?']).next().unwrap_or("");
-    let rel = path.trim_start_matches('/');
-    (path.ends_with('/') && !rel.contains("..") && out.join(rel).join("index.md").is_file())
-        .then(|| format!("{path}index.md"))
-}
-
-/// The lines of a `robots.txt`, each as its field's name in lower case and
-/// its value, without comments.
-fn robots(text: &str) -> Vec<(String, String)> {
-    text.lines()
-        .filter_map(|line| line.split('#').next()?.split_once(':'))
-        .map(|(key, value)| (key.trim().to_ascii_lowercase(), value.trim().to_owned()))
-        .collect()
-}
-
-/// Every problem in the output at `out`. `cards` says whether each page's
-/// card must exist, as it must in a render for publishing. An address under
-/// any of `hosted_paths` is the host's to serve.
-///
-/// # Errors
-///
-/// Each problem, naming the file.
-pub fn check(
-    out: &Path,
-    origin: &str,
-    cards: bool,
-    hosted_paths: &[&str],
-) -> Result<(), Vec<String>> {
-    check_with_checkout(out, origin, cards, hosted_paths, None)
-}
-
-fn misplaced(rel: &str, link: &str, checkout: Option<&url::Url>) -> Option<String> {
-    (!matches!(rel, "first-turn/index.html" | "first-turn/index.md")
-        && checkout.is_some_and(|checkout| check::same_destination(link, checkout)))
-    .then(|| format!("{rel}: a checkout link belongs on /first-turn/ alone"))
-}
-
-/// [`check`], and The First Turn's checkout confined to its page and twin.
-pub(crate) fn check_with_checkout(
-    out: &Path,
-    origin: &str,
-    cards: bool,
-    hosted_paths: &[&str],
-    checkout: Option<&url::Url>,
-) -> Result<(), Vec<String>> {
-    let hosted = |url: &str| hosted(url, hosted_paths);
-    let mut all = Vec::new();
-    files(out, out, &mut all).map_err(|e| vec![e])?;
-    let mut problems = Vec::new();
-    for rel in &all {
-        let path = out.join(rel);
-        if rel.ends_with(".html") {
-            let Ok(html) = fs::read_to_string(&path) else {
-                problems.push(format!("{rel}: not UTF-8"));
-                continue;
-            };
-            let mut card = false;
-            let mut titles = 0;
-            let mut ids = HashSet::new();
-            for tag in tags(&html) {
-                if tag.name == "h1" {
-                    titles += 1;
+impl Output<'_> {
+    /// Checks the output.
+    ///
+    /// # Errors
+    ///
+    /// Each problem, after the file it is in.
+    pub fn check(&self) -> Result<(), Vec<String>> {
+        let one = |e: String| vec![e];
+        let mut files = Files::new();
+        let mut texts = Vec::new();
+        for file in assets::files(self.root).map_err(one)? {
+            let mut anchors = HashSet::new();
+            if let Some((_, kind @ ("html" | "md" | "txt" | "css" | "js"))) = file.rsplit_once('.')
+            {
+                let text = fs::read_to_string(self.root.join(&file));
+                let text = text.map_err(|e| vec![format!("{file}: {e}")])?;
+                if kind == "html" {
+                    anchors = tags(&text)
+                        .filter_map(|tag| tag.get("id").map(str::to_owned))
+                        .collect();
                 }
-                match tag.get("id") {
-                    Some(id) if !ids.insert(id.to_owned()) => {
-                        problems.push(format!("{rel}: two elements have the id {id}"));
+                texts.push((file.clone(), kind.to_owned(), text));
+            }
+            files.insert(file, anchors);
+        }
+        let mut all = Vec::new();
+        for (file, kind, text) in &texts {
+            let problems = match (file.as_str(), kind.as_str()) {
+                (_, "html") => self.page(&files, file, text),
+                (_, "md") | ("llms.txt", _) => self.twin(&files, file, text),
+                ("robots.txt", _) => self.robots(&files, text),
+                (_, "css" | "js") if elsewhere(text) => {
+                    vec!["it names a file otherwise than as /assets/…".to_owned()]
+                }
+                _ => Vec::new(),
+            };
+            all.extend(problems.iter().map(|problem| format!("{file}: {problem}")));
+        }
+        if all.is_empty() { Ok(()) } else { Err(all) }
+    }
+
+    fn page(&self, files: &Files, file: &str, html: &str) -> Vec<String> {
+        let mut problems = Vec::new();
+        let (mut card, mut titles) = (false, 0);
+        let mut ids = HashSet::new();
+        for tag in tags(html) {
+            titles += usize::from(tag.name().eq_ignore_ascii_case("h1"));
+            for (key, value) in tag.attributes() {
+                match key.to_ascii_lowercase().as_str() {
+                    "id" if value.is_empty() || !ids.insert(value) => {
+                        problems.push(format!("the id {value:?} is empty, or another's"));
                     }
+                    "href" | "src" | "data-face" => problems.extend(self.link(files, file, value)),
                     _ => {}
                 }
-                for (key, value) in &tag.attrs {
-                    if key == "href" {
-                        problems.extend(misplaced(rel, value, checkout));
-                    }
-                    let value = value.strip_prefix(origin).unwrap_or(value);
-                    let internal = value.starts_with('/') && !value.starts_with("//");
-                    match key.as_str() {
-                        "src" | "href" | "data-face"
-                            if internal && !hosted(value) && !resolves(out, value) =>
-                        {
-                            problems.push(format!("{rel}: {value} does not resolve"));
-                        }
-                        "href" if internal && !anchored(out, value) => {
-                            let fragment = value.split_once('#').map_or("", |(_, f)| f);
-                            problems.push(format!("{rel}: {value} finds no anchor {fragment}"));
-                        }
-                        _ => {}
-                    }
-                }
-                if tag.name == "meta" && tag.get("property") == Some("og:image") {
-                    let content = tag.get("content").unwrap_or("");
-                    card = true;
-                    match content.strip_prefix(origin) {
-                        Some(path) if cards && resolves(out, path) => {
-                            let file = out.join(path.trim_start_matches('/'));
-                            let bytes = fs::metadata(file).map_or(0, |m| m.len());
-                            if bytes > CARD_BYTES as u64 {
-                                problems.push(format!(
-                                    "{rel}: its card {content} is {bytes} bytes, over the {CARD_BYTES} a feed loads quickly"
-                                ));
-                            }
-                        }
-                        Some(_) if !cards => {}
-                        Some(_) => {
-                            problems.push(format!("{rel}: its card {content} does not exist"))
-                        }
-                        None => problems
-                            .push(format!("{rel}: its card {content} is not under {origin}")),
-                    }
-                }
             }
-            if !card {
-                problems.push(format!("{rel}: names no card"));
-            }
-            if titles != 1 {
-                problems.push(format!(
-                    "{rel}: {titles} level-1 headings; a page has exactly one"
-                ));
-            }
-        } else if rel.ends_with(".md") || rel == "llms.txt" {
-            let text = fs::read_to_string(&path).unwrap_or_default();
-            // Read as Markdown, so that an autolink and a reference are
-            // seen as an inline link is.
-            for link in markdown::links(&text) {
-                problems.extend(misplaced(rel, &link, checkout));
-            }
-            for part in text.split("](").skip(1) {
-                // A link's title stands after its address.
-                let url = part.split(')').next().unwrap_or("");
-                let url = url.split_whitespace().next().unwrap_or("");
-                let site = url.strip_prefix(origin).unwrap_or(url);
-                if !site.starts_with('/') || site.starts_with("//") {
-                    continue;
-                }
-                if hosted(site) {
-                    continue;
-                }
-                if !resolves(out, site) {
-                    problems.push(format!("{rel}: {site} does not resolve"));
-                } else if let Some(twin) = twin(out, site) {
-                    problems.push(format!("{rel}: links to {site}, whose twin is {twin}"));
-                }
-            }
-        } else if rel == "robots.txt" {
-            for (key, value) in robots(&fs::read_to_string(&path).unwrap_or_default()) {
-                if key == "disallow" && !value.is_empty() {
-                    problems.push(format!("{rel}: keeps crawlers out of {value}"));
-                } else if key == "sitemap" {
-                    match value.strip_prefix(origin) {
-                        Some(site) if resolves(out, site) => {}
-                        Some(_) => {
-                            problems.push(format!("{rel}: its sitemap {value} does not exist"));
-                        }
-                        None => problems
-                            .push(format!("{rel}: its sitemap {value} is not under {origin}")),
-                    }
-                }
-            }
-        } else if rel == "sitemap.xml" {
-            let robots = robots(&fs::read_to_string(out.join("robots.txt")).unwrap_or_default());
-            let named = format!("{origin}/{rel}");
-            if !robots.contains(&("sitemap".to_owned(), named)) {
-                problems.push(format!("{rel}: robots.txt does not name it"));
-            }
-        } else if rel.ends_with(".css") {
-            // A quoted import can bypass the asset rewriter's url() handling.
-            let css = fs::read_to_string(&path).unwrap_or_default();
-            if css.contains("@import") {
-                problems.push(format!("{rel}: @import is not allowed"));
+            if tag.get("property") == Some("og:image") {
+                card = true;
+                problems.extend(self.card(tag.get("content").unwrap_or_default()));
             }
         }
+        if !card {
+            problems.push("names no card".to_owned());
+        }
+        if titles != 1 {
+            problems.push(format!("{titles} level-1 headings; a page has exactly one"));
+        }
+        problems
     }
-    if problems.is_empty() {
-        Ok(())
+
+    fn card(&self, card: &str) -> Option<String> {
+        let Some(path) = card.strip_prefix(self.origin) else {
+            return Some(format!("its card {card} is not under {}", self.origin));
+        };
+        let file = fs::metadata(self.root.join(path.trim_start_matches('/')));
+        match file {
+            _ if !self.cards => None,
+            Ok(file) if file.is_file() => (file.len() > CARD_BYTES).then(|| {
+                format!(
+                    "its card {card} is {} bytes, over the {CARD_BYTES} a feed loads quickly",
+                    file.len()
+                )
+            }),
+            _ => Some(format!("its card {card} does not exist")),
+        }
+    }
+
+    /// The links of a page's Markdown, read as Markdown, so that an autolink
+    /// and a reference are seen as an inline link is.
+    fn twin(&self, files: &Files, file: &str, text: &str) -> Vec<String> {
+        let mut problems = Vec::new();
+        for link in markdown::links(text) {
+            problems.extend(self.link(files, file, &link));
+            let page = self.internal(&link).and_then(|to| leads(files, to));
+            let twin =
+                page.and_then(|page| Some(format!("{}index.md", page.strip_suffix("index.html")?)));
+            if let Some(twin) = twin.filter(|twin| files.contains_key(twin)) {
+                problems.push(format!("links to {link}, whose twin is /{twin}"));
+            }
+        }
+        problems
+    }
+
+    /// What is wrong with a link, and where it leads.
+    fn link(&self, files: &Files, file: &str, link: &str) -> Option<String> {
+        let buys = |checkout| copy::is_checkout(link, checkout);
+        if self.checkout.is_some_and(buys) && !file.starts_with("first-turn/index.") {
+            return Some("a checkout link belongs on /first-turn/ alone".to_owned());
+        }
+        let to = self.internal(link)?;
+        let Some(held) = leads(files, to) else {
+            return Some(format!("{to} does not resolve"));
+        };
+        let anchor = to.split_once('#').map_or("", |(_, anchor)| anchor);
+        let missing =
+            held.ends_with(".html") && !anchor.is_empty() && !files[held].contains(anchor);
+        missing.then(|| format!("{to} finds no anchor {anchor}"))
+    }
+
+    /// The address of a link within the site, but for one the host serves.
+    fn internal<'a>(&self, link: &'a str) -> Option<&'a str> {
+        let to = link.strip_prefix(self.origin).unwrap_or(link);
+        let under = |path: &&str| {
+            to.strip_prefix(*path)
+                .is_some_and(|rest| rest.starts_with('/'))
+        };
+        let here = to.starts_with('/') && !to.starts_with("//");
+        (here && !self.hosted.iter().any(under)).then_some(to)
+    }
+
+    fn robots(&self, files: &Files, text: &str) -> Vec<String> {
+        let sitemap = format!("{}/sitemap.xml", self.origin);
+        let lines = text
+            .lines()
+            .filter_map(|line| line.split('#').next()?.split_once(':'));
+        let (mut problems, mut named) = (Vec::new(), false);
+        for (key, value) in lines.map(|(key, value)| (key.trim().to_lowercase(), value.trim())) {
+            match key.as_str() {
+                "disallow" if !value.is_empty() => {
+                    problems.push(format!("keeps crawlers out of {value}"))
+                }
+                "sitemap" if value == sitemap => named = true,
+                "sitemap" => problems.push(format!("its sitemap {value} is not {sitemap}")),
+                _ => {}
+            }
+        }
+        if named != files.contains_key("sitemap.xml") {
+            problems.push("names a sitemap there is not, or not the one there is".to_owned());
+        }
+        problems
+    }
+}
+
+/// Whether a stylesheet or a script names a file by an address that is not led
+/// to the asset's own (see [`assets::version`]).
+fn elsewhere(text: &str) -> bool {
+    let quote = ['"', '\''];
+    let urls = text.split("url(").skip(1);
+    let urls = urls.map(|url| url.trim_start().trim_start_matches(quote));
+    // A string, after the code that loads what it names. Code that follows a
+    // string begins with neither a letter, a digit, a `/`, nor a `.`.
+    let loads = [" from", "}from", "import", "fetch", "URL"];
+    let begins = |c: char| c.is_alphanumeric() || c == '/' || c == '.';
+    let pieces: Vec<&str> = text.split(quote).collect();
+    let loaded = pieces.windows(2).filter(|two| {
+        let code = two[0].trim_end().trim_end_matches('(').trim_end();
+        loads.iter().any(|loads| code.ends_with(loads)) && two[1].starts_with(begins)
+    });
+    let mut named = loaded.map(|two| two[1]).chain(urls);
+    named.any(|name| !name.starts_with("/assets/") && !name.starts_with('#'))
+}
+
+/// The file of the output that an address of the site leads to.
+fn leads<'a>(files: &'a Files, address: &str) -> Option<&'a str> {
+    let path = address.split(['#', '?']).next()?.strip_prefix('/')?;
+    let names = if path.is_empty() || path.ends_with('/') {
+        ["index.html", "resources.json"]
+            .map(|file| format!("{path}{file}"))
+            .to_vec()
     } else {
-        Err(problems)
-    }
+        vec![path.to_owned()]
+    };
+    let held = names.iter().find_map(|name| files.get_key_value(name));
+    held.map(|(file, _)| file.as_str())
 }
 
 #[cfg(test)]
 mod tests {
+    #![allow(clippy::unwrap_used)]
     use super::*;
 
-    #[test]
-    fn a_no_break_space_between_attributes_ends() {
-        let t = tags("<a href=/x\u{a0}class=y>x</a>");
-        assert_eq!(t.len(), 1);
-        assert_eq!(t[0].get("href"), Some("/x"));
-        assert_eq!(t[0].get("class"), Some("y"));
-        let t = tags("<a \u{a0} href=\"/x\">x</a>");
-        assert_eq!(t[0].get("href"), Some("/x"));
-    }
+    const HEAD: &str = r#"<h1>t</h1><meta property="og:image" content="https://e.org/card.png">"#;
 
-    #[test]
-    fn reads_tags_and_attributes() {
-        let t =
-            tags(r#"<!-- <a href="x"> --><a class=x href="/a/">x</a><img src='/b.png' alt><br/>"#);
-        assert_eq!(t.len(), 3);
-        assert_eq!(t[0].name, "a");
-        assert_eq!(t[0].get("href"), Some("/a/"));
-        assert_eq!(t[0].get("class"), Some("x"));
-        assert_eq!(t[1].get("src"), Some("/b.png"));
-        assert_eq!(t[1].get("alt"), Some(""));
-        assert_eq!(t[2].name, "br");
-    }
-
-    fn site(files: &[(&str, &str)]) -> tempfile::TempDir {
+    /// The problems of a whole site with these files added or changed.
+    fn problems(changed: &[(&str, &str)]) -> Vec<String> {
         let dir = tempfile::tempdir().unwrap();
-        for (rel, text) in files {
-            let p = dir.path().join(rel);
-            fs::create_dir_all(p.parent().unwrap()).unwrap();
-            fs::write(p, text).unwrap();
-        }
-        dir
-    }
-
-    const CARD: &str = r#"<meta property="og:image" content="https://e.org/card.png"><h1>t</h1>"#;
-
-    #[test]
-    fn the_checkout_stands_on_the_first_turn_and_its_twin_alone() {
-        let buy = url::Url::parse("https://shop.example/buy").unwrap();
-        let own = format!(r#"{CARD}<a href="https://shop.example/buy">buy</a>"#);
-        // The same place by another scheme, a query, a slash after its path
-        // or a dot after its host; another path is another place.
-        let strays = format!(
-            r#"{CARD}<a href="http://shop.example/buy?from=c">q</a><a href="https://shop.example./buy/">d</a><a href="https://shop.example/other">o</a>"#
-        );
-        let dir = site(&[
-            ("first-turn/index.html", &own),
-            ("first-turn/index.md", "[buy](<https://shop.example/buy>)\n"),
-            ("elsewhere/index.html", &strays),
-            (
-                "elsewhere/index.md",
-                "<https://shop.example/buy?from=elsewhere>\n",
-            ),
-        ]);
-        let found =
-            check_with_checkout(dir.path(), "https://e.org", false, &[], Some(&buy)).unwrap_err();
-        assert_eq!(
-            found,
-            [
-                "elsewhere/index.html: a checkout link belongs on /first-turn/ alone",
-                "elsewhere/index.html: a checkout link belongs on /first-turn/ alone",
-                "elsewhere/index.md: a checkout link belongs on /first-turn/ alone",
-            ]
-        );
-    }
-
-    #[test]
-    fn a_whole_site_passes() {
         let page = format!(
-            r#"{CARD}<link rel="canonical" href="https://e.org/"><link rel="stylesheet" href="/s.css"><link rel="stylesheet" href="https://fonts.example/f.css"><script src="https://cdn.example/x.js"></script><script type="module" src="/f.js"></script><a href="/b/">b</a><a href="https://elsewhere.org/">out</a><canvas data-face="/faces/f/"></canvas>"#
+            r##"{HEAD}<link rel="canonical" href="https://e.org/"><script src="https://cdn.example/x.js"></script><h2 id="a"></h2><a href="/b/#b">b</a><a href="#a">a</a><canvas data-face="/faces/f/"></canvas><audio src="/audio/a.mp3"></audio>"##
         );
-        let dir = site(&[
-            ("index.html", &page),
-            ("b/index.html", CARD),
-            ("s.css", "a{background:url(https://x.example/i.png)}"),
-            ("f.js", r#"import x from "https://x.example/m.js";"#),
-            ("card.png", ""),
-            ("faces/f/resources.json", "{}"),
-        ]);
-        assert_eq!(
-            check(dir.path(), "https://e.org", true, &["/audio"]),
-            Ok(())
-        );
-    }
-
-    #[test]
-    fn names_each_problem() {
-        let page = r#"<h1>t</h1><meta property="og:image" content="https://e.org/missing.png"><a href="/nowhere/">x</a>"#;
-        let dir = site(&[
-            ("index.html", page),
-            ("b.html", "<h1>no card</h1>"),
-            ("s.css", r#"@import "base.css";"#),
-        ]);
-        let mut found = check(dir.path(), "https://e.org", true, &["/audio"]).unwrap_err();
-        found.sort();
-        assert_eq!(
-            found,
-            [
-                "b.html: names no card",
-                "index.html: /nowhere/ does not resolve",
-                "index.html: its card https://e.org/missing.png does not exist",
-                "s.css: @import is not allowed",
-            ]
-        );
-    }
-
-    #[test]
-    fn a_card_over_300_kb_is_too_heavy_for_a_feed() {
-        let heavy = "x".repeat(CARD_BYTES + 1);
-        let dir = site(&[("index.html", CARD), ("card.png", &heavy)]);
-        assert_eq!(
-            check(dir.path(), "https://e.org", true, &["/audio"]),
-            Err(vec![format!(
-                "index.html: its card https://e.org/card.png is {} bytes, over the {CARD_BYTES} a feed loads quickly",
-                CARD_BYTES + 1
-            )])
-        );
-    }
-
-    #[test]
-    fn the_twins_and_llms_txt_link_only_to_what_exists() {
-        let dir = site(&[
-            ("index.md", "[a](/a/index.md) [out](https://elsewhere.org/)"),
-            ("a/index.md", "[home](/index.md)"),
-            (
-                "llms.txt",
-                "# e\n\n- [A](https://e.org/a/index.md)\n- [B](https://e.org/b/index.md)\n",
-            ),
-        ]);
-        assert_eq!(
-            check(dir.path(), "https://e.org", false, &["/audio"]),
-            Err(vec!["llms.txt: /b/index.md does not resolve".to_owned()])
-        );
-    }
-
-    #[test]
-    fn robots_txt_names_the_sitemap_and_shuts_no_crawler_out() {
-        const ROBOTS: &str = "User-agent: *\nAllow: /\n\nSitemap: https://e.org/sitemap.xml\n";
-        let whole = site(&[("sitemap.xml", "<urlset/>"), ("robots.txt", ROBOTS)]);
-        assert_eq!(
-            check(whole.path(), "https://e.org", false, &["/audio"]),
-            Ok(())
-        );
-
-        let unnamed = site(&[("sitemap.xml", "<urlset/>")]);
-        assert_eq!(
-            check(unnamed.path(), "https://e.org", false, &["/audio"]),
-            Err(vec!["sitemap.xml: robots.txt does not name it".to_owned()])
-        );
-
-        let astray = site(&[(
-            "robots.txt",
-            "user-agent: *\nDisallow:\nDisallow: /entries/ # none\nsitemap: https://e.org/gone.xml\nSitemap: https://elsewhere.org/sitemap.xml\n",
-        )]);
-        assert_eq!(
-            check(astray.path(), "https://e.org", false, &["/audio"]),
-            Err(vec![
-                "robots.txt: keeps crawlers out of /entries/".to_owned(),
-                "robots.txt: its sitemap https://e.org/gone.xml does not exist".to_owned(),
-                "robots.txt: its sitemap https://elsewhere.org/sitemap.xml is not under https://e.org"
-                    .to_owned(),
-            ])
-        );
-    }
-
-    #[test]
-    fn a_links_fragment_finds_its_anchor() {
-        let page = format!(r#"{CARD}<a href="/g/#here">ok</a><a href="/g/#gone">x</a>"#);
-        let dir = site(&[
-            ("index.html", &page),
-            ("g/index.html", &format!("{CARD}<dt id=\"here\">h</dt>")),
-        ]);
-        assert_eq!(
-            check(dir.path(), "https://e.org", false, &["/audio"]),
-            Err(vec!["index.html: /g/#gone finds no anchor gone".to_owned()])
-        );
-    }
-
-    #[test]
-    fn an_id_stands_once_on_a_page() {
-        let one = format!(r#"{CARD}<h2 id="x">a</h2>"#);
-        let two = format!(r#"{CARD}<h2 id="x">a</h2><p id="x">b</p>"#);
-        let dir = site(&[("index.html", &one), ("b/index.html", &two)]);
-        assert_eq!(
-            check(dir.path(), "https://e.org", false, &["/audio"]),
-            Err(vec!["b/index.html: two elements have the id x".to_owned()])
-        );
-    }
-
-    #[test]
-    fn a_page_has_one_title() {
-        let card = r#"<meta property="og:image" content="https://e.org/card.png">"#;
-        let dir = site(&[
-            ("index.html", &format!("{card}<h2>none</h2>")),
-            ("b/index.html", &format!("{card}<h1>one</h1><h1>two</h1>")),
-            ("c/index.html", CARD),
-        ]);
-        assert_eq!(
-            check(dir.path(), "https://e.org", false, &["/audio"]),
-            Err(vec![
-                "b/index.html: 2 level-1 headings; a page has exactly one".to_owned(),
-                "index.html: 0 level-1 headings; a page has exactly one".to_owned(),
-            ])
-        );
-    }
-
-    #[test]
-    fn a_twin_links_to_a_pages_twin_where_it_has_one() {
-        let dir = site(&[
+        let whole = [
+            ("index.html", page.as_str()),
             (
                 "index.md",
-                "[m](/method/) [g](/method/#x) [t](/method/index.md \"Titled\") [f](/faces/f/) [h](/)",
+                "[The audio](/audio/a.mp3) [b](/b/index.md#b) [f](/faces/f/)",
             ),
-            ("index.html", CARD),
-            ("method/index.html", CARD),
-            ("method/index.md", "# m"),
+            ("b/index.html", &format!(r#"{HEAD}<h2 id="b"></h2>"#)),
+            ("b/index.md", "b"),
+            (
+                "first-turn/index.html",
+                &format!(r#"{HEAD}<a href="https://shop.example/buy">"#),
+            ),
+            ("first-turn/index.md", "[buy](<https://shop.example/buy>)"),
             ("faces/f/resources.json", "{}"),
-        ]);
-        assert_eq!(
-            check(dir.path(), "https://e.org", false, &["/audio"]),
-            Err(vec![
-                "index.md: links to /method/, whose twin is /method/index.md".to_owned(),
-                "index.md: links to /method/#x, whose twin is /method/index.md".to_owned(),
-                "index.md: links to /, whose twin is /index.md".to_owned(),
-            ])
-        );
-    }
-
-    #[test]
-    fn a_preview_needs_no_card_files() {
-        let dir = site(&[(
-            "index.html",
-            r#"<h1>t</h1><meta property="og:image" content="https://e.org/card.png">"#,
-        )]);
-        assert_eq!(
-            check(dir.path(), "https://e.org", false, &["/audio"]),
-            Ok(())
-        );
-        assert!(check(dir.path(), "https://e.org", true, &["/audio"]).is_err());
-    }
-
-    #[test]
-    fn the_output_check_leaves_the_counts_path_to_the_host() {
-        let page = format!(
-            r#"{CARD}<a href="/hosted/counts/index.md">Counts</a><audio src="/audio/a.mp3"></audio>"#
-        );
-        let dir = site(&[
-            ("index.html", &page),
-            ("index.md", "[Counts as text](/hosted/counts/index.md)"),
             (
-                "llms.txt",
-                "- [Counts](https://e.org/hosted/counts/index.md)",
+                "s.js",
+                "let a = of(\"from\", \"to import\"); a[\"now\"].json?.title ?? \"None\"",
             ),
-        ]);
-        let hosted_paths = ["/audio", "/hosted/counts"];
-        assert_eq!(
-            check(dir.path(), "https://e.org", false, &hosted_paths),
-            Ok(())
-        );
-
-        fs::write(
-            dir.path().join("index.html"),
-            format!(r#"{page}<a href="/hosted/counts-old/index.md">Old counts</a>"#),
-        )
-        .unwrap();
-        assert_eq!(
-            check(dir.path(), "https://e.org", false, &hosted_paths),
-            Err(vec![
-                "index.html: /hosted/counts-old/index.md does not resolve".to_owned()
-            ])
-        );
-    }
-
-    #[test]
-    fn the_output_check_leaves_the_audio_path_to_the_host() {
-        let page = format!(
-            r#"{CARD}<audio controls src="/audio/abc.mp3"></audio><a href="/audio/abc.mp3">x</a>"#
-        );
-        let dir = site(&[
-            ("index.html", &page),
-            ("index.md", "[The audio, as MP3](/audio/abc.mp3)"),
             ("card.png", ""),
-        ]);
-        assert_eq!(
-            check(dir.path(), "https://e.org", false, &["/audio"]),
-            Ok(())
-        );
-        // Only the audio path is the host's: any other address that does
-        // not resolve is still refused.
-        let astray = site(&[
+            ("llms.txt", "- [b](https://e.org/b/index.md)"),
             (
-                "index.html",
-                &format!(
-                    r#"{CARD}<audio src="/audio/abc.mp3"></audio><audio src="/songs/abc.mp3"></audio>"#
-                ),
+                "robots.txt",
+                "User-agent: *\nDisallow: # nothing\nSitemap: https://e.org/sitemap.xml\n",
             ),
-            ("index.md", "[a](/songs/abc.mp3)"),
-        ]);
-        let found = check(astray.path(), "https://e.org", false, &["/audio"]).unwrap_err();
-        assert_eq!(
-            found,
-            [
-                "index.html: /songs/abc.mp3 does not resolve",
-                "index.md: /songs/abc.mp3 does not resolve",
-            ]
-        );
+            ("sitemap.xml", ""),
+        ];
+        for (rel, text) in whole.iter().chain(changed) {
+            let path = dir.path().join(rel);
+            fs::create_dir_all(path.parent().unwrap()).unwrap();
+            fs::write(path, text).unwrap();
+        }
+        let output = Output {
+            root: dir.path(),
+            origin: "https://e.org",
+            cards: true,
+            hosted: &["/audio"],
+            checkout: Some(&url::Url::parse("https://shop.example/buy").unwrap()),
+        };
+        output.check().err().unwrap_or_default()
+    }
+
+    #[test]
+    fn a_whole_site_passes_and_each_fault_is_named() {
+        assert_eq!(problems(&[]), [""; 0]);
+        let heavy = "x".repeat(CARD_BYTES as usize + 1);
+        let page = |more: &str| format!("{HEAD}{more}");
+        let named = "it names a file otherwise than as /assets/…";
+        let stray = "a checkout link belongs on /first-turn/ alone";
+        for (file, text, problem) in [
+            (
+                "x.html",
+                page(r#"<a href="/no/">"#),
+                "/no/ does not resolve",
+            ),
+            (
+                "x.html",
+                page(r#"<a href="https://e.org/no">"#),
+                "/no does not resolve",
+            ),
+            (
+                "x.html",
+                page(r#"<a href="/b/#no">"#),
+                "/b/#no finds no anchor no",
+            ),
+            (
+                "x.html",
+                page(r#"<audio src="/audio-old/a.mp3">"#),
+                "/audio-old/a.mp3 does not resolve",
+            ),
+            (
+                "x.html",
+                page(r#"<a id="i"></a><a id="i">"#),
+                "the id \"i\" is empty, or another's",
+            ),
+            (
+                "x.html",
+                page("<h1>u</h1>"),
+                "2 level-1 headings; a page has exactly one",
+            ),
+            // The same place by another scheme, a query, a dot after its host,
+            // or a slash after its path.
+            (
+                "x.html",
+                page(r#"<a href="http://shop.example./buy/?from=c">"#),
+                stray,
+            ),
+            ("x.html", "<h1>t</h1>".to_owned(), "names no card"),
+            (
+                "x.html",
+                HEAD.replace("card.png", "no.png"),
+                "its card https://e.org/no.png does not exist",
+            ),
+            (
+                "x.html",
+                HEAD.replace("e.org", "x.org"),
+                "its card https://x.org/card.png is not under https://e.org",
+            ),
+            (
+                "x.md",
+                "<https://shop.example/buy?from=x>".to_owned(),
+                stray,
+            ),
+            (
+                "x.md",
+                "[b](/b/)".to_owned(),
+                "links to /b/, whose twin is /b/index.md",
+            ),
+            (
+                "x.md",
+                "[x][1]\n\n[1]: /no/".to_owned(),
+                "/no/ does not resolve",
+            ),
+            ("x.css", "@import '/y.css';".to_owned(), named),
+            ("x.css", "a { src: url('y.woff2') }".to_owned(), named),
+            ("x.js", "import {y} from './y,z.js';".to_owned(), named),
+            ("x.js", "import (\"y.json?v=a b\")".to_owned(), named),
+            (
+                "x.html",
+                page(r#"<a HREF="/no/">"#),
+                "/no/ does not resolve",
+            ),
+        ] {
+            assert_eq!(
+                problems(&[(file, &text)]),
+                [format!("{file}: {problem}")],
+                "{text}"
+            );
+        }
+        assert!(problems(&[("card.png", &heavy)])[0].contains("300001 bytes, over the 300000"));
+        let robots = "User-agent: *\nDisallow: /private/\nSitemap: https://e.org/other.xml\n";
+        assert_eq!(problems(&[("robots.txt", robots)]).len(), 3);
     }
 }

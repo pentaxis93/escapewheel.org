@@ -18,24 +18,25 @@ A reader notices nothing of this change.
 
 ## Where the lines are
 
-| Part | Lines now | If only cut | Written again |
-| --- | ---: | ---: | ---: |
-| Pages, twins, feeds, search, indexes (`render`, `insight_page`, `door`) | 7,585 | 6,700 | 3,700 |
-| Sources and their rules (`source`, `check`, `destination`, `glossary`, `insight`, `study`, `library`, `redirects`) | 7,092 | 6,200 | 4,000 |
-| The voice's check (`voice`) | 621 | 0 | 0 |
-| Markdown and HTML | 790 | 740 | 560 |
-| A face as served | 1,057 | 150 | 120 |
-| Publishing (`publish`, `git`, `radicle`) | 735 | 735 | 650 |
-| The rendering's checks (`assets`, `output`, `links`) | 859 | 760 | 520 |
-| Preview, song, package, dial, commands | 1,519 | 1,400 | 1,050 |
-| **Source** | **20,258** | **16,685** | **10,600** |
-| **Tests** | **23,911** | **17,000** | **8,000** |
+| Part | Lines at `99e9e747` | If only cut | Estimated | Written again |
+| --- | ---: | ---: | ---: | ---: |
+| Pages, twins, feeds, search, indexes (`render`, `insight_page`, `door`) | 7,583 | 6,700 | 3,700 | 5,286 |
+| Sources and their rules (`source`, `check`, `destination`, `glossary`, `insight`, `study`, `library`, `redirects`) | 7,091 | 6,200 | 4,000 | 3,961 |
+| The voice's check (`voice`), which goes in a later merge | 621 | 0 | 0 | 867 |
+| Markdown and HTML | 790 | 740 | 560 | 796 |
+| A face as served | 1,057 | 150 | 120 | 120 |
+| Publishing (`publish`, `git`, `radicle`), and the addresses kept | 734 | 735 | 650 | 822 |
+| The rendering's checks (`assets`, `output`, `links`) | 858 | 760 | 520 | 404 |
+| Preview, song, package, dial, commands | 1,517 | 1,400 | 1,050 | 1,371 |
+| **Source** | **20,251** | **16,685** | **10,600** | **13,627** |
+| **Tests** | **23,891** | **17,000** | **8,000** | **3,873** |
 
 A line is a line of a `.rs` file under `tools/site`, comments and blanks
-included, and a module's own tests are counted with the tests. The figures after
-the first column are estimates, not targets. The entry's page is written again
-first among the pages, and its measured size, with the tests it needs, corrects
-them before the others follow.
+included, and a module's own tests are counted with the tests. The middle columns
+are estimates, not targets, and the last is measured. The made-up site's
+rendering, kept as text in `tools/test/expected/`, adds 3,537 lines to the tests.
+The voice's check is larger for now: the walk over what it reads, which stood in
+`check`, stands in a file of its own that goes with it.
 
 **Verdict: written again, in place, one part at a time.** Cutting alone leaves
 the three causes of the size standing:
@@ -239,13 +240,9 @@ the others go ahead of it.
 2. The commit draws its own cards.
 3. An address once given holds.
 4. Each font cut once, to one range of letters.
-5. The entry's page, as pieces and a page value. Its measure corrects the table.
-6. The other pages.
-7. Every list read off the pages.
-8. The sources, each rule beside its type, where the pilot's measure says an
-   existing boundary should move.
-9. The output's checks, with one reader of tags and one walk of files, and the
-   preview.
+5. The pages, as pieces and page values; every list read off them; the sources,
+   each rule beside its type; the output's checks; and the preview. These were
+   planned as five merges and are one, since each part reads the others' types.
 
 Tests shrink with the part they test. `docs/site.md` is brought true in each.
 

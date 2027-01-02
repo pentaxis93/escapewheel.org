@@ -1,4 +1,4 @@
-use site::source::sha256;
+use site::text::sha256;
 use starter_kit::archive::{Kit, MAX_GUIDE, MAX_GUIDE_PDF};
 use std::{
     env, fs,

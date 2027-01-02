@@ -2,10 +2,14 @@
 //! HTML and no images, so that a section can only be text.
 
 use std::cell::RefCell;
+use std::cmp::Reverse;
 use std::collections::BTreeSet;
 use std::ops::Range;
+use std::rc::Rc;
 
-use pulldown_cmark::{CowStr, Event, HeadingLevel, LinkType, Options, Parser, Tag, TagEnd, html};
+use pulldown_cmark::{Event, LinkType, Options, Parser, Tag, TagEnd, TextMergeWithOffset, html};
+
+use crate::piece::Piece;
 
 /// Whether a link's destination is one a section may hold: a web or mail
 /// address, or a path within the site.
@@ -45,49 +49,28 @@ fn escape(text: &str) -> String {
     out
 }
 
-/// What a form links to: a glossary term, by its anchor, or one of the
-/// Wheel's own pages, by its address.
-#[derive(Debug, Clone)]
-struct Target {
-    form: String,
-    /// What a page links once: a term's anchor, or a page's address.
-    key: String,
-    href: String,
-    /// Whether the target is a glossary term, which a page's use counts.
-    term: bool,
-}
-
-/// The glossary's terms, as the forms that link to them, and the names of
-/// the Wheel's workings and faces where a text may name them: each form
-/// with what it links to, the longest form first.
+/// What links, by the forms that a text writes it in: each form with a glossary
+/// term's anchor, or with the address of one of the Wheel's pages.
 ///
 /// A page links each term or name once, at its first use there: every text
-/// one `Links` renders until [`Links::taken`] is called stands on one page,
-/// in the order it is rendered. A glossary definition links on its own.
+/// rendered with one `Links`, or with one made of it for a part of the page,
+/// stands on one page, in the order it is rendered. [`Links::page`] begins
+/// another.
 #[derive(Debug, Clone, Default)]
 pub struct Links {
-    targets: Vec<Target>,
+    /// The longest form first.
+    targets: Vec<(String, String)>,
     except: BTreeSet<String>,
-    /// The anchors linked since `taken` was last called.
-    linked: RefCell<BTreeSet<String>>,
     /// What the page has linked so far: terms' anchors and pages' addresses.
-    used: RefCell<BTreeSet<String>>,
+    used: Rc<RefCell<BTreeSet<String>>>,
 }
 
 impl Links {
     /// The links of `forms`, each a form and its term's anchor.
     #[must_use]
-    pub fn new(forms: &[(String, String)]) -> Self {
+    pub fn new(forms: Vec<(String, String)>) -> Self {
         let mut links = Self {
-            targets: forms
-                .iter()
-                .map(|(form, anchor)| Target {
-                    form: form.clone(),
-                    key: anchor.clone(),
-                    href: format!("/glossary/#{anchor}"),
-                    term: true,
-                })
-                .collect(),
+            targets: forms,
             ..Self::default()
         };
         links.sort();
@@ -95,13 +78,8 @@ impl Links {
     }
 
     fn sort(&mut self) {
-        self.targets.sort_by(|a, b| {
-            b.form
-                .len()
-                .cmp(&a.form.len())
-                .then_with(|| a.form.cmp(&b.form))
-                .then_with(|| b.term.cmp(&a.term))
-        });
+        let order = |(form, _): &(String, String)| (Reverse(form.len()), form.clone());
+        self.targets.sort_by_cached_key(order);
     }
 
     /// These links, and also `names`, each a name as a text writes it and
@@ -111,29 +89,20 @@ impl Links {
     /// the term.
     #[must_use]
     pub fn with_names(&self, names: &[(String, String)]) -> Self {
-        let mut links = self.page();
-        links.targets.extend(
-            names
-                .iter()
-                .filter(|(name, _)| !self.targets.iter().any(|t| &t.form == name))
-                .map(|(name, href)| Target {
-                    form: name.clone(),
-                    key: href.clone(),
-                    href: href.clone(),
-                    term: false,
-                }),
-        );
+        let mut links = self.clone();
+        let new =
+            |(name, _): &&(String, String)| !self.targets.iter().any(|(form, _)| form == name);
+        links.targets.extend(names.iter().filter(new).cloned());
         links.sort();
         links
     }
 
-    /// These links, but none to the term whose anchor is `anchor`, for its
-    /// own definition, or to the page whose address is `anchor`, for the
-    /// page itself.
+    /// These links, but none to `target`, a term's anchor in its own
+    /// definition or a page's address on the page itself.
     #[must_use]
-    pub fn except(&self, anchor: &str) -> Self {
-        let mut links = self.page();
-        links.except.insert(anchor.to_owned());
+    pub fn except(&self, target: &str) -> Self {
+        let mut links = self.clone();
+        links.except.insert(target.to_owned());
         links
     }
 
@@ -141,57 +110,52 @@ impl Links {
     #[must_use]
     pub fn page(&self) -> Self {
         Self {
-            targets: self.targets.clone(),
-            except: self.except.clone(),
-            ..Self::default()
+            used: Rc::default(),
+            ..self.clone()
         }
     }
 
-    /// `part`, one of these links made for a part of this page, as
-    /// [`Links::with_names`] makes one, but one that knows what this page has
-    /// linked so far, so that a term or name linked above links no more in
-    /// the part. The part's links stand on this page: end it with
-    /// [`Links::close`], which gives back what it linked.
-    #[must_use]
-    pub fn within(&self, part: Self) -> Self {
-        *part.used.borrow_mut() = self.used.borrow().clone();
-        part
-    }
-
-    /// Ends `part`, one of these links made for a part of this page by
-    /// [`Links::within`]: what it linked is this page's, for the glossary's
-    /// locators and for the first use of what follows.
-    pub fn close(&self, part: Self) {
-        self.linked.borrow_mut().extend(part.linked.take());
-        self.used.borrow_mut().extend(part.used.take());
-    }
-
-    /// The anchors of the terms linked since this was last called: what a
-    /// page uses, when it is called once the page is rendered. It ends the
-    /// page, so the next text these links render begins another, on which
-    /// each term links again at its first use.
+    /// The anchors of the terms that the page linked. It ends the page, so the
+    /// next text these links render begins another.
     #[must_use]
     pub fn taken(&self) -> BTreeSet<String> {
-        self.used.take();
-        self.linked.take()
+        let mut used = self.used.take();
+        used.retain(|target| !target.starts_with('/'));
+        used
     }
 
-    /// `text` as escaped HTML, linked to the term whose anchor is `anchor`
-    /// when the glossary has it and the page has not linked it yet, and bare
-    /// otherwise: for a label the site itself sets, as an entry's `Prayer`.
+    /// `words` as HTML, linked to `target` where the page has not linked it.
+    fn first(&self, target: &str, words: &str) -> String {
+        let words = escape(words);
+        if self.except.contains(target) || !self.used.borrow_mut().insert(target.to_owned()) {
+            return words;
+        }
+        let glossary = if target.starts_with('/') {
+            ""
+        } else {
+            "/glossary/#"
+        };
+        format!(
+            "<a class=\"term\" href=\"{glossary}{}\">{words}</a>",
+            escape(target)
+        )
+    }
+
+    /// `text`, a label the site itself sets, as an entry's `Chord`, linked to
+    /// the term whose anchor is `anchor` where the glossary has it.
     #[must_use]
     pub fn named(&self, anchor: &str, text: &str) -> String {
-        if self.targets.iter().any(|t| t.term && t.key == anchor)
-            && !self.except.contains(anchor)
-            && self.used.borrow_mut().insert(anchor.to_owned())
-        {
-            self.linked.borrow_mut().insert(anchor.to_owned());
-            format!(
-                "<a class=\"term\" href=\"/glossary/#{anchor}\">{}</a>",
-                escape(text)
-            )
-        } else {
-            escape(text)
+        match self.targets.iter().any(|(_, target)| target == anchor) {
+            true => self.first(anchor, text),
+            false => escape(text),
+        }
+    }
+
+    /// The same, for both readers of a page.
+    pub(crate) fn piece(&self, anchor: &str, text: &str) -> Piece {
+        Piece {
+            html: self.named(anchor, text),
+            md: text.to_owned(),
         }
     }
 
@@ -199,42 +163,26 @@ impl Links {
     /// or name linked to its target. A form matches as a whole word, case
     /// and all.
     fn link(&self, text: &str) -> String {
-        let mut used = self.used.borrow_mut();
         let mut out = String::new();
         let mut plain = 0;
         let mut i = 0;
         let word = |c: Option<char>| c.is_some_and(char::is_alphanumeric);
         while i < text.len() {
-            let before = text[..i].chars().next_back();
-            let found = if word(before) {
-                None
+            let begins = !word(text[..i].chars().next_back());
+            let found = self.targets.iter().filter(|_| begins).find(|(form, _)| {
+                let after = text[i..].strip_prefix(form.as_str());
+                after.is_some_and(|after| !word(after.chars().next()))
+            });
+            if let Some((form, target)) = found {
+                out += &escape(&text[plain..i]);
+                out += &self.first(target, form);
+                i += form.len();
+                plain = i;
             } else {
-                self.targets.iter().find(|t| {
-                    text[i..].starts_with(t.form.as_str())
-                        && !word(text[i + t.form.len()..].chars().next())
-                })
-            };
-            match found {
-                Some(t) => {
-                    if !self.except.contains(&t.key) && used.insert(t.key.clone()) {
-                        if t.term {
-                            self.linked.borrow_mut().insert(t.key.clone());
-                        }
-                        out.push_str(&escape(&text[plain..i]));
-                        out.push_str(&format!(
-                            "<a class=\"term\" href=\"{}\">{}</a>",
-                            escape(&t.href),
-                            escape(&t.form)
-                        ));
-                        plain = i + t.form.len();
-                    }
-                    i += t.form.len();
-                }
-                None => i += text[i..].chars().next().map_or(1, char::len_utf8),
+                i += text[i..].chars().next().map_or(1, char::len_utf8);
             }
         }
-        out.push_str(&escape(&text[plain..]));
-        out
+        out + &escape(&text[plain..])
     }
 }
 
@@ -251,7 +199,7 @@ pub fn link_plain(text: &str, links: &Links) -> String {
 ///
 /// What the text holds that a section may not: raw HTML or an image.
 pub fn render_linked(text: &str, links: &Links) -> Result<String, String> {
-    Ok(render_linked_blocks(text, links)?.concat())
+    Ok(set(text, links, &[])?.concat())
 }
 
 /// `text` with each inline link to `reserved` leading to `address`, or set
@@ -283,44 +231,54 @@ pub fn resolve(text: &str, reserved: &str, address: Option<&str>) -> String {
     out
 }
 
-/// `text` as HTML, one string to each of its top-level blocks, linked as
-/// [`render_linked`] links the whole: a term's first use in any block is
-/// its first in the text.
+/// `text` as [`render_linked`] sets it, one string to each of its top-level
+/// blocks, with each of `bookmarks` as the id of the heading, the paragraph, or
+/// the block quote that starts at its place.
 ///
 /// # Errors
 ///
 /// What the text holds that a section may not: raw HTML or an image.
-pub fn render_linked_blocks(text: &str, links: &Links) -> Result<Vec<String>, String> {
-    let merged = merged(checked(text)?);
+pub fn set<'a>(
+    text: &'a str,
+    links: &Links,
+    bookmarks: &[(usize, String)],
+) -> Result<Vec<String>, String> {
+    checked(text)?;
     let mut bare = 0usize;
-    let mut out = Vec::new();
-    for event in merged {
+    let events = Parser::new_ext(text, Options::empty()).into_offset_iter();
+    let mut set = |(event, range): (Event<'a>, Range<usize>)| {
         match &event {
             Event::Start(
                 Tag::Link { .. } | Tag::Heading { .. } | Tag::CodeBlock(_) | Tag::BlockQuote(_),
-            ) => {
-                bare += 1;
-            }
+            ) => bare += 1,
             Event::End(
                 TagEnd::Link | TagEnd::Heading(_) | TagEnd::CodeBlock | TagEnd::BlockQuote(_),
-            ) => {
-                bare = bare.saturating_sub(1);
-            }
-            Event::Text(text) if bare == 0 => {
-                out.push(Event::InlineHtml(CowStr::from(links.link(text))));
-                continue;
-            }
+            ) => bare -= 1,
+            Event::Text(text) if bare == 0 => return Event::InlineHtml(links.link(text).into()),
             _ => {}
         }
-        out.push(event);
-    }
-    Ok(blocks(out)
-        .into_iter()
-        .map(|block| {
-            let mut html_out = String::new();
-            html::push_html(&mut html_out, block.into_iter());
-            html_out
-        })
+        let bookmark = bookmarks.iter().find(|(at, _)| *at == range.start);
+        match (event, bookmark) {
+            (Event::Start(Tag::Heading { level, .. }), Some((_, id))) => {
+                Event::Start(Tag::Heading {
+                    level,
+                    id: Some(id.as_str().into()),
+                    classes: Vec::new(),
+                    attrs: Vec::new(),
+                })
+            }
+            (Event::Start(Tag::Paragraph), Some((_, id))) => {
+                Event::Html(format!("<p id=\"{id}\">").into())
+            }
+            (Event::Start(Tag::BlockQuote(_)), Some((_, id))) => {
+                Event::Html(format!("<blockquote id=\"{id}\">\n").into())
+            }
+            (event, _) => event,
+        }
+    };
+    let blocks = blocks(TextMergeWithOffset::new(events)).into_iter();
+    Ok(blocks
+        .map(|block| event_html(block.into_iter().map(&mut set).collect()))
         .collect())
 }
 
@@ -347,26 +305,15 @@ pub fn lines(block: &str) -> String {
     )
 }
 
-/// `events` with each run of text events made one.
-fn merged(events: Vec<Event<'_>>) -> Vec<Event<'_>> {
-    let mut merged: Vec<Event> = Vec::new();
-    for event in events {
-        if let (Event::Text(next), Some(Event::Text(last))) = (&event, merged.last_mut()) {
-            *last = CowStr::from(format!("{last}{next}"));
-            continue;
-        }
-        merged.push(event);
-    }
-    merged
-}
-
-/// `events` cut into their top-level blocks, each block's events in order.
-fn blocks(events: Vec<Event<'_>>) -> Vec<Vec<Event<'_>>> {
+/// A text's events, each with its place, cut into its top-level blocks.
+fn blocks<'a>(
+    events: impl Iterator<Item = (Event<'a>, Range<usize>)>,
+) -> Vec<Vec<(Event<'a>, Range<usize>)>> {
     let mut out = Vec::new();
     let mut open = Vec::new();
     let mut depth = 0usize;
     for event in events {
-        match &event {
+        match &event.0 {
             Event::Start(_) => depth += 1,
             Event::End(_) => depth = depth.saturating_sub(1),
             _ => {}
@@ -386,12 +333,16 @@ fn blocks(events: Vec<Event<'_>>) -> Vec<Vec<Event<'_>>> {
 /// opens with a name in bold, as `**Chora** is the receptacle…`.
 #[must_use]
 pub fn named(text: &str) -> Vec<bool> {
-    blocks(Parser::new_ext(text, Options::empty()).collect())
+    blocks(Parser::new_ext(text, Options::empty()).into_offset_iter())
         .iter()
         .map(|block| {
             matches!(
                 block.as_slice(),
-                [Event::Start(Tag::Paragraph), Event::Start(Tag::Strong), ..]
+                [
+                    (Event::Start(Tag::Paragraph), _),
+                    (Event::Start(Tag::Strong), _),
+                    ..
+                ]
             )
         })
         .collect()
@@ -485,12 +436,48 @@ pub(crate) fn opening(events: &[Event<'_>]) -> String {
 /// Where each of `text`'s links leads, in order.
 #[must_use]
 pub fn links(text: &str) -> Vec<String> {
-    Parser::new_ext(text, Options::empty())
-        .filter_map(|event| match event {
-            Event::Start(Tag::Link { dest_url, .. }) => Some(dest_url.into_string()),
-            _ => None,
-        })
-        .collect()
+    let links = Parser::new_ext(text, Options::empty()).filter_map(|event| match event {
+        Event::Start(Tag::Link { dest_url, .. }) => Some(dest_url.into_string()),
+        _ => None,
+    });
+    links.collect()
+}
+
+/// `text`, a page's, with each of its links to a page that has a twin led to
+/// that twin: `/method/#a` becomes `/method/index.md#a`, in the link itself or
+/// in the definition that links refer to.
+#[must_use]
+pub fn to_twins(text: &str, twins: &BTreeSet<&str>) -> String {
+    let mut parser = Parser::new_ext(text, Options::empty()).into_offset_iter();
+    // Each address, and a place before it with none of the link's words between.
+    let (mut given, mut words) = (Vec::new(), false);
+    for (event, range) in parser.by_ref() {
+        match event {
+            Event::Start(Tag::Link {
+                link_type: link_type @ (LinkType::Inline | LinkType::Autolink),
+                dest_url,
+                ..
+            }) => {
+                words = link_type == LinkType::Inline;
+                given.push((range.start, dest_url.into_string()));
+            }
+            Event::End(TagEnd::Link) => words = false,
+            _ if words => given.last_mut().into_iter().for_each(|at| at.0 = range.end),
+            _ => {}
+        }
+    }
+    for (label, to) in parser.reference_definitions().iter() {
+        given.push((to.span.start + label.len(), to.dest.to_string()));
+    }
+    given.sort();
+    let mut out = text.to_owned();
+    for (from, to) in given.into_iter().rev() {
+        let page = to.split(['#', '?']).next().unwrap_or_default();
+        if let Some(at) = text[from..].find(page).filter(|_| twins.contains(page)) {
+            out.insert_str(from + at + page.len(), "index.md");
+        }
+    }
+    out
 }
 
 /// The text of `text`'s first paragraph, with its markup and links' targets
@@ -525,181 +512,93 @@ pub fn quotes(text: &str) -> Vec<String> {
     out
 }
 
-/// `text`'s headings: each one's level and its text.
+/// A heading of a text.
+pub struct Heading {
+    /// Where it starts.
+    pub at: usize,
+    pub level: u8,
+    pub words: String,
+}
+
 #[must_use]
-pub fn headings(text: &str) -> Vec<(u8, String)> {
-    let mut out = Vec::new();
-    let mut open: Option<(u8, String)> = None;
-    for event in Parser::new_ext(text, Options::empty()) {
+pub fn headings(text: &str) -> Vec<Heading> {
+    let mut out: Vec<Heading> = Vec::new();
+    let mut open = false;
+    for (event, range) in Parser::new_ext(text, Options::empty()).into_offset_iter() {
         match event {
-            Event::Start(Tag::Heading { level, .. }) => open = Some((level as u8, String::new())),
-            Event::Text(t) | Event::Code(t) => {
-                if let Some((_, text)) = &mut open {
-                    text.push_str(&t);
+            Event::Start(Tag::Heading { level, .. }) => {
+                open = true;
+                out.push(Heading {
+                    at: range.start,
+                    level: level as u8,
+                    words: String::new(),
+                });
+            }
+            Event::End(TagEnd::Heading(_)) => open = false,
+            event => {
+                if let Some(heading) = out.last_mut().filter(|_| open) {
+                    match event {
+                        Event::Text(t) | Event::Code(t) => heading.words += &t,
+                        // One written over two lines is one line of words.
+                        Event::SoftBreak | Event::HardBreak => heading.words.push(' '),
+                        _ => {}
+                    }
                 }
             }
-            // A heading written over two lines is one line of words.
-            Event::SoftBreak | Event::HardBreak => {
-                if let Some((_, text)) = &mut open {
-                    text.push(' ');
-                }
-            }
-            Event::End(TagEnd::Heading(_)) => out.extend(open.take()),
-            _ => {}
         }
     }
     out
 }
 
-/// A station's text, read for everything on its page that an address stands
-/// on. A line `{#the-address}` alone keeps an address for the heading or the
-/// paragraph below it, and is no part of the text.
-pub struct Addressed {
-    /// The text without those lines.
-    pub text: String,
-    /// The addresses kept, in order.
-    pub kept: Vec<Kept>,
-    /// Each heading of level 2 or 3, in order.
-    pub headings: Vec<Heading>,
-    /// The address kept for each paragraph, in order.
-    pub paragraphs: Vec<Option<String>>,
-    /// Each block quote in the order they open: for one that stands in no
-    /// other block, where it starts and the words of its first line.
-    pub quotes: Vec<Option<(usize, String)>>,
-}
-
-/// An address that a text keeps.
-pub struct Kept {
-    /// Where its line stood in the text that is left.
-    pub at: usize,
-    pub address: String,
-    /// Whether a heading or a paragraph below its line takes it.
-    pub leads: bool,
-}
-
-/// A heading of a station's text.
-pub struct Heading {
-    /// Where it starts in the text that is left.
-    pub at: usize,
-    pub words: String,
-    /// The address kept for it.
-    pub kept: Option<String>,
-}
-
-/// `source`, read for its addresses. What an address stands on is found by
-/// its place, never by its words.
+/// Each of `text`'s top-level blocks: where it stands, its tag, and the words
+/// of its first line.
 #[must_use]
-pub fn addressed(source: &str) -> Addressed {
-    let mut text = String::with_capacity(source.len());
-    let mut kept = Vec::new();
-    let mut from = 0;
-    let mut depth = 0_usize;
-    for (event, range) in Parser::new_ext(source, Options::empty()).into_offset_iter() {
-        match event {
-            Event::Start(tag) => {
-                let line = source[range.clone()].trim_end_matches('\n');
-                let address = line
-                    .trim_end()
-                    .strip_prefix("{#")
-                    .and_then(|rest| rest.strip_suffix('}'));
-                // Without the line, an indented line below it could pass into
-                // a list above it, so there the line keeps no address.
-                let indented = source[range.end..]
-                    .lines()
-                    .find(|below| !below.trim_ascii().is_empty())
-                    .is_some_and(|below| below.starts_with([' ', '\t']));
-                if depth == 0
-                    && tag == Tag::Paragraph
-                    && !indented
-                    && let Some(address) = address
-                {
-                    // The whole line goes, with whatever follows the brace.
-                    text.push_str(&source[from..range.start]);
-                    kept.push(Kept {
-                        at: text.len(),
-                        address: address.to_owned(),
-                        leads: false,
-                    });
-                    from = range.start + line.len();
-                }
-                depth += 1;
-            }
-            Event::End(_) => depth -= 1,
-            _ => {}
-        }
-    }
-    text.push_str(&source[from..]);
-
-    let mut words = headings(&text)
-        .into_iter()
-        .filter(|(level, _)| matches!(level, 2 | 3));
-    let (mut titles, mut paragraphs, mut quotes) = (Vec::new(), Vec::new(), Vec::new());
-    let mut depth = 0_usize;
-    // The kept addresses passed, and the quote whose first line is being read.
-    let mut passed = 0;
-    let mut reading: Option<usize> = None;
-    for (event, range) in Parser::new_ext(&text, Options::empty()).into_offset_iter() {
-        // An address is for the first block that opens below its line, and of
-        // two lines above one block, the nearer.
-        let mut above = None;
-        if depth == 0 && !matches!(event, Event::End(_)) {
-            while kept.get(passed).is_some_and(|k| k.at <= range.start) {
-                above = Some(passed);
-                passed += 1;
-            }
-        }
-        let mut take = || {
-            let kept = &mut kept[above?];
-            kept.leads = true;
-            Some(kept.address.clone())
+pub fn tops(text: &str) -> Vec<(Range<usize>, Tag<'_>, String)> {
+    let blocks = blocks(Parser::new_ext(text, Options::empty()).into_offset_iter());
+    let tops = blocks.into_iter().filter_map(|block| {
+        let ends = |event: &Event| match event {
+            Event::End(tag) => matches!(tag, TagEnd::Paragraph | TagEnd::Heading(_)),
+            event => matches!(event, Event::SoftBreak | Event::HardBreak),
         };
-        match event {
-            Event::Start(tag) => {
-                match tag {
-                    Tag::Heading {
-                        level: HeadingLevel::H2 | HeadingLevel::H3,
-                        ..
-                    } => titles.extend(words.next().map(|(_, words)| Heading {
-                        at: range.start,
-                        words,
-                        kept: take(),
-                    })),
-                    Tag::Paragraph => paragraphs.push(take()),
-                    Tag::BlockQuote(_) => {
-                        if depth == 0 {
-                            reading = Some(quotes.len());
-                        }
-                        quotes.push((depth == 0).then(|| (range.start, String::new())));
-                    }
-                    _ => {}
-                }
-                depth += 1;
-            }
-            Event::End(end) => {
-                depth -= 1;
-                if matches!(
-                    end,
-                    TagEnd::Paragraph | TagEnd::Heading(_) | TagEnd::BlockQuote(_)
-                ) {
-                    reading = None;
-                }
-            }
-            Event::Text(words) | Event::Code(words) => {
-                if let Some((_, line)) = reading.and_then(|at| quotes[at].as_mut()) {
-                    line.push_str(&words);
-                }
-            }
-            Event::SoftBreak | Event::HardBreak => reading = None,
-            _ => {}
+        let line = block.iter().map(|(event, _)| event);
+        let line = line.take_while(|event| !ends(event));
+        let words = line.filter_map(|event| match event {
+            Event::Text(words) | Event::Code(words) => Some(&**words),
+            _ => None,
+        });
+        let words = words.collect();
+        match block.into_iter().next()? {
+            (Event::Start(tag), range) => Some((range, tag, words)),
+            _ => None,
+        }
+    });
+    tops.collect()
+}
+
+/// `source` without the lines that keep an address, and each address with the
+/// place its line stood over. Such a line is `{#the-address}` alone, over a
+/// heading or a paragraph, and is no part of the text.
+#[must_use]
+pub fn kept(source: &str) -> (String, Vec<(usize, String)>) {
+    let (mut text, mut kept, mut from) = (String::new(), Vec::new(), 0);
+    for (range, tag, _) in tops(source) {
+        let line = source[range.clone()].trim_end();
+        let address = line
+            .strip_prefix("{#")
+            .and_then(|rest| rest.strip_suffix('}'));
+        let below = &source[range.end..];
+        let blank = below.len() - below.trim_start().len();
+        let next = range.end + below[..blank].rfind('\n').map_or(0, |end| end + 1);
+        // Without the line, an indented line below it could pass into a list
+        // above it, and a quote has its own address: there it keeps none.
+        let other = source[next..].starts_with([' ', '\t', '>']);
+        if let Some(address) = address.filter(|_| tag == Tag::Paragraph && !other) {
+            text += &source[from..range.start];
+            kept.push((text.len(), address.to_owned()));
+            from = next;
         }
     }
-    Addressed {
-        text,
-        kept,
-        headings: titles,
-        paragraphs,
-        quotes,
-    }
+    (text + &source[from..], kept)
 }
 
 /// `text`'s events, once it is known to hold no raw HTML, no image and no
@@ -818,11 +717,20 @@ mod tests {
     }
 
     fn links() -> Links {
-        Links::new(&[
+        Links::new(vec![
             ("Hub".to_owned(), "hub".to_owned()),
             ("zero point".to_owned(), "zero-point".to_owned()),
             ("zero".to_owned(), "zero".to_owned()),
         ])
+    }
+
+    #[test]
+    fn a_link_leads_to_a_twin_by_its_address_alone() {
+        let text = "[/a/](/a/#b \"On /a/\") `](/a/)` [c][d] [f](/a/?q=1&amp;r) [e](/e/)\n\n[d]: /a/ \"/a/\"\n";
+        assert_eq!(
+            to_twins(text, &BTreeSet::from(["/a/"])),
+            "[/a/](/a/index.md#b \"On /a/\") `](/a/)` [c][d] [f](/a/index.md?q=1&amp;r) [e](/e/)\n\n[d]: /a/index.md \"/a/\"\n"
+        );
     }
 
     #[test]
@@ -905,16 +813,15 @@ mod tests {
     }
 
     #[test]
-    fn a_part_of_the_page_links_what_the_page_has_not_and_gives_back_what_it_did() {
+    fn a_part_of_the_page_links_what_the_page_has_not() {
         let names = [("Athanor".to_owned(), "/entries/7-athanor/".to_owned())];
         let page = links();
         let _ = link_plain("Hub", &page);
-        let part = page.within(page.with_names(&names));
+        let part = page.with_names(&names);
         assert_eq!(
             link_plain("Hub, zero, Athanor", &part),
             "Hub, <a class=\"term\" href=\"/glossary/#zero\">zero</a>, <a class=\"term\" href=\"/entries/7-athanor/\">Athanor</a>"
         );
-        page.close(part);
         // The page links none of it again, and counts the term the part linked.
         assert_eq!(link_plain("Hub, zero", &page), "Hub, zero");
         assert_eq!(
@@ -944,17 +851,17 @@ mod tests {
         let page = links();
         let _ = link_plain("Hub", &page);
         assert_eq!(
-            link_plain("Hub", &page.except("zero")),
+            link_plain("Hub", &page.page().except("zero")),
             "<a class=\"term\" href=\"/glossary/#hub\">Hub</a>"
         );
     }
 
     #[test]
-    fn blocks_link_as_the_whole_does() {
+    fn a_bookmark_leaves_its_block_whole_and_a_term_links_once_in_all() {
         let text = "**One** and the Hub.\n\nThe Hub again.\n\n- a list\n- of two\n";
-        let blocks = render_linked_blocks(text, &links()).unwrap();
+        let blocks = set(text, &links(), &[(0, "one".to_owned())]).unwrap();
         assert_eq!(blocks.len(), 3);
-        assert_eq!(blocks.concat(), render_linked(text, &links()).unwrap());
+        assert!(blocks[0].starts_with("<p id=\"one\"><strong>One</strong> and"));
         assert!(blocks[0].contains("href=\"/glossary/#hub\""));
         assert!(!blocks[1].contains("href="));
         assert_eq!(named(text), [true, false, false]);

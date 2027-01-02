@@ -1,54 +1,62 @@
-//! Checked descriptions and relationships for the site's destinations.
+//! The pages that a card, a claim, or a gap can name: what each is called, its
+//! compact phrase, and its claims.
 
 use std::collections::{BTreeMap, BTreeSet};
-use std::fs;
-use std::path::Path;
 
-use pulldown_cmark::{Event, Options, Parser, Tag, TagEnd};
 use serde::Deserialize;
 
-use crate::check;
-use crate::glossary::{LINEAGES, Lenses};
-use crate::source::{
-    self, Claim, ClaimSource, Entry, Face, Part, Pass, Philosophy, Seed, Song, Stance, Station,
-    Term,
-};
+use crate::claim::{Claim, Known, Stance};
+use crate::entry::Entry;
+use crate::philosophy::Essay;
+use crate::tree::Tree;
+use crate::wheel::Part;
 
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
-pub enum DestinationId {
-    /// A working's face.
-    Working(String),
-    /// A station's slug.
-    Station(String),
-    /// A domain slug, including the Hub.
-    Quarter(String),
-    Philosophy(String),
-}
+/// Each of them by its address.
+pub type Destinations = BTreeMap<String, Destination>;
 
 #[derive(Debug)]
 pub struct Destination {
     pub title: String,
-    pub path: String,
     pub compact: String,
-    /// Its claims, in authored order.
-    pub claims: Vec<ResolvedClaim>,
-    pub kind: DestinationKind,
+    /// Its claims, in the order they are written.
+    pub claims: Vec<Claim>,
 }
 
-/// One claim of a destination, its references resolved.
-#[derive(Debug)]
-pub struct ResolvedClaim {
-    pub stance: Stance,
-    pub text: String,
-    pub terms: Vec<TermReference>,
-    /// The lenses the claim itself names; it inherits none from its terms.
-    pub lenses: Vec<String>,
-    pub source: Option<ClaimSource>,
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Kind {
+    Working,
+    Station,
+    Domain,
+    Philosophy,
+}
+
+impl Kind {
+    /// The kind as a row of cards writes it.
+    #[must_use]
+    pub fn named(name: &str) -> Option<Self> {
+        Some(match name {
+            "working" => Self::Working,
+            "station" => Self::Station,
+            "domain" | "quarter" => Self::Domain,
+            "philosophy" => Self::Philosophy,
+            _ => return None,
+        })
+    }
+
+    /// The address of the page `name` of this kind.
+    #[must_use]
+    pub fn path(self, name: &str) -> String {
+        match self {
+            Self::Working => format!("/entries/{name}/"),
+            Self::Station => format!("/wheel/stations/{name}/"),
+            Self::Domain => format!("/wheel/{name}/"),
+            Self::Philosophy => format!("/philosophy/{name}/"),
+        }
+    }
 }
 
 /// The compact phrase and then `lead`, as one paragraph: the description of
-/// a page, its line in `llms.txt`, and the body of its card. A caller with a
-/// claim of its own to set first passes it as the lead.
+/// a page, its line in `llms.txt`, and the body of its card.
 #[must_use]
 pub fn compose(compact: &str, lead: Option<&str>) -> String {
     match lead {
@@ -62,863 +70,136 @@ pub fn compose(compact: &str, lead: Option<&str>) -> String {
 }
 
 impl Destination {
-    /// The distinct terms its `takes` and `extends` claims name, in the
-    /// order the claims first use them.
+    /// The terms its `takes` and `extends` claims name, each once.
     #[must_use]
-    pub fn concepts(&self) -> Vec<&TermReference> {
-        let mut anchors = BTreeSet::new();
-        self.claims
-            .iter()
-            .filter(|claim| matches!(claim.stance, Stance::Takes | Stance::Extends))
-            .flat_map(|claim| &claim.terms)
-            .filter(|term| anchors.insert(term.anchor.as_str()))
-            .collect()
-    }
-
-    /// The distinct source lineages of its concepts, in glossary order.
-    #[must_use]
-    pub fn lineages(&self) -> Vec<&'static str> {
-        let concepts = self.concepts();
-        LINEAGES
-            .iter()
-            .copied()
-            .filter(|&lineage| {
-                concepts
-                    .iter()
-                    .any(|concept| !concept.own && concept.lineage.as_deref() == Some(lineage))
-            })
-            .collect()
-    }
-
-    /// The distinct lenses of its `takes`, `extends` and `figures` claims:
-    /// what joins it to other destinations. A lens on a `sets-aside` claim
-    /// joins it to nothing.
-    #[must_use]
-    pub fn lenses(&self) -> BTreeSet<&str> {
-        self.claims
-            .iter()
-            .filter(|claim| claim.stance != Stance::SetsAside)
-            .flat_map(|claim| &claim.lenses)
+    pub fn concepts(&self) -> Vec<&str> {
+        let states = |claim: &&Claim| matches!(claim.stance, Stance::Takes | Stance::Extends);
+        let named = self.claims.iter().filter(states).flat_map(|c| &c.terms);
+        let mut seen = BTreeSet::new();
+        named
             .map(String::as_str)
+            .filter(|name| seen.insert(*name))
             .collect()
     }
 
-    /// The text of its first claim that states something: any but a
-    /// touchstone.
+    /// Whether the lens `id` joins it to other pages. One on a `sets-aside`
+    /// claim joins it to nothing.
+    #[must_use]
+    pub fn carries(&self, id: &str) -> bool {
+        let mut claims = self.claims.iter().filter(|c| c.stance != Stance::SetsAside);
+        claims.any(|claim| claim.lenses.iter().any(|lens| lens == id))
+    }
+
+    /// The text of its first claim that is more than a touchstone.
     #[must_use]
     pub fn lead(&self) -> Option<&str> {
-        self.claims
-            .iter()
-            .find(|claim| claim.stance != Stance::Figures)
-            .map(|claim| claim.text.as_str())
+        let claim = self.claims.iter().find(|c| c.stance != Stance::Figures)?;
+        Some(&claim.text)
     }
 
-    /// Its compact phrase and its lead claim.
+    /// Its compact phrase and its lead.
     #[must_use]
     pub fn description(&self) -> String {
         compose(&self.compact, self.lead())
     }
 }
 
-#[derive(Debug)]
-pub enum DestinationKind {
-    Working {
-        /// Its place in the Thread.
-        thread: u32,
-        published: toml::value::Datetime,
-        song: Option<Song>,
-        /// Its station's slug, where its face has a station.
-        station: Option<String>,
-    },
-    /// The station's slug.
-    Station(String),
-    Domain(Domain),
-    Philosophy {
-        parent: Option<String>,
-        /// Zero-based position in the manuscript's reading order.
-        position: usize,
-    },
-}
-
-#[derive(Debug)]
-pub struct Domain {
-    pub label: String,
-    pub theme: String,
-    pub seeds: Vec<Seed>,
-    pub aspect: Option<String>,
-    pub center: bool,
-    pub station_count: usize,
-    pub published_face_count: usize,
-}
-
-#[derive(Debug)]
-pub struct StationFacts {
-    /// Its domain, by its slug.
-    pub domain: String,
-    pub name: String,
-    /// Its number in the Map.
-    pub seq: u32,
-    pub pass: PassKey,
-    pub line: Option<String>,
-    pub caption: Option<String>,
-    /// Working identities in casting order.
-    pub faces: Vec<DestinationId>,
-}
-
-/// A pass by its domain's slug and its place in the domain.
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
-pub struct PassKey {
-    pub domain: String,
-    pub index: usize,
-}
-
-#[derive(Debug)]
-pub struct PassFacts {
-    pub name: String,
-    /// Its short name, as `Pass 2`.
-    pub short: String,
-    pub apex: bool,
-    pub tradition: Option<String>,
-    pub operations: Vec<TermReference>,
-}
-
-#[derive(Debug)]
-pub struct TermReference {
-    pub name: String,
-    pub anchor: String,
-    pub lineage: Option<String>,
-    pub own: bool,
-}
-
-impl From<&Term> for TermReference {
-    fn from(term: &Term) -> Self {
-        Self {
-            name: term.name.clone(),
-            anchor: term.anchor(),
-            lineage: term.lineage.clone(),
-            own: term.own == Some(true),
-        }
-    }
-}
-
-#[derive(Debug, Default)]
-pub struct Destinations {
-    pub pages: BTreeMap<DestinationId, Destination>,
-    /// Every station's facts, by its slug.
-    pub stations: BTreeMap<String, StationFacts>,
-    pub passes: BTreeMap<PassKey, PassFacts>,
-}
-
-impl Destinations {
-    pub fn get(&self, id: &DestinationId) -> Option<&Destination> {
-        self.pages.get(id)
-    }
-
-    /// The stations' pages, by their numbers in the Map.
-    #[must_use]
-    pub fn station_pages(&self) -> BTreeMap<u32, &Destination> {
-        self.stations
-            .iter()
-            .filter_map(|(slug, facts)| {
-                let page = self.get(&DestinationId::Station(slug.clone()))?;
-                Some((facts.seq, page))
-            })
-            .collect()
-    }
-}
-
-#[derive(Default)]
-pub struct Resolved {
-    pub destinations: Destinations,
-    pub problems: Vec<String>,
-    pub notices: Vec<String>,
-}
-
-pub(crate) fn part_path(part: &Part) -> String {
-    format!("/wheel/{}/", part.slug)
-}
-
-pub(crate) fn entry_path(entry: &Entry) -> String {
-    format!("/entries/{}/", entry.slug)
-}
-
-pub(crate) const STATION_INDEX: &str = "/wheel/stations/";
-
-pub(crate) fn station_path(station: &Station) -> Option<String> {
-    station.text.as_ref()?;
-    Some(format!("{STATION_INDEX}{}/", station.slug()))
-}
-
-pub(crate) fn validate(
-    at: &str,
-    text: &str,
-    limit: Option<usize>,
-    problems: &mut Vec<String>,
-) -> bool {
-    let problem = if !check::plain(text)
-        || text.contains(['\u{2028}', '\u{2029}'])
-        || !plain_markdown(text)
-    {
-        Some("must be plain text on one line".to_owned())
-    } else if !unicode_normalization::is_nfc(text) {
-        Some("must be in NFC".to_owned())
-    } else if let Some(limit) = limit
-        && text.chars().count() > limit
-    {
-        Some(format!("must have at most {limit} characters"))
-    } else {
-        None
+/// Every page that can be named, its claims held to `known`.
+pub fn load(
+    tree: &mut Tree,
+    parts: &[Part],
+    entries: &[Entry],
+    essays: &[Essay],
+    known: &Known,
+) -> Destinations {
+    let mut pages = Destinations::new();
+    let mut add = |path: String, title: &str, compact: &str, claims: &[Claim]| {
+        let page = Destination {
+            title: title.to_owned(),
+            compact: compact.to_owned(),
+            claims: claims.to_owned(),
+        };
+        pages.insert(path, page);
     };
-    if let Some(problem) = problem {
-        problems.push(format!("{at}: {problem}"));
-        false
-    } else {
-        true
-    }
-}
-
-fn plain_markdown(text: &str) -> bool {
-    let mut events = Parser::new_ext(text, Options::empty());
-    if !matches!(events.next(), Some(Event::Start(Tag::Paragraph))) {
-        return false;
-    }
-    let mut words = String::new();
-    for event in events.by_ref() {
-        match event {
-            Event::Text(word) => words.push_str(&word),
-            Event::End(TagEnd::Paragraph) => return words == text && events.next().is_none(),
-            _ => return false,
-        }
-    }
-    false
-}
-
-type Canonical<'a> = Option<BTreeMap<&'a str, &'a Term>>;
-
-/// What a claim is checked against: the glossary and the lens vocabulary,
-/// each `None` where it could not be read.
-struct Checks<'a> {
-    canonical: Canonical<'a>,
-    lenses: Option<&'a Lenses>,
-}
-
-fn concept<'a>(
-    at: &str,
-    name: &str,
-    canonical: &Canonical<'a>,
-    problems: &mut Vec<String>,
-) -> Option<&'a Term> {
-    let term = canonical.as_ref()?.get(name).copied();
-    if term.is_none() {
-        problems.push(format!("{at}: unknown canonical term {name:?}"));
-    }
-    term
-}
-
-/// Resolves the claims written at `at`; `working` says whether they are a
-/// working's, whose code and recording can bear out a `form` claim.
-fn claims(
-    at: &str,
-    authored: &[Claim],
-    working: bool,
-    checks: &Checks<'_>,
-    problems: &mut Vec<String>,
-) -> Vec<ResolvedClaim> {
-    let mut out = Vec::new();
-    let mut said = Vec::new();
-    for (i, claim) in authored.iter().enumerate() {
-        let at = format!("{at}: claim {}", i + 1);
-        validate(&format!("{at}: text"), &claim.text, Some(280), problems);
-        if said.contains(&(claim.stance, &claim.text)) {
-            problems.push(format!("{at}: duplicate claim of one stance and text"));
-        }
-        said.push((claim.stance, &claim.text));
-        let terms = claim_terms(&at, &claim.terms, &checks.canonical, problems);
-        claim_lenses(&at, &claim.lenses, checks.lenses, problems);
-        if let Some(source) = &claim.source {
-            claim_source(&format!("{at}: source"), source, problems);
-        }
-        ground(&at, claim, working, problems);
-        if claim.stance == Stance::Takes {
-            guarded(&at, claim, &terms, checks.lenses, problems);
-        }
-        out.push(ResolvedClaim {
-            stance: claim.stance,
-            text: claim.text.clone(),
-            terms: terms.into_iter().map(TermReference::from).collect(),
-            lenses: claim.lenses.clone(),
-            source: claim.source.clone(),
-        });
-    }
-    out
-}
-
-/// The terms a claim names, each by its canonical name and once.
-fn claim_terms<'a>(
-    at: &str,
-    authored: &[String],
-    canonical: &Canonical<'a>,
-    problems: &mut Vec<String>,
-) -> Vec<&'a Term> {
-    let at = format!("{at}: terms");
-    let mut names = BTreeSet::new();
-    let mut terms = Vec::new();
-    for name in authored {
-        if !validate(&at, name, None, problems) {
-            continue;
-        }
-        if !names.insert(name) {
-            problems.push(format!("{at}: duplicate term {name:?}"));
-            continue;
-        }
-        terms.extend(concept(&at, name, canonical, problems));
-    }
-    terms
-}
-
-/// The lenses a claim names, each once and in the vocabulary.
-fn claim_lenses(
-    at: &str,
-    authored: &[String],
-    lenses: Option<&Lenses>,
-    problems: &mut Vec<String>,
-) {
-    let mut named = BTreeSet::new();
-    for id in authored {
-        if !named.insert(id) {
-            problems.push(format!("{at}: lenses: duplicate lens {id:?}"));
-        } else if lenses.is_some_and(|lenses| !lenses.contains_key(id)) {
-            problems.push(format!("{at}: lenses: unknown lens {id:?}"));
-        }
-    }
-}
-
-/// A citation's coordinates are literal text, so `2. Chapter Two` keeps its
-/// punctuation, and its link is `https`.
-fn claim_source(at: &str, source: &ClaimSource, problems: &mut Vec<String>) {
-    for (field, value) in [("cite", &source.cite), ("at", &source.at)] {
-        if !check::plain(value) || value.contains(['\u{2028}', '\u{2029}']) {
-            problems.push(format!("{at}: {field}: must be plain text on one line"));
-        } else if !unicode_normalization::is_nfc(value) {
-            problems.push(format!("{at}: {field}: must be in NFC"));
-        }
-    }
-    if let Some(url) = &source.url
-        && !check::https(url)
-    {
-        problems.push(format!("{at}: url: is not https"));
-    }
-}
-
-/// Each stance's rule on what a claim rests on.
-fn ground(at: &str, claim: &Claim, working: bool, problems: &mut Vec<String>) {
-    for (flag, value) in [("own", claim.own), ("form", claim.form)] {
-        if value == Some(false) {
-            problems.push(format!("{at}: {flag} is true or absent"));
-        }
-    }
-    let own = claim.own == Some(true);
-    let form = claim.form == Some(true);
-    let terms = !claim.terms.is_empty();
-    let source = claim.source.is_some();
-    if form && claim.stance != Stance::Figures {
-        problems.push(format!("{at}: only a figures claim takes form"));
-    }
-    match claim.stance {
-        Stance::Takes => {
-            if own {
-                problems.push(format!("{at}: a takes claim takes no own"));
-            }
-            if !terms && !source {
-                problems.push(format!(
-                    "{at}: a takes claim names a term or gives a source"
-                ));
+    for part in parts {
+        let at = part.file();
+        known.check(tree, &at, &part.claims, false);
+        add(
+            part.path(),
+            &part.name,
+            part.line.as_ref().unwrap_or(&part.theme),
+            &part.claims,
+        );
+        for pass in &part.passes {
+            let at = format!("{at}: {}: operations", pass.name);
+            tree.each_once(&at, &pass.operations, |name| known.terms.contains_key(name));
+            if pass.apex && !pass.operations.is_empty() {
+                tree.refuse(at, "the Apex names none");
+            } else if !pass.apex && pass.operations.is_empty() {
+                tree.notice(at, "it names no term");
             }
         }
-        Stance::Extends => {
-            if !own {
-                problems.push(format!("{at}: an extends claim is marked own = true"));
-            }
-        }
-        Stance::SetsAside => {
-            if !terms && !source && !own {
-                problems.push(format!(
-                    "{at}: a sets-aside claim names a term, gives a source or is marked own = true"
-                ));
-            }
-        }
-        Stance::Figures => {
-            if terms {
-                problems.push(format!(
-                    "{at}: a figures claim names no term: a touchstone of a term is a takes claim"
-                ));
-            }
-            if usize::from(own) + usize::from(form) + usize::from(source) != 1 {
-                problems.push(format!(
-                    "{at}: a figures claim rests on exactly one of form = true, own = true or a source"
-                ));
-            }
-            if form && !working {
-                problems.push(format!("{at}: only a working's claim takes form"));
+        for station in part.stations() {
+            let at = format!("{at}: station {}", station.name);
+            known.check(tree, &at, &station.claims, false);
+            if let Some(path) = station.page() {
+                add(path, &station.name, station.compact(), &station.claims);
             }
         }
     }
+    for entry in entries {
+        known.check(tree, &entry.file(), &entry.claims, true);
+        add(entry.path(), &entry.name, &entry.line, &entry.claims);
+    }
+    for essay in essays {
+        let at = format!("{}: {}", crate::philosophy::FACTS, essay.id);
+        tree.line(format_args!("{at}: line"), &essay.line, None);
+        known.check(tree, &at, &essay.claims, false);
+        add(essay.path(), &essay.title, &essay.line, &essay.claims);
+    }
+    for entry in entries {
+        lineages(tree, entry, &pages[&entry.path()], known);
+    }
+    pages
 }
 
-/// A `takes` claim stays under the glossary's guard: it names no term of the
-/// site's own, and each of its lenses is on a sealed claim of a term it
-/// names. One that rests on a source alone takes no lens.
-fn guarded(
-    at: &str,
-    claim: &Claim,
-    named: &[&Term],
-    lenses: Option<&Lenses>,
-    problems: &mut Vec<String>,
-) {
-    if claim.terms.is_empty() {
-        if !claim.lenses.is_empty() {
-            problems.push(format!(
-                "{at}: lenses: a takes claim with no term takes no lens"
-            ));
-        }
-        return;
-    }
-    for term in named.iter().filter(|term| term.own == Some(true)) {
-        problems.push(format!(
-            "{at}: terms: a takes claim names no term of the site's own, as {:?} is",
-            term.name
-        ));
-    }
-    // A name that does not resolve leaves the lenses with no ground to
-    // judge them by, and its own problem says so.
-    if named.len() != claim.terms.len() {
-        return;
-    }
-    let grounded: BTreeSet<&str> = named
-        .iter()
-        .filter(|term| term.own != Some(true) && term.sealed.is_some())
-        .flat_map(|term| &term.claim)
-        .flat_map(|claim| claim.lenses.iter().map(String::as_str))
-        .collect();
-    for id in &claim.lenses {
-        let known = lenses.is_none_or(|lenses| lenses.contains_key(id));
-        if known && !grounded.contains(id.as_str()) {
-            problems.push(format!(
-                "{at}: lenses: no sealed claim of a term it names carries the lens {id:?}"
-            ));
-        }
-    }
-}
-
-fn page(
-    title: &str,
-    path: String,
-    compact: &str,
-    claims: Vec<ResolvedClaim>,
-    kind: DestinationKind,
-) -> Destination {
-    Destination {
-        title: title.to_owned(),
-        path,
-        compact: compact.to_owned(),
-        claims,
-        kind,
-    }
-}
-
-/// The terms a pass's operations name, each once and by its canonical name.
-/// The apex stands before every tradition, and names none.
-fn operations(
-    at: &str,
-    pass: &Pass,
-    canonical: &Canonical<'_>,
-    resolved: &mut Resolved,
-) -> Vec<TermReference> {
-    if pass.operations.is_empty() && !pass.apex {
-        resolved
-            .notices
-            .push(format!("{at}: operations: it names no term"));
-    }
-    let at = format!("{at}: operations");
-    if pass.apex && !pass.operations.is_empty() {
-        resolved
-            .problems
-            .push(format!("{at}: the apex names no operation"));
-    }
-    let mut named = BTreeSet::new();
-    let mut terms = Vec::new();
-    for name in &pass.operations {
-        if !validate(&at, name, None, &mut resolved.problems) {
-            continue;
-        }
-        if !named.insert(name) {
-            resolved
-                .problems
-                .push(format!("{at}: duplicate term {name:?}"));
-            continue;
-        }
-        if let Some(term) =
-            concept(&at, name, canonical, &mut resolved.problems).map(TermReference::from)
-        {
-            if term.lineage.is_none() && !term.own {
-                resolved
-                    .notices
-                    .push(format!("{at}: {name:?} has no lineage"));
-            }
-            terms.push(term);
-        }
-    }
-    terms
-}
-
-fn lineage_notice(at: &str, entry: &Entry, destination: &Destination, notices: &mut Vec<String>) {
-    if destination.concepts().is_empty() {
-        return;
-    }
-    let tags: BTreeSet<_> = entry
-        .facts
+/// Tells where an entry's lineage tags are not the lineages of its concepts.
+fn lineages(tree: &mut Tree, entry: &Entry, page: &Destination, known: &Known) {
+    let concepts = page.concepts();
+    let terms = concepts.iter().filter_map(|name| known.terms.get(name));
+    let concepts: BTreeSet<&str> = terms.filter_map(|term| term.lineage.as_deref()).collect();
+    let tags = entry
         .tags
         .iter()
-        .filter_map(|tag| source::faceted(tag))
-        .filter_map(|(facet, value)| (facet.key == "lineage").then_some(value))
-        .collect();
-    let lineages: BTreeSet<_> = destination.lineages().into_iter().collect();
-    if tags != lineages {
-        notices.push(format!(
-            "{at}: lineage tags {tags:?} differ from concept lineages {lineages:?}"
-        ));
+        .filter_map(|tag| tag.strip_prefix("lineage:"));
+    let tags: BTreeSet<&str> = tags.collect();
+    if !page.concepts().is_empty() && tags != concepts {
+        let what = format!("lineage tags {tags:?} differ from concept lineages {concepts:?}");
+        tree.notice(entry.file(), what);
     }
 }
 
-/// Resolve the checked graph, retaining addressable records for independent
-/// path checks even when some of their metadata fails.
-pub fn resolve(
-    parts: &[Part],
-    entries: &[(Entry, Option<Face>)],
-    philosophy: &Philosophy,
-    terms: Option<&[Term]>,
-    lenses: Option<&Lenses>,
-    current_end: Option<u32>,
-) -> Resolved {
-    let checks = Checks {
-        canonical: terms.map(|terms| {
-            terms
-                .iter()
-                .map(|term| (term.name.as_str(), term))
-                .collect()
-        }),
-        lenses,
-    };
-    // A station lists its own faces alone: a working that answers is none.
-    let by_face: BTreeMap<_, _> = entries
-        .iter()
-        .filter(|(entry, _)| crate::check::current_thread(entry.facts.thread, current_end))
-        .filter_map(|(entry, face)| Some((entry.face()?, (entry.slug.as_str(), face.is_some()))))
-        .collect();
-    let mut resolved = Resolved::default();
-    let mut memberships = BTreeMap::new();
-    let seqs = source::station_seqs(parts);
-    for part in parts {
-        project_domain(
-            part,
-            &by_face,
-            &seqs,
-            &checks,
-            &mut memberships,
-            &mut resolved,
-        );
-    }
-    for (entry, _) in entries {
-        let at = format!("entries/{}/entry.toml", entry.slug);
-        let facts = &entry.facts;
-        if let Some(style) = facts.song.as_ref().and_then(|song| song.style.as_deref()) {
-            validate(
-                &format!("{at}: song.style"),
-                style,
-                Some(48),
-                &mut resolved.problems,
-            );
-        }
-        let claims = claims(&at, &facts.claim, true, &checks, &mut resolved.problems);
-        let destination = page(
-            &facts.name,
-            entry_path(entry),
-            &facts.line,
-            claims,
-            DestinationKind::Working {
-                thread: facts.thread,
-                published: facts.published,
-                song: facts.song.clone(),
-                station: memberships.get(entry.pictured()).cloned(),
-            },
-        );
-        lineage_notice(&at, entry, &destination, &mut resolved.notices);
-        resolved
-            .destinations
-            .pages
-            .insert(DestinationId::Working(entry.slug.clone()), destination);
-    }
-    let mut essay_claims = BTreeMap::new();
-    for (id, facts) in &philosophy.facts {
-        let at = format!("site/copy/philosophy.toml: {id}");
-        validate(
-            &format!("{at}: line"),
-            &facts.line,
-            None,
-            &mut resolved.problems,
-        );
-        let claims = claims(&at, &facts.claim, false, &checks, &mut resolved.problems);
-        essay_claims.insert(id.as_str(), claims);
-    }
-    for (position, essay) in philosophy.manuscript.essays.iter().enumerate() {
-        let facts = philosophy.facts.get(&essay.id);
-        resolved.destinations.pages.insert(
-            DestinationId::Philosophy(essay.id.clone()),
-            page(
-                &essay.title,
-                essay.path.clone(),
-                facts.map_or("", |facts| facts.line.as_str()),
-                essay_claims.remove(essay.id.as_str()).unwrap_or_default(),
-                DestinationKind::Philosophy {
-                    parent: essay.parent().map(str::to_owned),
-                    position,
-                },
-            ),
-        );
-    }
-    resolved
-}
+/// What a drafter needed and could not yet name, `site/concept-gaps.toml`.
+pub const GAPS: &str = "site/concept-gaps.toml";
 
-fn project_domain(
-    part: &Part,
-    by_face: &BTreeMap<&str, (&str, bool)>,
-    seqs: &BTreeMap<String, u32>,
-    checks: &Checks<'_>,
-    memberships: &mut BTreeMap<String, String>,
-    resolved: &mut Resolved,
-) {
-    let at = format!("site/wheel/{}.toml", part.stem);
-    let facts = &part.facts;
-    let mut station_count = 0;
-    let mut published_face_count = 0;
-    for (index, pass) in facts.passes.iter().enumerate() {
-        let at_pass = format!("{at}: pass {:?}", pass.name);
-        let key = PassKey {
-            domain: part.slug.clone(),
-            index,
-        };
-        let operations = operations(&at_pass, pass, &checks.canonical, resolved);
-        resolved.destinations.passes.insert(
-            key.clone(),
-            PassFacts {
-                name: pass.name.clone(),
-                short: pass.short().to_owned(),
-                apex: pass.apex,
-                tradition: pass.tradition.clone(),
-                operations,
-            },
-        );
-        for station in &pass.stations {
-            station_count += 1;
-            let slug = station.slug();
-            let mut faces = Vec::new();
-            for face in &station.faces {
-                memberships.insert(face.clone(), slug.clone());
-                if let Some(&(entry, kept)) = by_face.get(face.as_str()) {
-                    faces.push(DestinationId::Working(entry.to_owned()));
-                    published_face_count += usize::from(kept);
-                }
-            }
-            resolved.destinations.stations.insert(
-                slug.clone(),
-                StationFacts {
-                    domain: part.slug.clone(),
-                    name: station.name.clone(),
-                    seq: seqs.get(&slug).copied().unwrap_or_default(),
-                    pass: key.clone(),
-                    line: station.line.clone(),
-                    caption: station.caption.clone(),
-                    faces,
-                },
-            );
-            let claims = claims(
-                &format!("{at}: station {}", station.name),
-                &station.claim,
-                false,
-                checks,
-                &mut resolved.problems,
-            );
-            if let Some(path) = station_path(station) {
-                let compact = station
-                    .caption
-                    .as_deref()
-                    .or(station.line.as_deref())
-                    .unwrap_or_default();
-                resolved.destinations.pages.insert(
-                    DestinationId::Station(slug.clone()),
-                    page(
-                        &station.name,
-                        path,
-                        compact,
-                        claims,
-                        DestinationKind::Station(slug),
-                    ),
-                );
-            }
-        }
-    }
-    if part.center()
-        && let Some(line) = facts.line.as_deref()
-    {
-        validate(&format!("{at}: line"), line, None, &mut resolved.problems);
-    }
-    let claims = claims(&at, &facts.claim, false, checks, &mut resolved.problems);
-    let domain = Domain {
-        label: facts.label.clone(),
-        theme: facts.theme.clone(),
-        seeds: facts.seeds.clone(),
-        aspect: facts.aspect(),
-        center: part.center(),
-        station_count,
-        published_face_count,
-    };
-    resolved.destinations.pages.insert(
-        DestinationId::Quarter(part.slug.clone()),
-        page(
-            &facts.name,
-            part_path(part),
-            facts.line.as_deref().unwrap_or(&facts.theme),
-            claims,
-            DestinationKind::Domain(domain),
-        ),
-    );
-}
-
-/// The join, for `site lenses`: under each lens in the byte order of the
-/// `id`s, the term claims on it by their terms' names, then the claims of
-/// destinations on it by path, each destination's in authored order. A
-/// claim is listed whatever its stance. With `id` named, only that lens.
-///
-/// # Errors
-///
-/// The vocabulary holds no lens `id`.
-pub fn lens_report(
-    lenses: &Lenses,
-    terms: &[Term],
-    destinations: &Destinations,
-    id: Option<&str>,
-) -> Result<Vec<String>, String> {
-    if let Some(named) = id
-        && !lenses.contains_key(named)
-    {
-        return Err(format!("{} holds no lens {named}", source::LENSES));
-    }
-    let mut terms: Vec<&Term> = terms.iter().collect();
-    terms.sort_by(|a, b| a.name.cmp(&b.name));
-    let mut pages: Vec<&Destination> = destinations.pages.values().collect();
-    pages.sort_by(|a, b| a.path.cmp(&b.path));
-    let mut lines = Vec::new();
-    for (key, lens) in lenses
-        .iter()
-        .filter(|(key, _)| id.is_none_or(|named| named == key.as_str()))
-    {
-        lines.push(format!("{key} ({}): {}", lens.kind.word(), lens.line));
-        for term in &terms {
-            for claim in term.claim.iter().filter(|c| c.lenses.contains(key)) {
-                lines.push(format!("  {}: {}", term.name, claim.text));
-            }
-        }
-        for page in &pages {
-            for claim in page
-                .claims
-                .iter()
-                .filter(|claim| claim.lenses.contains(key))
-            {
-                lines.push(format!(
-                    "  {} ({}), {}: {}",
-                    page.path,
-                    page.title,
-                    claim.stance.word(),
-                    claim.text
-                ));
-            }
-        }
-    }
-    Ok(lines)
-}
-
-/// The fewest destinations with claims at which a lens's share of them is
-/// judged.
-const JUDGED_FROM: usize = 20;
-
-/// What a drafter and the operator watch in the vocabulary, never refused:
-/// a lens that fewer than two destinations carry, which joins nothing yet; a
-/// lens that more than a quarter of the destinations with claims carry, once
-/// twenty have claims; and a claim's source that stands on two or more
-/// destinations, which a term can hold. A destination carries a lens where
-/// [`Destination::lenses`] holds it.
-#[must_use]
-pub fn usage_notices(lenses: &Lenses, destinations: &Destinations) -> Vec<String> {
-    let claimed = destinations
-        .pages
-        .values()
-        .filter(|page| !page.claims.is_empty())
-        .count();
-    let mut carried: BTreeMap<&str, usize> = BTreeMap::new();
-    // A source by its cite and url, whatever place in it a claim names.
-    let mut sourced: BTreeMap<(&str, Option<&str>), BTreeSet<&str>> = BTreeMap::new();
-    for page in destinations.pages.values() {
-        for id in page.lenses() {
-            *carried.entry(id).or_default() += 1;
-        }
-        for source in page.claims.iter().filter_map(|claim| claim.source.as_ref()) {
-            sourced
-                .entry((source.cite.as_str(), source.url.as_deref()))
-                .or_default()
-                .insert(&page.path);
-        }
-    }
-    let mut notices = Vec::new();
-    for id in lenses.keys() {
-        let at = format!("{}: {id}", source::LENSES);
-        let used = carried.get(id.as_str()).copied().unwrap_or_default();
-        if used < 2 {
-            let plural = if used == 1 { "" } else { "s" };
-            notices.push(format!(
-                "{at} is carried by {used} destination{plural}, and joins nothing yet"
-            ));
-        } else if claimed >= JUDGED_FROM && used * 4 > claimed {
-            notices.push(format!(
-                "{at} is carried by {used}/{claimed} destinations with claims, more than a quarter"
-            ));
-        }
-    }
-    for ((cite, url), paths) in sourced {
-        if paths.len() > 1 {
-            let url = url.map_or_else(String::new, |url| format!(" ({url})"));
-            notices.push(format!(
-                "the source {cite:?}{url} stands on {} destinations, {}; a sealed term can hold it",
-                paths.len(),
-                paths.into_iter().collect::<Vec<_>>().join(", ")
-            ));
-        }
-    }
-    notices
-}
-
-pub(crate) const GAPS: &str = "site/concept-gaps.toml";
-
-#[derive(Deserialize)]
+#[derive(Default, Deserialize)]
 #[serde(deny_unknown_fields)]
-struct GapFile {
+struct Gaps {
     #[serde(default)]
     gap: Vec<Gap>,
 }
 
-/// What a drafter needed and could not yet reference.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Deserialize)]
+#[derive(Debug, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Gap {
+    kind: Missing,
+    path: String,
+    pub candidate: String,
+}
+
+#[derive(Debug, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "kebab-case")]
-pub(crate) enum GapKind {
+enum Missing {
     /// A term the glossary lacks.
     Concept,
     /// A lens no sealed source yet states.
@@ -927,209 +208,23 @@ pub(crate) enum GapKind {
     Split,
 }
 
-impl GapKind {
-    fn word(self) -> &'static str {
-        match self {
-            Self::Concept => "concept",
-            Self::Lens => "lens",
-            Self::Split => "split",
-        }
-    }
-}
-
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-pub(crate) struct Gap {
-    kind: GapKind,
-    path: String,
-    pub candidate: String,
-}
-
-pub(crate) fn gaps(root: &Path) -> Result<Vec<Gap>, String> {
-    let text = match fs::read_to_string(root.join(GAPS)) {
-        Ok(text) => text,
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
-        Err(e) => return Err(format!("{GAPS}: cannot be read: {e}")),
-    };
-    toml::from_str::<GapFile>(&text)
-        .map(|file| file.gap)
-        .map_err(|e| format!("{GAPS}: {}", source::one_line(&e.to_string())))
-}
-
-pub(crate) fn check_gaps(root: &Path, resolved: &mut Resolved, philosophy_loaded: bool) {
-    let gaps = match gaps(root) {
-        Ok(gaps) => gaps,
-        Err(e) => {
-            resolved.problems.push(e);
-            return;
-        }
-    };
-    let paths: BTreeSet<_> = resolved
-        .destinations
-        .pages
-        .values()
-        .map(|page| page.path.as_str())
-        .collect();
-    let mut seen = BTreeSet::new();
+/// Tells of each gap, which is at a page of `pages`.
+pub fn gaps(tree: &mut Tree, pages: &Destinations) -> Vec<Gap> {
+    let gaps = tree.toml::<Gaps>(GAPS).unwrap_or_default().gap;
     for (i, gap) in gaps.iter().enumerate() {
         let at = format!("{GAPS}: gap {}", i + 1);
-        let candidate = validate(
-            &format!("{at}: candidate"),
-            &gap.candidate,
-            None,
-            &mut resolved.problems,
-        );
-        let addressable = paths.contains(gap.path.as_str());
-        if !addressable && (philosophy_loaded || !gap.path.starts_with("/philosophy/")) {
-            resolved
-                .problems
-                .push(format!("{at}: unknown destination path {:?}", gap.path));
+        tree.line(format_args!("{at}: candidate"), &gap.candidate, None);
+        if !pages.contains_key(&gap.path) {
+            tree.refuse(&at, format!("there is no page {}", gap.path));
         }
-        if !seen.insert((gap.kind, &gap.path, &gap.candidate)) {
-            resolved.problems.push(format!(
-                "{at}: duplicate gap for {:?} at {}",
-                gap.candidate, gap.path
-            ));
-        } else if candidate && addressable {
-            resolved.notices.push(format!(
-                "{at}: {} has a {} gap for {:?}",
-                gap.path,
-                gap.kind.word(),
-                gap.candidate
-            ));
+        if gaps[..i].contains(gap) {
+            tree.refuse(&at, "it is listed already");
         }
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::source::{Lens, LensKind};
-
-    fn vocabulary() -> Lenses {
-        let lens = Lens {
-            id: "parting".to_owned(),
-            kind: LensKind::Operation,
-            line: "Parting.".to_owned(),
-            own: true,
-        };
-        [(lens.id.clone(), lens)].into_iter().collect()
-    }
-
-    fn claim(stance: Stance, lens: bool, source: Option<(&str, &str)>) -> ResolvedClaim {
-        ResolvedClaim {
-            stance,
-            text: "A claim.".to_owned(),
-            terms: Vec::new(),
-            lenses: lens.then(|| "parting".to_owned()).into_iter().collect(),
-            source: source.map(|(cite, at)| ClaimSource {
-                cite: cite.to_owned(),
-                at: at.to_owned(),
-                url: None,
-            }),
-        }
-    }
-
-    /// One station's page for each list of claims.
-    fn destinations(claims: Vec<Vec<ResolvedClaim>>) -> Destinations {
-        let mut out = Destinations::default();
-        for (seq, claims) in (0..).zip(claims) {
-            let slug = format!("station-{seq}");
-            out.pages.insert(
-                DestinationId::Station(slug.clone()),
-                page(
-                    "A station",
-                    format!("/wheel/stations/{slug}/"),
-                    "",
-                    claims,
-                    DestinationKind::Station(slug),
-                ),
-            );
-        }
-        out
-    }
-
-    /// `total` destinations with claims, the first `holding` of them
-    /// carrying the lens, and one with no claim.
-    fn held(holding: usize, total: usize) -> Vec<String> {
-        let mut claims: Vec<_> = (0..total)
-            .map(|i| vec![claim(Stance::Extends, i < holding, None)])
-            .collect();
-        claims.push(Vec::new());
-        usage_notices(&vocabulary(), &destinations(claims))
-    }
-
-    #[test]
-    fn a_lens_is_reported_where_it_joins_nothing_or_too_much() {
-        // How many of the destinations with claims carry it, and what is said.
-        for (holding, total, said) in [
-            (0, 3, Some("by 0 destinations,")),
-            (1, 3, Some("by 1 destination,")),
-            (2, 3, None),
-            (10, 19, None),
-            // Exactly a quarter is not more than a quarter.
-            (5, 20, None),
-            (
-                6,
-                20,
-                Some("by 6/20 destinations with claims, more than a quarter"),
-            ),
-            (6, 23, Some("by 6/23")),
-            (6, 24, None),
-        ] {
-            let notices = held(holding, total);
-            assert_eq!(notices.len(), usize::from(said.is_some()), "{notices:?}");
-            if let Some(said) = said {
-                assert!(notices[0].contains(said), "{notices:?}");
-            }
-        }
-        // A lens on a claim that sets aside joins nothing; on a figure it
-        // does.
-        for (stance, reported) in [(Stance::SetsAside, true), (Stance::Figures, false)] {
-            let claims = vec![
-                vec![claim(Stance::Extends, true, None)],
-                vec![claim(stance, true, None)],
-            ];
-            let notices = usage_notices(&vocabulary(), &destinations(claims));
-            assert_eq!(!notices.is_empty(), reported, "{stance:?}: {notices:?}");
-        }
-    }
-
-    #[test]
-    fn a_source_on_two_destinations_is_reported_once() {
-        let cited = |at| claim(Stance::Takes, false, Some(("A book", at)));
-        let one = destinations(vec![vec![cited("1."), cited("2.")]]);
-        assert!(usage_notices(&Lenses::new(), &one).is_empty());
-        // One cite at two addresses is two sources.
-        let mut elsewhere = cited("1.");
-        elsewhere.source.as_mut().unwrap().url = Some("https://example.org/a".to_owned());
-        let apart = destinations(vec![vec![cited("1.")], vec![elsewhere]]);
-        assert!(usage_notices(&Lenses::new(), &apart).is_empty());
-        let two = destinations(vec![vec![cited("1.")], vec![cited("2.")]]);
-        assert_eq!(
-            usage_notices(&Lenses::new(), &two),
-            [
-                "the source \"A book\" stands on 2 destinations, /wheel/stations/station-0/, /wheel/stations/station-1/; a sealed term can hold it"
-            ]
+        let kind = format!("{:?}", gap.kind).to_lowercase();
+        tree.notice(
+            at,
+            format!("{} has a {kind} gap for {:?}", gap.path, gap.candidate),
         );
     }
-
-    #[test]
-    fn a_lead_follows_the_compact_phrase_as_one_paragraph() {
-        for (compact, lead, composed) in [
-            ("The phrase.", None, "The phrase."),
-            ("The theme", None, "The theme"),
-            ("", None, ""),
-            ("", Some("A lead."), "A lead."),
-            ("The phrase.", Some("A lead."), "The phrase. A lead."),
-            ("Which way?", Some("A lead."), "Which way? A lead."),
-            ("The theme", Some("A lead."), "The theme. A lead."),
-            ("Named \"so.\"", Some("A lead."), "Named \"so.\" A lead."),
-            ("Named “so.”", Some("A lead."), "Named “so.” A lead."),
-            ("Named 'so.'", Some("A lead."), "Named 'so.' A lead."),
-            ("Named ‘so.’", Some("A lead."), "Named ‘so.’ A lead."),
-        ] {
-            assert_eq!(compose(compact, lead), composed, "{compact:?} {lead:?}");
-        }
-    }
+    gaps
 }

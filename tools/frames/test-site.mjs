@@ -1537,7 +1537,7 @@ if (existsSync(join(root, "target/check-a/wheel/first-sequence/index.html"))) {
           breadcrumb: !crumb.querySelector('a[href$="#banishing"]'),
           number: parseFloat(num.fontSize) === parseFloat(tokens.getPropertyValue("--type-number")) && num.fontVariantNumeric === "tabular-nums" && /mono/i.test(num.fontFamily),
           name: parseFloat(label.fontSize) === parseFloat(tokens.getPropertyValue("--type-lead")) && label.fontWeight === tokens.getPropertyValue("--font-weight-bold").trim() && label.fontFamily.includes("Source Serif 4"),
-          link: name.getAttribute("href") === "/wheel/hub/#banishing",
+          link: name.getAttribute("href") === "/wheel/stations/banishing/",
         };
       });
       check(station && Object.values(station).every(Boolean), `at ${width} px the station line stands between the breadcrumb and face title, with its tabular mono number and bold serif name (${JSON.stringify(station)})`);
@@ -1894,10 +1894,10 @@ if (existsSync(join(root, "target/check-a/wheel/first-sequence/index.html"))) {
   site.close();
 }
 {
-  // The fixture puts its sole song in the opening and repeats it in
-  // two curated rows. With no earlier row, all three players still cooperate.
+  // The made-up site plays its latest song in the opening, and others in the
+  // row of earlier workings and in two curated rows.
   const site = await serve(join(root, "target/check-chord"));
-  const players = [".latest audio", ".mix-cards audio", ".working-cards audio"];
+  const players = [".latest audio", ".workings audio", ".mix-cards audio", ".working-cards audio"];
   for (const colorScheme of ["light", "dark"]) {
     const context = await full.newContext({ colorScheme });
     const p = await context.newPage();
@@ -1915,7 +1915,7 @@ if (existsSync(join(root, "target/check-a/wheel/first-sequence/index.html"))) {
           return box.left >= 0 && box.right <= innerWidth && e.scrollWidth <= e.clientWidth + 1;
         };
         return {
-          noEarlier: !document.querySelector(".workings"),
+          earlier: document.querySelectorAll(".workings > .home-card").length,
           mixed: columns(".mix-cards"),
           workings: columns(".working-cards"),
           fits: [...document.querySelectorAll(".home-card, .home-card-kicker, .home-card-footing, main audio")].every(fits),
@@ -1928,20 +1928,20 @@ if (existsSync(join(root, "target/check-a/wheel/first-sequence/index.html"))) {
         };
       });
       const profile = `${width} px in ${colorScheme}`;
-      check(layout.noEarlier, `${profile}, the fixture selects no automatic earlier row`);
+      check(layout.earlier === 2, `${profile}, the two earlier workings have their row (${layout.earlier})`);
       check(layout.mixed === (width > 720 ? 3 : 1) && layout.workings === (width > 720 ? 2 : 1),
         `${profile}, the mixed and two-working rows use their expected columns`);
       check(layout.fits && !layout.overflow && layout.dialFits, `${profile}, cards, long text, dials, and native players fit`);
-      check(await p.locator(".station-cards .home-card-kicker").textContent().then(text => text.trim() === "№ 3 · Pass 1"),
+      check(await p.locator(".station-cards .home-card-kicker").first().textContent().then(text => text.trim() === "№ 3 · Pass 1"),
         `${profile}, the station card gives its number and its pass`);
       check(await p.locator(".mix-cards .home-card-footing").first().textContent().then(text => text.includes("a narrow aperture")),
         `${profile}, the song card carries the long touchstone`);
       const initiallyPaused = await p.locator("main audio").evaluateAll(els =>
-        els.length === 3 && els.every(el => el.paused && el.controls && el.preload === "none"));
+        els.length === 6 && els.every(el => el.paused && el.controls && el.preload === "none"));
       check(initiallyPaused, `${profile}, opening and curated players wait for a tap`);
       await p.locator("main audio").evaluateAll(els => els.forEach(el => { el.muted = true; el.loop = true; }));
       for (const [index, selector] of players.entries()) {
-        await p.locator(selector).click({ position: { x: 19, y: 27 } });
+        await p.locator(selector).first().click({ position: { x: 19, y: 27 } });
         await p.waitForFunction(selector => {
           const el = document.querySelector(selector);
           return !el.paused && el.currentTime > 0;
@@ -1951,7 +1951,7 @@ if (existsSync(join(root, "target/check-a/wheel/first-sequence/index.html"))) {
           await p.waitForFunction(selector => document.querySelector(selector).paused, previous);
         }
       }
-      check(true, `${profile}, pressing Play pauses the previous player across all three positions`);
+      check(true, `${profile}, pressing Play pauses the previous player across all four positions`);
       await p.locator(".mix-cards").evaluate(row => {
         const before = document.createElement("span");
         before.tabIndex = -1;

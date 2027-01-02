@@ -1,0 +1,10 @@
+thread = 9
+name = "An answer"
+answers = "cupel"
+line = "It answers in kind."
+published = 2026-12-02
+
+[song]
+title = "An answer"
+sha256 = "3a701165df26a5b41bbd881f05c57b2a8f2daa000dd9dfa644fcea147dd9fae3"
+bytes = 8332

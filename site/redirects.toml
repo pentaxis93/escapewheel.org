@@ -8,169 +8,141 @@
 # share card it had there, which pages shared before the cutover still name.
 
 [[entry]]
-from = "0-salt-and-void"
 entry = "salt-and-void"
 legacy_seq = 0
 card = "card-45f0a08ee9b5.png"
 
 [[entry]]
-from = "0-isobar"
 entry = "isobar"
 legacy_seq = 0
 card = "card-9b43a01fbfc2.png"
 
 [[entry]]
-from = "0-azimuth"
 entry = "azimuth"
 legacy_seq = 0
 card = "card-952febed39a8.png"
 
 [[entry]]
-from = "1-panthera"
 entry = "panthera"
 legacy_seq = 1
 card = "card-c65acda0e4f5.png"
 
 [[entry]]
-from = "1-marrow"
 entry = "marrow"
 legacy_seq = 1
 card = "card-5004e4b2c26e.png"
 
 [[entry]]
-from = "1-quick"
 entry = "quick"
 legacy_seq = 1
 card = "card-9e2dc21c20c4.png"
 
 [[entry]]
-from = "2-datum-zero"
 entry = "datum-zero"
 legacy_seq = 2
 card = "card-e39a298ca266.png"
 
 [[entry]]
-from = "2-calx"
 entry = "calx"
 legacy_seq = 2
 card = "card-54294f071d8c.png"
 
 [[entry]]
-from = "3-tide-basin"
 entry = "tide-basin"
 legacy_seq = 3
 card = "card-b8426a671b5d.png"
 
 [[entry]]
-from = "3-diastole"
 entry = "diastole"
 legacy_seq = 3
 card = "card-f8cea8873efb.png"
 
 [[entry]]
-from = "3-gossamer"
 entry = "gossamer"
 legacy_seq = 3
 card = "card-2100e215eff0.png"
 
 [[entry]]
-from = "4-meniscus"
 entry = "meniscus"
 legacy_seq = 4
 card = "card-12ba5501e28d.png"
 
 [[entry]]
-from = "4-lamina"
 entry = "lamina"
 legacy_seq = 4
 card = "card-9e4e2d4e34d7.png"
 
 [[entry]]
-from = "5-nadir"
 entry = "nadir"
 legacy_seq = 5
 card = "card-25d46d58f933.png"
 
 [[entry]]
-from = "5-efflux"
 entry = "efflux"
 legacy_seq = 5
 card = "card-2f8d079cf168.png"
 
 [[entry]]
-from = "5-cradle"
 entry = "cradle"
 legacy_seq = 5
 card = "card-5d1095508eb4.png"
 
 [[entry]]
-from = "6-cupel"
 entry = "cupel"
 legacy_seq = 6
 card = "card-edc2fa6ef689.png"
 
 [[entry]]
-from = "6-interval"
 entry = "interval"
 legacy_seq = 6
 card = "card-c9d5de958e54.png"
 
 [[entry]]
-from = "7-athanor"
 entry = "athanor"
 legacy_seq = 7
 card = "card-dde5be65431b.png"
 
 [[entry]]
-from = "7-tincture"
 entry = "tincture"
 legacy_seq = 7
 card = "card-421f5e3e3e2e.png"
 
 [[entry]]
-from = "7-tryst"
 entry = "tryst"
 legacy_seq = 7
 card = "card-0e1266df94a6.png"
 
 [[entry]]
-from = "8-thermal"
 entry = "thermal"
 legacy_seq = 8
 card = "card-ac4d26d3ebc8.png"
 
 [[entry]]
-from = "8-camber"
 entry = "camber"
 legacy_seq = 8
 card = "card-f4d217f00f37.png"
 
 [[entry]]
-from = "8-tact"
 entry = "tact"
 legacy_seq = 8
 card = "card-0f1653ac02b5.png"
 
 [[entry]]
-from = "9-unison"
 entry = "unison"
 legacy_seq = 9
 card = "card-ccea42627154.png"
 
 [[entry]]
-from = "9-perfusion"
 entry = "perfusion"
 legacy_seq = 9
 card = "card-8c56e921b680.png"
 
 [[entry]]
-from = "9-sinew"
 entry = "sinew"
 legacy_seq = 9
 card = "card-408034ae0251.png"
 
 [[entry]]
-from = "10-diaphane"
 entry = "diaphane"
 legacy_seq = 10
 card = "card-f9bbd22fedc9.png"

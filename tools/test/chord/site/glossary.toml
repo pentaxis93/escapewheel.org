@@ -1,0 +1,53 @@
+# Tonos is the seal's fixed vector.
+[[term]]
+name = "Tonos"
+forms = ["tonos"]
+definition = "Greek, 'tension': in Stoic physics, the tensile movement of *pneuma* ([Internet Encyclopedia of Philosophy, \"Stoic Philosophy of Mind\"](https://iep.utm.edu/stoicmind/))."
+lineage = "stoicism"
+sealed = "14c7fd22cc18"
+
+[[term.source]]
+cite = "Internet Encyclopedia of Philosophy, \"Stoic Philosophy of Mind\""
+url = "https://iep.utm.edu/stoicmind/"
+at = "2. The Stoic Theory of the Soul"
+rung = 2
+
+[[term.claim]]
+text = "Claim text."
+lenses = ["tension", "cord"]
+
+[[term]]
+name = "Zero point"
+forms = ["zero point", "zero-point"]
+definition = "Where the Hub begins, and the Wheel returns."
+own = true
+
+[[term]]
+name = "Hub"
+forms = ["Hub"]
+definition = "The first part, the Hub, and its zero point."
+own = true
+
+[[term]]
+name = "The Braid"
+forms = ["the Braid"]
+definition = "Three strands that hold."
+own = true
+
+[[term]]
+name = "Clearing"
+forms = ["Clearing"]
+definition = "The first strand of the Braid."
+own = true
+
+[[term]]
+name = "Statement of intent"
+forms = ["Statement of intent", "statement of intent"]
+definition = "The wish, in words."
+own = true
+
+[[term]]
+name = "Prāṇa"
+forms = ["Prāṇa", "prana"]
+definition = "The breath that comes in."
+own = true

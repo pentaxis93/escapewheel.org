@@ -1,0 +1,6 @@
+- Symbolic Reduction
+  - Clauses: made up.
+- Horological Transmutation
+  - Palette: made up.
+- Sonic Transmutation
+  - Made up: for the tests.

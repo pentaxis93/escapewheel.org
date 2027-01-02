@@ -1,0 +1,9 @@
+label = "Quarter III"
+name = "West"
+element = "Water"
+hour = "Dusk"
+theme = "A made-up theme of the west"
+
+[[seed]]
+name = "Water's seed"
+line = "A made-up figure."

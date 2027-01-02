@@ -1,6 +1,6 @@
 use std::{fs, path::PathBuf};
 
-use site::{song, source::sha256};
+use site::{song, text::sha256};
 
 pub struct Fixture {
     _dir: tempfile::TempDir,
@@ -75,7 +75,7 @@ faces = ["efflux"]
 
 [[pass.station]]
 name = "Calcination"
-faces = ["other", "calx"]
+faces = ["calx", "other"]
 
 [[pass.station]]
 name = "Dissolution"

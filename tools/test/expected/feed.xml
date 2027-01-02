@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>escapewheel.org</title>
+<subtitle>A made-up Wheel</subtitle>
+<id>https://wheel.example.org/</id>
+<link rel="alternate" href="https://wheel.example.org/"/>
+<link rel="self" href="https://wheel.example.org/feed.xml"/>
+<updated>2026-12-20T00:00:07Z</updated>
+<author><name>escapewheel.org</name></author>
+<entry>
+<title>№ 3 Prāṇa · #9 An answer</title>
+<id>https://wheel.example.org/entries/an-answer/</id>
+<link rel="alternate" href="https://wheel.example.org/entries/an-answer/"/>
+<link rel="alternate" type="text/markdown" href="https://wheel.example.org/entries/an-answer/index.md"/>
+<link rel="enclosure" type="audio/mpeg" length="8332" href="https://wheel.example.org/audio/3a701165df26a5b41bbd881f05c57b2a8f2daa000dd9dfa644fcea147dd9fae3.mp3"/>
+<published>2026-12-02T00:00:09Z</published>
+<updated>2026-12-02T00:00:09Z</updated>
+<category term="The Hub"/>
+<summary>A song cast for Cupel. It answers in kind.</summary>
+<content type="html">&lt;p&gt;Answers &lt;a href=&quot;https://wheel.example.org/entries/cupel/&quot;&gt;Cupel&lt;/a&gt;&lt;/p&gt;
+&lt;h2&gt;Song&lt;/h2&gt;
+&lt;p&gt;An answer&lt;/p&gt;
+&lt;audio controls preload=&quot;none&quot; src=&quot;https://wheel.example.org/audio/3a701165df26a5b41bbd881f05c57b2a8f2daa000dd9dfa644fcea147dd9fae3.mp3&quot;&gt;&lt;/audio&gt;
+&lt;h2&gt;Field notes&lt;/h2&gt;
+&lt;p&gt;Heard once.&lt;/p&gt;
+</content>
+</entry>
+<entry>
+<title>№ 0 Banishing · #2 Salt &amp; Void</title>
+<id>https://wheel.example.org/entries/7-salt-and-void/</id>
+<link rel="alternate" href="https://wheel.example.org/entries/salt-and-void/"/>
+<link rel="alternate" type="text/markdown" href="https://wheel.example.org/entries/salt-and-void/index.md"/>
+<link rel="enclosure" type="audio/mpeg" length="8332" href="https://wheel.example.org/audio/3a701165df26a5b41bbd881f05c57b2a8f2daa000dd9dfa644fcea147dd9fae3.mp3"/>
+<published>2026-12-01T00:00:07Z</published>
+<updated>2026-12-01T00:00:07Z</updated>
+<category term="The Hub"/>
+<category term="condition:made-up" label="Condition: Made up"/>
+<category term="state:diffused-awareness" label="State: diffused awareness"/>
+<category term="element:void" label="Element: void"/>
+<summary>The Hub, The apex: Banishing. A made-up line.</summary>
+<content type="html">&lt;p&gt;Chord at &lt;a href=&quot;https://wheel.example.org/wheel/hub/#banishing&quot;&gt;Banishing&lt;/a&gt;: &lt;a href=&quot;https://wheel.example.org/entries/salt-and-void/&quot;&gt;Salt &amp;amp; Void&lt;/a&gt; · &lt;a href=&quot;https://wheel.example.org/entries/panthera/&quot;&gt;Panthera&lt;/a&gt;&lt;/p&gt;
+&lt;h2&gt;Statement of intent&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;A STATEMENT MADE UP FOR THE TESTS&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2&gt;Song&lt;/h2&gt;
+&lt;p&gt;Silence&lt;/p&gt;
+&lt;audio controls preload=&quot;none&quot; src=&quot;https://wheel.example.org/audio/3a701165df26a5b41bbd881f05c57b2a8f2daa000dd9dfa644fcea147dd9fae3.mp3&quot;&gt;&lt;/audio&gt;
+&lt;p&gt;Made up for the tests, and long enough to turn onto a second line.&lt;/p&gt;
+&lt;h2&gt;Lyrics&lt;/h2&gt;
+&lt;p&gt;A line of silence&lt;br /&gt;
+and another&lt;/p&gt;
+&lt;p&gt;A second stanza&lt;/p&gt;
+&lt;h2&gt;Function and role&lt;/h2&gt;
+&lt;p&gt;A line made up for the tests: what it is for, beside &lt;a href=&quot;https://wheel.example.org/entries/panthera/&quot;&gt;Panthera&lt;/a&gt;.&lt;/p&gt;
+&lt;h2&gt;Operational synthesis&lt;/h2&gt;
+&lt;p&gt;A line made up for the tests: how &lt;a href=&quot;https://wheel.example.org/glossary/#prana&quot;&gt;Prāṇa&lt;/a&gt; enters it.&lt;/p&gt;
+&lt;h2&gt;Formulation&lt;/h2&gt;
+&lt;p&gt;Its derivation, from the &lt;a href=&quot;https://wheel.example.org/glossary/#zero-point&quot;&gt;zero point&lt;/a&gt;.&lt;/p&gt;
+&lt;h2&gt;Reflections&lt;/h2&gt;
+&lt;p&gt;A line made up for the tests: reflections.&lt;/p&gt;
+&lt;h2&gt;Field notes&lt;/h2&gt;
+&lt;p&gt;A line made up for the tests: field notes.&lt;/p&gt;
+</content>
+</entry>
+<entry>
+<title>№ 2 Calcination · #8 Nadir</title>
+<id>https://wheel.example.org/entries/nadir/</id>
+<link rel="alternate" href="https://wheel.example.org/entries/nadir/"/>
+<link rel="alternate" type="text/markdown" href="https://wheel.example.org/entries/nadir/index.md"/>
+<published>2026-11-30T00:00:08Z</published>
+<updated>2026-11-30T00:00:08Z</updated>
+<category term="The Hub"/>
+<summary>The Hub, Pass 1 · The body: Calcination.</summary>
+<content type="html">&lt;p&gt;Chord at &lt;a href=&quot;https://wheel.example.org/wheel/hub/#calcination&quot;&gt;Calcination&lt;/a&gt;: &lt;a href=&quot;https://wheel.example.org/entries/tide-basin/&quot;&gt;Tide Basin&lt;/a&gt; · &lt;a href=&quot;https://wheel.example.org/entries/meniscus/&quot;&gt;Meniscus&lt;/a&gt; · &lt;a href=&quot;https://wheel.example.org/entries/nadir/&quot;&gt;Nadir&lt;/a&gt;&lt;/p&gt;
+&lt;h2&gt;Formulation&lt;/h2&gt;
+&lt;p&gt;Made up for the tests.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;A statement&lt;/p&gt;
+&lt;/blockquote&gt;
+</content>
+</entry>
+<entry>
+<title>№ 0 Banishing · #7 Panthera</title>
+<id>https://wheel.example.org/entries/panthera/</id>
+<link rel="alternate" href="https://wheel.example.org/entries/panthera/"/>
+<link rel="alternate" type="text/markdown" href="https://wheel.example.org/entries/panthera/index.md"/>
+<link rel="enclosure" type="audio/mpeg" length="8332" href="https://wheel.example.org/audio/3a701165df26a5b41bbd881f05c57b2a8f2daa000dd9dfa644fcea147dd9fae3.mp3"/>
+<published>2026-11-29T00:00:07Z</published>
+<updated>2026-12-20T00:00:07Z</updated>
+<category term="The Hub"/>
+<category term="condition:made-up" label="Condition: Made up"/>
+<category term="element:fire" label="Element: fire"/>
+<summary>The Hub, The apex: Banishing. A made-up line.</summary>
+<content type="html">&lt;h2&gt;Song&lt;/h2&gt;
+&lt;p&gt;The Tiger&lt;/p&gt;
+&lt;audio controls preload=&quot;none&quot; src=&quot;https://wheel.example.org/audio/3a701165df26a5b41bbd881f05c57b2a8f2daa000dd9dfa644fcea147dd9fae3.mp3&quot;&gt;&lt;/audio&gt;
+&lt;h2&gt;Formulation&lt;/h2&gt;
+&lt;p&gt;Made up for the tests.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;A statement&lt;/p&gt;
+&lt;/blockquote&gt;
+</content>
+</entry>
+<entry>
+<title>№ 2 Calcination · #6 Meniscus</title>
+<id>https://wheel.example.org/entries/meniscus/</id>
+<link rel="alternate" href="https://wheel.example.org/entries/meniscus/"/>
+<link rel="alternate" type="text/markdown" href="https://wheel.example.org/entries/meniscus/index.md"/>
+<published>2026-11-28T00:00:06Z</published>
+<updated>2026-11-28T00:00:06Z</updated>
+<category term="The Hub"/>
+<summary>The Hub, Pass 1 · The body: Calcination.</summary>
+<content type="html">&lt;h2&gt;Formulation&lt;/h2&gt;
+&lt;p&gt;Made up for the tests.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;A statement&lt;/p&gt;
+&lt;/blockquote&gt;
+</content>
+</entry>
+<entry>
+<title>№ 2 Calcination · #5 Tide Basin</title>
+<id>https://wheel.example.org/entries/tide-basin/</id>
+<link rel="alternate" href="https://wheel.example.org/entries/tide-basin/"/>
+<link rel="alternate" type="text/markdown" href="https://wheel.example.org/entries/tide-basin/index.md"/>
+<published>2026-11-28T00:00:05Z</published>
+<updated>2026-11-28T00:00:05Z</updated>
+<category term="The Hub"/>
+<summary>The Hub, Pass 1 · The body: Calcination.</summary>
+<content type="html">&lt;h2&gt;Formulation&lt;/h2&gt;
+&lt;p&gt;Made up for the tests.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;A statement&lt;/p&gt;
+&lt;/blockquote&gt;
+</content>
+</entry>
+<entry>
+<title>№ 3 Prāṇa · #4 Cupel</title>
+<id>https://wheel.example.org/entries/cupel/</id>
+<link rel="alternate" href="https://wheel.example.org/entries/cupel/"/>
+<link rel="alternate" type="text/markdown" href="https://wheel.example.org/entries/cupel/index.md"/>
+<published>2026-11-27T00:00:04Z</published>
+<updated>2026-11-27T00:00:04Z</updated>
+<category term="The Hub"/>
+<category term="element:void" label="Element: void"/>
+<summary>The Hub, Pass 1 · The body: Prāṇa.</summary>
+<content type="html">&lt;h2&gt;Formulation&lt;/h2&gt;
+&lt;p&gt;Made up for the tests.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;A statement&lt;/p&gt;
+&lt;/blockquote&gt;
+</content>
+</entry>
+<entry>
+<title>№ 1 Strength · #3 Datum Zero</title>
+<id>https://wheel.example.org/entries/datum-zero/</id>
+<link rel="alternate" href="https://wheel.example.org/entries/datum-zero/"/>
+<link rel="alternate" type="text/markdown" href="https://wheel.example.org/entries/datum-zero/index.md"/>
+<published>2026-11-27T00:00:03Z</published>
+<updated>2026-11-27T00:00:03Z</updated>
+<category term="The Hub"/>
+<summary>The Hub, The apex: Strength.</summary>
+<content type="html">&lt;h2&gt;Formulation&lt;/h2&gt;
+&lt;p&gt;Made up for the tests.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;A statement&lt;/p&gt;
+&lt;/blockquote&gt;
+</content>
+</entry>
+<entry>
+<title>#1 Athanor</title>
+<id>https://wheel.example.org/entries/athanor/</id>
+<link rel="alternate" href="https://wheel.example.org/entries/athanor/"/>
+<link rel="alternate" type="text/markdown" href="https://wheel.example.org/entries/athanor/index.md"/>
+<published>2026-11-25T00:00:01Z</published>
+<updated>2026-11-25T00:00:01Z</updated>
+<summary>A made-up line of its own.</summary>
+<content type="html">&lt;h2&gt;Formulation&lt;/h2&gt;
+&lt;p&gt;Made up for the tests.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;A statement&lt;/p&gt;
+&lt;/blockquote&gt;
+</content>
+</entry>
+</feed>

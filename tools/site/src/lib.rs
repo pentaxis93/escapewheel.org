@@ -3,30 +3,42 @@
 
 pub mod assets;
 pub mod check;
-pub mod destination;
+mod claim;
+mod copy;
+mod destination;
 pub mod dial;
 mod door;
+pub mod entry;
+mod face;
 pub mod git;
 pub mod glossary;
 pub mod html;
 pub mod insight;
-mod insight_page;
 mod kept;
+pub mod lens;
 pub mod library;
 pub mod links;
 pub mod markdown;
 pub mod output;
-pub mod package;
+mod philosophy;
+mod piece;
+mod prayers;
 pub mod preview;
 pub mod publish;
 pub mod radicle;
 pub mod redirects;
 pub mod render;
 pub mod served;
+pub mod settings;
 pub mod song;
-pub mod source;
+mod station;
 pub mod study;
+mod tags;
+pub mod text;
+pub mod tree;
 pub mod voice;
+pub mod voiced;
+pub mod wheel;
 
 /// Problems found, one line each.
 #[derive(Debug)]

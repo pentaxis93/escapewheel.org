@@ -49,6 +49,7 @@ target/bin/site render --out target/check-a
 target/bin/site kept target/check-a || true
 sh tools/test/chord-site.sh target/chord-src
 (cd target/chord-src && ../../target/bin/site render --preview --out ../check-chord) > /dev/null
+sh tools/test/test-expected.sh target/check-chord
 if [ "$#" -gt 0 ]; then
     rm -rf target/check-b target/check-chord-b
     target/bin/site render --out target/check-b

@@ -1,0 +1,14 @@
+# The settings of the made-up site.
+origin = "https://wheel.example.org"
+repository = "https://forge.example.org/made-up"
+description = "A made-up Wheel"
+summary = "Made-up watch faces, for the tests."
+founded = 2026-11-25
+audio = "/audio"
+counts = "/counts"
+security = { contact = "mailto:contact@example.org", expires = 2099-12-01T00:00:00Z }
+
+[first_turn]
+title = "The Invented Turn"
+description = "An invented kit for a made-up Wheel."
+checkout = "https://checkout.example.org/first-turn"

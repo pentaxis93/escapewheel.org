@@ -1,0 +1,85 @@
+# A made-up Hub with chords, for the tests of a station that holds more
+# than one face: a chord of two at the apex, whose second face is cast after
+# faces of three higher stations; a chord of three, two of its faces
+# published on one day; and after the last station with a face, three with
+# none.
+label = "The Hub"
+name = "The vessel and the engine"
+element = "Spirit"
+theme = "Clearing and ignition"
+
+[[pass]]
+name = "The apex"
+apex = true
+
+[[pass.station]]
+name = "Banishing"
+line = "A made-up line."
+text = """
+An account that is no primer, of *Banishing*.
+
+## What it clears
+
+The air of the Hub.
+"""
+faces = ["salt-and-void", "panthera"]
+
+[[pass.station]]
+name = "Strength"
+faces = ["datum-zero"]
+
+[[pass]]
+name = "Pass 1 · The body"
+tradition = "Alchemy"
+text = "A pass follows one tradition, and [its telling](/method/) is made up."
+operations = ["Clearing"]
+sign = "Operation of {}"
+
+[[pass.station]]
+name = "Calcination"
+faces = ["tide-basin", "meniscus", "nadir"]
+
+[[pass.station]]
+name = "Prāṇa"
+caption = "A caption for Prāṇa."
+text = """
+# Prāṇa
+
+*№ 3 · The made-up breath · the first of its pass*
+
+The breath comes in.
+
+{#what-it-is}
+## What it is
+
+It is what *Salt & Void* clears the way for.
+
+## The harmonics
+
+### 1 · The open door
+
+> THIS MY WISH THE OPEN DOOR
+
+It opens on the zero point.
+
+{#a-kept-place}
+
+A paragraph with an address of its own.
+"""
+faces = ["cupel"]
+
+[[pass.station.claim]]
+stance = "extends"
+own = true
+terms = ["Clearing"]
+text = "A door that is open lets in whoever comes."
+
+[[pass.station]]
+name = "Dissolution"
+
+[[pass.station]]
+name = "Conjunction"
+
+[[pass.station]]
+name = "Fermentation"
+line = "A made-up line."

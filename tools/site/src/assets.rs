@@ -1,319 +1,128 @@
-//! Content addresses for the rendering's assets. Dependencies are rewritten
-//! before their users are hashed; pages are rewritten after every asset.
+//! Content addresses for the rendering's assets: each asset is named by its
+//! bytes, and what names it follows.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 use std::fs;
+use std::io::Write;
 use std::path::Path;
 
-use crate::source;
+use crate::text;
 
-/// Only this rendering's assets, never the carried set. Publishing reads it
-/// from historical trees so that carried files cannot renew their own lives.
+/// Lists this rendering's assets alone, never those a publish carries along:
+/// publishing reads it from the publications before, so that a carried file
+/// cannot renew its own life.
 pub const MANIFEST: &str = ".site-assets.json";
+
+/// Each asset's path in the sources' spelling, with the one it is served at.
 pub type Addresses = BTreeMap<String, String>;
 
+/// The icon, which also keeps its fixed address.
+const ICON: &str = "assets/mark-small.svg";
+
+/// Every file under `dir`, by its path from it.
+///
+/// # Errors
+///
+/// A directory that cannot be read.
 pub fn files(dir: &Path) -> Result<Vec<String>, String> {
-    fn walk(base: &Path, dir: &Path, out: &mut Vec<String>) -> Result<(), String> {
-        for (_, path) in source::listing(dir)? {
-            if path.is_dir() {
-                walk(base, &path, out)?;
-            } else {
-                out.push(
-                    path.strip_prefix(base)
-                        .map_err(|e| e.to_string())?
-                        .to_string_lossy()
-                        .replace('\\', "/"),
-                );
-            }
-        }
-        Ok(())
-    }
     let mut out = Vec::new();
-    walk(dir, dir, &mut out)?;
+    let fail = |e: std::io::Error| format!("{}: {e}", dir.display());
+    for item in fs::read_dir(dir).map_err(fail)? {
+        let path = item.map_err(fail)?.path();
+        let name = path.file_name().unwrap_or_default().to_string_lossy();
+        if path.is_dir() {
+            out.extend(files(&path)?.iter().map(|file| format!("{name}/{file}")));
+        } else {
+            out.push(name.into_owned());
+        }
+    }
+    out.sort();
     Ok(out)
 }
 
-pub fn text_file(rel: &str) -> bool {
-    [
-        ".html", ".css", ".js", ".mjs", ".json", ".md", ".txt", ".xml", ".svg",
-    ]
-    .iter()
-    .any(|ext| rel.ends_with(ext))
+/// Whether `rel` names its bytes, by the first 12 digits of their SHA-256
+/// before its extension.
+#[must_use]
+pub fn named_by(rel: &str, bytes: &[u8]) -> bool {
+    let stem = rel.rsplit_once('.').map_or(rel, |(stem, _)| stem);
+    stem.ends_with(&format!("-{}", &text::sha256(bytes)[..12]))
 }
 
-/// A path's 12 lowercase hex digits, immediately before its extension.
-pub fn hash_in_name(rel: &str) -> Option<&str> {
-    let stem = rel.rsplit_once('.')?.0;
-    let hash = stem.rsplit_once('-')?.1;
-    (hash.len() == 12
-        && hash
-            .bytes()
-            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b)))
-    .then_some(hash)
+/// What the file `rel` holds once each `/assets/…` in it is led to that
+/// asset's address. What a study offers as evidence is served as it is.
+fn led(out: &Path, rel: &str, addresses: &Addresses) -> Result<Vec<u8>, String> {
+    let bytes = fs::read(out.join(rel)).map_err(|e| format!("{rel}: {e}"))?;
+    let text = ["html", "css", "js", "json", "md", "txt", "xml", "svg"];
+    let kind = rel.rsplit_once('.').map_or("", |(_, kind)| kind);
+    if !text.contains(&kind) || rel.starts_with("assets/research/") {
+        return Ok(bytes);
+    }
+    let text = String::from_utf8(bytes).map_err(|e| format!("{rel}: {e}"))?;
+    let mut led = String::with_capacity(text.len());
+    let mut rest = text.as_str();
+    while let Some(at) = rest.find("/assets/") {
+        let (before, after) = rest.split_at(at + 1);
+        let path = |c: char| c.is_ascii_alphanumeric() || "/._-".contains(c);
+        let (named, after) = after.split_at(after.find(|c| !path(c)).unwrap_or(after.len()));
+        let address = addresses
+            .get(named)
+            .ok_or_else(|| format!("{rel}: /{named} is no asset, or names this one in turn"))?;
+        led += before;
+        led += address;
+        rest = after;
+    }
+    Ok((led + rest).into_bytes())
 }
 
-fn addressed(rel: &str, bytes: &[u8]) -> Result<String, String> {
-    let (stem, ext) = rel
-        .rsplit_once('.')
-        .ok_or_else(|| format!("{rel}: an asset needs an extension"))?;
-    Ok(format!("{stem}-{}.{}", &source::sha256(bytes)[..12], ext))
-}
-
-fn local(base: &str, url: &str) -> Option<String> {
-    let path = url.split(['?', '#']).next()?;
-    if path.is_empty() || path.contains(':') || path.starts_with("//") || path.starts_with('#') {
-        return None;
-    }
-    let mut parts: Vec<&str> = if path.starts_with('/') {
-        Vec::new()
-    } else {
-        base.rsplit_once('/')
-            .map_or(Vec::new(), |(dir, _)| dir.split('/').collect())
-    };
-    for part in path.split('/') {
-        match part {
-            "" | "." => {}
-            ".." => {
-                parts.pop()?;
-            }
-            _ => parts.push(part),
-        }
-    }
-    Some(parts.join("/"))
-}
-
-/// Byte ranges of explicit asset addresses, CSS url()s, and local module
-/// specifiers. Source spellings can stay readable; output names the bytes.
-pub fn references(text: &str, rel: &str) -> Vec<(std::ops::Range<usize>, String)> {
-    let mut refs = BTreeMap::new();
-    for (start, _) in text.match_indices("/assets/") {
-        let len = text[start..]
-            .find(|c: char| !c.is_ascii_alphanumeric() && !"/._-".contains(c))
-            .unwrap_or(text.len() - start);
-        refs.insert(
-            start,
-            (start..start + len, text[start + 1..start + len].to_owned()),
-        );
-    }
-    if rel.ends_with(".css") {
-        for (at, _) in text.match_indices("url(") {
-            let start = at + 4;
-            let Some(end) = text[start..].find(')').map(|n| start + n) else {
-                continue;
-            };
-            let url = text[start..end].trim().trim_matches(['\'', '"']);
-            if let Some(path) = local(rel, url) {
-                let offset = text[start..end].find(url).unwrap_or(0) + start;
-                refs.insert(offset, (offset..offset + url.len(), path));
-            }
-        }
-    }
-    if rel.ends_with(".js") || rel.ends_with(".mjs") {
-        // Static imports/exports and literal dynamic imports. Other explicit
-        // /assets/ fetches were found above, including the search index.
-        let bytes = text.as_bytes();
-        let mut i = 0;
-        while i < bytes.len() {
-            if bytes[i..].starts_with(b"//") {
-                i += text[i..].find('\n').unwrap_or(text.len() - i);
-                continue;
-            }
-            if bytes[i..].starts_with(b"/*") {
-                i += text[i..].find("*/").map_or(text.len() - i, |n| n + 2);
-                continue;
-            }
-            // Quotes inside regex literals and templates are not JavaScript
-            // string delimiters. The renderer bundle contains both.
-            if bytes[i] == b'/' {
-                let before = text[..i].trim_end();
-                let expression = before.is_empty()
-                    || before.ends_with(['=', '(', ':', ',', '[', '!', '&', '|', '?', '{', ';'])
-                    || before.ends_with("return")
-                    || before.ends_with("throw");
-                if expression {
-                    i += 1;
-                    let mut class = false;
-                    while i < bytes.len() {
-                        match bytes[i] {
-                            b'\\' => i += 1,
-                            b'[' => class = true,
-                            b']' => class = false,
-                            b'/' if !class => {
-                                i += 1;
-                                break;
-                            }
-                            b'\n' => break,
-                            _ => {}
-                        }
-                        i += 1;
-                    }
-                    continue;
-                }
-            }
-            if !matches!(bytes[i], b'\'' | b'"' | b'`') {
-                i += 1;
-                continue;
-            }
-            let quote = bytes[i];
-            let start = i + 1;
-            i = start;
-            while i < bytes.len() && bytes[i] != quote {
-                if bytes[i] == b'\\' {
-                    i += 1;
-                }
-                i += 1;
-            }
-            if i >= bytes.len() {
-                break;
-            }
-            if quote == b'`' {
-                i += 1;
-                continue;
-            }
-            let url = &text[start..i];
-            let before = text[..start - 1].trim_end();
-            let module = before.ends_with("from")
-                || before.ends_with("import")
-                || before
-                    .strip_suffix('(')
-                    .is_some_and(|p| p.trim_end().ends_with("import"));
-            let relative_file = (url.starts_with("./") || url.starts_with("../"))
-                && !url.chars().any(char::is_whitespace)
-                && url
-                    .rsplit('/')
-                    .next()
-                    .is_some_and(|name| name.contains('.'));
-            if (module || relative_file)
-                && let Some(path) = local(rel, url)
-            {
-                refs.insert(start, (start..i, path));
-            }
-            i += 1;
-        }
-    }
-    // A relative URL such as ../assets/image.svg also contains /assets/.
-    // Keep its complete range once, so rewriting cannot overlap itself.
-    let mut found: Vec<(std::ops::Range<usize>, String)> = Vec::new();
-    for (range, path) in refs.into_values() {
-        if found
-            .last()
-            .is_none_or(|(previous, _)| range.start >= previous.end)
-        {
-            found.push((range, path));
-        }
-    }
-    found
-}
-
-fn rewritten(text: &str, rel: &str, addresses: &Addresses) -> String {
-    let mut result = text.to_owned();
-    for (range, path) in references(text, rel).into_iter().rev() {
-        if let Some(address) = addresses.get(&path) {
-            let original = &text[range.clone()];
-            let suffix = original.find(['?', '#']).map_or("", |at| &original[at..]);
-            result.replace_range(range, &format!("/{address}{suffix}"));
-        }
-    }
-    result
-}
-
-/// Hash all assets, then rewrite every emitted text file. The SVG icon also
-/// keeps its public fixed address; pages use its content address.
+/// Names every asset under `out` by its bytes, and leads each file that names
+/// one to its address. An asset is named after those it names.
+///
+/// # Errors
+///
+/// An asset named that there is not, or assets that name each other.
 pub fn version(out: &Path) -> Result<Addresses, String> {
-    let all = files(out)?;
-    let mut pending: BTreeSet<String> = all
-        .iter()
-        .filter(|p| p.starts_with("assets/"))
-        .cloned()
-        .collect();
+    let fail = |rel: &str, e: std::io::Error| format!("{rel}: {e}");
+    let (mut assets, rest): (Vec<_>, Vec<_>) = files(out)?
+        .into_iter()
+        .partition(|rel| rel.starts_with("assets/"));
     let mut addresses = Addresses::new();
-    while !pending.is_empty() {
-        let mut progressed = false;
-        for rel in pending.clone() {
-            let mut bytes = fs::read(out.join(&rel)).map_err(|e| format!("{rel}: {e}"))?;
-            if text_file(&rel) && !rel.starts_with("assets/research/") {
-                let text = std::str::from_utf8(&bytes).map_err(|e| format!("{rel}: {e}"))?;
-                let refs = references(text, &rel);
-                if refs.iter().any(|(_, path)| pending.contains(path)) {
-                    continue;
-                }
-                for (_, path) in &refs {
-                    if !addresses.contains_key(path) {
-                        return Err(format!("{rel}: {path} is not a versioned asset"));
+    while !assets.is_empty() {
+        let (mut later, mut problems) = (Vec::new(), Vec::new());
+        let before = assets.len();
+        for rel in assets {
+            match led(out, &rel, &addresses) {
+                Ok(bytes) => {
+                    let (stem, kind) = rel
+                        .rsplit_once('.')
+                        .ok_or_else(|| format!("{rel}: an asset needs an extension"))?;
+                    let name = format!("{stem}-{}.{kind}", &text::sha256(&bytes)[..12]);
+                    // A file that already has that name is not written over.
+                    fs::File::create_new(out.join(&name))
+                        .and_then(|mut file| file.write_all(&bytes))
+                        .map_err(|e| fail(&name, e))?;
+                    if rel != ICON {
+                        fs::remove_file(out.join(&rel)).map_err(|e| fail(&rel, e))?;
                     }
+                    addresses.insert(rel, name);
                 }
-                bytes = rewritten(text, &rel, &addresses).into_bytes();
+                Err(problem) => {
+                    later.push(rel);
+                    problems.push(problem);
+                }
             }
-            let name = addressed(&rel, &bytes)?;
-            fs::write(out.join(&name), bytes).map_err(|e| e.to_string())?;
-            if rel != "assets/mark-small.svg" {
-                fs::remove_file(out.join(&rel)).map_err(|e| e.to_string())?;
-            }
-            addresses.insert(rel.clone(), name);
-            pending.remove(&rel);
-            progressed = true;
         }
-        if !progressed {
-            return Err(format!(
-                "asset dependency cycle: {}",
-                pending.into_iter().collect::<Vec<_>>().join(", ")
-            ));
+        if later.len() == before {
+            return Err(problems.join("\n"));
         }
+        assets = later;
     }
-    for rel in all
-        .iter()
-        .filter(|rel| !rel.starts_with("assets/") && text_file(rel))
-    {
-        let text = fs::read_to_string(out.join(rel)).map_err(|e| format!("{rel}: {e}"))?;
-        fs::write(out.join(rel), rewritten(&text, rel, &addresses)).map_err(|e| e.to_string())?;
+    for rel in rest {
+        let bytes = led(out, &rel, &addresses)?;
+        fs::write(out.join(&rel), bytes).map_err(|e| fail(&rel, e))?;
     }
-    fs::write(
-        out.join(MANIFEST),
-        serde_json::to_vec(&addresses).map_err(|e| e.to_string())?,
-    )
-    .map_err(|e| e.to_string())?;
+    let listed = serde_json::to_vec(&addresses).map_err(|e| e.to_string())?;
+    fs::write(out.join(MANIFEST), listed).map_err(|e| fail(MANIFEST, e))?;
     Ok(addresses)
-}
-
-/// Check explicit references in all text files and the bytes of every hashed
-/// asset, including carried assets after a publish.
-pub fn check(out: &Path) -> Result<(), Vec<String>> {
-    check_with_legacy(out, &BTreeSet::new())
-}
-
-pub(crate) fn check_with_legacy(out: &Path, legacy: &BTreeSet<String>) -> Result<(), Vec<String>> {
-    let mut problems = Vec::new();
-    for rel in files(out).map_err(|e| vec![e])? {
-        if rel == MANIFEST {
-            continue;
-        }
-        let bytes = fs::read(out.join(&rel)).map_err(|e| vec![e.to_string()])?;
-        if rel.starts_with("assets/")
-            && rel != "assets/mark-small.svg"
-            && !legacy.contains(&rel)
-            && hash_in_name(&rel) != Some(&source::sha256(&bytes)[..12])
-        {
-            problems.push(format!("{rel}: its name does not match its bytes"));
-        }
-        if text_file(&rel) && !rel.starts_with("assets/research/") {
-            let text = String::from_utf8_lossy(&bytes);
-            for (_, path) in references(&text, &rel) {
-                if !out.join(&path).is_file() {
-                    problems.push(format!("{rel}: /{path} does not resolve"));
-                } else if path.starts_with("assets/")
-                    && hash_in_name(&path).is_none()
-                    && !legacy.contains(&path)
-                {
-                    problems.push(format!("{rel}: /{path} has no content address"));
-                }
-            }
-        }
-    }
-    if problems.is_empty() {
-        Ok(())
-    } else {
-        Err(problems)
-    }
 }
 
 #[cfg(test)]
@@ -321,128 +130,67 @@ mod tests {
     #![allow(clippy::unwrap_used)]
     use super::*;
 
-    fn write(dir: &Path, path: &str, bytes: &[u8]) {
-        let path = dir.join(path);
-        fs::create_dir_all(path.parent().unwrap()).unwrap();
-        fs::write(path, bytes).unwrap();
-    }
-
-    #[test]
-    fn dependencies_are_hashed_before_their_users_and_every_surface_is_rewritten() {
+    fn site(files: &[(&str, &str)]) -> tempfile::TempDir {
         let dir = tempfile::tempdir().unwrap();
-        let out = dir.path();
-        for (rel, text) in [
-            ("assets/fonts/f.woff2", "font bytes"),
-            ("assets/image.svg", "<svg/>"),
-            (
-                "assets/style.css",
-                "@font-face{src:url('fonts/f.woff2')}a{background:url(/assets/image.svg)}",
-            ),
-            ("assets/child.js", "export const value = 1;"),
-            (
-                "assets/main.js",
-                "// A module's imports and image.\nimport {value} from './child.js'; export {value} from '../assets/child.js'; import( \n './child.js'); const image = new URL('./image.svg#mark', import.meta.url);",
-            ),
-            (
-                "proof/index.html",
-                "<link href='/assets/style.css'><script src='/assets/main.js'></script>",
-            ),
-            ("404.html", "<link href='/assets/style.css'>"),
-            ("index.md", "[Script](/assets/main.js)"),
-            ("llms.txt", "[Style](https://e.org/assets/style.css)"),
-            ("sitemap.xml", "<loc>https://e.org/assets/image.svg</loc>"),
-        ] {
-            write(out, rel, text.as_bytes());
+        for (rel, text) in files {
+            let path = dir.path().join(rel);
+            fs::create_dir_all(path.parent().unwrap()).unwrap();
+            fs::write(path, text).unwrap();
         }
-        let addresses = version(out).unwrap();
-        check(out).unwrap();
-        let css = fs::read_to_string(out.join(&addresses["assets/style.css"])).unwrap();
-        assert!(css.contains(&format!("url('/{}')", addresses["assets/fonts/f.woff2"])));
-        let js = fs::read_to_string(out.join(&addresses["assets/main.js"])).unwrap();
+        dir
+    }
+
+    const SITE: [(&str, &str); 6] = [
+        ("assets/f.woff2", "font"),
+        ("assets/a.css", "@font-face{src:url(/assets/f.woff2)}"),
+        ("assets/b.js", "import '/assets/c.js';"),
+        ("assets/c.js", "c"),
+        ("assets/mark-small.svg", "<svg/>"),
+        (
+            "p/index.html",
+            "<link href='/assets/a.css?x#y'><a href='https://e.org/assets/b.js'>",
+        ),
+    ];
+
+    #[test]
+    fn an_asset_is_named_by_its_bytes_after_those_it_names_and_every_file_follows() {
+        let dir = site(&SITE);
+        let named = version(dir.path()).unwrap();
+        let read = |rel: &str| fs::read_to_string(dir.path().join(rel)).unwrap();
+        for (rel, address) in &named {
+            assert!(named_by(address, read(address).as_bytes()), "{address}");
+            assert_eq!(dir.path().join(rel).exists(), rel == ICON, "{rel}");
+        }
+        let (font, css, js) = (
+            &named["assets/f.woff2"],
+            &named["assets/a.css"],
+            &named["assets/b.js"],
+        );
+        assert_eq!(read(css), format!("@font-face{{src:url(/{font})}}"));
         assert_eq!(
-            js.matches(&format!("/{}", addresses["assets/child.js"]))
-                .count(),
-            3
+            read("p/index.html"),
+            format!("<link href='/{css}?x#y'><a href='https://e.org/{js}'>")
         );
-        assert!(js.contains(&format!("/{}#mark", addresses["assets/image.svg"])));
-        for rel in ["proof/index.html", "404.html", "llms.txt"] {
-            let text = fs::read_to_string(out.join(rel)).unwrap();
-            assert!(text.contains(&addresses["assets/style.css"]));
-        }
-        // A dependency's change changes each user, while unrelated assets keep
-        // their addresses. A fresh rendering never contains carried assets.
-        let next = tempfile::tempdir().unwrap();
-        for (source, address) in &addresses {
-            let mut text = fs::read_to_string(out.join(address)).unwrap();
-            for (original, addressed) in &addresses {
-                text = text.replace(&format!("/{addressed}"), &format!("/{original}"));
-            }
-            write(next.path(), source, text.as_bytes());
-        }
-        write(next.path(), "assets/fonts/f.woff2", b"changed font");
-        let changed = version(next.path()).unwrap();
-        assert_ne!(
-            addresses["assets/fonts/f.woff2"],
-            changed["assets/fonts/f.woff2"]
-        );
-        assert_ne!(addresses["assets/style.css"], changed["assets/style.css"]);
-        assert_eq!(addresses["assets/main.js"], changed["assets/main.js"]);
-        fs::remove_file(next.path().join(&changed["assets/fonts/f.woff2"])).unwrap();
-        assert!(
-            check(next.path())
-                .unwrap_err()
-                .iter()
-                .any(|e| e.contains("does not resolve"))
-        );
-        let path = next.path().join(&changed["assets/main.js"]);
-        fs::write(path, "wrong bytes").unwrap();
-        assert!(
-            check(next.path())
-                .unwrap_err()
-                .iter()
-                .any(|e| e.contains("does not match"))
+        // A changed asset changes those that name it, and no other.
+        let mut changed = SITE;
+        changed[0].1 = "another font";
+        let again = version(site(&changed).path()).unwrap();
+        let moved = named.keys().filter(|rel| named[*rel] != again[*rel]);
+        assert_eq!(
+            moved.collect::<Vec<_>>(),
+            ["assets/a.css", "assets/f.woff2"]
         );
     }
 
     #[test]
-    fn regexes_templates_and_comments_do_not_become_module_specifiers() {
-        let bundle = include_str!("../../../vendor/wff_web/dist/index.js");
-        assert!(references(bundle, "assets/wff_web.js").is_empty());
-        let js = r#"const quote = /["']/g;
-const message = `a 'quotation' from "somewhere"`;
-// import './not-a-module.js';
-/* export {a} from './also-not-a-module.js'; */
-import {a} from './child.js';
-"#;
-        let refs = references(js, "assets/main.js");
-        assert_eq!(refs.len(), 1);
-        assert_eq!(refs[0].1, "assets/child.js");
-        let css = "a{background:url('../assets/image.svg#mark')}";
-        let map = Addresses::from([(
-            "assets/image.svg".to_owned(),
-            "assets/image-0123456789ab.svg".to_owned(),
-        )]);
-        assert_eq!(
-            rewritten(css, "assets/site.css", &map),
-            "a{background:url('/assets/image-0123456789ab.svg#mark')}"
-        );
-    }
-
-    #[test]
-    fn missing_dependencies_and_cycles_refuse_the_rendering() {
-        let dir = tempfile::tempdir().unwrap();
-        write(dir.path(), "assets/a.js", b"import './missing.js';");
-        assert!(
-            version(dir.path())
-                .unwrap_err()
-                .contains("not a versioned asset")
-        );
-        write(dir.path(), "assets/a.js", b"import './b.js';");
-        write(dir.path(), "assets/b.js", b"import './a.js';");
-        assert!(
-            version(dir.path())
-                .unwrap_err()
-                .contains("dependency cycle")
-        );
+    fn an_asset_that_is_not_there_or_a_ring_of_them_is_refused() {
+        let of = |files: &[(&str, &str)]| version(site(files).path()).unwrap_err();
+        assert!(of(&[("index.html", "/assets/x.js")]).starts_with("index.html: /assets/x.js"));
+        assert!(of(&[("assets/a.js", "/assets/x.js")]).starts_with("assets/a.js: /assets/x.js"));
+        let ring = of(&[
+            ("assets/a.js", "/assets/b.js"),
+            ("assets/b.js", "/assets/a.js"),
+        ]);
+        assert_eq!(ring.lines().count(), 2, "{ring}");
     }
 }

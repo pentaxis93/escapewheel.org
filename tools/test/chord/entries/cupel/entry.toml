@@ -1,0 +1,6 @@
+thread = 4
+name = "Cupel"
+face = "cupel"
+line = "A quiet moment."
+published = 2026-11-27
+tags = ["element:void"]

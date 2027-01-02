@@ -1,0 +1,9 @@
+label = "Quarter II"
+name = "South"
+element = "Fire"
+hour = "Noon"
+theme = "A made-up theme of the south"
+
+[[seed]]
+name = "Fire's seed"
+line = "A made-up figure."

@@ -1,19 +1,20 @@
-//! The Wheel's own studies (ADR 0050): one file to a study in
-//! `site/studies/`, with its page and the list of them.
+//! The Wheel's own studies (ADR 0050), `site/studies/<name>.toml`, each with
+//! the evidence it offers in the directory of its name.
 
 use std::cmp::Reverse;
-use std::collections::{BTreeMap, BTreeSet};
-use std::fs;
-use std::path::Path;
+use std::collections::BTreeSet;
 
 use pulldown_cmark::{Event, HeadingLevel, Tag, TagEnd};
 use serde::Deserialize;
 use toml::value::Datetime;
 
-use crate::check;
-use crate::destination::part_path;
+use crate::library::whole_png;
 use crate::markdown;
-use crate::source::{Part, Pass, one_line};
+use crate::text::is_slug;
+use crate::tree::Tree;
+use crate::wheel::{Part, Pass};
+
+const DIR: &str = "site/studies";
 
 /// The list's address and name.
 pub const LIST: (&str, &str) = ("/research/", "Research");
@@ -25,17 +26,27 @@ pub const DESCRIPTION: &str = "The Wheel's own inquiries: what was found, what e
 /// What stands before a study's title at a pass it is about.
 pub const AT_PASS: &str = "Inquiry";
 
-/// `site/studies/<name>.toml`.
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct Record {
+pub struct Study {
+    #[serde(skip)]
+    pub name: String,
     pub title: String,
     /// The address of each pass it is about, on its domain's page.
-    pub passes: Vec<String>,
+    passes: Vec<String>,
     pub published: Datetime,
     #[serde(default)]
     pub corrections: Vec<Correction>,
     pub text: String,
+    /// Those passes, each by its address and its name.
+    #[serde(skip)]
+    pub about: Vec<(String, String)>,
+    /// Its first paragraph, which stands for it in the list and in search.
+    #[serde(skip)]
+    pub opening: String,
+    #[serde(skip)]
+    pub html: String,
+    /// The pictures and the data its text offers, each by its file's name.
     #[serde(skip)]
     pub evidence: Vec<(String, Vec<u8>)>,
 }
@@ -44,35 +55,28 @@ pub struct Record {
 #[serde(deny_unknown_fields)]
 pub struct Correction {
     pub day: Datetime,
+    /// What changed, as one paragraph of Markdown.
     pub changed: String,
-}
-
-impl Record {
-    #[must_use]
-    pub fn last_change(&self) -> &Datetime {
-        self.corrections
-            .last()
-            .map_or(&self.published, |correction| &correction.day)
-    }
-}
-
-#[derive(Debug)]
-pub struct Study {
-    pub name: String,
-    pub record: Record,
-    /// Each pass it is about, as its address and its name.
-    pub passes: Vec<(String, String)>,
-    /// Its first paragraph, which stands for it in the list and in search.
-    pub opening: String,
+    #[serde(skip)]
     pub html: String,
-    /// Checked inline HTML for each correction, in record order.
-    pub corrections_html: Vec<String>,
 }
 
 impl Study {
     #[must_use]
     pub fn path(&self) -> String {
         format!("{}{}/", LIST.0, self.name)
+    }
+
+    /// Where its evidence is served.
+    #[must_use]
+    pub fn assets(&self) -> String {
+        format!("/assets/research/{}/", self.name)
+    }
+
+    #[must_use]
+    pub fn last_change(&self) -> &Datetime {
+        let last = self.corrections.last();
+        last.map_or(&self.published, |correction| &correction.day)
     }
 }
 
@@ -85,356 +89,141 @@ pub fn about<'a>(
     let address = address(part, pass);
     studies
         .iter()
-        .filter(move |study| study.passes.iter().any(|(path, _)| *path == address))
+        .filter(move |study| study.passes.contains(&address))
 }
 
 fn address(part: &Part, pass: &Pass) -> String {
-    format!("{}#{}", part_path(part), pass.anchor())
+    format!("{}#{}", part.path(), pass.anchor())
 }
 
-/// Every study's file under `root`, by name, and the problem of each that
-/// cannot be read as one.
-#[must_use]
-pub fn load(root: &Path) -> (Vec<(String, Record)>, Vec<String>) {
-    let mut records = Vec::new();
-    let mut problems = Vec::new();
-    let dir = root.join("site/studies");
-    let mut files = BTreeSet::new();
-    if let Err(e) = crate::library::inventory(&dir, &mut files, true)
-        && e.kind() != std::io::ErrorKind::NotFound
-    {
-        problems.push(format!("site/studies: {e}"));
-    }
-    if fs::symlink_metadata(&dir).is_ok_and(|m| m.is_dir()) {
-        files.remove(&dir);
-    }
-    let candidates: Vec<_> = files
-        .iter()
-        .filter(|path| path.parent() == Some(dir.as_path()))
-        .cloned()
-        .collect();
-    for path in candidates {
-        let file = path.file_name().unwrap_or_default().to_string_lossy();
-        if fs::symlink_metadata(&path).is_ok_and(|m| m.is_dir()) {
-            if check::face_name(&file)
-                && fs::symlink_metadata(dir.join(format!("{file}.toml"))).is_ok_and(|m| m.is_file())
-            {
-                files.remove(&path);
-            }
-            continue;
-        }
-        if !fs::symlink_metadata(&path).is_ok_and(|m| m.is_file()) {
-            continue;
-        }
-        let at = format!("site/studies/{file}");
-        let Some(name) = file
-            .strip_suffix(".toml")
-            .filter(|name| check::face_name(name))
-        else {
-            problems.push(format!(
-                "{at}: only a study's file belongs here, <name>.toml, its name in lowercase letters, digits, and hyphens"
-            ));
-            files.remove(&path);
+/// The studies, the newest first. What is committed is public for good, so a
+/// file that no study accounts for is refused.
+pub fn load(tree: &mut Tree, parts: &[Part]) -> Vec<Study> {
+    let passes = parts.iter().flat_map(|part| {
+        let passes = part.passes.iter();
+        passes.map(move |pass| (address(part, pass), pass.name.clone()))
+    });
+    let passes: Vec<(String, String)> = passes.collect();
+    let mut files = tree.files(DIR);
+    let mut studies: Vec<Study> = Vec::new();
+    for file in tree.names(DIR) {
+        let at = format!("{DIR}/{file}");
+        // What is not named as a study, or is no file, is left to be refused.
+        let name = file.strip_suffix(".toml").filter(|name| is_slug(name));
+        let Some(name) = name else { continue };
+        let Ok(record) = tree.claim(&mut files, &at) else {
             continue;
         };
-        files.remove(&path);
-        let record = fs::read_to_string(&path)
-            .map_err(|e| e.to_string())
-            .and_then(|text| toml::from_str::<Record>(&text).map_err(|e| one_line(&e.to_string())));
-        match record {
-            Ok(mut record) => {
-                let offered = evidence_references(&record, name, &at, &mut problems);
-                load_evidence(
-                    root,
-                    name,
+        let record = tree.take(&at, String::from_utf8(record));
+        let Some(mut study) = record.and_then(|record| tree.parsed::<Study>(&at, &record)) else {
+            continue;
+        };
+        study.name = name.to_owned();
+        tree.plain(format_args!("{at}: title"), &study.title);
+        let corrected = study.corrections.iter().map(|correction| &correction.day);
+        tree.days(&at, [&study.published].into_iter().chain(corrected));
+        tree.each_once(&at, &study.passes, |pass| {
+            passes.iter().any(|(at, _)| at == pass)
+        });
+        let about = passes.iter().filter(|(at, _)| study.passes.contains(at));
+        study.about = about.cloned().collect();
+        let assets = study.assets();
+        let text = std::mem::take(&mut study.text);
+        if let Some(events) = tree.take(&at, markdown::research(&text)) {
+            let title = |event: &Event| {
+                matches!(
+                    event,
+                    Event::Start(Tag::Heading {
+                        level: HeadingLevel::H1,
+                        ..
+                    })
+                )
+            };
+            let opens = matches!(events.first(), Some(Event::Start(Tag::Paragraph)));
+            if !opens || events.iter().any(title) {
+                tree.refuse(
                     &at,
-                    offered,
-                    &mut files,
-                    &mut record,
-                    &mut problems,
+                    "its text opens with a paragraph, and its headings begin at level 2",
                 );
-                records.push((name.to_owned(), record));
             }
-            Err(e) => problems.push(format!("{at}: {e}")),
+            let offered = evidence(tree, &at, &assets, &events);
+            for correction in &mut study.corrections {
+                let at = format!("{at}: changed");
+                let changed = tree.take(&at, markdown::inline(&correction.changed));
+                let changed = changed.unwrap_or_default();
+                if !evidence(tree, &at, &assets, &changed).is_subset(&offered) {
+                    tree.refuse(&at, "it links evidence that the inquiry's text does not");
+                }
+                correction.html = markdown::event_html(changed);
+            }
+            for name in offered {
+                let file = format!("{DIR}/{}/{name}", study.name);
+                let bytes = tree.claim(&mut files, &file).and_then(|bytes| {
+                    match name.ends_with(".png") {
+                        true => whole_png(&bytes)?,
+                        false => _ = std::str::from_utf8(&bytes).map_err(|e| e.to_string())?,
+                    }
+                    Ok(bytes)
+                });
+                study
+                    .evidence
+                    .extend(tree.take(&file, bytes).map(|bytes| (name, bytes)));
+            }
+            study.opening = markdown::opening(&events);
+            study.html = markdown::event_html(scrolled(events));
         }
+        studies.push(Study { text, ..study });
     }
-    problems.extend(files.iter().map(|path| {
-        let at = path.strip_prefix(root).unwrap_or(path).display();
-        format!("{at}: only a study's file or its accounted evidence belongs here")
-    }));
-    (records, problems)
+    for file in files {
+        tree.refuse(
+            file,
+            "only a study, <name>.toml, and the evidence it offers stand here",
+        );
+    }
+    studies.sort_by_key(|study| Reverse(study.published));
+    studies
 }
 
-fn evidence_references(
-    record: &Record,
-    name: &str,
-    at: &str,
-    problems: &mut Vec<String>,
-) -> BTreeSet<String> {
-    let prefix = format!("/assets/research/{name}/");
+/// The files that a study's text offers from `assets`: its pictures, each with
+/// a description, and the data it links.
+fn evidence(tree: &mut Tree, at: &str, assets: &str, events: &[Event]) -> BTreeSet<String> {
     let mut offered = BTreeSet::new();
-    if let Ok(events) = markdown::research(&record.text) {
-        let mut images: Vec<(String, bool)> = Vec::new();
-        for event in events {
-            match event {
-                Event::Start(Tag::Image { dest_url, .. }) => {
-                    images.push((dest_url.to_string(), false))
-                }
-                Event::Text(text) | Event::Code(text)
-                    if !images.is_empty() && !text.trim().is_empty() =>
+    for (i, event) in events.iter().enumerate() {
+        let (url, kinds): (_, &[&str]) = match event {
+            Event::Start(Tag::Image { dest_url, .. }) => {
+                let within = events[i + 1..].iter();
+                let mut within = within.take_while(|event| **event != Event::End(TagEnd::Image));
+                if !within
+                    .any(|event| matches!(event, Event::Text(words) if !words.trim().is_empty()))
                 {
-                    for image in &mut images {
-                        image.1 = true;
-                    }
+                    tree.refuse(at, format!("the picture {dest_url} has no description"));
                 }
-                Event::End(TagEnd::Image) => {
-                    if let Some((url, described)) = images.pop() {
-                        if !described {
-                            problems.push(format!("{at}: image {url} has no description"));
-                        }
-                        match evidence_name(&url, &prefix, true) {
-                            Ok(file) => {
-                                offered.insert(file.to_owned());
-                            }
-                            Err(e) => problems.push(format!("{at}: {e}")),
-                        }
-                    }
-                }
-                Event::Start(Tag::Link { dest_url, .. })
-                    if dest_url.starts_with("/assets/research/") =>
-                {
-                    match evidence_name(&dest_url, &prefix, false) {
-                        Ok(file) => {
-                            offered.insert(file.to_owned());
-                        }
-                        Err(e) => problems.push(format!("{at}: {e}")),
-                    }
-                }
-                _ => {}
+                (dest_url, &["png"])
             }
-        }
-    }
-    for correction in &record.corrections {
-        if let Ok(events) = markdown::inline(&correction.changed) {
-            for event in events {
-                if let Event::Start(Tag::Link { dest_url, .. }) = event
-                    && dest_url.starts_with("/assets/research/")
-                {
-                    match evidence_name(&dest_url, &prefix, false) {
-                        Ok(file) if !offered.contains(file) => problems.push(format!(
-                            "{at}: correction names unoffered evidence {dest_url}"
-                        )),
-                        Err(e) => problems.push(format!("{at}: {e}")),
-                        _ => {}
-                    }
-                }
+            Event::Start(Tag::Link { dest_url, .. }) if dest_url.starts_with("/assets/") => {
+                (dest_url, &["csv", "json", "txt"])
             }
+            _ => continue,
+        };
+        let file = url.strip_prefix(assets).filter(|file| {
+            let named = file.rsplit_once('.');
+            named.is_some_and(|(stem, kind)| is_slug(stem) && kinds.contains(&kind))
+        });
+        match file {
+            Some(file) => _ = offered.insert(file.to_owned()),
+            None => tree.refuse(at, format!("{url} is no {} of {assets}", kinds.join(", "))),
         }
     }
     offered
 }
 
-fn load_evidence(
-    root: &Path,
-    name: &str,
-    at: &str,
-    offered: BTreeSet<String>,
-    files: &mut BTreeSet<std::path::PathBuf>,
-    record: &mut Record,
-    problems: &mut Vec<String>,
-) {
-    let dir = root.join("site/studies");
-    for file in offered {
-        let path = dir.join(name).join(&file);
-        if !fs::symlink_metadata(dir.join(name)).is_ok_and(|m| m.is_dir())
-            || !fs::symlink_metadata(&path).is_ok_and(|m| m.is_file())
-        {
-            problems.push(format!(
-                "{}: evidence is missing or is not a regular file",
-                path.strip_prefix(root).unwrap_or(&path).display()
-            ));
-            continue;
-        }
-        files.remove(&path);
-        match fs::read(&path) {
-            Ok(bytes) => {
-                let valid = if file.ends_with(".png") {
-                    crate::library::whole_png(&bytes)
-                } else {
-                    std::str::from_utf8(&bytes)
-                        .map(|_| ())
-                        .map_err(|e| e.to_string())
-                };
-                if let Err(e) = valid {
-                    problems.push(format!("{at}: {file}: {e}"));
-                } else {
-                    record.evidence.push((file, bytes));
-                }
-            }
-            Err(e) => problems.push(format!("{at}: {file}: {e}")),
-        }
-    }
-}
-
-fn evidence_name<'a>(url: &'a str, prefix: &str, image: bool) -> Result<&'a str, String> {
-    url.strip_prefix(prefix)
-        .and_then(|file| {
-            let (stem, ext) = file.rsplit_once('.')?;
-            (check::face_name(stem)
-                && if image {
-                    ext == "png"
-                } else {
-                    matches!(ext, "csv" | "json" | "txt")
-                })
-            .then_some(file)
-        })
-        .ok_or_else(|| {
-            format!(
-                "{url} is no {} evidence file here",
-                if image { "picture" } else { "text" }
-            )
-        })
-}
-
-/// The studies `load` read, the newest first, and every problem in them. The
-/// problems `load` found come first.
-#[must_use]
-pub fn check(
-    loaded: (Vec<(String, Record)>, Vec<String>),
-    parts: &[Part],
-) -> (Vec<Study>, Vec<String>) {
-    let (records, mut problems) = loaded;
-    let passes: BTreeMap<String, &str> = parts
-        .iter()
-        .flat_map(|part| {
-            part.facts
-                .passes
-                .iter()
-                .map(move |pass| (address(part, pass), pass.name.as_str()))
-        })
-        .collect();
-    let mut studies = Vec::new();
-    for (name, record) in records {
-        let at = format!("site/studies/{name}.toml");
-        if record.title.trim().is_empty() {
-            problems.push(format!("{at}: title is blank"));
-        }
-        check::days(&at, &record.published, None, &mut problems);
-        if record.corrections.len() >= 24 * 60 * 60 {
-            problems.push(format!(
-                "{at}: {} corrections is no second of a day",
-                record.corrections.len()
-            ));
-        }
-        let mut previous = check::date(&record.published);
-        let mut corrections_html = Vec::new();
-        for (i, correction) in record.corrections.iter().enumerate() {
-            let day = check::date(&correction.day);
-            match (&day, &previous) {
-                (None, _) => problems.push(format!(
-                    "{at}: correction {}: day must be a date alone",
-                    i + 1
-                )),
-                (Some(day), Some(previous)) if day < previous => problems.push(format!(
-                    "{at}: correction {}: day is before the preceding day",
-                    i + 1
-                )),
-                _ => {}
-            }
-            if day.is_some() {
-                previous = day;
-            }
-            match markdown::inline(&correction.changed) {
-                Ok(events) => corrections_html.push(markdown::event_html(events)),
-                Err(e) => {
-                    problems.push(format!("{at}: correction {}: changed: {e}", i + 1));
-                    corrections_html.push(String::new());
-                }
-            }
-        }
-        let mut about = Vec::new();
-        for address in &record.passes {
-            match passes.get(address) {
-                Some(name) => about.push((address.clone(), (*name).to_owned())),
-                None => problems.push(format!("{at}: {address} is no pass of the Wheel")),
-            }
-        }
-        let events = match markdown::research(&record.text) {
-            Ok(events) => events,
-            Err(e) => {
-                problems.push(format!("{at}: text: {e}"));
-                continue;
-            }
-        };
-        if !matches!(events.first(), Some(Event::Start(Tag::Paragraph))) {
-            problems.push(format!("{at}: text must open with a paragraph"));
-        }
-        if events.iter().any(|event| {
-            matches!(
-                event,
-                Event::Start(Tag::Heading {
-                    level: HeadingLevel::H1,
-                    ..
-                })
-            )
-        }) {
-            problems.push(format!("{at}: text: its headings begin at level 2"));
-        }
-        studies.push(Study {
-            name,
-            opening: markdown::opening(&events),
-            html: markdown::event_html(wrap_tables(events)),
-            passes: about,
-            corrections_html,
-            record,
-        });
-    }
-    // The records come by name, which a stable sort keeps within a day.
-    studies.sort_by_key(|study| Reverse(study.record.published));
-    (studies, problems)
-}
-
-fn wrap_tables<'a>(events: Vec<Event<'a>>) -> Vec<Event<'a>> {
-    let mut wrapped = Vec::with_capacity(events.len());
-    for event in events {
-        if matches!(event, Event::Start(Tag::Table(_))) {
-            wrapped.push(Event::Html("<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\">".into()));
-        }
-        let end = matches!(event, Event::End(TagEnd::Table));
-        wrapped.push(event);
-        if end {
-            wrapped.push(Event::Html("</div>".into()));
-        }
-    }
-    wrapped
-}
-
-#[cfg(test)]
-mod tests {
-    use super::{Correction, Record, check};
-
-    #[test]
-    fn correction_count_must_fit_in_a_day() {
-        let day = "2027-01-01".parse().unwrap();
-        let record = Record {
-            title: "A study".into(),
-            passes: vec![],
-            published: day,
-            corrections: (0..86_400)
-                .map(|_| Correction {
-                    day,
-                    changed: "A correction".into(),
-                })
-                .collect(),
-            text: "An opening paragraph.".into(),
-            evidence: vec![],
-        };
-        let (_, problems) = check((vec![("study".into(), record)], vec![]), &[]);
-        assert!(
-            problems
-                .iter()
-                .any(|problem| problem.contains("86400 corrections is no second of a day")),
-            "{problems:?}"
-        );
-    }
+/// `events`, each table in a region that scrolls.
+fn scrolled(events: Vec<Event>) -> Vec<Event> {
+    let open = "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Scrollable table\">";
+    let scrolled = events.into_iter().flat_map(|event| match event {
+        Event::Start(Tag::Table(_)) => vec![Event::Html(open.into()), event],
+        Event::End(TagEnd::Table) => vec![event, Event::Html("</div>".into())],
+        _ => vec![event],
+    });
+    scrolled.collect()
 }

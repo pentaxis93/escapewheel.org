@@ -1,0 +1,7 @@
+about = ["prana"]
+raised = "cupel"
+on = 2027-01-10
+statement = "The door stays open."
+text = "Cupel leaves it open at every hour."
+rests = ["cupel"]
+test = "A face whose door shuts would go against it."

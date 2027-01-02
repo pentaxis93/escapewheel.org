@@ -1,0 +1,12 @@
+thread = 7
+name = "Panthera"
+face = "panthera"
+line = "A quiet moment."
+published = 2026-11-29
+corrected = 2026-12-20
+tags = ["condition:made-up", "element:fire"]
+
+[song]
+title = "The Tiger"
+sha256 = "3a701165df26a5b41bbd881f05c57b2a8f2daa000dd9dfa644fcea147dd9fae3"
+bytes = 8332

@@ -1,0 +1,11 @@
+[[lens]]
+id = "cord"
+kind = "motif"
+line = "A cord."
+own = true
+
+[[lens]]
+id = "tension"
+kind = "operation"
+line = "The pull on a cord."
+own = true
