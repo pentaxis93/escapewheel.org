@@ -38,11 +38,11 @@ The `Site entry` is timeless: it speaks of the working, its face and its song as
 - `Song` (`song.md`) and the `Sonic Transmutation` of Morphology (`song-crafting.md`): written by `suno-sigils`, in its Step 7. The city's entry routine sets the song's group after the face's in Morphology.
 - `Field notes` (`field-notes.md`): written by `field-notes`, from what is on file.
 
-An entry is **finished, and handed on,** once its Field notes are closed, with the section or without it.
+An entry is **finished, and handed on,** once its making is done. `Field notes` are part of it where the operator has said yes to their text.
 
 The entry of a working that answers, a song cast for a closed face, holds
 these parts alone: the placement, `Song`, the `Sonic Transmutation`, and,
-where the operator closed them with a section, `Field notes`. Its
+where the operator has said yes to their text, `Field notes`. Its
 `Function`, `Synthesis`, and `Formulation` are those of the entry it answers
 and stand there, and `Reflections` is written from a face's making. What it
 says of that face is what the face's own published entry shows.

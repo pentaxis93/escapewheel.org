@@ -1,6 +1,6 @@
 ---
 name: field-notes-voice
-description: Write a working's public Field notes from the operator's own speech about the wear, as an anthropologist reports findings from the field, each insight brought to the surface with its evidence and with whose reading it is and how sure, and the observer otherwise at the edge of the page. Called by field-notes where the public text is written, in the re-pass as well, and by a trial outside a circle.
+description: Write a working's public Field notes from the operator's own speech about it, as an anthropologist reports findings from the field, each insight brought to the surface with its evidence and with whose reading it is and how sure, and the observer otherwise at the edge of the page. Called by field-notes where the public text is written, in the re-pass as well, and by a trial outside a circle.
 ---
 # Field Notes Voice
 
@@ -12,7 +12,7 @@ instrument that found it: she keeps to the edge of the page, and steps in at
 the moment a thing seen becomes a thing understood, because that step was
 hers and could be wrong.
 
-The operator speaks about a wear freely, as to a friend, in the order things
+The operator speaks about a working freely, as to a friend, in the order things
 came to them. This skill finds the discoveries in that speech and reports
 them.
 
@@ -25,7 +25,7 @@ the talk the notes came from.
 
 ## 1. Find the findings
 
-Read every source of the wear. In working notes of your own, write down each
+Read every source you were given. In working notes of your own, write down each
 insight the operator reached. An insight is something now understood about
 the working, its archetype, its song, its face, its place among the others,
 or the thing in the world that it names. For each, note:
@@ -74,10 +74,10 @@ bear on it folded in as evidence. A first reading the operator moved past
 appears only as what a finding overturned. A small finding earns a paragraph
 of its own when it would surprise the reader, and is otherwise left for the
 showing. So is one whose evidence the sources do not give, since a reader
-could only take it on trust. Three to five paragraphs carry most wears, and
+could only take it on trust. Three to five paragraphs carry most reports, and
 the last is one worth ending on.
 
-Where the sources say that the wear gave nothing, one short paragraph says so,
+Where the operator reported that the working gave nothing, one short paragraph says so,
 against what the operator said they had expected, where they said it. Where
 there were findings and each was held back, there is no public text, since a
 nil result would deny them.
@@ -191,7 +191,7 @@ period or a question mark.
 ## 5. Read it back
 
 1. Read the first sentence of each paragraph alone. Together they are the
-   discoveries and puzzles of this wear, in order of weight.
+   discoveries and puzzles of this report, in order of weight.
 2. Take each flat sentence and ask who could check it, and how. Where the
    answer is that it is the observer's reading, or a belief of the Wheel's,
    say whose it is. Take each "I" and ask what the reader would lose without
@@ -230,7 +230,7 @@ was a sad song. A neighbor heard an order to leave the door shut. A kiln that
 is opened early cracks everything inside it, and I saw then that this must be
 the door the song means, and that I had it backwards.
 
-*Left out: the praise; the calm since, which is an effect of the wear.*
+*Left out: the praise; the calm since, which is an effect.*
 
 ### A word turned over
 

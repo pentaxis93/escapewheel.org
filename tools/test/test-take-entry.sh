@@ -19,10 +19,15 @@ for each in the-long-trial bare forming; do
   printf 'It charges.\n' > "workings/$each/entry/function.md"
 done
 printf 'station = "forming"\nstage = "forming"\n' > workings/forming/working.toml
-printf 'station = "trial"\nthread = 5\nstage = "wearing"\n' > workings/trial/working.toml
+printf 'station = "trial"\nthread = 5\nstage = "built"\n' > workings/trial/working.toml
 # A song that answers a face whose station is not known gives no station.
 mkdir -p workings/trial-3/entry workings/lost/entry
-printf 'answers = "Trial"\nthread = 11\n' > workings/trial-3/working.toml
+printf 'answers = "Trial"\nthread = 11\npublish = 2026-12-31 # said\n[song]\n' > workings/trial-3/working.toml
+# Its word to publish is missing, under a table, or no date.
+for each in unsaid misplaced quoted; do mkdir -p "workings/$each/entry"; done
+printf 'answers = "Trial"\nthread = 13\n[song]\n' > workings/unsaid/working.toml
+printf 'answers = "Trial"\nthread = 14\n[song]\npublish = 2026-12-31\n' > workings/misplaced/working.toml
+printf 'answers = "Trial"\nthread = 15\npublish = "2026-12-31"\n' > workings/quoted/working.toml
 printf 'thread = 12\n' > workings/lost/working.toml
 printf 'It is sung.\n' | tee workings/lost/entry/song.md > workings/trial-3/entry/song.md
 printf 'It clears.\n' > workings/trial/entry/function.md
@@ -44,25 +49,37 @@ mkdir "$t/out"
 sh "$here/take-entry.sh" trial "$t/out" "file://$t/src"
 test -f "$t/out/workings/trial/working.toml"
 test -f "$t/out/$w/field-notes.closed"
-check_close() {
-  sh "$here/check-field-notes-close.sh" "$t/out/$w" "$@"
+# The section goes up with the operator's yes to its exact bytes, and the
+# entry goes up without it otherwise.
+section() {
+  expected=$1
+  shift
+  got=$(sh "$here/check-field-notes-close.sh" "$t/out/$w" "$@") || return 1
+  [ "$got" = "$expected" ] || { echo "the section: $got, not $expected" >&2; return 1; }
 }
 close="$t/out/$w/field-notes.closed"
 notes="$t/out/$w/entry/field-notes.md"
-check_close
-printf 'A public observation.\n' > "$notes"
-if check_close; then exit 1; fi
-git hash-object --no-filters -- "$notes" > "$close"
-check_close
 mkdir "$t/candidate"
+section without "$t/candidate"
+printf 'A public observation.\n' > "$notes"
+section without "$t/candidate"
 cp "$notes" "$t/candidate/field-notes.md"
-check_close "$t/candidate"
+if section without "$t/candidate" 2> "$t/why"; then exit 1; fi
+grep -q "without the operator's yes" "$t/why"
+git hash-object --no-filters -- "$notes" > "$close"
+section with "$t/candidate"
 printf 'An edit to the candidate.\n' >> "$t/candidate/field-notes.md"
-if check_close "$t/candidate"; then exit 1; fi
+if section with "$t/candidate" > "$t/why" 2>&1; then exit 1; fi
+rm "$t/candidate/field-notes.md"
+if section with "$t/candidate" > "$t/why" 2>&1; then exit 1; fi
 printf 'A later addition.\n' >> "$notes"
-if check_close; then exit 1; fi
+section without "$t/candidate"
+rm "$close"
+section without "$t/candidate"
+ln -s "$notes" "$close"
+if section without 2> "$t/why"; then exit 1; fi
 rm "$close" "$notes"
-if check_close; then exit 1; fi
+section without "$t/candidate"
 printf 'none\n' > "$close"
 test -f "$t/out/workings/trial/entry/function.md"
 test ! -e "$t/out/workings/trial/private-field-notes.md"
@@ -107,6 +124,9 @@ refused() {
 refused absent 'no working.toml'
 refused bare 'no working.toml'
 refused forming 'no thread'
+refused unsaid 'no publish above'
+refused misplaced 'no publish above'
+refused quoted 'no publish above'
 # Retire the reviewed Function and keep Formulation in the sparse view.
 commit_fixture() {
   git -c user.name=t -c user.email=t@example.invalid commit -qm "$1"

@@ -41,8 +41,8 @@ The repository's `bin/check` also runs the quota meter's tests.
   wish, reducing it to a mark, building and delivering the face, casting
   the song, keeping its audio, placing the working in the Wheel's graph,
   sending the song to the operator's phone, tagging and writing the notes
-  and the entry, and reading the wear back. The line is drawn by actor,
-  not by word. Doctrine that tells the practitioner how to conduct a rite or manage their own
+  and the entry, and giving a reading of what the operator brings. The line
+  is drawn by actor, not by word. Doctrine that tells the practitioner how to conduct a rite or manage their own
   attention goes. Mechanics built into the wish, the face or the song
   stay, though they share that vocabulary: a kinetic loop by which
   checking the time charges, an ambient release on wake and sleep, a mark
@@ -93,7 +93,7 @@ The repository's `bin/check` also runs the quota meter's tests.
   A rule against a mistake nobody makes teaches the mistake.
 - **The map moves with the skills.** A change to a skill's trigger, or to
   what it writes, changes `craft/docs/workflows.md` in the same commit.
-- **The Field notes' voice is tried on whole wears.** A change to
+- **The Field notes' voice is tried on whole records.** A change to
   `field-notes-voice`, or to the reference's section on the Field notes,
   is tried before its patch as
   `craft/docs/evidence/field-notes-voice/README.md` says.

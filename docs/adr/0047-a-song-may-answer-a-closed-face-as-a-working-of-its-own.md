@@ -4,7 +4,13 @@ Date: 2026-12-23
 
 ## Status
 
-Accepted.
+Accepted, amended 2026-12-31.
+
+Amended 2026-12-31 by
+[ADR 0055](0055-a-working-is-complete-by-what-was-made.md):
+an answering song has no wear. It is complete by its own making, and the
+operator's word to publish it is a line of its own, no longer the close of its
+Field Notes.
 
 Recorded from the answering-song design
 ([2026-12-23-answering-song-design.md](../superpowers/specs/2026-12-23-answering-song-design.md)),

@@ -399,8 +399,8 @@ adds nothing for the reader).
 workings before it, in material, motion, polarity, layout, or the craft's
 own habits, and reads it as the archetypal movement that asked for it;
 continuity carried forward is movement too. Its subject is the movement,
-with the face described in the Morphology's place and the wear in the Field
-notes'. A Reflection is kept for a real shift to name, and each entry's
+with the face described in the Morphology's place and what was observed in
+the Field notes'. A Reflection is kept for a real shift to name, and each entry's
 Reflection finds its own form, since a formula repeated across entries is
 the decay. This is the operator's decision of 30 November 2026: the early Reflections did exactly this and
 added what no other section does, the transitions that make the Wheel one
@@ -425,8 +425,8 @@ with the procedure, at `craft/glossary/glossary-pass/SKILL.md`.
 ## The Field notes
 
 The notes are a report from the field, as an anthropologist writes one for
-colleagues: what a wear brought to light about the working, each finding
-shown with what it rests on, by the one observer who was there.
+colleagues: what came to light about the working, each finding shown with
+what it rests on, by the one observer who was there.
 
 This is the operator's decision of 24 December 2026, in three parts. The
 findings are the subject, and they stand at the surface of the writing. The
@@ -471,14 +471,14 @@ A finding is something now understood about the working, or about the thing
 in the world that it names, and it stands with its evidence: the line of the
 song, the part of the face, the word, the case from life. Where it replaced
 an expectation or a first reading, that is told with it. A summary of how
-the wear felt is a verdict, and shows nothing.
+it all felt is a verdict, and shows nothing.
 
 What was found may be an absence: nothing there to notice where something
 was looked for, or a thing that broke from its pattern. It may be a lapse of
 the observer's own, the face seldom looked at and the song barely heard. A
 lapse the observer names is told as plainly as anything they found, at the
 size they gave it. And a finding may come of pondering alone, tied to no
-moment of the wear.
+moment.
 
 - Reason for the absence and the lapse: the operator's decision of 18
   December 2026: the absences matter, above all the observer's own failure
@@ -496,7 +496,7 @@ moment of the wear.
 - Fails, made up: "One evening, tired after a long day, I sat with the
   face for a while, and found myself thinking about walls." The evening is
   its subject, and what was thought about walls is left untold.
-- Fails, made up, for the absence: a wear's notes that keep the day
+- Fails, made up, for the absence: notes that keep the day
   the observer cried as they listened to the song, and leave out the day
   they noted that they had barely looked at the face.
 - Fails: Salt & Void, as it stood before its re-pass of voice: "I felt
@@ -572,11 +572,11 @@ telling it is safe.
 ### D. Substance over count
 
 A note holds more than that the face or the song pleased, and more than
-the Morphology holds. A wear with little to report gets a short section,
+the Morphology holds. Where there is little to report the section is short,
 and a nil result is recorded as one, against what had been expected where
-the observer said it. The Field notes stand where a wear leaves a finding
-that these clauses admit, and where it leaves none, the entry goes without
-the section.
+the observer said it. The Field notes stand where the observer offered a
+finding that these clauses admit and said yes to the text, and every other
+entry goes without the section.
 
 The song stands beside the face by the operator's decision of 5 December
 2026: the face and the song are both the sigil, so what holds of the face

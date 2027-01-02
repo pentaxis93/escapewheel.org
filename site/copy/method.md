@@ -288,7 +288,7 @@ test cannot tell. Nor can a table gathered for an archetype show that the
 archetype is not there.
 
 The method dates from December 2026, and the workings cast before it were
-formulated without it. Whether the harmonics keep this order in wear has
+formulated without it. Whether the harmonics keep this order in practice has
 not been tested.
 
 ## The two operations

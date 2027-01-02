@@ -432,6 +432,7 @@ numbers.
 
 | ADR | Title | Date | Status |
 | --- | --- | --- | --- |
+| [0055](docs/adr/0055-a-working-is-complete-by-what-was-made.md) | A working is complete by what was made | 2026-12-31 | Accepted |
 | [0052](docs/adr/0052-a-checked-song-map-carries-time-to-the-film-maker.md) | A checked song map carries time to the film maker | 2026-12-31 | Accepted |
 | [0053](docs/adr/0053-a-published-address-holds-or-is-withdrawn-on-purpose.md) | A published address holds, or is withdrawn on purpose | 2027-01-01 | Accepted |
 | [0054](docs/adr/0054-each-part-of-a-page-is-made-once-and-every-list-is-read-off-the-pages.md) | Each part of a page is made once, and every list is read off the pages | 2027-01-01 | Accepted |
@@ -439,7 +440,7 @@ numbers.
 | [0050](docs/adr/0050-the-wheel-s-own-research-is-published-as-studies-beside-the-library.md) | The Wheel's own research is published as studies, beside the Library | 2026-12-28; amended 2026-12-28, 2026-12-30, and 2026-12-31 | Accepted, amended |
 | [0049](docs/adr/0049-a-station-s-page-is-its-primer-and-a-harmonic-s-address-is-its-name.md) | A station's page is its primer, and a harmonic's address is its name | 2026-12-27; amended 2026-12-30 and 2027-01-01 | Accepted, amended |
 | [0048](docs/adr/0048-an-insight-of-the-wheel-s-workings-is-a-record-of-its-own-shown-where-its-stations-stand.md) | An insight of the Wheel's workings is a record of its own, shown where its stations stand | 2026-12-23; amended 2026-12-27 and 2026-12-30 | Accepted, amended |
-| [0047](docs/adr/0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md) | A song may answer a closed face, as a working of its own | 2026-12-23 | Accepted |
+| [0047](docs/adr/0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md) | A song may answer a closed face, as a working of its own | 2026-12-23; amended 2026-12-31 | Accepted, amended |
 | [0046](docs/adr/0046-a-face-evokes-and-never-asks-the-wearer-to-act.md) | A face evokes and never asks the wearer to act | 2026-12-20; amended 2026-12-31 | Accepted, amended |
 | [0045](docs/adr/0045-a-correspondence-table-enters-by-admission-after-its-back-test.md) | A correspondence table enters by admission after its back test | 2026-12-19 and 2026-12-22 | Accepted |
 | [0044](docs/adr/0044-the-wheel-keeps-a-library-of-its-source-texts.md) | The Wheel keeps a library of its source texts | 2026-12-19, 2026-12-20, and 2026-12-22; amended 2026-12-23 | Accepted, amended |
@@ -449,7 +450,7 @@ numbers.
 | [0040](docs/adr/0040-pujie-is-named-on-the-installation-page-and-the-colophon-and-its-marks-nowhere.md) | Pujie is named on the Installation page and the colophon, and its marks nowhere | 2026-12-01; amended 2026-12-19 | Superseded |
 | [0039](docs/adr/0039-the-code-is-under-mit-the-content-under-cc-by-4-0-and-a-face-is-content.md) | The code is under MIT, the content under CC BY 4.0, and a face is content | 2026-12-18; amended 2026-12-19, 2026-12-20, and 2026-12-22 | Accepted, amended |
 | [0038](docs/adr/0038-the-glossary-excludes-lineages-by-an-ignore-list.md) | The glossary excludes lineages by an ignore list | 2026-12-17 | Accepted |
-| [0037](docs/adr/0037-a-new-entry-follows-the-sealing-and-field-notes-close.md) | A new entry follows the sealing and Field Notes close | 2026-12-17; amended 2026-12-23 and 2026-12-25 | Accepted, amended |
+| [0037](docs/adr/0037-a-new-entry-follows-the-sealing-and-field-notes-close.md) | A new entry follows the sealing and Field Notes close | 2026-12-17; amended 2026-12-23, 2026-12-25, and 2026-12-31 | Accepted, amended |
 | [0036](docs/adr/0036-published-entries-are-revised-under-change-warrant.md) | Published entries are living records revised under change warrant, with one empirical guard | 2026-12-16 | Accepted, amended |
 | [0035](docs/adr/0035-passes-follow-their-traditions-native-sequence-across-three-tracks.md) | Passes follow their tradition's native sequence across three tracks | 2026-12-16 | Accepted, amended |
 | [0034](docs/adr/0034-the-map-and-the-thread-are-separate.md) | The Map and the Thread are separate, and URLs carry no numbers | 2026-12-16; amended 2026-12-30 | Accepted, amended |
@@ -472,7 +473,7 @@ numbers.
 | [0017](docs/adr/0017-whether-a-working-clears-or-charges-is-said-once-by-the-strand-it-stands-in.md) | Whether a working clears or charges is said once, by the strand it stands in | 2026-12-05 | Superseded in part |
 | [0016](docs/adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md) | An entry proceeds from what can be checked to what was observed, and nothing on the site is folded | 2026-12-03 | Superseded in part |
 | [0014](docs/adr/0014-the-site-keeps-nothing-that-is-no-longer-true.md) | The site keeps nothing that is no longer true | 2026-12-02; amended 2026-12-05, 2026-12-09, 2026-12-12, and 2026-12-16 | Accepted, amended |
-| [0013](docs/adr/0013-a-face-of-the-wheel-is-a-sibling-at-its-station-or-has-no-station-yet.md) | A face of the Wheel is a sibling at its station, or has no station yet | 2026-12-02; amended 2026-12-16, 2026-12-23, and 2026-12-30 | Accepted, amended |
+| [0013](docs/adr/0013-a-face-of-the-wheel-is-a-sibling-at-its-station-or-has-no-station-yet.md) | A face of the Wheel is a sibling at its station, or has no station yet | 2026-12-02; amended 2026-12-16, 2026-12-23, 2026-12-30, and 2026-12-31 | Accepted, amended |
 | [0011](docs/adr/0011-a-song-s-audio-is-kept-outside-the-repository-and-named-by-its-bytes.md) | A song's audio is kept outside the repository and named by its bytes | 2026-12-02; amended 2026-12-16 | Accepted, amended |
 | [0010](docs/adr/0010-an-entry-leads-with-the-experience-and-folds-its-provenance.md) | An entry leads with the experience, and its provenance is folded | 2026-12-02 | Superseded in part |
 | [0009](docs/adr/0009-agents-are-first-class-visitors-and-the-site-serves-them-at-full-depth.md) | Agents are first-class visitors, and the site serves them at full depth | 2026-12-02 | Accepted |

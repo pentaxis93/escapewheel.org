@@ -37,14 +37,15 @@ the song or send it again calls for that step alone.
 
 A song may also be cast later for a face that was closed without one. It
 is then a working of its own that answers the face. It takes over the
-face's wish, and it is made from that wish and from what wearing the face
-showed. The operator wears the face again with the song, and the song has
-its own notes and its own entry. The closed working stays as it is.
+face's wish, and it is made from that wish and from whatever the operator
+has already said of the face. It has its own *entry*, a working's page on
+escapewheel.org. The closed working stays as it is.
 
-The operator wears the face, notes what the wear brings, and may ask
-the circle what an observation means. The Field notes are then written
-from what they have already said. They are shown the public text once, and their yes closes it and finishes the *entry*, the
-working's page on escapewheel.org.
+A working is complete by what was made, and its entry goes up on the
+operator's word. Whenever they offer an observation, the circle keeps it
+under the working they name, and gives a reading where they ask what it
+means. Field notes are written from what they have already said, and join
+the entry at their yes to the exact text.
 
 ## The skills
 
@@ -61,7 +62,7 @@ Each skill has a directory under [`skills/`](skills/) in the
 | Skill | Its act |
 | --- | --- |
 | `archetypal-correspondences` | [Formulates the wish](skills/archetypal-correspondences/SKILL.md) from the archetype, the state the working names, to the locked statement beginning `THIS MY WISH`, and writes the entry's first three sections. |
-| `archetypal-invocation` | [Holds the rules](skills/archetypal-invocation/SKILL.md) the formulation, the build, and the rendering agents share. It reduces the locked statement to its mark, gathers the renderings, or the one song of a working that answers a closed face, places the working in the graph, and reads the wear back when asked. |
+| `archetypal-invocation` | [Holds the rules](skills/archetypal-invocation/SKILL.md) the formulation, the build, and the rendering agents share. It reduces the locked statement to its mark, gathers the renderings, or the one song of a working that answers a closed face, places the working in the graph, and gives a reading when asked. |
 | `film-sigils` | [Makes the film](skills/film-sigils/SKILL.md) from the mark and the checked song map. |
 | `palate` | [Gives each maker a stage for choosing](skills/palate/SKILL.md) after working the mark and before making anything. |
 | `pujie-sigils` | [Builds the face](skills/pujie-sigils/SKILL.md) in Pujie's phone app, from which the operator sends it to the watch, and writes the face's notes, the entry's Morphology (the account of its making), and its Reflections where the craft changed. |
@@ -72,9 +73,9 @@ Each skill has a directory under [`skills/`](skills/) in the
 | Skill | Its act |
 | --- | --- |
 | `circle-opening` | [Opens the circle](skills/circle-opening/SKILL.md), finds the working and the act, names the next casting by the vāyus-first rule, and loads what the act needs. |
-| `circle-closing` | [Writes what the circle made](skills/circle-closing/SKILL.md), including `formulation-insights.md` from a thread returned at the lock. It records the close of the wear where needed, logs the circle, commits and pushes, and sends a newly ready song if the send still waits. Step 4 is the send to the operator's phone. A formulation that closes with no lock leaves its insights in the circle's research instead. |
-| `working-note` | [Keeps one observation](skills/working-note/SKILL.md) from the wear as the operator said it. |
-| `field-notes` | [Writes the private and public Field notes](skills/field-notes/SKILL.md) from what is on file, takes the operator's yes to the public text, and writes a published working's public notes anew. It records the close of the wear where it is still unrecorded. |
+| `circle-closing` | [Writes what the circle made](skills/circle-closing/SKILL.md), including `formulation-insights.md` from a thread returned at the lock. It logs the circle, commits and pushes, and sends a newly ready song if the send still waits. Step 4 is the send to the operator's phone. A formulation that closes with no lock leaves its insights in the circle's research instead. |
+| `working-note` | [Keeps one observation](skills/working-note/SKILL.md) as the operator said it. |
+| `field-notes` | [Writes the private and public Field notes](skills/field-notes/SKILL.md) from what is on file, takes the operator's yes to the public text, and writes a published working's public notes anew. |
 | `field-notes-voice` | [Words the public Field notes](skills/field-notes-voice/SKILL.md) in the site's voice from the operator's own speech, holding back what the operator would keep private. |
 
 ## The site's voice

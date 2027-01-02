@@ -6,6 +6,11 @@ Date: 2026-12-05; further decisions on 2026-12-06
 
 Accepted, amended 2026-12-16, 2026-12-25, 2026-12-30, and 2026-12-31.
 
+Amended 2026-12-31 by
+[ADR 0055](0055-a-working-is-complete-by-what-was-made.md):
+no wear comes before an entry. Decision 4 stands on its other reason, that the
+entry's full address then exists.
+
 Amended 2026-12-31. For a song with a film, the operator chose a
 picture from the film as its cover because of the quality of the supplied
 pictures. This supersedes decision 3 only for those songs; other songs keep

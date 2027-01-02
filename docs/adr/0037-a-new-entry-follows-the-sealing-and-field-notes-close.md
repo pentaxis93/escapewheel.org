@@ -4,7 +4,12 @@ Date: 2026-12-17
 
 ## Status
 
-Accepted, amended 2026-12-23 and 2026-12-25.
+Accepted, amended 2026-12-23, 2026-12-25, and 2026-12-31.
+
+Amended 2026-12-31 by
+[ADR 0055](0055-a-working-is-complete-by-what-was-made.md):
+an entry follows the sealing alone. It waits for no wear and no close of the
+Field Notes, and carries them only on the operator's yes to the exact text.
 
 Amended 2026-12-23 by
 [ADR 0047](0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md):

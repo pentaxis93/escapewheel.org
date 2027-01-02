@@ -102,7 +102,7 @@ the Thread, and the faces with no station.
 `/wheel/thread/` is the Thread: every published working in the order it was
 cast, each as `#<k> <Face>` with its station, or the heading of the faces
 with none, and its published day. It lists published entries alone, so a
-number left out is a working still being worn.
+number left out is a working not yet published.
 
 When the checked `site/copy/first-sequence.md` is present, `/wheel/first-sequence/`
 collects Thread numbers 1 through 30 in casting order, with their faces, songs,
@@ -555,7 +555,7 @@ sha256 = "…"
 bytes = 5812345
 ```
 
-Beside it stand `song.md`, `crafting.md`, and `field-notes.md`, and no other
+Beside it stand `song.md`, `crafting.md`, and any `field-notes.md`, and no other
 section: its statement of intent is the answered entry's. `site check`
 refuses one that breaks these, that lacks its `[song]`, whose name is a
 face's, or whose face has no entry, has a song of its own, or is answered
@@ -919,7 +919,7 @@ A station's `faces` lists the faces cast there by their directories under
 `faces/`, first cast first; a station that holds none has no `faces`. A
 face joins the list in the change that publishes its entry, and never
 before ([new-entry.md](new-entry.md) gives the step), so no face's name
-reaches these public sources while it is still being worn. A face cast at
+reaches these public sources ahead of its entry. A face cast at
 a return goes after the faces of the station's earlier castings. The list
 is the one record of the order of a station's faces, and it follows their
 numbers in the Thread: `site check` refuses a list that does not. A face's

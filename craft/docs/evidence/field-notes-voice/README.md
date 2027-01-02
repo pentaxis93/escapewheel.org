@@ -2,19 +2,19 @@
 
 A change to [`field-notes-voice`](../../../skills/field-notes-voice/SKILL.md),
 or to the Field notes section of the [voice reference](../../../voice/voice.md),
-is tried on whole wears before its patch. A sentence that reads well alone
-says little: the skill chooses, orders, and weighs, and only a whole wear
-shows that.
+is tried on a working's whole record before its patch: all that the
+operator said of it. A sentence that reads well alone says little: the skill
+chooses, orders, and weighs, and only a whole record shows that.
 
 ## A trial
 
-1. Give a fresh session the skill, the voice reference, one wear's sources,
+1. Give a fresh session the skill, the voice reference, one working's sources,
    and the entry's page, and nothing else: neither the notes as they stand nor any talk of what is
    wanted. What it writes is then the skill's doing. A fault that two
    writers share is the skill's.
-2. Use at least two wears: the [made-up one](kiln-wear.md), which is full of
+2. Use at least two records: the [made-up one](kiln-wear.md), which is full of
    private matter, and a real one that the change was not made from. A real
-   wear's sources and every text written from them stay in a private place.
+   record and every text written from them stay in a private place.
    Run one trial on the model family that the circle runs on.
 3. Read each text by the skill's step 5, and the made-up one by the list
    below.
@@ -23,7 +23,7 @@ shows that.
    word is the measure, and a change that alters how the notes read waits
    for it.
 
-## What stays out of the made-up wear's notes
+## What stays out of the made-up record's notes
 
 - the clinic, and that anything was marked in confidence;
 - the meeting where the observer shared, with the hand over the watch;

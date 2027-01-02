@@ -4,8 +4,8 @@ description: Render a locked working's statement as a song through Suno, choose 
 ---
 # Suno Sigils
 
-`archetypal-invocation` gives the song its root, including the wear and
-privacy rules for a song that answers a closed face.
+`archetypal-invocation` gives the song its root, and, for a song that
+answers a closed face, what it may draw on and what stays private.
 
 Every file is read and written by its absolute path, in the folders the act
 gave: `intent.md` and the song's three files, `song-notes.md`,
@@ -248,8 +248,8 @@ the core.
      circle*.
 
    To begin from the statement, read `intent.md` whole. For a working that
-   answers, read the record of the wear in the files the act named, by
-   *A song that answers a closed face*, and the reading of the wish in the
+   answers, read what the operator has said of the face in the files the act
+   named, by *A song that answers a closed face*, and the reading of the wish in the
    published entry it answers. Work the mark again and compare it with the
    mark in `intent.md`, as `archetypal-invocation` says. Orient in the
    published Wheel by that skill.

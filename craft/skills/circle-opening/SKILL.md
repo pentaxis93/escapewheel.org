@@ -33,8 +33,9 @@ These hold from the first step to the closing.
   `notes/`, `interviews/`, and
   `private-field-notes.md` to this working. For other workings' files,
   follow steps 2 and 4 and the skills they load. A song cast for a working
-  that answers opens one further read, the record of the wear it answers,
-  by `archetypal-invocation`'s *A song that answers a closed face*.
+  that answers opens one further read, what the operator has said of the
+  face it answers, by `archetypal-invocation`'s *A song that answers a
+  closed face*.
 - Load only the skills the act calls for.
 - Every write stays in this repository, so that a public place, the
   operator's own record, the city's beads and mail, and other repositories
@@ -89,20 +90,16 @@ message only for what it is and which working it names.
 | "build", "the face" | a build | the one at stage `forming` whose statement is locked |
 | a lift or a late rendering return for a build already under way | a build, resumed at its next gathering; for a working that answers, the answering gathering | the named unpublished casting |
 | a request for a song that answers a published face, naming the face: "a song for Salt & Void", "answer Salt & Void" | an answering build | the unpublished one that answers that face, where one stands; else a new one, laid at the naming, by **A working that answers** |
-| an observation that also asks what it is, "what is this", "read it" | a reading: the observation is kept first, and the circle stays open | the one named, whatever its stage; else the one being worn |
-| an observation that does not ask what it is, "note", "jot" | an observation | the one named, whatever its stage; else the one being worn |
-| "field notes" or "close the Field Notes", of a working not published, or word that its sealing is in | the Field notes | the one named; else the one past `forming` and not published whose notes are not closed |
+| an observation that also asks what it is, "what is this", "read it" | a reading: the observation is kept first, and the circle stays open | the one named, whatever its stage |
+| an observation that does not ask what it is, "note", "jot" | an observation | the one named, whatever its stage |
+| "field notes" or "close the Field Notes", of a working not published | the Field notes | the one named |
 | "field notes" naming a working whose stage is `published`, or the re-pass named | the re-pass | the one named |
 | "open", "open the circle", or nothing more | waits on the operator's word | the next casting on the Wheel |
 | a request to cast a working's song, to keep its audio, to keep its cover and gather its package, or to cast it anew | a return | the one named |
 | a request to send or repeat the song on the phone | a send | the named casting |
+| the operator's word that a song that answers a face may be published | a return, which writes that word alone | the one named |
 | a request to make or repair a placement that waits, or a word of the operator's that amends a placement | a return to place | the named unpublished casting |
 | anything else | a return | the one named |
-
-The one being worn has no `wear_closed` and is at stage `wearing`, or, where
-none is, at `built`. To find the working whose notes are not closed, read also
-the two files of the record that `field-notes` gives, `field-notes.closed` and
-`entry/field-notes.md`.
 
 A session started inside `workings/<casting>/` is on that working.
 Where the message fits two workings or none, ask the operator one question:
@@ -149,11 +146,6 @@ the face.
   send, a return, and a return to place find it by its stage or its name,
   as they find any working, and where a message fits it and another working,
   ask which.
-- *Its wear.* The wear is the pair, the face it answers worn again with the
-  song, and it begins when the operator says so. Where they say that it has
-  begun, or that it is over, or ask for its Field notes, while the stage is
-  `built`, their word is its start: set `stage = "wearing"`, and go on with
-  the act.
 - *When a new one is laid.* The working whose `face` is the one named is
   `published` and holds no `[song]`, and no working yet answers that face.
   Where one of the three fails, say in one line which, and end there.
@@ -315,13 +307,13 @@ song's send at readiness as that skill says.
 | --- | --- |
 | a formulation | `intent.md`: the statement as far as it has come, the candidates set aside, the reasons and the seeds. If there is none, the statement is still to be found. Read `placement-notes.md` where an earlier formulation left one. |
 | a build | `intent.md`, then the placement gathering inputs below. When resuming at gathering, also read any saved `entry/placement.toml` by the placement rule. |
-| an answering build | `intent.md` and `song-notes.md`, as far as it has them; the record of the wear it answers, by `archetypal-invocation`'s *A song that answers a closed face*; then, at its gathering, the placement gathering inputs below and any saved `entry/placement.toml` by the placement rule. Of the working it answers, `working.toml` too, and `intent.md` for its locked statement alone, when the folder is laid. |
+| an answering build | `intent.md` and `song-notes.md`, as far as it has them; what the operator has said of the face it answers, by `archetypal-invocation`'s *A song that answers a closed face*; then, at its gathering, the placement gathering inputs below and any saved `entry/placement.toml` by the placement rule. Of the working it answers, `working.toml` too, and `intent.md` for its locked statement alone, when the folder is laid. |
 | a return to place | the placement gathering inputs below and any saved `entry/placement.toml`, by the placement rule |
 | an observation | nothing |
 | a reading | `intent.md`, and `entry/function.md` and `entry/synthesis.md` where they exist. From the site, with `read_escapewheel`: the working's line, from its domain's twin; and, where `entry/` lacks either section, the published entry at the address `entry` in `working.toml` gives. For a working that answers, the two sections are those of the published entry of the face it answers, at the address in that working's `working.toml`. These are the whole of a reading's material, which draws on this working alone. |
 | the Field notes, or the re-pass | what `field-notes` reads, `formulation-insights.md` among it |
 | a send | the keeper reads the kept song and its lyrics |
-| a return | what the request calls for. For any return on a working that answers, what the row for an answering build gives. For a request about a song for an unpublished casting whose face stands, also read the placement gathering inputs below and any saved `entry/placement.toml` by the placement rule. |
+| a return | what the request calls for. For the word to publish, nothing more. For any other return on a working that answers, what the row for an answering build gives. For a request about a song for an unpublished casting whose face stands, also read the placement gathering inputs below and any saved `entry/placement.toml` by the placement rule. |
 
 A formulation or an act making or bringing true a placement reads
 other workings' placement files as `archetypal-invocation`'s

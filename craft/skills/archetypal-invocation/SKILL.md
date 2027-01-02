@@ -1,13 +1,14 @@
 ---
 name: archetypal-invocation
-description: "The craft of the Wheel's archetypal invocation. Loaded by circle-opening for a formulation (with archetypal-correspondences), a build, an answering build, a reading of the wear, a request about a song, or a return to place. Each renderer also loads it for the rules they share. In a build the act reduces the locked statement to its mark, starts the face's and the song's renderers, checks each rendering against the mark, gathers their work, and completes the working's placement in the Wheel's graph. In an answering build it carries a song cast for a face closed without one. It also reads the wear back when the operator asks what something is."
+description: "The craft of the Wheel's archetypal invocation. Loaded by circle-opening for a formulation (with archetypal-correspondences), a build, an answering build, a reading, a request about a song, or a return to place. Each renderer also loads it for the rules they share. In a build the act reduces the locked statement to its mark, starts the face's and the song's renderers, checks each rendering against the mark, gathers their work, and completes the working's placement in the Wheel's graph. In an answering build it carries a song cast for a face closed without one. It also gives a reading when the operator asks what something is."
 ---
 # Archetypal Invocation
 
 Archetypal invocation is calling a force into oneself by a worn face and a
 sung song. This skill holds what a formulation, a build, and its renderers
 share. The build's act gathers the renderings and places the working
-in the Wheel's graph. The same skill reads the wear back.
+in the Wheel's graph. The same skill gives a reading of what the operator
+brings.
 
 ## Reference
 
@@ -65,17 +66,17 @@ a plan for one rendering would reach another maker through it.
 A working that answers is a song cast for a face that was closed without
 one. Its `working.toml` names the face in `answers`, it has no `face` of its
 own, and the song is its one rendering. By the operator's decision of 23
-December 2026 it is a fresh working, with a wear, Field notes, and a close
-of its own, and it takes over the locked statement of the working it
-answers. The reason: a wish that was closed and let go stays closed, its
-record true as it stands, and a song that comes later is a fresh act that
-answers what is already there. The answered working's folder is therefore
+December 2026 it is a fresh working, and it takes over the locked
+statement of the working it answers. The reason: a wish that was closed and
+let go stays closed, its record true as it stands, and a song that comes
+later is a fresh act that answers what is already there. The answered working's folder is therefore
 read and left as it is. A face and a song made together stay one working,
 and what follows holds for a working that answers alone.
 
 **Its root.** The song is rendered from the statement, its mark, and the
-archetype, as every song is, and from what the wear of the face it answers
-showed. This is the operator's decision of 23 December 2026: the song then
+archetype, as every song is, and from whatever the operator has already
+said of the face it answers. This is the operator's decision of 23 December
+2026: the song then
 grows out of everything that has gone before it in the timeline of the
 original working, and it still finds its own images. The finished face
 stands outside the root. The dial, its forms, and the account of its
@@ -83,22 +84,20 @@ making stay with the face's entry, which the song's renderer reads in its
 orientation as it reads every entry, and each image of the song comes from
 the root alone.
 
-**What the wear showed** is read in three places:
+**What the operator has said of the face** is read in three places:
 
 - the Field notes of the answered face's published entry, where it has
   them;
-- the wear's sources in the answered working's folder, read where they
-  lie: every file in `notes/` and in `interviews/`, and, for a face worn
-  before the circle, which kept no note of its wear, its
-  `private-field-notes.md`;
-- what the operator says of that wear as they ask for the song. It is
+- the answered working's folder, read where its files lie: every file in
+  `notes/` and in `interviews/`, and, for a working older than the circle,
+  which kept no notes, its `private-field-notes.md`;
+- what the operator says of the face as they ask for the song. It is
   theirs to offer, and the act goes on with what they gave.
 
-Of these the operator's own account of the wear is the source. A remark on
+Of these the operator's own account is the source. A remark on
 how the face was made is the face's, and a file whose name ends
-`-reading.md` is the circle's. Where the three hold nothing of the wear,
-the song is rendered from the statement, its mark, and the archetype, and
-the act tells the operator so in one line.
+`-reading.md` is the circle's. Where the three hold nothing, the statement,
+its mark, and the archetype are the whole of the root.
 
 **Who reads the private record.** The song's renderer and the act that
 checks the song, for the cast of a working that answers. Every other act
@@ -106,7 +105,7 @@ keeps a working's notes to that working, as `circle-opening` says.
 
 **What stays private.** The published Field notes may be drawn on openly.
 What the folder's private record holds, and what the operator says of the
-wear as they ask, reaches the song transmuted, as images of the song's
+face as they ask, reaches the song transmuted, as images of the song's
 own, and stays untold wherever others may read: in the title, the lyric,
 every field of a call to Suno, the entry's texts, the package, the
 placement, and a commit's message. The operator opened that record to the
@@ -114,6 +113,19 @@ song's maker, and publishing it is a step nobody has asked for. The
 entry's reasons rest on the statement, the mark, the archetype, and the
 published Field notes. In `song-notes.md` a choice that rests on the
 private record names its file, whose words stay where they lie.
+
+**The word to publish.** A working that answers has no sealing, so the
+operator's word that it may be published is a line of its own in its
+`working.toml`, an unquoted date above every table, the day they said so:
+
+```toml
+publish = YYYY-MM-DD
+```
+
+Write it on that word alone, whenever they give it, then commit and push the
+file. The song's making ends, and its circle closes, with the line or
+without it. The city starts the entry from this line, and under a table, as
+in `[song]`, it would be another key.
 
 ## The working's place on the Wheel
 
@@ -234,7 +246,7 @@ for its tags. A renderer reads them in the folders the act handed it, and
 beyond them only what its own skill names. An unpublished working that
 answers is read by the song's renderer alone, and of it `entry/song.md` and
 `entry/song-crafting.md` alone: its `intent.md` can hold what the operator
-said of a wear, and its statement is that of the entry it answers.
+said of a face, and its statement is that of the entry it answers.
 Past thirty published entries, read whole the entries of this working's own
 pass and the five most recent, and of every other entry its Formulation
 and its Morphology, from that checkout.
@@ -633,8 +645,8 @@ for the separate step of writing `film-notes.md`, beside `film/`.
 8. **Gather again** after every lift and on a late return. Check the
    face against the mark again after a lift. For a film, recheck the map
    and take and preserve `[film]` and the film package name. Bring the
-   placement true by `references/placement.md`, and gather the changes by step 7. Preserve a
-   wear's stage. Regather the package when the face's name, song's title,
+   placement true by `references/placement.md`, and gather the changes by step 7. Preserve
+   the stage. Regather the package when the face's name, song's title,
    credit, lyrics, tags, or language changes.
 
 **A return to place.** For a working that answers, follow **The answering
@@ -730,23 +742,23 @@ step the folder shows it reached.
    working's `intent.md`. A face drawn by an earlier way of reducing keeps
    its own figure in its own entry; the song's mark is always the letter
    wheel's.
-2. **Read the record of the wear,** by *What the wear showed*, and where
-   it holds nothing, say so to the operator in its one line. Keep what they
-   say of that wear in `intent.md`, in their words, under its own heading,
-   `## What the operator said of the wear`, so that a song that waits is
+2. **Read what the operator has said of the face,** by *A song that answers
+   a closed face*. Keep what they say of it as they ask in `intent.md`, in
+   their words, under its own heading,
+   `## What the operator said of the face`, so that a song that waits is
    taken up from it.
 3. **Start the song's renderer** alone, with what a build hands it, and
    with it: that the working answers, and which face; the absolute path of
-   the answered working's folder and of each file there that the record of
-   the wear is read from, since a renderer cannot list a folder; the
-   address of that face's published entry; and what the operator said of
-   the wear, as they said it. Tell it too that the song's title will name
+   the answered working's folder and of each file there that step 2 read,
+   since a renderer cannot list a folder; the address of that face's
+   published entry; and what the operator said of the face as they asked,
+   in their words. Tell it too that the song's title will name
    the working. It checks Suno, works the mark again, and a difference on
    the mark is settled as in a build.
 4. **Check the song before its cast,** as a build does. The renderer
    returns the title and YouTube's tags with the rule and the lyric. Two
    checks join the rule's:
-   - *The privacy of the wear.* Hold the lyric, the title, YouTube's tags,
+   - *Privacy.* Hold the lyric, the title, YouTube's tags,
      and the text of every notch of the ladder in `song-notes.md` against
      all that stays private: the folder's record and what the operator said.
      A name, an occasion, or a phrase of it goes back to the renderer by its
@@ -779,9 +791,8 @@ each of these that is due, and leave what already stands.
   as in a build; an answering song needs no additional rendering. A row in
   which the kept recording departs from its rule is the song's reservation, and the
   gathering goes on with it.
-- **The privacy of the wear, again.** Read the record of the wear where
-  this circle has yet to read it, with what `intent.md` keeps of the
-  operator's words. Hold `entry/song.md`,
+- **Privacy, again.** Read what step 2 reads where this circle has yet to
+  read it, with what `intent.md` keeps of the operator's words. Hold `entry/song.md`,
   `entry/song-crafting.md`, the credit, YouTube's tags as finally chosen,
   and the placement once written, against all that stays private, as in
   step 4.
@@ -804,10 +815,7 @@ each of these that is due, and leave what already stands.
   and sends the song and its lyrics to the operator's phone by its step 4.
   Give the operator the song's title, what went to their phone, any
   reservation, and the placement in full with one line on what the working
-  meets. Say in one line that this wear is the pair: the face it answers,
-  worn again with the song, for 24 hours from when they begin, and what
-  they notice of the song and of the two together is this working's (the
-  operator's decision of 23 December 2026).
+  meets.
 - **A new cast** is the operator's word alone. The gathering that finds its
   song kept replaces `[song]` whole and sends that song, as the first was
   sent.
@@ -854,9 +862,9 @@ Each renderer alone loads its own skill and takes up `palate` at the
 point that skill directs. Each rendering is written in the context that
 has held that rendering alone.
 
-## Read the wear back
+## A reading
 
-Performed when the operator brings something from the wear and asks what it
+Performed when the operator brings something they noticed and asks what it
 is. What a working does surfaces symbolically, through ordinary images and
 impulses, and wants translating.
 

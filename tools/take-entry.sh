@@ -6,7 +6,8 @@
 # casting's by its place among the station's castings as well, as separation-2.
 # Which station and which Thread number a working has are in its working.toml
 # alone: a slug may itself end in a hyphen and a word. A working that answers
-# a face takes its station from that face, so it need give none.
+# a face takes its station from that face, so it need give none. It has no
+# sealing, so it gives the day of the operator's word to publish it instead.
 set -eu
 LC_ALL=C
 export LC_ALL
@@ -47,9 +48,13 @@ git sparse-checkout set "/workings/$working/working.toml" \
 git checkout --quiet
 test -f "workings/$working/working.toml" || {
   echo "take-entry: no working.toml for $working" >&2; exit 1; }
-station='station[[:space:]]*=[[:space:]]*"[a-z0-9-]+"'
-if grep -Eq '^[[:space:]]*answers[[:space:]]*=' "workings/$working/working.toml"; then station=; fi
-for field in ${station:+"$station"} 'thread[[:space:]]*=[[:space:]]*[1-9][0-9]*'; do
-  grep -Eq "^[[:space:]]*$field[[:space:]]*(#.*)?\$" "workings/$working/working.toml" || {
-    echo "take-entry: $working's working.toml gives no ${field%%[*}" >&2; exit 1; }
+# A key below a table's header is that table's, so the fields are read above it.
+top=$(sed '/^[[:space:]]*\[/,$d' "workings/$working/working.toml")
+word='station[[:space:]]*=[[:space:]]*"[a-z0-9-]+"'
+if printf '%s\n' "$top" | grep -Eq '^[[:space:]]*answers[[:space:]]*='; then
+  word='publish[[:space:]]*=[[:space:]]*[0-9]{4}-[0-9]{2}-[0-9]{2}'
+fi
+for field in "$word" 'thread[[:space:]]*=[[:space:]]*[1-9][0-9]*'; do
+  printf '%s\n' "$top" | grep -Eq "^[[:space:]]*$field[[:space:]]*(#.*)?\$" || {
+    echo "take-entry: $working's working.toml gives no ${field%%[*} above its tables" >&2; exit 1; }
 done

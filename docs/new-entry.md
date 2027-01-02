@@ -12,10 +12,9 @@ joins the two, checks them against each other, and publishes the result.
 
 The operator runs `seal` on Oreb, the maintainer's side computer. The
 command copies the face's code off the watch and sends it to Babbie,
-the maintainer's main computer. The sealing ends the wear, and it is also
-the operator's word to publish. Once the city (the sessions Gas City runs
-on Babbie) sees it and a close of the public Field Notes, it starts the
-entry hand, the session for that entry. The hand keeps the face, checks
+the maintainer's main computer. The sealing is the operator's word to
+publish. Once the city (the sessions Gas City runs on Babbie) sees it, it
+starts the entry hand, the session for that entry. The hand keeps the face, checks
 the finished entry, and carries it to publication. A fix found afterward
 is made as a quick revision. This is the operator's decision of
 27 November 2026: they reviewed a preview while the site was unpublished
@@ -30,10 +29,12 @@ its entry's routine does instead.
 
 ## What holds for every entry
 
-- Finish the 24-hour wear and close the public Field Notes before
-  publication. The [intake](#2-read-the-workings-folder) checks the close
-  against the exact text. A new sealing closes the wear by the operator's
-  decision of December 25, 2026, since a second step added nothing.
+- A working is complete by what was made, and it is published on the
+  operator's word alone
+  ([ADR 0055](adr/0055-a-working-is-complete-by-what-was-made.md)). Its
+  entry has Field notes where they have said yes to the exact text, which the
+  [intake](#2-read-the-workings-folder) checks, and goes up without the
+  section otherwise. Nobody asks them for notes, and no entry waits for any.
 - Take only the working's [sparse intake](#2-read-the-workings-folder)
   and its [named MP3](#the-songs-audio). The repository's
   [public-history rules](../AGENTS.md#everything-committed-is-public)
@@ -49,9 +50,8 @@ its entry's routine does instead.
 On 17 December 2026 the operator made the archive's arrival the trigger
 for an entry. Their sealing is already their word to publish, and a
 separate carry request could be missed. The city's sweep matches the
-archive's package to its working, then reads the Field Notes close. It
-gives the hand the exact archive and casting. While no close is on record,
-the liaison hears the sealing's day and whether a draft waits.
+archive's package to its working and gives the hand the exact archive and
+casting.
 
 The working's `working.toml` gives both of its places. `station` is the
 slug of the station it was cast for, which must be a station of the Map in
@@ -73,7 +73,7 @@ folder's name: a slug may itself hold a hyphen.
 ## 2. Read the working's folder
 
 A working's folder holds private notes beside its entry, and this routine
-does not see them. Take the metadata, the Field Notes close, and the
+does not see them. Take the metadata, the Field notes close, and the
 entry draft into the session's scratch space, outside this repository.
 
 Give each intake its own private scratch directory. Keep the revision
@@ -95,13 +95,12 @@ session's disk. The clone keeps the key or sign-in that read it
 ([README](../README.md#publishing-and-the-maintainers-services)), and a
 session's `GIT_SSH_COMMAND` would take the key's place, so pull and push in
 it as `env -u GIT_SSH_COMMAND git`. Do not read `sigil-workings` any other
-way during entry work. The city's sweep reads only committed working
-metadata, the close marker, and the tree entry ID of the public Field Notes
-to decide when to start a hand.
+way during entry work.
 
 - `working.toml`: `station`, `thread`, `working`, `stage`, `face`, `tags`,
   and, where the working has a song, its `[song]` table and film record where present.
-- `field-notes.closed`: the close of the public Field Notes.
+- `field-notes.closed`, where there is one: the operator's yes to the public
+  Field notes, as the Git blob ID of the exact text.
 - `entry/`: one Markdown file for each section the operator publishes, named
   as this repository names them, and in this site's own form. `crafting.md`
   is the section the operator's craft calls Morphology, which the entry keeps
@@ -121,19 +120,16 @@ file fails its shape, as a file of `summary`, `concepts`, and `images`
 does, use the fallback in step 5 and report it in step 10. A fault in a
 string's text goes to step 5 for repair in place.
 
-Run the Field Notes check against the sparse copy, from this repository:
+Ask whether the entry has Field notes, from this repository:
 
 ```sh
 sh tools/check-field-notes-close.sh "$scratch/draft/$w" || exit 1
 ```
 
-The check compares the close to the Git blob ID of the public Field
-Notes, or verifies a close of `none` with no public section. The
-operator's [Field Notes close](../craft/skills/field-notes/SKILL.md#the-record)
-can be `none` because observations cannot be forced (their decisions of
-December 5 and 6, 2026). An entry goes up once and complete, by their
-December 17 decision. If the close is absent or out of date, the entry
-waits and the liaison hears what it lacks. Step 9 takes a fresh intake
+It prints `with` where the [close](../craft/skills/field-notes/SKILL.md#the-record)
+names the draft's exact text, and `without` in every other case: no text, or
+one the operator has yet to say yes to. That text stays in the working's
+folder, and no word of it enters this repository. Step 9 takes a fresh intake
 before merge.
 
 ## 3. The face's code: the sealing
@@ -382,8 +378,8 @@ On a branch named for the change, take the following files from the
 working's `entry/` into `entries/<face>/`.
 
 Copy the Markdown sections defined in
-[the entry schema](site.md#an-entry) under the same filenames. Copy
-`song.md` where `[song]` and the lyric are supplied. Join
+[the entry schema](site.md#an-entry) under the same filenames, and
+`field-notes.md` only where step 2 printed `with`. Copy `song.md` where `[song]` and the lyric are supplied. Join
 `song-crafting.md` into `crafting.md` as below, and carry the line and
 claims from `entry/placement.toml` into `entry.toml`. Take placement
 candidates to step 7.
@@ -695,12 +691,13 @@ patch (the radicle skill).
 ## 9. Merge and publish
 
 Take a fresh sparse intake immediately before the merge. Verify the
-Field Notes close and the finished entry as in step 2. Run the entry check on
+finished entry as in step 2. Run the entry check on
 the fresh intake and compare its `working.toml` to the reviewed intake; a
 changed record or failed check holds the merge.
 If a gate is due, tell the liaison and hold the merge. Set `entry` to
-the entry's directory in this repository. Check the patch's Field Notes
-against the closed intake before merging its head.
+the entry's directory in this repository. The last check holds the patch's
+Field notes to the fresh intake: where the operator said yes to a text since
+the draft was taken, carry that text in by step 5 and check again.
 
 ```sh
 sh tools/take-entry.sh "$casting" "$scratch/fresh" || exit 1
@@ -715,7 +712,7 @@ git diff --cached --quiet HEAD -- "$entry/field-notes.md" || exit 1
 if test -f "$entry/field-notes.md"; then
     git cat-file -e "HEAD:$entry/field-notes.md" || exit 1
 fi
-sh tools/check-field-notes-close.sh "$scratch/draft/$w" "$entry" || exit 1
+sh tools/check-field-notes-close.sh "$scratch/fresh/$w" "$entry" || exit 1
 ```
 
 The draft taken again gives the placement that goes live. A newer placement file that keeps its shape replaces what
@@ -789,7 +786,7 @@ Check the staged list against the reviewed intake, commit the retirement,
 and `env -u GIT_SSH_COMMAND git push`. A rejected push calls for a fresh
 intake and comparison. Confirm in a fresh sparse checkout that only the
 selected paths were retired and that the stage and entry address stand. Keep
-the Field Notes close beside the working's metadata. Retire the scratch
+any Field notes close beside the working's metadata. Retire the scratch
 copies after these checks. Retirement is this routine's only write in
 `sigil-workings`.
 
@@ -820,13 +817,13 @@ Describe the missing evidence in public terms.
 
 A working whose `working.toml` holds `answers` is a song cast for a closed
 face ([site.md](site.md#a-working-that-answers-a-face)). It has no sealing:
-its routine starts on the wear's close and the operator's close of its Field
-Notes, which is their word to publish
-([ADR 0047](adr/0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md)).
+its routine starts on the operator's word to publish it, the day they gave
+it, which the circle writes in `working.toml` above every table as
+[`publish`](../craft/skills/archetypal-invocation/SKILL.md#a-song-that-answers-a-closed-face).
 Steps 1, 3, 4, and 6 do not apply. The others run as they are, except:
 
-- **Steps 2 and 9.** The entry also waits without `wear_closed` in
-  `working.toml`, since no sealing closes this wear. The draft's sections
+- **Steps 2 and 9.** `take-entry.sh` refuses the working while `publish` is
+  missing or stands under a table; tell the liaison. The draft's sections
   are `song.md`, `song-crafting.md`, `field-notes.md` where there is one,
   and `placement.toml`.
 - **Step 5.** The entry is `entries/<name>/`, and its `thread` is the one
@@ -850,6 +847,9 @@ The site keeps published entries true under
 - **An observation of a wear is guarded.** What the operator saw, felt, or
   did in a wear changes only to match the raw record, or at the operator's
   word. A session's new reading cannot change what was observed.
+- **Field notes can join later.** Where the operator says yes to a text after
+  the entry is up, take a fresh intake, have `check-field-notes-close.sh`
+  print `with`, and carry the section in as a correction of the entry.
 - **A second reader reads it before it lands:** a reader other than the
   session that wrote it, with the published text beside the new and the
   voice reference at hand.

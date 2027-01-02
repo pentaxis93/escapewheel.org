@@ -208,7 +208,7 @@ it is the tip of the fixed hand, the place of looking.
 
 ### Field notes
 
-One finding of a wear, as one paragraph of the section.
+One finding, as one paragraph of the section.
 
 ```recording
 First look at it on the wrist, honestly my stomach dropped, I thought it
