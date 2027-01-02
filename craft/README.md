@@ -82,8 +82,8 @@ Each skill has a directory under [`skills/`](skills/) in the
 The [voice reference](voice/voice.md) gives each rule of the site's
 prose with its reason and a sentence on either side of the rule. Its
 [companion](voice/voice-passages.md) sets made-up passages side by
-side at the length of an entry's sections. `site check` reads the rules
-it can test from the reference itself.
+side at the length of an entry's sections. A reading holds a text to
+them.
 
 The repository keeps the one copy of each under `craft/voice/`. Every
 skill that writes for the site reads both here. A circle reads them

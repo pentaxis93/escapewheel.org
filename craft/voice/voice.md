@@ -4,27 +4,27 @@ This file is the reference for the voice of escapewheel.org. Every text of
 the site is held to it: the pages' copy, the Wheel's own tellings, the
 glossary's definitions, and each section of each entry. So is every session
 and every skill that writes for the site, which reads it here, in the
-directory `craft/` of escapewheel.org's repository, at `craft/voice/voice.md`.
-The voice has one reference, the operator's decision of 3 December 2026.
-Its one copy is this one. The operator's decision of 9 December 2026
-supersedes their decision of 8 December that the craft was kept privately:
-the Escape Wheel is self-contained, and each published commit names the
-rules that checked it. The site earns its reader's trust by following its
-craft consistently over a long time. It serves neither this file nor its
-companion.
+directory `craft/` of escapewheel.org's repository, at
+`craft/voice/voice.md`. The voice has one reference, the operator's
+decision of 3 December 2026. Its one copy is this one. The operator's
+decision of 9 December 2026 supersedes their decision of 8 December that
+the craft was kept privately: the Escape Wheel is self-contained, and each
+published commit holds the rules its text was written by. The site earns
+its reader's trust by following its craft consistently over a long time. It
+serves neither this file nor its companion.
 
-The welcome, `site/copy/door.md`, is held to this reference, read by the
-check at its place, and open to improvement. It is the door: it speaks to
-its visitor, and there the maker speaks for themselves. Clauses 1 and 3
-give way there; every other clause holds. A change to what it says goes
-to the operator, since it speaks as them; its wording is improved like any
-text. This is the operator's decision of 7 December 2026 (00:26Z),
-superseding the hold of 6 December 2026 that used the welcome as written,
-changed words only to fit the site's form, and kept it outside review and
-the check. Reason: that hold kept a false line, insulting to readers, on
-the page after the operator objected; their thinking is to be carried,
-not their words held fixed. The reason attributed to the operator in the
-earlier record, that these were their own words, was not given by them.
+The welcome, `site/copy/door.md`, is held to this reference, and open to
+improvement. It is the door: it speaks to its visitor, and there the maker
+speaks for themselves. Clauses 1 and 3 give way there; every other clause
+holds. A change to what it says goes to the operator, since it speaks as
+them; its wording is improved like any text. This is the operator's
+decision of 7 December 2026 (00:26Z), superseding the hold of 6 December
+2026 that used the welcome as written, changed words only to fit the site's
+form, and kept it outside review. Reason: that hold kept a false line,
+insulting to readers, on the page after the operator objected; their
+thinking is to be carried, not their words held fixed. The reason
+attributed to the operator in the earlier record, that these were their own
+words, was not given by them.
 
 A clause gives its rule, its reason with the date of the decision behind
 it, one example that passes, and one that fails. An example is drawn from
@@ -79,7 +79,7 @@ subject.
 
 "I" stands in the Field notes, for what the observer made of a thing, felt,
 or missed, and in a Reflection as a witness. A choice of form, in the face or the
-song, is told with the form as its subject. *Checked in part: by section.*
+song, is told with the form as its subject.
 
 - Reason: the observer's own experience is recorded where it is the
   record, and only there; a Reflection keeps the witness's "I" alone. The
@@ -206,8 +206,7 @@ testimony.
 
 Each thing is described at its own size, in plain or comparative degree;
 the text keeps the reader's pace, reports what is and what has been, and
-closes each sentence in a level voice. Warmth comes from what is shown. *Checked in part: the exclamation
-mark.*
+closes each sentence in a level voice. Warmth comes from what is shown.
 
 - Reason: promotion claims an effect, which clause 4 already settles, and
   a name or a link larger than its thought promotes as praise does, by the
@@ -594,112 +593,10 @@ station's notes may grow at a later casting.
 - Passes: Azimuth: "What I found with Azimuth was an absence of constraint
   rather than anything present."
 
-## What the check holds
+## How a text is held to it
 
-escapewheel.org's `site check` holds what a machine can enumerate, and
-nothing else. Its program is public and holds no rule: it reads the rules
-and the cases below from `craft/voice/voice.md` in the tree it checks.
-`site publish` reads the reference from the commit it publishes. Both
-refuse to proceed without it.
-
-It reads every text a page shows, where it is written: the pages' copy,
-including the welcome at the door, the Wheel's tellings, its domains' lines
-and themes, each pass's name, tradition, text, and operations, each
-station's line, caption, and account, its layers, the faces set apart, the
-site's description and summary, the facets' notes, each glossary term's
-definition, each lens's line, each claim of a term or a destination, each
-gap's candidate, and each section of each entry that a page shows, which
-leaves out the Morphology. It reads a song's credit and style as site prose,
-and its title at a place of its own, where only the rules that name that
-place hold. The lyrics pass unread.
-
-It also reads the companion's passages: each fenced block of
-`craft/voice/voice-passages.md` that is labeled with a section's name, as that
-section's text in an entry. A block labeled `fails` or `recording` is
-passed over.
-
-It reads text as the page shows it: a link's label and never its address,
-and neither code nor a block quote. Words between double quotation marks
-are quoted and passed over. A single mark opens a quotation only where no
-letter or digit stands before it, and closes one only where none stands
-after it, so that a possessive is no quotation. One limit follows: inside
-a single quotation a plural possessive closes it, so a quotation that
-holds one is set in double marks.
-
-It refuses two things:
-
-- a first-person singular pronoun or its contraction, outside the door, a
-  song's title, and an entry's Field notes and Reflections (clause 3);
-- an exclamation mark, anywhere (clause 12).
-
-The block below gives them to the check, one rule to a line: the clause's
-number, a bar, the places where it holds (`door`, `witness` for an entry's
-Field notes and Reflections, `title` for a song's title, and `elsewhere`),
-a bar, and the words and marks it refuses. A word with an apostrophe is matched whole; a word with
-a capital, exactly; any other word in lowercase, with an initial capital,
-or in capitals, before any apostrophe, so that a contraction is matched by
-its pronoun. A mark is one character, refused wherever it stands outside a
-quotation. A word is refused by the first rule, in this order, that holds
-at its place and names it.
-
-```rules
-3  | elsewhere              | I me my mine myself
-12 | door witness elsewhere title | !
-```
-
-It takes for something else the words of a statement set in capitals, as
-THIS MY WISH; a capital standing among letters set apart by spaces or
-commas, as a reduction lists them and as a name is spelled out; a capital
-beside its letter-wheel position, as I 8; a Roman numeral in a citation
-and after "Quarter"; and "(i)".
-
-Clauses 3 and 12 are checked in part. An instruction,
-a maker's "I" in a Reflection, a superlative, a name or a link larger
-than its thought, and every clause not listed
-here are held by the examples and by a reader. The check does not judge
-tone, and it cannot tell a witness's "I" from a maker's.
-
-The cases below are the check's own test: it reads this block and the
-block of rules and no other part of this file, and must judge every case
-as it is marked. A case is a
-mark, a bar, and a line of text. The mark is `pass`, or `refuse` with the
-clause's number; `witness` after it sets the case in an entry's Field notes
-or Reflections, `door` sets it at the door, and `title` in a song's title.
-Without any of these it stands elsewhere. A rule of the check is changed here, in the block of
-rules, with its cases.
-
-```cases
-pass              | Installation gives the route to a watch of one's own.
-pass              | A working names one state in a single verbless line: *THIS MY WISH*, then the state.
-pass              | Statement of intent: THIS MY WISH A BANISHING DEEP AND TRUE.
-pass              | Its clauses are THIS MY WISH, FIVE SHEATHS, and ONE BELL.
-refuse 3          | It is MY wish.
-refuse 3          | I chose copper for the hands.
-pass witness      | I chose copper for the hands.
-refuse 3          | I
-refuse 3          | The coincidence stood out to me as a synchronicity.
-pass witness      | The coincidence stood out to me as a synchronicity.
-refuse 3          | The palette carries my own habit.
-refuse 3          | I'm drawn to the ivory chapter ring.
-pass              | Clauses: THIS MY WISH (T H I S M Y W, 7) · A BANISHING (A B N I S H G, 7).
-pass              | The mark: T 19 · H 7 · I 8 · S 18 · M 12 · Y 24 · W 22.
-pass              | The wish: T 19 · H 7 · E 4 · S 18 · R 17 · N 13 · G 6 · O 14 · F 5 · A 0 · I 8.
-refuse 3          | I 9 chose copper for the hands.
-pass              | The set holds 4 vowels (I, A, E, U).
-pass              | It holds all five English vowels (A, E, O, and I).
-pass              | The core payload spans ten consonants and four vowels (A, E, O, and I).
-pass              | The magician vibrates I H V H, A D N I, A H I H, and A G L A.
-pass              | Quarter I
-pass              | The ritual is given in *Liber O* (*The Equinox* I:2, 1909).
-pass              | The four are named there ([*The Sublime Attitudes*](https://example.org/), Introduction, I).
-pass              | The transform is defined in §1.14(i) of its source.
-refuse 12         | The face is live!
-refuse 12         | !
-pass              | The source's own line reads "Behold!" and no more.
-refuse 12 witness | The glow came back!
-pass door         | I read it the other way around.
-refuse 12 door    | The face is live!
-pass title        | The Tide at My Door
-refuse 12 title   | Over the Top!
-refuse 3          | A waltz for my reed organ.
-```
+A reading holds a text to this reference, clause by clause, with the
+companion beside it. No program checks the voice: this is the liaison's
+decision of 24 December 2026. escapewheel.org's `site check` holds each
+quotation to a source beside it, as that repository's `docs/site.md` gives
+under "Quotations".
