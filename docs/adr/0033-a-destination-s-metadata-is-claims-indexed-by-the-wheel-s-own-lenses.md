@@ -4,7 +4,9 @@ Date: 2026-12-16
 
 ## Status
 
-Accepted, amended 2026-12-16 and 2026-12-26.
+Accepted, amended 2026-12-16, 2026-12-26, and 2027-01-02.
+
+Amended 2027-01-02: a station is described by its compact phrase alone. See [the amendment](#amendment-of-2027-01-02).
 
 Amended 2026-12-26 by [ADR 0035](0035-passes-follow-their-traditions-native-sequence-across-three-tracks.md#amendment-of-2026-12-26): no station has a track.
 
@@ -148,3 +150,14 @@ while the site asserts nothing about whether they agree.
   redirects, and moved-fragment bookmarks are unchanged. A split, and a
   term added to ground a lens, change prose links as any glossary pass
   does, and each one's patch names the pages.
+
+## Amendment of 2027-01-02
+
+The operator decided on 1 January 2027 that the search description and the
+shared-link description of Strength's page say only the station's short line,
+as Banishing's do, and on 2 January that its card and its line of `llms.txt`
+do too. Reason (the design's own): only three stations held a claim that could
+follow their line, and one rule for every station is plainer than an exception
+for one. So no lead claim follows a station's compact phrase in any of these
+places. Its claims still give its card the touchstones, and its page the
+concepts and lenses that join it to others.

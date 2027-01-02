@@ -22,7 +22,7 @@
 
 - [Stations](https://wheel.example.org/wheel/stations/index.md): The Wheel's stations in sequence.
 - [№ 0 Banishing](https://wheel.example.org/wheel/stations/banishing/index.md): A made-up line.
-- [№ 3 Prāṇa](https://wheel.example.org/wheel/stations/prana/index.md): A caption for Prāṇa. A door that is open lets in whoever comes.
+- [№ 3 Prāṇa](https://wheel.example.org/wheel/stations/prana/index.md): A caption for Prāṇa.
 
 ## Entries
 

@@ -222,7 +222,7 @@ fn told(site: &Site, kind: Kind, name: &str, mixed: bool) -> Told {
                 told.theme = Some(part.theme.clone());
                 // A compact phrase that only repeats the theme is left out.
                 let compact = Some(page.compact.as_str()).filter(|line| *line != part.theme);
-                told.body = compose(compact.unwrap_or_default(), page.lead());
+                told.body = compose(compact.unwrap_or_default(), page.lead.as_deref());
                 let mut shown = vec![page.title.as_str()];
                 shown.extend(part.seeds.iter().map(|seed| seed.name.as_str()));
                 let holds = if part.seeds.is_empty() {

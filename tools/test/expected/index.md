@@ -50,7 +50,7 @@ Some prose between the rows, with a link to [the method](/method/index.md).
 
 - № 3 · Pass 1\
   [Prāṇa](/wheel/stations/prana/index.md)\
-  A caption for Prāṇa. A door that is open lets in whoever comes.\
+  A caption for Prāṇa.\
   Clearing\
   1 face · Cupel
 - № 0 · The apex\

@@ -44,8 +44,8 @@ earlier songs. Within a row, spellings such as `quarter:east` and
 `domain:east` identify the same destination and count as a duplicate.
 
 The earlier songs and the curated rows use the same cards. Each card
-gives the destination's title, link, and body: its compact phrase and then
-its lead claim where it has one, composed as
+gives the destination's title, link, and body: its compact phrase and then,
+for any but a station, its lead claim where it has one, composed as
 [Destination metadata](#destination-metadata) gives. A domain shows its
 theme once, leaving out a compact phrase that only repeats it, and gives
 its seeds, or its station and published-face counts when it has none.
@@ -859,9 +859,12 @@ Nothing computed is stored. Each check and render reads it from the claims:
   `figures` claims. A lens on a `sets-aside` claim joins the destination to
   nothing.
 
-The description of a station, a domain, or an essay, the body of every card,
-and every listing in `llms.txt` are the compact phrase followed by the lead
-claim, or the compact phrase alone. The two are joined by one space, with a
+The description of a domain or an essay, the body of its card or a working's,
+and the listing of each in `llms.txt` are the compact phrase followed by the
+lead claim, or the compact phrase alone. A station's are its compact phrase
+alone, whatever it claims
+([ADR 0033](adr/0033-a-destination-s-metadata-is-claims-indexed-by-the-wheel-s-own-lenses.md#amendment-of-2027-01-02)).
+The two are joined by one space, with a
 full stop supplied where the compact phrase closes on no full stop,
 question mark, or quotation mark. A working's page description uses its
 station's introduction or, for a face with no station, the `line` from its
