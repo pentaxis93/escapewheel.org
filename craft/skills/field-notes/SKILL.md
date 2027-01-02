@@ -20,7 +20,7 @@ the state of its public text.
 | `entry/field-notes.md` | `field-notes.closed` | The state | The act |
 | --- | --- | --- | --- |
 | absent | whatever it holds | No text waits | [write](#write), then [show](#the-showing) |
-| stands | its blob ID | Closed by their yes to that exact text | say so in one line and leave it |
+| stands | its blob ID | Closed by their yes to that exact text | say so in one line and leave it, or, where they have said more since, [write](#write) it again |
 | stands | absent, or anything else | A draft waits for the operator's yes | [show](#the-showing) it as it stands |
 
 Every act here first puts [their words on file](#their-words-on-file). A draft

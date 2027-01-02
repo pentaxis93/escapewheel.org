@@ -428,7 +428,8 @@ Read the copied prose against the voice reference (`craft/voice/voice.md`),
 clause by clause, with its companion (`craft/voice/voice-passages.md`)
 beside it. A sentence that fails that reading is left out, or rewritten
 without the failure where it also carries the working's own content, and
-reported under section 10.
+reported under section 10. The Field notes stand in the exact words the
+operator said yes to, and a failure there is reported alone.
 
 `entry.toml` takes `thread`, `name`, `face`, the day `published`, and
 `tags` from `working.toml`, in its order, and `[song]` as above, which
@@ -685,8 +686,15 @@ section for those faces and follow the entry's head link back there
 ([site.md](site.md#a-face-with-no-station)). Where its station holds a
 chord, read the chord on the entry's page and on the pages of its station's
 other faces: every face of the station there, in casting order, at one size,
-and the page's own face no link. Commit, push the branch, and open the
-patch (the radicle skill).
+and the page's own face no link.
+
+A pushed branch is public for good, so first hold the entry's Field notes to
+the operator's yes, with `entry` as its directory here. Then commit, push the
+branch, and open the patch (the radicle skill).
+
+```sh
+sh tools/check-field-notes-close.sh "$scratch/draft/$w" "$entry" || exit 1
+```
 
 ## 9. Merge and publish
 
@@ -763,7 +771,9 @@ git diff --cached --quiet HEAD -- "$w/working.toml" "$w/field-notes.closed" "$w/
 If a check stops, repeat step 2 on the new state and compare the files
 with canonical `main` before selecting anything. If the placement has
 been amended since intake, carry it as a revision that enriches the
-entry and corrects nothing before retiring the draft.
+entry and corrects nothing before retiring the draft. Field notes closed
+since intake join the entry by
+[the correction's rule](#correcting-a-published-entry) first too.
 
 Once verified, retire every reviewed path taken from `$w/entry/`.
 Name each path in `git rm`, such as `git rm -- "$w/entry/function.md"`
@@ -848,7 +858,7 @@ The site keeps published entries true under
   changes only to match the raw record, or at the operator's word. A
   session's new reading cannot change what was observed.
 - **Field notes can join later.** Where the operator says yes to a text after
-  the entry is up, take a fresh intake, have `check-field-notes-close.sh`
+  the merge, take a fresh intake, have `check-field-notes-close.sh`
   print `with`, and carry the section in as a correction of the entry.
 - **A second reader reads it before it lands:** a reader other than the
   session that wrote it, with the published text beside the new and the
@@ -887,4 +897,6 @@ The site keeps published entries true under
   have a new `<updated>`. Any other difference in those fields stops the
   publication: tell the liaison what differs.
 
-Then check, patch, merge, and publish as steps 8 and 9 give them.
+Then check, patch, merge, and publish as steps 8 and 9 give them. Their
+intakes and Field notes checks are for a draft, so of the corrections only
+Field notes that join later take them.
