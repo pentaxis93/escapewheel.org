@@ -93,9 +93,21 @@ twelve gates of George Ripley's *The Compound of Alchymy*.
 - [*Lexicon Alchemiae*](/library/ruland-lexicon-alchemiae/), by Martin Ruland,
   printed in Frankfurt, 1612. The library holds eleven of its entries in the
   Wheel's own English, with the Latin and German beneath. The accounts of
-  Calcination, Dissolution, and Separation rest on them, as do three terms of
-  the glossary: [Athanor](/glossary/#athanor), [Cupel](/glossary/#cupel), and
-  [Solve](/glossary/#solve).
+  Calcination, Dissolution, and Separation rest on them:
+  [*Calcinatio*](/library/ruland-lexicon-alchemiae/#calcinatio),
+  [*Balneum maris*](/library/ruland-lexicon-alchemiae/#balneum-maris), and, for Separation,
+  [*Segregatio*](/library/ruland-lexicon-alchemiae/#segregatio) and
+  [*Separatio elementorum*](/library/ruland-lexicon-alchemiae/#separatio-elementorum). Four terms of the
+  glossary draw on them too. [Athanor](/glossary/#athanor) draws on
+  [*Athanor*](/library/ruland-lexicon-alchemiae/#athanor); [Cupel](/glossary/#cupel) on
+  [*Catillus cinereus*](/library/ruland-lexicon-alchemiae/#catillus-cinereus),
+  [*Crucibulum*](/library/ruland-lexicon-alchemiae/#crucibulum),
+  [*Liquefactio*](/library/ruland-lexicon-alchemiae/#liquefactio), and
+  [*Fulmen*](/library/ruland-lexicon-alchemiae/#fulmen); [Separatio](/glossary/#separatio) on
+  *Segregatio* and *Separatio elementorum*; and [Solve](/glossary/#solve) on
+  those two, on *Calcinatio* and *Balneum maris*, and on
+  [*Coadunatio*](/library/ruland-lexicon-alchemiae/#coadunatio) and
+  [*Solutio*](/library/ruland-lexicon-alchemiae/#solutio).
 
 The glossary's [Vessel](/glossary/#vessel) rests on the entries Convert and
 Vase in the Supplement to *A Lexicon of Alchemy*, Arthur Edward Waite's edition
