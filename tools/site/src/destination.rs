@@ -16,11 +16,9 @@ pub type Destinations = BTreeMap<String, Destination>;
 
 #[derive(Debug)]
 pub struct Destination {
+    pub kind: Kind,
     pub title: String,
     pub compact: String,
-    /// What is said of it after that, the text of its lead claim. A station
-    /// has none, since its compact phrase alone describes it.
-    pub lead: Option<String>,
     /// Its claims, in the order they are written.
     pub claims: Vec<Claim>,
 }
@@ -93,17 +91,22 @@ impl Destination {
         claims.any(|claim| claim.lenses.iter().any(|lens| lens == id))
     }
 
+    /// The text of its first claim that is more than a touchstone. A station
+    /// has none, since its compact phrase alone describes it.
+    #[must_use]
+    pub fn lead(&self) -> Option<&str> {
+        if self.kind == Kind::Station {
+            return None;
+        }
+        let claim = self.claims.iter().find(|c| c.stance != Stance::Figures)?;
+        Some(&claim.text)
+    }
+
     /// Its compact phrase and its lead.
     #[must_use]
     pub fn description(&self) -> String {
-        compose(&self.compact, self.lead.as_deref())
+        compose(&self.compact, self.lead())
     }
-}
-
-/// The text of the first of `claims` that is more than a touchstone.
-fn lead(claims: &[Claim]) -> Option<String> {
-    let lead = claims.iter().find(|c| c.stance != Stance::Figures);
-    lead.map(|claim| claim.text.clone())
 }
 
 /// Every page that can be named, its claims held to `known`.
@@ -115,11 +118,11 @@ pub fn load(
     known: &Known,
 ) -> Destinations {
     let mut pages = Destinations::new();
-    let mut add = |path: String, title: &str, compact: &str, lead, claims: &[Claim]| {
+    let mut add = |kind, path: String, title: &str, compact: &str, claims: &[Claim]| {
         let page = Destination {
+            kind,
             title: title.to_owned(),
             compact: compact.to_owned(),
-            lead,
             claims: claims.to_owned(),
         };
         pages.insert(path, page);
@@ -128,10 +131,10 @@ pub fn load(
         let at = part.file();
         known.check(tree, &at, &part.claims, false);
         add(
+            Kind::Domain,
             part.path(),
             &part.name,
             part.line.as_ref().unwrap_or(&part.theme),
-            lead(&part.claims),
             &part.claims,
         );
         for pass in &part.passes {
@@ -148,10 +151,10 @@ pub fn load(
             known.check(tree, &at, &station.claims, false);
             if let Some(path) = station.page() {
                 add(
+                    Kind::Station,
                     path,
                     &station.name,
                     station.compact(),
-                    None,
                     &station.claims,
                 );
             }
@@ -160,10 +163,10 @@ pub fn load(
     for entry in entries {
         known.check(tree, &entry.file(), &entry.claims, true);
         add(
+            Kind::Working,
             entry.path(),
             &entry.name,
             &entry.line,
-            lead(&entry.claims),
             &entry.claims,
         );
     }
@@ -172,10 +175,10 @@ pub fn load(
         tree.line(format_args!("{at}: line"), &essay.line, None);
         known.check(tree, &at, &essay.claims, false);
         add(
+            Kind::Philosophy,
             essay.path(),
             &essay.title,
             &essay.line,
-            lead(&essay.claims),
             &essay.claims,
         );
     }

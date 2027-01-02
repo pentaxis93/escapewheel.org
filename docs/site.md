@@ -861,12 +861,12 @@ Nothing computed is stored. Each check and render reads it from the claims:
 
 The description of a domain or an essay, the body of its card or a working's,
 and the listing of each in `llms.txt` are the compact phrase followed by the
-lead claim, or the compact phrase alone. A station's are its compact phrase
-alone, whatever it claims
+lead claim, or the compact phrase alone. The two are joined by one space,
+with a full stop supplied where the compact phrase closes on no full stop,
+question mark, or quotation mark. A station's are its compact phrase alone,
+whatever it claims
 ([ADR 0033](adr/0033-a-destination-s-metadata-is-claims-indexed-by-the-wheel-s-own-lenses.md#amendment-of-2027-01-02)).
-The two are joined by one space, with a
-full stop supplied where the compact phrase closes on no full stop,
-question mark, or quotation mark. A working's page description uses its
+A working's page description uses its
 station's introduction or, for a face with no station, the `line` from its
 `apart.toml` record. Page subtitles use compact phrases, and the station
 ledger keeps its own `line`. A claim makes no glossary link. A station
