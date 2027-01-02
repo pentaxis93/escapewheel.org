@@ -9,8 +9,8 @@ lines.
 In ordinary speech a wish is a hope, and what is hoped for is somewhere
 else. A wish of the Wheel is a magical command. It rests on the Wheel's
 [nondual view](/philosophy/magic-as-technique/one-mind/), that nothing
-separates a person from the universe, or from God. In *The Book of
-Pleasure* Spare writes, "I have not yet seen a man who is not God
+separates a person from the universe, or from God. In [*The Book of
+Pleasure*](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html#:~:text=I%20have%20not%20yet%20seen%20a%20man) Spare writes, "I have not yet seen a man who is not God
 already". Nothing has to be asked for, then, and nothing has to arrive.
 The wish says what is so.
 
@@ -22,7 +22,7 @@ moves. In the last harmonic nothing moves, and the wish is a bare state
 or act.
 
 A verb belongs in a wish when it is the archetype itself at work. A verb
-that sets the archetype at a distance stays out. Spare's own example reads
+that sets the archetype at a distance stays out. Spare's [own example](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html#:~:text=This%20my%20wish%20to%20obtain) reads
 "This my wish to obtain the strength of a tiger"; the Wheel's wish is
 *THE STRENGTH OF A TIGER*.
 

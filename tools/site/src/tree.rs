@@ -209,6 +209,22 @@ impl<'a> Tree<'a> {
     pub fn markdown(&mut self, at: impl Display, text: &str) {
         self.take(at, markdown::render(text));
     }
+
+    /// Holds `text` to that, and each quotation in it to a source beside it.
+    pub fn prose(&mut self, at: impl Display, text: &str) {
+        self.markdown(&at, text);
+        self.sourced(at, text);
+    }
+
+    /// Holds each quotation in `text` to a source beside it.
+    pub fn sourced(&mut self, at: impl Display, text: &str) {
+        for quotation in markdown::unsourced(text) {
+            self.refuse(
+                &at,
+                format!("no source stands beside its quotation \"{quotation}\""),
+            );
+        }
+    }
 }
 
 /// Whether Markdown reads `text` as one paragraph of these words alone.

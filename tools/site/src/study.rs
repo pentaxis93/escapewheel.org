@@ -129,6 +129,7 @@ pub fn load(tree: &mut Tree, parts: &[Part]) -> Vec<Study> {
         study.about = about.cloned().collect();
         let assets = study.assets();
         let text = std::mem::take(&mut study.text);
+        tree.sourced(&at, &text);
         if let Some(events) = tree.take(&at, markdown::research(&text)) {
             let title = |event: &Event| {
                 matches!(
@@ -149,6 +150,7 @@ pub fn load(tree: &mut Tree, parts: &[Part]) -> Vec<Study> {
             let offered = evidence(tree, &at, &assets, &events);
             for correction in &mut study.corrections {
                 let at = format!("{at}: changed");
+                tree.sourced(&at, &correction.changed);
                 let changed = tree.take(&at, markdown::inline(&correction.changed));
                 let changed = changed.unwrap_or_default();
                 if !evidence(tree, &at, &assets, &changed).is_subset(&offered) {

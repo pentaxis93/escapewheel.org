@@ -18,7 +18,6 @@ use crate::radicle::Radicle;
 use crate::redirects::Withdrawn;
 use crate::render::{self, Cards, Mode};
 use crate::song::{self, Curl, Served};
-use crate::voiced;
 
 /// Where and how to publish.
 pub struct Options {
@@ -339,7 +338,6 @@ fn render(
             .map_err(|e| one(format!("tools/frames/node_modules: {e}")))?;
     }
     let sources = check::check(&source).map_err(Problems)?;
-    voiced::check(&source, &sources).map_err(Problems)?;
     let site = dir.join("site");
     render::render(&source, &sources, &site, Mode::Publication(cards)).map_err(Problems)?;
     if let Some(parent) = parent {

@@ -10,7 +10,7 @@ What one station hands on, the next takes up.
 
 # An essay {#an-essay}
 
-> Stay, said the made-up maker.
+> Stay, said the made-up maker (*Made Book* 1.2).
 
 A made-up essay on the zero point.
 

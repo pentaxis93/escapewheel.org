@@ -5,7 +5,7 @@ use std::path::Path;
 
 use crate::claim::Known;
 use crate::copy::{self, Copy, Offer};
-use crate::destination::{self, Destinations, Gap};
+use crate::destination::{self, Destinations};
 use crate::door::{self, Welcome};
 use crate::entry::{self, Entry};
 use crate::face;
@@ -45,7 +45,6 @@ pub struct Checked {
     pub lenses: Lenses,
     pub terms: Vec<Term>,
     pub destinations: Destinations,
-    pub gaps: Vec<Gap>,
     pub redirects: Redirects,
     pub library: Library,
     pub insights: Vec<Insight>,
@@ -76,6 +75,7 @@ fn read(tree: &mut Tree) -> Option<Checked> {
         lenses: &lenses,
     };
     let destinations = destination::load(tree, &parts, &entries, &philosophy.essays, &known);
+    destination::gaps(tree, &destinations);
     lens::watch(tree, &lenses, &destinations);
     let welcome = door::load(tree);
     if let Some(welcome) = &welcome {
@@ -86,7 +86,6 @@ fn read(tree: &mut Tree) -> Option<Checked> {
         dedication: copy::dedication(tree),
         layers: wheel::layers(tree),
         words: Words::load(tree, &entries),
-        gaps: destination::gaps(tree, &destinations),
         redirects: redirects::load(tree, &parts, &destinations),
         library: library::load(tree),
         insights: insight::load(tree, &parts, &entries),

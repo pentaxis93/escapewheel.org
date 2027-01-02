@@ -152,7 +152,7 @@ pub fn load(tree: &mut Tree) -> Philosophy {
 }
 
 fn copied(tree: &mut Tree, at: &str, text: &str) {
-    tree.markdown(at, text);
+    tree.prose(at, text);
     tree.take(at, opening(&markdown::named(text)));
 }
 

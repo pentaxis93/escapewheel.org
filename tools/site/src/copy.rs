@@ -36,18 +36,6 @@ pub fn load(tree: &mut Tree) -> Copy {
             copy.insert(name, text);
         }
     }
-    // Its one quotation, as it was checked against its source on 2026-12-02.
-    let quoted = "A prayer wheel blesses all the insects on the ground and in the area, besides all the people who turn it.";
-    if copy
-        .get("approaches")
-        .is_some_and(|text| markdown::quotes(text) != [quoted])
-    {
-        let source = "https://www.lamayeshe.com/advice/benefits-prayer-wheels";
-        let why = format!(
-            "its quotation is not the sentence checked: read {source} again, and change the check with the copy"
-        );
-        tree.refuse(path("approaches"), why);
-    }
     copy
 }
 
@@ -74,12 +62,13 @@ pub fn dedication(tree: &mut Tree) -> Option<String> {
         let why = "a dedication is one paragraph, with no heading and no link";
         tree.refuse(path("dedication"), why);
     }
+    tree.sourced(path("dedication"), &text);
     Some(text)
 }
 
 /// Holds copy to what stands under a title that its page sets.
 fn titled(tree: &mut Tree, name: &str, title: &str, text: &str) {
-    tree.markdown(path(name), text);
+    tree.prose(path(name), text);
     if text.trim().is_empty() {
         tree.refuse(path(name), "it is empty");
     }

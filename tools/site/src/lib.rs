@@ -36,8 +36,6 @@ pub mod study;
 mod tags;
 pub mod text;
 pub mod tree;
-pub mod voice;
-pub mod voiced;
 pub mod wheel;
 
 /// Problems found, one line each.

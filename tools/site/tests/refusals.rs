@@ -54,7 +54,17 @@ const ROWS: &[Row] = &[
     ("site/copy/install.md", "zero point", "[zero point](javascript:one)", "site/copy/install.md"),
     ("site/copy/dedication.md", "For", "# For", "one paragraph"),
     ("site/copy/dedication.md", "*tests*", "[tests](/method/)", "one paragraph"),
-    (APPROACHES, "blesses all", "blesses most of", "its quotation is not the sentence checked"),
+    // A quotation with no source beside it.
+    (APPROACHES, "(https://www.lamayeshe.com/advice/benefits-prayer-wheels)", "", "no source stands beside its quotation \"A prayer wheel"),
+    ("site/copy/method.md", "## The rule", "## The rule\n\nOne says, \"One two three four five six seven eight.\"\n\n## More", "no source stands beside its quotation \"One two"),
+    ("site/copy/library.md", "", "> Unsourced.\n", "no source stands beside its quotation \"Unsourced.\""),
+    ("site/copy/dedication.md", "For", "“One two three four five six seven eight.” For", "no source stands beside its quotation \"One two"),
+    (DOOR, "## More workings", "## Said\n\n> Unsourced.\n\n## More workings", "no source stands beside its quotation \"Unsourced.\""),
+    (ESSAYS, " (*Made Book* 1.2)", "", "no source stands beside its quotation \"Stay,"),
+    (HUB, "[its telling](/method/) is made up.", "its telling says: “One two three four five six seven eight.”", "no source stands beside its quotation \"One two"),
+    ("site/studies/lamp-oil.toml", "The oil was corrected.", "It said 'one'. “One two three four five six seven eight.”", "changed: no source stands beside its quotation"),
+    (STUDY, "## What could", "## Said\n\n> Unsourced.\n\n## What could", "no source stands beside its quotation \"Unsourced.\""),
+    ("entries/salt-and-void/formulation.md", "Its derivation", "> Unsourced.\n\nIts derivation", "no source stands beside its quotation \"Unsourced.\""),
     // The welcome.
     (DOOR, "## More workings", "# More workings", "only the heading that opens the door"),
     (DOOR, "[The Wheel](/wheel/)", "The Wheel", "it links to /wheel/"),

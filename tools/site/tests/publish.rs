@@ -22,9 +22,6 @@ use tempfile::TempDir;
 const METHOD: &str = "site/copy/method.md";
 const RULE: &str = "## The rule\n";
 
-/// A made-up voice, with one word that it refuses.
-const VOICE: &str = "```rules\n1 | witness elsewhere | zorps\n```\n\n```cases\npass | The face turns.\nrefuse 1 | The face is zorps.\n```\n";
-
 const ENV: [(&str, &str); 2] = [
     ("GIT_CONFIG_GLOBAL", "/dev/null"),
     ("GIT_CONFIG_NOSYSTEM", "1"),
@@ -207,21 +204,6 @@ fn fixture_with(setup: impl FnOnce(&Path)) -> Fixture {
     let tmp = TempDir::new().unwrap();
     let work = tmp.path().join("work");
     fs::rename(made().keep(), &work).unwrap();
-    edit(&work, "craft/voice/voice.md", "", VOICE);
-    let passages = [
-        "function",
-        "synthesis",
-        "formulation",
-        "reflections",
-        "field-notes",
-    ];
-    let passages = passages.map(|name| format!("```{name}\nThe dial is still.\n```\n\n"));
-    edit(
-        &work,
-        "craft/voice/voice-passages.md",
-        "",
-        &passages.concat(),
-    );
     setup(&work);
     fs::write(work.join(".gitignore"), "public/\n").unwrap();
     git(&work, &["init", "-q", "-b", "main"]);
@@ -294,25 +276,9 @@ fn manifest(f: &Fixture, commit: &str) -> site::assets::Addresses {
 
 #[test]
 fn refuses_a_commit_whose_site_is_not_sound() {
-    for (file, from, to, why) in [
-        ("site/site.toml", "", "origin = 1\n", "site/site.toml"),
-        (
-            "craft/voice/voice.md",
-            "",
-            "No rules.\n",
-            "craft/voice/voice.md",
-        ),
-        (
-            METHOD,
-            RULE,
-            "The face is zorps.\n",
-            "\"zorps\" breaks clause 1 of the voice reference",
-        ),
-    ] {
-        let f = fixture();
-        f.advance(file, from, to);
-        assert_has(&refused(&f, &f.rad(), &f.options()), &[why]);
-    }
+    let f = fixture();
+    f.advance("site/site.toml", "", "origin = 1\n");
+    assert_has(&refused(&f, &f.rad(), &f.options()), &["site/site.toml"]);
 }
 
 #[test]

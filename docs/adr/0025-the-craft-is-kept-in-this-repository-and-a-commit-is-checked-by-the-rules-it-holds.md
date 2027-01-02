@@ -4,7 +4,11 @@ Date: 2026-12-09
 
 ## Status
 
-Accepted.
+Accepted, amended 2026-12-24.
+
+Amended 2026-12-24 by the liaison's decision, recorded on 2027-01-02: the
+program no longer checks the voice. See
+[the amendment](#amended-2026-12-24-the-voice-is-read-and-a-quotation-is-checked).
 
 Recorded on 2026-12-11 from the operator's standing decision of 9 December
 2026, 15:38Z, given through the liaison. It supersedes
@@ -85,3 +89,37 @@ long practice can be seen in its history.
   is at the same path under `craft/`.
 - ADR 0015 and ADR 0007 are not restored as records. The repository's
   history keeps each as it stood.
+
+## Amended 2026-12-24: the voice is read, and a quotation is checked
+
+The liaison decided on **2026-12-24** that `site check` and `site publish`
+no longer hold the site's text to the voice reference. What a reader could
+take for a quotation still needs its source beside it, and that is checked.
+The checks on personal data, private matter, licenses, and what may not be
+shown stay as they were. The decision belongs to the writing again of the
+site's program as the least code that does its work. The machine's share of
+the voice was a tripwire over single words, and a reading already held the
+rest.
+
+- **The voice reference stays the craft's**, under `craft/voice/`. People and
+  agents write by it and read the text against it, as
+  [the entry routine](../new-entry.md#5-write-the-entry) asks. No program of
+  the site opens it, so the second decision above, that a commit is checked
+  by the rules it holds, now stands for the craft's own check alone.
+- **A quotation is a block quote, or eight words or more in double quotation
+  marks.** A source is a link, a note's mark, or a place in parentheses that
+  holds a number. It stands in the quotation's own paragraph. For a block
+  quote it may also stand in the paragraph before or after, and for a
+  station's tale, in the line under it that opens `Source:`. The Mayor
+  decided on 2027-01-02 that a neighboring paragraph does not serve a
+  quotation within a sentence. Reason: a link to something else passed there
+  for the source, as two quotations of Austin Osman Spare on the Method page
+  showed.
+- **Field notes are outside the rule**, by the liaison's decision of
+  2027-01-02. Reason: they are the wearer's own account, and the rule is for
+  what the Wheel states to a reader. A wrong quotation in one is still a
+  fault, and its reader looks for it. An entry's statement of intent and a
+  wish are the Wheel's own words, and no quotation.
+- **The check finds a source that is missing.** Whether the link beside a
+  quotation is its source, and whether the source says those words, a reader
+  settles.

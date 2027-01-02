@@ -20,23 +20,21 @@ A reader notices nothing of this change.
 
 | Part | Lines at `99e9e747` | If only cut | Estimated | Written again |
 | --- | ---: | ---: | ---: | ---: |
-| Pages, twins, feeds, search, indexes (`render`, `insight_page`, `door`) | 7,583 | 6,700 | 3,700 | 5,286 |
-| Sources and their rules (`source`, `check`, `destination`, `glossary`, `insight`, `study`, `library`, `redirects`) | 7,091 | 6,200 | 4,000 | 3,961 |
-| The voice's check (`voice`), which goes in a later merge | 621 | 0 | 0 | 867 |
-| Markdown and HTML | 790 | 740 | 560 | 796 |
+| Pages, twins, feeds, search, indexes (`render`, `insight_page`, `door`) | 7,583 | 6,700 | 3,700 | 5,283 |
+| Sources and their rules (`source`, `check`, `destination`, `glossary`, `insight`, `study`, `library`, `redirects`) | 7,091 | 6,200 | 4,000 | 3,971 |
+| The voice's check (`voice`), which is gone | 621 | 0 | 0 | 0 |
+| Markdown and HTML | 790 | 740 | 560 | 855 |
 | A face as served | 1,057 | 150 | 120 | 120 |
-| Publishing (`publish`, `git`, `radicle`), and the addresses kept | 734 | 735 | 650 | 822 |
+| Publishing (`publish`, `git`, `radicle`), and the addresses kept | 734 | 735 | 650 | 820 |
 | The rendering's checks (`assets`, `output`, `links`) | 858 | 760 | 520 | 404 |
-| Preview, song, package, dial, commands | 1,517 | 1,400 | 1,050 | 1,371 |
-| **Source** | **20,251** | **16,685** | **10,600** | **13,627** |
-| **Tests** | **23,891** | **17,000** | **8,000** | **3,873** |
+| Preview, song, package, dial, commands | 1,517 | 1,400 | 1,050 | 1,368 |
+| **Source** | **20,251** | **16,685** | **10,600** | **12,821** |
+| **Tests** | **23,891** | **17,000** | **8,000** | **3,497** |
 
 A line is a line of a `.rs` file under `tools/site`, comments and blanks
 included, and a module's own tests are counted with the tests. The middle columns
 are estimates, not targets, and the last is measured. The made-up site's
 rendering, kept as text in `tools/test/expected/`, adds 3,537 lines to the tests.
-The voice's check is larger for now: the walk over what it reads, which stood in
-`check`, stands in a file of its own that goes with it.
 
 **Verdict: written again, in place, one part at a time.** Cutting alone leaves
 the three causes of the size standing:
@@ -117,18 +115,17 @@ the same, and give up the exact comparison.
 - **A quotation has its source beside it.** The one sentence written into the
   program goes, and every quotation is held instead. Read as Markdown, a
   quotation is a block quote, or eight or more words in double quotation marks.
-  In the pages' copy, the stations' texts, the inquiries, and an entry's
-  sections it must have a source attached to it: a link or a note's mark in the
-  quotation's own paragraph, a place in parentheses that follows its closing
-  mark and holds a number, as `(PraU 3.5)`, or, for a block quote alone, either
-  of these in the paragraph that leads into it or the one that follows. Two
-  spans are the Wheel's own words and are passed over, each found where the
-  reader of its source already finds it: an entry's opening statement of intent,
-  and the first line of a wish. A glossary term already answers to its own
-  sources. The check finds a source that is missing. Whether a link beside a
-  quotation is its source, whether the source says what is quoted, and a shorter
-  quotation, remain with the reading that `docs/new-entry.md` and the inquiry's
-  routine already ask for.
+  In the pages' copy, the Wheel's texts, the insights, the inquiries, and an
+  entry's sections it must have a source beside it: a link, a note's mark, or a
+  place in parentheses that holds a number, as `(PraU 3.5)`, in the quotation's
+  own paragraph. A block quote may have it in the paragraph before or after, and
+  a station's tale in the line under it that opens `Source:`. Field notes are
+  outside the rule, by the liaison's decision of 2 January 2027. An entry's
+  statement of intent and a wish are the Wheel's own words. A glossary term
+  already answers to its own sources. The check finds a source that is missing.
+  Whether a link beside a quotation is its source, whether the source says what
+  is quoted, and a shorter quotation, remain with the reading that
+  `docs/new-entry.md` and the inquiry's routine already ask for.
 - **A font is cut once, to one range of letters.** The render now works out
   every string a face can show, in 850 lines that read the Watch Face Format's
   expressions, shape each string, and drop the other outlines. Each font is

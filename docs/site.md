@@ -65,8 +65,8 @@ The door carries the links written into its copy. The home card and
 the home page's search record take the title from the heading, or from
 the first paragraph if the welcome opens without a heading.
 
-`site check` checks the door's opening level-1 heading, its link to
-`/wheel/`, and its voice. With no heading the title is the site's name.
+`site check` checks the door's opening level-1 heading and its link to
+`/wheel/`. With no heading the title is the site's name.
 With no door copy the page gives the site's name and a link to the Wheel.
 The Markdown twin links to other pages' twins and preserves their anchors.
 
@@ -372,7 +372,7 @@ for a working with a song. The entry routine
 The circle reads earlier makings from `entries/<face>/crafting.md` in
 its checkout. [ADR 0031](adr/0031-an-entry-s-morphology-stays-in-its-source-and-no-surface-shows-it.md)
 records why the file stays in source alone, outside the page, twin, feed,
-search, and the published voice check.
+and search.
 
 ### A face's own page
 
@@ -1019,8 +1019,6 @@ id, with those that did not hold last, under **Raised and not held**.
   (runs between white space in the source, so a lone mark counts), a second
   paragraph in either of the last two, and in any of the three, anything but
   paragraphs, emphasis, and links;
-- a break of [the voice](#the-voice) in those four fields, or in the tool's
-  fixed lines under the Insights heading and over a station's pointers;
 - an `about` or `rests` that is empty or names one twice, a slug no station
   has, and a single station with no page;
 - a casting that is no published entry's face, and a `wear` of a face whose
@@ -1371,12 +1369,11 @@ face is kept, in the Wheel's order, headed as the Installation page heads it
 and linked to the face's own address, `/faces/<face>/`. A new entry joins the
 list with no other change.
 
-`target/bin/site check` guards the copy's one quotation, the sentence of Lama
-Zopa Rinpoche on prayer wheels, word for word against the sentence read at its
-source on 2 December 2026. A change to the quotation changes the sentence in
-`tools/site/src/copy.rs` with it, after reading the source again. The
-quotation's link and Prayer Wheel's link are not checked by the site: after
-`site publish`, open both on the live page and see that they answer.
+Its one quotation, the sentence of Lama Zopa Rinpoche on prayer wheels, was
+read at its source on 2 December 2026. A change to the quotation is made after
+reading the source again. The quotation's link and Prayer Wheel's link are not
+followed by the site: after `site publish`, open both on the live page and see
+that they answer.
 
 The page is listed as a page of text is: it has a twin at
 `/approaches/index.md`, a line in `llms.txt` and in the sitemap after
@@ -1819,7 +1816,7 @@ checked = 2026-12-20           # the day of the finding
 beside `text.md` by its site address, as
 `![What it shows.](/assets/library/<text>/diagram.png)`. Text directories
 and PNG stems use lowercase ASCII letters and digits joined by hyphens.
-The search and voice checks leave the source's words out.
+Search and the check of quotations leave the source's words out.
 
 In `site/copy/library.md` a shelf is a heading with an id. A pass's shelf, or
 the Apex's, takes the anchor of its own heading on the domain's page, as
@@ -1990,53 +1987,39 @@ site serves neither. Beside them is the skill for editing the site's prose
 with its author, `craft/voice/edit-escapewheel-prose/`
 ([craft/README.md](../craft/README.md#editing-the-sites-prose)).
 
-`site check` reads the voice's rules and cases from the tree it checks. It
-reads `craft/voice/voice.md`, its fenced `rules` block and its fenced
-`cases` block, and `craft/voice/voice-passages.md`, the companion, whose
-labeled passages it holds to the same rules. Where either file cannot be
-read, `site check` reports one problem and fails. `site publish` checks the
-commit it publishes the same way, by the reference that commit holds, so
-every publish is checked and its commit names the rules that checked it.
-`site render` and `site preview` do not read the voice. Nothing outside
-the repository is read for it.
+A reading holds the text to the reference, when an entry is drafted and when
+the site's own prose is changed. No command of the site reads either file, and
+the render neither serves them nor lists them in `llms.txt`
+([ADR 0025](adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md#amended-2026-12-24-the-voice-is-read-and-a-quotation-is-checked)
+records the decision and its reason).
 
-`site check` reads every text a page shows, where it is written: the pages'
-copy, including the operator's welcome at the door
-([The home page and its door](#the-home-page-and-its-door)), the Wheel's
-tellings, its domains' text and groups, its layers, the faces set apart, the
-site's description and summary, the facets' notes in the program, the
-glossary's definitions, each lens's line, each claim of a term or a
-destination, each gap's candidate, each inquiry's title, text, table cells, notes, and corrections, and each
-entry's section files but its Morphology, which no page shows. Of an entry's song it reads the credit,
-the style, and the title. A title is the song's own words, so only the
-check's rules that name that place hold there. Clauses 1 and 3 of the
-reference give way in it, by the liaison's decision of 2026-12-23, which
-the reference records with its reason. A
-glossary source's `cite` and `at` are the source's own words and are not
-read by this check.
+### Quotations
 
-The check reads a link's label, never its address, and neither code nor a
-block quote. It passes over words in double or single quotation marks.
-A single mark opens a quotation only where no letter or digit precedes
-it, and closes one only where none follows it. A possessive outside a
-quotation opens none; inside a single quotation a plural possessive
-closes it, so a quotation holding one is set in double marks. A quotation
-left open runs to its block's end. Research table cells, notes, and each
-correction are separate blocks, so a quotation left open in one does not hide
-the next.
-
-A problem names the place, the word, and the clause:
+What a reader could take for a quotation has its source beside it, and
+`site check` refuses one that has none:
 
 ```text
-<place>: "<word>" breaks clause <n> of the voice reference
+<place>: no source stands beside its quotation "<words>"
 ```
 
-A problem in the reference or its companion is named against "the voice
-reference" or "the voice reference's companion". The check is a tripwire,
-not a judgment of tone: a reading holds the rest.
+A quotation is a block quote, or eight words or more in double quotation
+marks. Its source is a link, a note's mark, or a place in parentheses that
+holds a number, as `(PraU 3.5)`. It stands in the same paragraph, list item, or
+table row. A block quote may have it in the paragraph before or after, and a
+station's tale in the line under it that opens `Source:`.
 
-The render does not serve the reference or its companion, and `llms.txt`
-does not list them.
+The check reads the Markdown of the pages' copy, with the welcome and the
+essays; of the Wheel's tellings, its passes' and stations' texts, its layers,
+and the faces set apart; of each insight and each inquiry with its corrections;
+and of each entry's sections but two: its field notes, which are the wearer's
+own account, and its Morphology, which no page shows. A field of one plain line
+can hold no link and is not read. A statement of intent and a wish are the
+Wheel's own words, a song's lyrics are the song's, and a glossary term lists its
+own sources. The marks are read in pairs, so a lone double mark, as for an inch,
+misleads the check in its paragraph.
+
+It finds a source that is missing. Whether the link beside a quotation is its
+source, and whether the source says those words, a reader settles.
 
 ## Drafting an entry
 

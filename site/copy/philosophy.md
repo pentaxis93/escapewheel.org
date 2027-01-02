@@ -508,7 +508,7 @@ and several others in number theory. On the same list was
 release gave the statements alone. The proofs and the definition
 were still to come.
 
-Alpöge wrote of “finally being able to meet the integers for the
+Alpöge [wrote](https://www.alphaxiv.org/abs/2612.abc-vojta-announced-results#:~:text=meet%20the%20integers) of “finally being able to meet the integers for the
 first time.”
 
 The Wheel sees a kinship here with the work of making a sigil.

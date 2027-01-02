@@ -41,7 +41,7 @@ use site::radicle::Rad;
 use site::render::{Chromium, Mode, render};
 use site::settings::{self, Settings};
 use site::tree::Tree;
-use site::{check, entry, glossary, insight, lens, links, preview, redirects, song, voiced};
+use site::{check, entry, glossary, insight, lens, links, preview, redirects, song};
 
 const USAGE: &str = "usage: site check | site seal <name> | site sources [<lineage>] | site lenses [<id>] | site render [--preview] --out <dir> | site kept <rendering> | site links <rendering> [<page>] | site crossing <record> <private file>... (what it prints stays on this host) | site preview [--port <n>] [--audio <dir>] | site publish | site song <file> | site song --served <entry>";
 
@@ -62,7 +62,6 @@ fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
     {
         ["check"] => {
             let checked = check::check(root).map_err(|p| (1, p))?;
-            voiced::check(root, &checked).map_err(|p| (1, p))?;
             let notices = checked.notices.iter();
             let mut lines: Vec<String> = notices
                 .map(|notice| format!("site check: notice: {notice}"))

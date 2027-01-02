@@ -52,7 +52,7 @@ fn row(line: &str) -> Option<Row> {
 pub fn load(tree: &mut Tree) -> Option<Welcome> {
     let at = copy::path("door");
     let text = tree.text(&at).filter(|text| !text.trim().is_empty())?;
-    tree.markdown(&at, &text);
+    tree.prose(&at, &text);
     for (i, heading) in markdown::headings(&text).iter().enumerate() {
         if heading.level == 1 && (i > 0 || !text.trim_start().starts_with("# ")) {
             let why = "only the heading that opens the door is the page's title";

@@ -290,7 +290,7 @@ fn check(tree: &mut Tree, part: &Part) {
         ("line", part.line.as_ref()),
     ];
     tree.each_plain(&at, fields);
-    tree.markdown(at.replace(".toml", ".md"), &part.telling);
+    tree.prose(at.replace(".toml", ".md"), &part.telling);
     for seed in &part.seeds {
         let at = format!("{at}: seed {}", seed.name);
         let cite = seed.source.as_ref().map(|source| &source.cite);
@@ -318,7 +318,7 @@ fn check(tree: &mut Tree, part: &Part) {
             ],
         );
         sign(tree, &at, pass.sign.as_ref());
-        tree.markdown(&at, pass.text.as_deref().unwrap_or_default());
+        tree.prose(&at, pass.text.as_deref().unwrap_or_default());
         for station in &pass.stations {
             let at = format!("{at}: {}", station.name);
             let (line, caption) = (station.line.as_ref(), station.caption.as_ref());
@@ -353,7 +353,7 @@ pub fn layers(tree: &mut Tree) -> Option<Layers> {
             ("pending", layers.pending.as_ref()),
         ],
     );
-    tree.markdown(&at, layers.text.as_deref().unwrap_or_default());
+    tree.prose(&at, layers.text.as_deref().unwrap_or_default());
     for layer in &layers.layers {
         tree.each_plain(
             &at,
@@ -373,7 +373,7 @@ pub fn apart(tree: &mut Tree) -> Apart {
         let at = format!("{at}: {}", face.face);
         tree.each_plain(&at, [("line", Some(&face.line))]);
         for text in [&face.text, &face.note] {
-            tree.markdown(&at, text);
+            tree.prose(&at, text);
             if !worded(text) {
                 tree.refuse(&at, "its text and its note each say something");
             }

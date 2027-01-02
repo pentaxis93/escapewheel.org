@@ -180,7 +180,7 @@ fn lineages(tree: &mut Tree, entry: &Entry, page: &Destination, known: &Known) {
 }
 
 /// What a drafter needed and could not yet name, `site/concept-gaps.toml`.
-pub const GAPS: &str = "site/concept-gaps.toml";
+const GAPS: &str = "site/concept-gaps.toml";
 
 #[derive(Default, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -191,10 +191,10 @@ struct Gaps {
 
 #[derive(Debug, PartialEq, Eq, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct Gap {
+struct Gap {
     kind: Missing,
     path: String,
-    pub candidate: String,
+    candidate: String,
 }
 
 #[derive(Debug, PartialEq, Eq, Deserialize)]
@@ -209,7 +209,7 @@ enum Missing {
 }
 
 /// Tells of each gap, which is at a page of `pages`.
-pub fn gaps(tree: &mut Tree, pages: &Destinations) -> Vec<Gap> {
+pub fn gaps(tree: &mut Tree, pages: &Destinations) {
     let gaps = tree.toml::<Gaps>(GAPS).unwrap_or_default().gap;
     for (i, gap) in gaps.iter().enumerate() {
         let at = format!("{GAPS}: gap {}", i + 1);
@@ -226,5 +226,4 @@ pub fn gaps(tree: &mut Tree, pages: &Destinations) -> Vec<Gap> {
             format!("{} has a {kind} gap for {:?}", gap.path, gap.candidate),
         );
     }
-    gaps
 }

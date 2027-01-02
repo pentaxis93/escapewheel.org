@@ -34,7 +34,7 @@ fn harmonic(heading: &str) -> String {
 /// The address of a wish: the words after THIS MY WISH on the first line of its
 /// quote alone, so that neither a heading nor a note moves it.
 fn wish(line: &str) -> Option<String> {
-    let words = line.strip_prefix("THIS MY WISH")?;
+    let words = line.strip_prefix(markdown::WISH)?;
     (words.is_empty() || words.starts_with(' ')).then(|| directory_name(words))
 }
 
@@ -99,6 +99,7 @@ impl Station {
             tree.refuse(at, why);
         }
         let Account { text, kept, .. } = &account;
+        tree.sourced(at, text);
         if markdown::headings(text).iter().any(|h| h.level == 1) {
             let why = "its name, on the first line with a blank line after it, is its one title";
             tree.refuse(at, why);

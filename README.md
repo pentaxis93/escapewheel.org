@@ -51,8 +51,9 @@ the `craft/` subdirectory has not been established.
 The [voice reference](craft/voice/voice.md) gives each rule of the
 site's prose with its reason and a sentence on either side of the
 rule. Its [companion](craft/voice/voice-passages.md) sets passages
-side by side at the length of an entry's sections. The site's check
-reads the rules it can test from the reference itself.
+side by side at the length of an entry's sections. A reading holds the
+text to them, and `site check` holds each quotation to
+[a source beside it](docs/site.md#quotations).
 
 Two skills stand outside the circle. One
 [edits the prose with its author](craft/voice/edit-escapewheel-prose/SKILL.md).
@@ -314,7 +315,7 @@ sh tools/build-tool.sh song-release    # target/bin/song-release
 sh tools/build-tool.sh song-map        # target/bin/song-map
 sh tools/build-tool.sh starter-kit     # target/bin/starter-kit
 
-target/bin/site check                  # the sources and the site's voice
+target/bin/site check                  # the sources of the site
 target/bin/site seal <name>            # a glossary term's seal
 target/bin/site sources [<lineage>]    # the glossary's sources, by lineage
 target/bin/site lenses [<id>]          # each lens, and the claims that meet on it
@@ -460,7 +461,7 @@ numbers.
 | [0028](docs/adr/0028-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md) | The site's statistics are drawn from its own server's requests and identify no visitor | 2026-12-12; amended 2026-12-16, 2026-12-19, and 2026-12-30 | Accepted, amended |
 | [0027](docs/adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md) | Navigation is a priority throughout the site | 2026-12-14; amended 2026-12-15, 2026-12-16, 2026-12-19, and 2026-12-30 | Accepted, amended |
 | [0026](docs/adr/0026-the-starter-kit-is-built-outside-the-public-site.md) | The starter kit is built outside the public site | 2026-12-12; amended 2026-12-15 and 2026-12-23 | Accepted, amended |
-| [0025](docs/adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md) | The craft is kept in this repository, and a commit is checked by the rules it holds | 2026-12-09 | Accepted |
+| [0025](docs/adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md) | The craft is kept in this repository, and a commit is checked by the rules it holds | 2026-12-09; amended 2026-12-24 | Accepted, amended |
 | [0024](docs/adr/0024-the-craft-s-rules-are-kept-privately.md) | The craft's rules are kept privately | 2026-12-08 | Superseded |
 | [0023](docs/adr/0023-a-song-goes-up-on-youtube-by-a-job-that-reads-the-live-site.md) | A song goes up on YouTube by a job that reads the live site | 2026-12-05, 2026-12-06, 2026-12-16, 2026-12-25, 2026-12-30, 2026-12-31 | Accepted, amended |
 | [0022](docs/adr/0022-each-method-has-a-section-and-an-entrys-engine-links-to-it.md) | Each method has a section, and an entry's Engine links to it | 2026-12-07 | Superseded in part |

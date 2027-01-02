@@ -161,7 +161,7 @@ fn words(tree: &mut Tree, at: &str, insight: &Insight) {
 
 /// Holds a text to paragraphs of words, emphasis, and links.
 fn prose(tree: &mut Tree, at: String, text: &str, words: usize, paragraphs: usize) {
-    tree.markdown(&at, text);
+    tree.prose(&at, text);
     let mut held = 0;
     let plain = Parser::new_ext(text, Options::empty()).all(|event| {
         held += usize::from(event == Event::Start(Tag::Paragraph));

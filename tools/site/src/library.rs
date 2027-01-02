@@ -169,6 +169,7 @@ pub fn load(tree: &mut Tree) -> Library {
     let events = tree
         .take(&at, markdown::reading(&copy, false))
         .unwrap_or_default();
+    tree.sourced(&at, &copy);
     let mut files = tree.files("library");
     let mut library = Library::default();
     let mut heading = false;

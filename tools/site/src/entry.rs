@@ -258,6 +258,9 @@ pub fn read(tree: &mut Tree, slug: &str) -> Option<Entry> {
             entry.sections.insert(id, text);
         }
     }
+    for (id, _, text) in entry.told().filter(|(id, ..)| *id != NOTES) {
+        tree.sourced(format_args!("{dir}/{id}.md"), text);
+    }
     entry.lyrics = take(tree, LYRICS);
     for file in files {
         tree.refuse(

@@ -487,29 +487,94 @@ pub fn first_paragraph(text: &str) -> String {
     opening(&Parser::new_ext(text, Options::empty()).collect::<Vec<_>>())
 }
 
-/// The words of each block quote in `text`, a soft break as a space.
-#[must_use]
-pub fn quotes(text: &str) -> Vec<String> {
-    let mut out = Vec::new();
-    let mut depth = 0_usize;
-    let mut words = String::new();
-    for event in Parser::new_ext(text, Options::empty()) {
-        match event {
-            Event::Start(Tag::BlockQuote(_)) => depth += 1,
-            Event::End(TagEnd::BlockQuote(_)) => {
-                depth = depth.saturating_sub(1);
-                if depth == 0 {
-                    out.push(std::mem::take(&mut words));
-                }
+/// A wish of the Wheel's own opens with these words.
+pub(crate) const WISH: &str = "THIS MY WISH";
+
+/// The marks that open and close a quotation, read in pairs.
+const MARKS: [char; 3] = ['"', '“', '”'];
+
+/// A passage of a text, whose quotations share their source.
+struct Passage {
+    words: String,
+    /// Whether it holds a link or a note's mark.
+    linked: bool,
+}
+
+impl Passage {
+    fn read(events: &[(Event, Range<usize>)]) -> Self {
+        let (mut words, mut linked) = (String::new(), false);
+        for (event, _) in events {
+            match event {
+                Event::Text(text) | Event::Code(text) => words += text,
+                Event::Start(Tag::Link { .. }) | Event::FootnoteReference(_) => linked = true,
+                Event::SoftBreak
+                | Event::HardBreak
+                | Event::End(TagEnd::Paragraph | TagEnd::TableCell) => words.push('\n'),
+                _ => {}
             }
-            // A new paragraph of the same quote follows a space.
-            Event::Start(Tag::Paragraph) if depth > 0 && !words.is_empty() => words.push(' '),
-            Event::Text(t) | Event::Code(t) if depth > 0 => words.push_str(&t),
-            Event::SoftBreak | Event::HardBreak if depth > 0 => words.push(' '),
-            _ => {}
+        }
+        Self { words, linked }
+    }
+
+    /// Whether it gives a source: a link, a note's mark, or a place in
+    /// parentheses that holds a number, outside what it quotes.
+    fn sourced(&self) -> bool {
+        let place = |rest: &str| {
+            let place = rest.split_once(')').map_or("", |(place, _)| place);
+            place.contains(|c: char| c.is_ascii_digit())
+        };
+        let mut own = self.words.split(MARKS).step_by(2);
+        self.linked || own.any(|own| own.split('(').skip(1).any(place))
+    }
+}
+
+/// Each quotation in `text` that has no source beside it.
+///
+/// A quotation is a block quote that is no wish, or eight words or more in
+/// double quotation marks. Its source stands in the same paragraph, item, or
+/// table's row; for a block quote, also in the paragraph before or after it; and
+/// for a tale, in the paragraph under it that opens `Source:`.
+#[must_use]
+pub fn unsourced(text: &str) -> Vec<String> {
+    let blocks = blocks(Parser::new_ext(text, research_options()).into_offset_iter());
+    let paragraph = |block: &Vec<(Event, _)>| {
+        let first = matches!(block[0].0, Event::Start(Tag::Paragraph));
+        first.then(|| Passage::read(block))
+    };
+    let mut alone = Vec::new();
+    for (i, block) in blocks.iter().enumerate() {
+        let after = blocks.get(i + 1).and_then(paragraph);
+        if matches!(block[0].0, Event::Start(Tag::BlockQuote(_))) {
+            let quote = Passage::read(block);
+            let words = quote.words.trim();
+            let wish = words
+                .strip_prefix(WISH)
+                .is_some_and(|rest| rest.starts_with(' ') && !rest.contains('\n'));
+            let before = i.checked_sub(1).and_then(|i| paragraph(&blocks[i]));
+            let near = [before, after]
+                .into_iter()
+                .flatten()
+                .any(|near| near.sourced());
+            if !wish && !near && !quote.sourced() {
+                alone.push(words.replace('\n', " "));
+            }
+        } else if !matches!(block[0].0, Event::Start(Tag::CodeBlock(_)))
+            && !after.is_some_and(|after| after.words.starts_with("Source:") && after.sourced())
+        {
+            let parts = block.split(|(event, _)| {
+                matches!(
+                    event,
+                    Event::Start(Tag::Item | Tag::TableHead | Tag::TableRow)
+                )
+            });
+            for part in parts.map(Passage::read).filter(|part| !part.sourced()) {
+                let quoted = part.words.split(MARKS).skip(1).step_by(2);
+                let quoted = quoted.filter(|words| words.split_whitespace().count() >= 8);
+                alone.extend(quoted.map(|words| words.replace('\n', " ")));
+            }
         }
     }
-    out
+    alone
 }
 
 /// A heading of a text.
@@ -679,13 +744,40 @@ mod tests {
     }
 
     #[test]
-    fn a_block_quotes_words_are_read_with_a_soft_break_as_a_space() {
-        assert_eq!(
-            quotes("Intro.\n\n> One line\n> and the next.\n\nAfter.\n"),
-            ["One line and the next."]
-        );
-        assert_eq!(quotes("Intro.\n\nAfter.\n"), Vec::<String>::new());
-        assert_eq!(quotes("> One\n\nBetween.\n\n> Two\n"), ["One", "Two"]);
+    fn a_quotation_with_no_source_beside_it_is_found() {
+        let eight = "one two three four five six seven eight";
+        let said = format!("He said \"{eight}\" there");
+        for (text, found) in [
+            ("> One line\n> and the next.\n", "One line and the next."),
+            ("> One.\n>\n> \"Two (2).\"\n", "One. \"Two (2).\""),
+            (
+                "> THIS MY WISH ONE BELL\n> and more.\n",
+                "THIS MY WISH ONE BELL and more.",
+            ),
+            ("[One](/a/).\n\n## Two\n\n> Three.\n", "Three."),
+            ("[One](/a/).\n\n---\n\n> Three.\n", "Three."),
+            ("> One ([a](/a/)).\n\n> Two.\n", "Two."),
+            (&format!("{said}.\n"), eight),
+            (&format!("[One](/a/).\n\n{said}.\n"), eight),
+            (&format!("Source: [One](/a/).\n\n{said}.\n"), eight),
+            (&format!("- [One](/a/).\n- {said}.\n- Three.\n"), eight),
+            (&format!("| [One](/a/) |\n| --- |\n| {said} |\n"), eight),
+        ] {
+            assert_eq!(unsourced(text), [found], "{text}");
+        }
+        for text in [
+            "He said \"one two three four five six seven\" there.\n",
+            "> THIS MY WISH ONE BELL\n",
+            "> One.\n\nFrom [the book](/a/).\n",
+            "From *The Book* (2.13):\n\n> One.\n",
+            "> One.[^a]\n\n[^a]: The book.\n",
+            &format!("{said} (PraU 3.5).\n"),
+            &format!("{said}.\n\nSource: [the book](/a/).\n"),
+            &format!("- {said}.\n\n  From [the book](/a/).\n"),
+            &format!("```\n{said}\n```\n"),
+        ] {
+            assert_eq!(unsourced(text), Vec::<String>::new(), "{text}");
+        }
     }
 
     #[test]
